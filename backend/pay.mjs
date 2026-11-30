@@ -8,21 +8,19 @@ const TIERS = {
   "plus-annual": { billing: "year", productVar: "PLUS_ANNUAL_PRODUCT_ID" },
 };
 
-// Owner decision (2026-11-27): the site is free — no paid plans are offered,
-// so checkout and the billing portal refuse instead of selling. The payment
-// keys stay configured for the later payments-on change, but meanwhile no
-// Creem product, price or webhook is created; the free wheel runs in the
-// visitor's browser and needs no account.
-const SALES_PAUSED = {
-  error: "sales_paused",
-  message: "The site is free — paid plans are not on sale today.",
+// Entitlement limits, straight from the approved pricing contract: Free $0
+// with no cloud allowance; Plus $5/month and Plus yearly $48/year each give
+// 20 cloud wheels, 100 collected results a month and 50 AI ideas a month.
+// The numbers live here once: /api/pay/plan publishes them and the store
+// routes enforce the caller's tier against the same constants.
+export const PLAN_LIMITS = {
+  free: { cloud_wheels: 0, collected_results_per_month: 0, ai_ideas_per_month: 0 },
+  plus: { cloud_wheels: 20, collected_results_per_month: 100, ai_ideas_per_month: 50 },
+  "plus-annual": { cloud_wheels: 20, collected_results_per_month: 100, ai_ideas_per_month: 50 },
 };
 
-const FREE_LIMITS = { cloudGenerations: { perMonth: 0 } };
-const PLUS_LIMITS = { cloudGenerations: { perMonth: 50 } };
-
 export function tierLimits(tier) {
-  return tier && tier.startsWith("plus") ? PLUS_LIMITS : FREE_LIMITS;
+  return PLAN_LIMITS[tier === "plus" || tier === "plus-annual" ? tier : "free"];
 }
 
 // The caller's paid tier: their latest order still inside its paid period.
@@ -181,15 +179,15 @@ async function handlePlan(request, env, url) {
     limits: tierLimits(tier),
     used: { metered_units_this_month: used },
     plans: {
-      free: { name: "Free", price_usd: 0, billing_period: null, limits: FREE_LIMITS },
+      free: { name: "Free", price_usd: 0, billing_period: null, limits: PLAN_LIMITS.free },
       plus: {
         name: "Plus",
         price_usd: 5,
         billing_period: "month",
         intro: { price_usd: 2.99, ends_at: env.INTRO_ENDS_AT || null },
-        limits: PLUS_LIMITS,
+        limits: PLAN_LIMITS.plus,
       },
-      "plus-annual": { name: "Plus yearly", price_usd: 48, billing_period: "year", limits: PLUS_LIMITS },
+      "plus-annual": { name: "Plus yearly", price_usd: 48, billing_period: "year", limits: PLAN_LIMITS["plus-annual"] },
     },
   });
 }

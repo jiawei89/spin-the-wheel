@@ -1,8 +1,8 @@
 {
   "title": "Pricing – Spin the Wheel pricing",
-  "description": "Spin the Wheel is completely free: paste entries, spin the wheel, split teams and share results — no account, no ads, nothing to buy.",
+  "description": "Spin the Wheel is free on your device. Plus adds 20 cloud wheels, 100 collected results a month and 50 AI entry ideas for $5 a month — $2.99 for the first month, $48 a year saves 20%.",
   "h1": "Spin the Wheel pricing",
-  "heroText": "Everything on this site is free. Paste your entries and [spin the wheel](/), split a name list with the [random team generator](/random-team-generator/) and audit the results — all in your browser, with no account and no ads. There is no paid plan, so there is nothing to check out.",
+  "heroText": "Everything here starts free: paste your entries and [spin the wheel](/), split a name list with the [random team generator](/random-team-generator/) and audit the results — all in your browser, with no account and no ads. Plus is the optional plan for people who want their wheels in the cloud: 20 saved wheels, 100 collected results a month and 50 AI entry ideas.",
   "ctas": [
     {
       "label": "Spin the wheel now",
@@ -13,57 +13,62 @@
   "sections": [
     {
       "id": "plans",
-      "title": "One plan: free",
-      "body": "The whole tool set is the free plan. There is no paid tier on this site today, so there is no billing cycle, no card and no trial to remember to cancel.",
+      "title": "Free core, optional Plus",
+      "body": "Use everything on your device for free, or add Plus for cloud sync, collected results and AI entry ideas.",
       "items": [
         {
           "title": "Free",
           "body": "The wheel, the presets, the random team generator and the fairness audit run on your device, with no sign-in, no ads and no usage count. What you save stays on your device and in the links you copy."
+        },
+        {
+          "title": "Plus",
+          "body": "$5 a month — $2.99 for the first month, new customers only. Sync 20 wheels to the cloud, collect 100 spin results a month and get 50 AI entry ideas. The yearly plan is $48 a year, the same allowances for the price of 10 months."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What's included",
-      "body": "Everything the tool can do is included in the free plan.",
+      "body": "The free tool is complete on your device; Plus adds the cloud allowances.",
       "table": {
-        "caption": "What the free plan includes",
-        "columns": ["What you get", "Included"],
+        "caption": "Free vs Plus",
+        "columns": ["What you get", "Free", "Plus"],
         "rows": [
-          { "cells": ["Wheel spins and entries", "Unlimited, in your browser"] },
-          { "cells": ["Elimination, accumulation and weighted modes", "Included"] },
-          { "cells": ["Preset wheels (yes/no, dice, coin, numbers, custom range)", "Included"] },
-          { "cells": ["Random team generator", "Included"] },
-          { "cells": ["Fairness audit (10,000 spins)", "Included"] },
-          { "cells": ["Saving a wheel", "On this device, no account"] },
-          { "cells": ["Share links and CSV export", "Included, no account"] },
-          { "cells": ["Themes and sounds", "Included"] },
-          { "cells": ["Price", "$0"] }
+          { "cells": ["Wheel spins and entries", "Unlimited, in your browser", "Unlimited, in your browser"] },
+          { "cells": ["Elimination, accumulation and weighted modes", "Included", "Included"] },
+          { "cells": ["Preset wheels (yes/no, dice, coin, numbers, custom range)", "Included", "Included"] },
+          { "cells": ["Random team generator", "Included", "Included"] },
+          { "cells": ["Fairness audit (10,000 spins)", "Included", "Included"] },
+          { "cells": ["Cloud wheels", "On this device only", "20 synced wheels"] },
+          { "cells": ["Collected spin results", "—", "100 a month"] },
+          { "cells": ["AI entry ideas", "—", "50 a month"] },
+          { "cells": ["Share links and CSV export", "Included, no account", "Included"] },
+          { "cells": ["Price", "$0", "$5/month or $48/year — $2.99 first month"] }
         ]
       }
     },
     {
       "id": "faq",
-      "title": "Questions about free use",
-      "body": "The short answers on what free means here."
+      "title": "Questions about plans",
+      "body": "The short answers on paying, cancelling and what the Plus allowances cover."
     }
   ],
   "faq": [
     {
-      "question": "Is Spin the Wheel really free?",
-      "answer": "Yes. Every tool on the site — the wheel, the presets, the random team generator and the fairness audit — runs in your browser at no cost, with no ads. There is no paid plan, so there is no card to add and no trial to remember to cancel."
+      "question": "When does the $2.99 first month end and the $5 charge start?",
+      "answer": "The intro price covers your first month and is for new customers only. From day 31 the plan renews at $5 a month, or runs yearly at $48 if you picked yearly. The offer ends Dec 18, 2026."
     },
     {
-      "question": "Do I need an account?",
-      "answer": "No. The tools run on your device. A wheel you save stays in your browser's local storage, and share links carry your entries in the URL itself, so nothing has to be stored on a server for the wheel to work."
+      "question": "Can I cancel?",
+      "answer": "Yes, any time. Manage subscription opens the billing portal where you cancel; the plan stays active until the end of the paid period, then you are back on the free tool with nothing left to cancel."
     },
     {
-      "question": "How do I keep or share a wheel?",
-      "answer": "Use Share link on the wheel to copy a URL that encodes your entries and settings, or Export to download them as a CSV file. Both work without an account."
+      "question": "What do the Plus allowances cover?",
+      "answer": "Three allowances: 20 wheels saved to the cloud, 100 spin results collected a month and 50 AI entry ideas a month. Using the wheel itself on your device is free and never counts against any of them — presets, team splits and the 10,000-spin fairness check are free too."
     },
     {
-      "question": "Will paid plans come later?",
-      "answer": "Paid plans are not for sale on this site today. If that ever changes, this page and the [terms](/terms/) will describe the billing, cancellation and refund rules before anything is charged."
+      "question": "I was charged wrongly or an allowance failed. What do I do?",
+      "answer": "Write to hello@spinthewheel.date with the account email you used. Refunds go back through the payment platform to your original payment method."
     }
   ],
   "schema": {
@@ -74,34 +79,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is Spin the Wheel really free?",
+            "name": "When does the $2.99 first month end and the $5 charge start?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every tool on the site — the wheel, the presets, the random team generator and the fairness audit — runs in your browser at no cost, with no ads. There is no paid plan, so there is no card to add and no trial to remember to cancel."
+              "text": "The intro price covers your first month and is for new customers only. From day 31 the plan renews at $5 a month, or runs yearly at $48 if you picked yearly. The offer ends Dec 18, 2026."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account?",
+            "name": "Can I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The tools run on your device. A wheel you save stays in your browser's local storage, and share links carry your entries in the URL itself, so nothing has to be stored on a server for the wheel to work."
+              "text": "Yes, any time. Manage subscription opens the billing portal where you cancel; the plan stays active until the end of the paid period, then you are back on the free tool."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I keep or share a wheel?",
+            "name": "What do the Plus allowances cover?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use Share link on the wheel to copy a URL that encodes your entries and settings, or Export to download them as a CSV file. Both work without an account."
+              "text": "Three allowances: 20 wheels saved to the cloud, 100 spin results collected a month and 50 AI entry ideas a month. Using the wheel itself on your device is free and never counts against any of them."
             }
           },
           {
             "@type": "Question",
-            "name": "Will paid plans come later?",
+            "name": "I was charged wrongly or an allowance failed. What do I do?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Paid plans are not for sale on this site today. If that ever changes, the pricing page and the terms will describe the billing, cancellation and refund rules before anything is charged."
+              "text": "Write to hello@spinthewheel.date with the account email you used. Refunds go back through the payment platform to your original payment method."
             }
           }
         ]

@@ -92,7 +92,7 @@ function FairnessBand({ t }: { t: UiStrings }) {
     <div className="band">
       <h2>{t.fairnessTryTitle}</h2>
       <p className="section-lede">{t.fairnessTryLede}</p>
-      <FairnessAudit t={t} ownsState={false} />
+      <FairnessAudit t={t} ownsState={false} secondary />
       <p className="band-more">
         <a className="quiet-link" href="/randomness/">
           {t.fairnessTryLink}
@@ -138,7 +138,7 @@ export default async function HomePage() {
   return (
     <PageDocument route={route} content={content}>
       <SiteHeader config={siteConfig} t={t} />
-      <main id="main" className="page-main">
+      <main id="main" data-instrument="wheel" className="page-main">
         <div className="headline">
           <h1>{content.h1}</h1>
           <p className="lede">{ledeFirst}</p>
@@ -208,17 +208,25 @@ export default async function HomePage() {
                 <div className="section-body">
                   <RichText text={section.body} />
                 </div>
-                <div className={features ? "feature-list" : "card-grid"}>
-                  {section.items.map((item) => (
-                    <div className={features ? undefined : "card"} key={item.title}>
-                      <h3>{item.title}</h3>
-                      <RichText text={item.body} />
+                {features ? (
+                  <>
+                    <div className="feature-list">
+                      {section.items.map((item) => (
+                        <div key={item.title}>
+                          <h3>{item.title}</h3>
+                          <RichText text={item.body} />
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-                {features ? <FairnessFigure t={t} /> : <PresetTable t={t} />}
-                {features ? <FairnessBand t={t} /> : null}
-                {!features ? <TeamBand t={t} /> : null}
+                    <FairnessFigure t={t} />
+                    <FairnessBand t={t} />
+                  </>
+                ) : (
+                  <>
+                    <PresetTable t={t} />
+                    <TeamBand t={t} />
+                  </>
+                )}
               </section>
             );
           }

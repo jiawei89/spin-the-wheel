@@ -107,6 +107,19 @@
   margin: 0;
 }
 
+/* No teams yet: the guide spans the full card so the empty column isn't a void. */
+.splitstage.no-teams .splitresults {
+  grid-column: 1 / -1;
+}
+
+.splitguide {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--text-quiet);
+  display: grid;
+  gap: 8px;
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));

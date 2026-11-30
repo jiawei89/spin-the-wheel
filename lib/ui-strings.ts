@@ -54,6 +54,7 @@ export type UiStrings = {
   exportLink: string;
   exportDone: string;
   manageBilling: string;
+  upgradeLink: string;
   plusSyncLabel: string;
   plusIdeasLabel: string;
   plusCollectLabel: string;
@@ -83,6 +84,9 @@ export type UiStrings = {
   teamCountInvalid: string;
   teamCountClamped: string;
   teamsEmptyState: string;
+  splitGuide1: string;
+  splitGuide2: string;
+  splitGuide3: string;
   teamsSummary: string;
   teamHeaderOne: string;
   teamHeaderMany: string;
@@ -225,6 +229,7 @@ const en: UiStrings = {
   exportLink: "Export wheel file",
   exportDone: "Wheel file saved as spin-the-wheel.json",
   manageBilling: "Manage subscription",
+  upgradeLink: "Get Plus",
   plusSyncLabel: "Save to cloud (Plus)",
   plusIdeasLabel: "Entry ideas (Plus)",
   plusCollectLabel: "Collect result (Plus)",
@@ -254,6 +259,9 @@ const en: UiStrings = {
   teamCountInvalid: "Set a team count between 2 and 50.",
   teamCountClamped: "{names} names make {teams} teams — empty teams are left out.",
   teamsEmptyState: "Teams appear here after the split.",
+  splitGuide1: "Paste a class list, one name per line.",
+  splitGuide2: "Choose how many teams you want.",
+  splitGuide3: "Split — every name lands in exactly one team.",
   teamsSummary: "{teams} teams · {people} people",
   teamHeaderOne: "Team {n} — 1 name",
   teamHeaderMany: "Team {n} — {m} names",

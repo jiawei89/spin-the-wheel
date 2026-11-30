@@ -14,11 +14,13 @@
   --text: #f3efe4;
   --text-quiet: #c9c4b2;
   --hub: #e7e2d1;
-  --measure: 680px; /* one reading measure for every prose block on the site */
+  --measure: 72ch; /* one reading measure for every prose block on the site */
   --accent: #ffc94a;
   --accent-bright: #ffd56e;
   --accent-deep: #eab335;
-  --accent-ink: #14231c;
+  /* ink on the amber accent follows the ground, so it can never go stale
+     when a later stylesheet re-tunes the ground (renders #14231c today) */
+  --accent-ink: var(--background);
   --secondary: #7cc6a6;
   --danger: #e8896b;
   --edge: #8fa296; /* control edges: 3.7:1 on surface, 5.9:1 on background */
@@ -102,6 +104,22 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 }
 .signin-link:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
 .signedin-label { color: var(--text-quiet); font-size: 14px; }
+.account-chip {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-quiet);
+}
+.plus-note { color: var(--text-quiet); font-size: 14px; }
+.plus-note a { color: var(--accent); }
+.plusrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  min-height: 24px;
+}
 .menu-btn {
   display: none; background: var(--surface-raised); color: var(--text);
   border: 2px solid var(--edge); border-radius: var(--radius-small);
@@ -133,7 +151,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
   font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.01em;
 }
 .headline h1 em { font-style: normal; color: var(--accent); }
-.headline .lede { color: var(--text-quiet); font-size: 16px; max-width: var(--measure); }
+.headline .lede { color: var(--text-quiet); font-size: 16px; max-width: var(--measure); margin-left: auto; margin-right: auto; }
 .headline .cta-row { display: flex; gap: 16px; align-items: center; width: 100%; }
 
 /* ---------- buttons ---------- */
@@ -328,9 +346,9 @@ details.advanced[open] summary { margin-bottom: 8px; }
 
 /* ---------- sections below ---------- */
 .section { margin-top: 64px; }
-.section > h2 { font-size: 26px; margin-bottom: 10px; }
-.section > .section-body { color: var(--text-quiet); max-width: var(--measure); }
-.steps-list { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 16px; max-width: var(--measure); }
+.section > h2 { font-size: 26px; margin-bottom: 10px; max-width: var(--measure); margin-left: auto; margin-right: auto; }
+.section > .section-body { color: var(--text-quiet); max-width: var(--measure); margin-left: auto; margin-right: auto; }
+.steps-list { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 16px; max-width: var(--measure); margin-left: auto; margin-right: auto; }
 .steps-list li { display: flex; gap: 14px; align-items: baseline; }
 .steps-list .step-no {
   font-family: var(--font-head); font-weight: 600; font-size: 18px;
@@ -350,7 +368,7 @@ details.advanced[open] summary { margin-bottom: 8px; }
 .feature-list h3 { font-size: 18px; margin-bottom: 4px; }
 .feature-list p { color: var(--text-quiet); font-size: 15.5px; }
 .free-line {
-  margin-top: 24px; max-width: var(--measure);
+  margin-top: 24px; max-width: var(--measure); margin-left: auto; margin-right: auto;
   font-size: 17px; line-height: 1.6;
 }
 .free-line h2 { font-size: 26px; }
@@ -378,7 +396,7 @@ details.advanced[open] summary { margin-bottom: 8px; }
 }
 
 /* ---------- FAQ ---------- */
-.faq-list { margin-top: 20px; max-width: var(--measure); }
+.faq-list { margin-top: 20px; max-width: var(--measure); margin-left: auto; margin-right: auto; }
 .faq-list details { margin-bottom: 10px; }
 .faq-list summary {
   cursor: pointer; font-family: var(--font-head); font-weight: 600; font-size: 17px;

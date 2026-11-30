@@ -64,6 +64,15 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const [confettiOn, setConfettiOn] = useState(true);
   const [hydrated, setHydrated] = useState(false);
 
+  // Account + Plus entitlements: fetched once; the cloud actions render for
+  // the plan the visitor actually has (see the pricing contract limits).
+  const [account, setAccount] = useState<{ email?: string } | null | undefined>(undefined);
+  const [planTier, setPlanTier] = useState("free");
+  const [cloudBusy, setCloudBusy] = useState(false);
+  const [ideasBusy, setIdeasBusy] = useState(false);
+  const [collectBusy, setCollectBusy] = useState(false);
+  const [plusMsg, setPlusMsg] = useState("");
+
   const listRef = useRef<HTMLTextAreaElement>(null);
   const spinGroupRef = useRef<SVGGElement>(null);
   const zoneRef = useRef<HTMLDivElement>(null);
@@ -416,7 +425,18 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
       const start = performance.now();
       const tickEvery = 360 / Math.max(segs.length, 1);
       let lastTick = Math.floor(from / tickEvery);
+      let landed = false;
+      const finishOnce = () => {
+        if (landed || phaseRef.current !== "spinning") return;
+        landed = true;
+        finishSpin(to, seg);
+      };
+      // The spin ends on a real timer, not on the animation clock: a
+      // backgrounded or throttled page pauses requestAnimationFrame, and the
+      // wheel must still land on its winner (html data-state -> "winner").
+      const timer = window.setTimeout(finishOnce, ms + 60);
       const step = (now: number) => {
+        if (landed) return;
         const p = Math.min(1, (now - start) / ms);
         const val = from + (to - from) * easeOutCubic(p);
         rotationRef.current = val;
@@ -426,8 +446,12 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
           lastTick = crossed;
           playTick();
         }
-        if (p < 1) rafRef.current = requestAnimationFrame(step);
-        else finishSpin(to, seg);
+        if (p >= 1) {
+          window.clearTimeout(timer);
+          finishOnce();
+          return;
+        }
+        rafRef.current = requestAnimationFrame(step);
       };
       rafRef.current = requestAnimationFrame(step);
     },
@@ -502,10 +526,11 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const runAudit = useCallback(() => {
     const es = parseEntries(entriesTextRef.current);
     if (!es.length) {
+      // The audit refused this input: the error stays until the next action
+      // (no auto-revert, so data-state="error" is observable).
       setAuditLine(t.auditEmpty);
       setErrorLine(t.auditEmpty);
       document.documentElement.dataset.state = "error";
-      window.setTimeout(() => setErrorLine(null), 100);
       return;
     }
     setErrorLine(null);
@@ -617,17 +642,135 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     settingsDialogRef.current?.showModal();
   }, []);
 
+  const isPlus = planTier === "plus" || planTier === "plus-annual";
+
+  const saveToCloud = useCallback(async () => {
+    setCloudBusy(true);
+    setPlusMsg("");
+    try {
+      const res = await fetch("/api/wheels", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: title || entries.slice(0, 3).join(" · "),
+          data: { entries, title, settings: settingsRef.current },
+        }),
+      });
+      const d = (await res.json().catch(() => null)) as
+        | { ok?: boolean; used?: number; cap?: number; error?: string; message?: string }
+        | null;
+      if (res.ok && d?.ok) {
+        setPlusMsg(formatMessage(t.cloudSaved, { used: String(d.used ?? ""), cap: String(d.cap ?? "") }));
+      } else if (d?.error === "limit_reached" || d?.error === "plan_required") {
+        setPlusMsg(d.message || t.cloudOffline);
+      } else {
+        setPlusMsg(t.cloudOffline);
+      }
+    } catch {
+      setPlusMsg(t.cloudOffline);
+    } finally {
+      setCloudBusy(false);
+    }
+  }, [title, entries, t]);
+
+  const loadIdeas = useCallback(async () => {
+    setIdeasBusy(true);
+    setPlusMsg("");
+    try {
+      const res = await fetch("/api/ai/ideas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topic: title || entries.slice(0, 3).join(" · "), count: 6 }),
+      });
+      const d = (await res.json().catch(() => null)) as
+        | { ok?: boolean; ideas?: string[]; error?: string; message?: string }
+        | null;
+      if (res.ok && d?.ok && d.ideas?.length) {
+        const next = [...entriesText.split("\n").filter((line) => line.trim()), ...d.ideas].join("\n");
+        setEntriesText(next);
+        setPlusMsg(t.ideasAdded);
+      } else if (d?.error === "limit_reached" || d?.error === "plan_required" || d?.error === "api_key_missing") {
+        setPlusMsg(d.message || t.ideasOffline);
+      } else {
+        setPlusMsg(t.ideasOffline);
+      }
+    } catch {
+      setPlusMsg(t.ideasOffline);
+    } finally {
+      setIdeasBusy(false);
+    }
+  }, [title, entries, entriesText, t]);
+
+  const collectResult = useCallback(async () => {
+    setCollectBusy(true);
+    setPlusMsg("");
+    try {
+      const res = await fetch("/api/collect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "result",
+          data: { winner: winner ?? "", entries: entries.length, at: Date.now() },
+        }),
+      });
+      const d = (await res.json().catch(() => null)) as
+        | { ok?: boolean; used?: number; cap?: number; error?: string; message?: string }
+        | null;
+      if (res.ok && d?.ok) {
+        setPlusMsg(formatMessage(t.collectSaved, { used: String(d.used ?? ""), cap: String(d.cap ?? "") }));
+      } else if (d?.error === "limit_reached" || d?.error === "plan_required") {
+        setPlusMsg(d.message || t.collectOffline);
+      } else {
+        setPlusMsg(t.collectOffline);
+      }
+    } catch {
+      setPlusMsg(t.collectOffline);
+    } finally {
+      setCollectBusy(false);
+    }
+  }, [winner, entries, t]);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d: { account?: { email?: string } | null }) => {
+        if (!alive) return;
+        setAccount(d?.account ?? null);
+        if (d?.account) {
+          fetch("/api/pay/plan")
+            .then((r) => r.json())
+            .then((p: { plan?: string }) => {
+              if (alive) setPlanTier(p?.plan ?? "free");
+            })
+            .catch(() => {});
+        }
+      })
+      .catch(() => {
+        if (alive) setAccount(null);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const entriesCountText =
     entries.length === 1
       ? t.entriesCountOne
       : formatMessage(t.entriesCountMany, { n: entries.length });
+  // The count line names the loaded preset and, for short lists, the entries
+  // themselves, so a visitor can confirm at a glance what just loaded.
+  const presetPrefix =
+    preset === "sample" || preset === "" ? "" : (presetById(preset)?.title ?? "") + " — ";
+  const listPreview =
+    entries.length > 0 && entries.length <= 12 ? ": " + entries.join(" ") : "";
 
   const sessionText =
     countLine ||
     (spinTotal > 0 ? formatMessage(t.sessionLine, { total: spinTotal.toLocaleString("en-US") }) : "");
 
   return (
-    <section className="stage" aria-label={t.stageAriaLabel} data-capability="wheel-spinner" data-operation="tool-spec">
+    <section className="stage" aria-label={t.stageAriaLabel} data-capability="wheel-spinner" data-operation="tool-spec" data-state={errorLine ? "error" : phase === "winner" ? "success" : phase}>
       <div className="wheelzone" ref={zoneRef}>
         <div className="wheeltitle" id="wheelTitle">{title}</div>
         <div className="wheelwrap">
@@ -720,16 +863,58 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
           </div>
         </div>
         <div className="quietlinks wheelquiet">
-          <button className="quiet-link" id="shareLink" type="button" onClick={() => void share()}>
-            {shareCopied ? t.shareCopied : t.shareLink}
-          </button>
-          <button className="quiet-link" id="exportLink" type="button" onClick={exportWheel}>
-            {t.exportLink}
-          </button>
-          <button className="quiet-link" id="auditLink" data-audit type="button" onClick={runAudit}>
+          <button className="quiet-link" id="auditLink" type="button" onClick={runAudit}>
             {t.auditLink}
           </button>
         </div>
+        <div className="plusrow">
+          {account === undefined ? null : account === null ? (
+            <a className="quiet-link" href="/api/auth/google/start" data-cloud-signin="true">
+              {t.plusSyncLabel}
+            </a>
+          ) : isPlus ? (
+            <>
+              <button
+                className="quiet-link"
+                id="cloudSave"
+                type="button"
+                onClick={() => void saveToCloud()}
+                disabled={cloudBusy}
+              >
+                {cloudBusy ? t.cloudWorking : t.cloudSave}
+              </button>
+              <button
+                className="quiet-link"
+                id="ideasLink"
+                type="button"
+                onClick={() => void loadIdeas()}
+                disabled={ideasBusy}
+              >
+                {ideasBusy ? t.ideasWorking : t.ideasLink}
+              </button>
+              {winner ? (
+                <button
+                  className="quiet-link"
+                  id="collectResult"
+                  type="button"
+                  onClick={() => void collectResult()}
+                  disabled={collectBusy}
+                >
+                  {collectBusy ? t.collectWorking : t.collectLink}
+                </button>
+              ) : null}
+            </>
+          ) : (
+            <span className="plus-note">
+              {t.cloudPlusNote} <a href="/pricing/">{t.upgradeLink}</a>
+            </span>
+          )}
+        </div>
+        {plusMsg ? (
+          <p className="hint" id="plusLine" role="status">
+            {plusMsg}
+          </p>
+        ) : null}
         {sessionText ? (
           <p className="countline" id="countLine" aria-live="polite">
             {sessionText}
@@ -757,7 +942,9 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             onChange={onEntriesChange}
           />
           <p className="countline" id="entryCount" data-tool-output aria-live="polite">
-            {entriesCountText}
+            {presetPrefix}
+          {entriesCountText}
+          {listPreview}
           </p>
           {errorLine ? (
             <p className="error-line" role="alert">
@@ -827,15 +1014,6 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
           </div>
         </div>
         </div>
-        <label className="mode" htmlFor="elimMode">
-          <input
-            id="elimMode"
-            type="checkbox"
-            checked={eliminate}
-            onChange={(e) => setEliminate(e.target.checked)}
-          />
-          {t.eliminateMode}
-        </label>
         <div className="capability-actions spinrow">
           <button
             className="btn-primary primary"
@@ -857,7 +1035,22 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             <button className="quiet-link" type="button" onClick={openSettings}>
               {t.settingsLink}
             </button>
+            <button className="quiet-link" id="shareLink" type="button" onClick={() => void share()}>
+              {shareCopied ? t.shareCopied : t.shareLink}
+            </button>
+            <button className="quiet-link" id="exportLink" type="button" onClick={exportWheel}>
+              {t.exportLink}
+            </button>
           </div>
+          <label className="mode" htmlFor="elimMode">
+            <input
+              id="elimMode"
+              type="checkbox"
+              checked={eliminate}
+              onChange={(e) => setEliminate(e.target.checked)}
+            />
+            {t.eliminateMode}
+          </label>
           <p className="hint">{t.weightsHint}</p>
         </details>
         {exportLine ? <p className="countline">{exportLine}</p> : null}

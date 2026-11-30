@@ -55,7 +55,12 @@ export default function FairnessAudit({
     if (running) return;
     // The box's DOM value is the truth (a visitor or a test can set it
     // directly); the state mirrors it for the redraw.
-    const list = parseEntries(listRef.current?.value ?? entriesText);
+    // In secondary mode (home page) the audit spins the CURRENT wheel: read
+    // the wheel's live entries box, which is the one list this page edits.
+    const raw = secondary
+      ? (document.querySelector("[data-entries]")?.value ?? "")
+      : (listRef.current?.value ?? entriesText);
+    const list = parseEntries(raw);
     if (list.length < 2) {
       setErrorLine(t.auditEmpty);
       setResult(null);
@@ -102,46 +107,51 @@ export default function FairnessAudit({
       data-audit-widget
       data-capability="fairness-audit"
       data-operation="audit"
+      data-state={errorLine ? "error" : result ? "success" : "ready"}
     >
-      <div className="field audit-field">
-        <label htmlFor="auditEntries">{t.auditEntriesLabel}</label>
-        <textarea
-          id="auditEntries"
-          className="audit-entries"
-          {...(secondary
-            ? { "data-audit-entries": true, "data-tool-input": "audit-entries" }
-            : { "data-entries": true, "data-tool-input": "entries" })}
-          ref={listRef}
-          rows={4}
-          spellCheck={false}
-          defaultValue={entriesText}
-          onChange={(e: ChangeEvent<HTMLTextAreaElement>) => {
-            setEntriesText(e.target.value);
-            setErrorLine("");
-          }}
-        />
-      </div>
-      <p className="examplerow">
-        <button
-          type="button"
-          className="quiet-link"
-          {...(secondary ? { "data-audit-example": true } : { "data-shipsite-example": true })}
-          onClick={() => {
-            setEntriesText(SAMPLE_ENTRIES.join("\n"));
-            setErrorLine("");
-          }}
-        >
-          {t.starterListLink}
-        </button>
-        <span className="example-credit" {...(secondary ? { "data-audit-example-credit": true } : { "data-shipsite-example-credit": true })}>
-          {t.sampleCredit}
-        </span>
-      </p>
+      {!secondary && (
+        <>
+          <div className="field audit-field">
+            <label htmlFor="auditEntries">{t.auditEntriesLabel}</label>
+            <textarea
+              id="auditEntries"
+              className="audit-entries"
+              data-entries
+              data-tool-input="entries"
+              ref={listRef}
+              rows={4}
+              spellCheck={false}
+              defaultValue={entriesText}
+              onChange={(e: ChangeEvent<HTMLTextAreaElement>) => {
+                setEntriesText(e.target.value);
+                setErrorLine("");
+              }}
+            />
+          </div>
+          <p className="examplerow">
+            <button
+              type="button"
+              className="quiet-link"
+              data-shipsite-example
+              onClick={() => {
+                setEntriesText(SAMPLE_ENTRIES.join("\n"));
+                setErrorLine("");
+              }}
+            >
+              {t.starterListLink}
+            </button>
+            <span className="example-credit" data-shipsite-example-credit>
+              {t.sampleCredit}
+            </span>
+          </p>
+        </>
+      )}
       <div className="fairaudit-run capability-actions">
         <button
           className="btn-primary primary"
           type="button"
-          {...(secondary ? {} : { "data-audit": true, "data-jtbd-action": "audit" })}
+          data-audit
+          data-jtbd-action="audit"
           onClick={run}
           disabled={running}
         >

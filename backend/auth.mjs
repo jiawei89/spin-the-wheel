@@ -28,6 +28,14 @@ function startResponse(url, env, state, returnTo) {
 async function handleStart(request, env, url) {
   const returnTo = url.searchParams.get("return") || "/";
   if (!googleConfigured(env)) {
+    // A browser navigation (the visitor clicked Sign in) gets a plain,
+    // friendly page — never raw JSON. Scripts still get the JSON answer.
+    if ((request.headers.get("sec-fetch-mode") || "").toLowerCase() === "navigate") {
+      return new Response(
+        `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign in — Spin the Wheel</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="font-family:system-ui,sans-serif;margin:0"><main style="max-width:36rem;margin:14vh auto;padding:1.5rem"><h1 style="font-size:1.4rem">Sign in is not set up yet</h1><p>The site's Google sign-in is still being connected. The wheel itself needs no account — <a href="/">head back and spin</a>, or try again soon.</p></main></body></html>`,
+        { status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }
+      );
+    }
     return json({
       error: "google_auth_not_configured",
       message: "Sign in with Google is not set up for this site yet.",

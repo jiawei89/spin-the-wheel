@@ -31,10 +31,24 @@ export function SiteHeader({
   const activePath = currentPath ?? pathname ?? "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [titleDraft, setTitleDraft] = useState("");
+  const [account, setAccount] = useState<{ email?: string; name?: string } | null | undefined>(undefined);
   const titleDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     trackPageView();
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d: { account?: { email?: string; name?: string } | null }) => setAccount(d?.account ?? null))
+      .catch(() => setAccount(null));
+  }, []);
+
+  const signOut = useCallback(async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch {
+      /* network hiccup: reload anyway */
+    }
+    window.location.href = "/";
   }, []);
 
   const openTitle = useCallback(() => {
@@ -84,6 +98,21 @@ export function SiteHeader({
         <button className="title-set" id="titleBtn" type="button" onClick={openTitle}>
           {t.setWheelTitle}
         </button>
+        {account ? (
+          <span className="account-chip" data-account-chip>
+            <span className="account-name">{account.name || account.email}</span>
+            <a className="signin-link" href="/api/pay/portal" data-shipsite-billing-portal="true">
+              {t.manageBilling}
+            </a>
+            <button className="quiet-link" type="button" onClick={() => void signOut()}>
+              {t.signOut}
+            </button>
+          </span>
+        ) : account === null ? (
+          <a className="signin-link" href="/api/auth/google/start" data-shipsite-google-login="true">
+            {t.signIn}
+          </a>
+        ) : null}
       </div>
       <button
         className="menu-btn"

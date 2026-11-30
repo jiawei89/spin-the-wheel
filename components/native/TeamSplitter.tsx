@@ -40,11 +40,6 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
     if (ownsState) document.documentElement.dataset.state = "ready";
   }, [ownsState]);
 
-  useEffect(() => {
-    if (!ownsState) return;
-    document.documentElement.dataset.state = errorLine ? "error" : teams ? "success" : "ready";
-  }, [errorLine, teams, ownsState]);
-
   useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
 
   const split = useCallback(() => {
@@ -56,12 +51,16 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
       setTeams(null);
       setPeople(0);
       setErrorLine(t.teamError);
+      // The page state reflects the tool the visitor last acted on, so an
+      // embedded splitter still makes the error observable on html[data-state].
+      document.documentElement.dataset.state = "error";
       namesRef.current?.focus();
       return;
     }
     const requested = Number.parseInt(teamCount, 10);
     if (!Number.isFinite(requested) || requested < 2 || requested > 50) {
       setErrorLine(t.teamCountInvalid);
+      document.documentElement.dataset.state = "error";
       return;
     }
     setErrorLine("");
@@ -74,6 +73,7 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
     }));
     setTeams(next);
     setPeople(names.length);
+    document.documentElement.dataset.state = "success";
     if (!startedRef.current) {
       startedRef.current = true;
       track("task_start", { tool: "team-generator" });
@@ -123,7 +123,13 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
   };
 
   return (
-    <section className="splitstage" aria-label={t.teamToolAria} data-capability="team-generator" data-operation="tool-spec">
+    <section
+      className={teams ? "splitstage has-teams" : "splitstage no-teams"}
+      aria-label={t.teamToolAria}
+      data-capability="team-generator"
+      data-operation="tool-spec"
+      data-state={errorLine ? "error" : teams ? "success" : "ready"}
+    >
       <div className="splitpanel">
         <div className="field">
           <label htmlFor="names">{t.namesLabel}</label>
@@ -133,7 +139,7 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
           <button
             type="button"
             className="quiet-link"
-            data-shipsite-example
+            data-teams-example
             onClick={() => {
               setNamesText(t.teamNamesSample);
               setTeamCount("3");
@@ -142,9 +148,6 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
           >
             {t.teamSampleLink}
           </button>
-          <span className="example-credit" data-shipsite-example-credit>
-            {t.sampleCredit}
-          </span>
         </p>
         <div className="field field-count">
           <label htmlFor="teamCount">{t.teamsCountLabel}</label>
@@ -204,7 +207,14 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
             </div>
           </>
         ) : (
-          <p className="empty-results">{t.teamsEmptyState}</p>
+          <div className="empty-results">
+            <p>{t.teamsEmptyState}</p>
+            <ol className="splitguide">
+              <li>{t.splitGuide1}</li>
+              <li>{t.splitGuide2}</li>
+              <li>{t.splitGuide3}</li>
+            </ol>
+          </div>
         )}
       </div>
     </section>
