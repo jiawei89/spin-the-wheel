@@ -13,6 +13,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
 import { FaqList } from "@/components/site/Sections";
 import PlanCards from "@/components/native/PlanCards";
+import GoogleSignInLink from "@/components/native/GoogleSignInLink";
 
 const PRICING_CONTENT: PageContent = {
   title: "Pricing – Spin the Wheel pricing",
@@ -62,16 +63,26 @@ const PRICING_CONTENT: PageContent = {
         caption: "Free vs Plus",
         columns: ["Free", "Plus"],
         rows: [
-          { cells: ["Price", "$0"], status: "working", recordKey: "price-row", observedAt: "2026-11-27" },
           {
-            cells: ["Cloud generations a month", "None — generations are sold only"],
+            cells: ["Price", "$0", "$5 a month, $2.99 first month for new customers"],
+            status: "working",
+            recordKey: "price-row",
+            observedAt: "2026-11-27",
+          },
+          {
+            cells: ["Cloud generations a month", "None — generations are sold only", "50 a month"],
             status: "working",
             recordKey: "gen-row",
             observedAt: "2026-11-27",
           },
-          { cells: ["Sign-in", "Not needed"], status: "working", recordKey: "signin-row", observedAt: "2026-11-27" },
           {
-            cells: ["Device use of the wheel", "Full, no count"],
+            cells: ["Sign-in", "Not needed", "Optional"],
+            status: "working",
+            recordKey: "signin-row",
+            observedAt: "2026-11-27",
+          },
+          {
+            cells: ["Device use of the wheel", "Full, no count", "Full, no count"],
             status: "working",
             recordKey: "device-row",
             observedAt: "2026-11-27",
@@ -95,7 +106,7 @@ const PRICING_CONTENT: PageContent = {
     {
       question: "Can I cancel?",
       answer:
-        "Yes, at any time. Cancelling stops the next charge, and your plan keeps running until the end of the month you already paid for. After that, the site returns you to the free device tool, which needs no account.",
+        "Yes, at any time. Cancelling stops the next charge, and your plan keeps running until the end of the month you already paid for. After that, the site returns you to the free device tool, which needs no account. You cancel from the Manage billing link on this page: it opens your subscription portal with the payment provider.",
     },
     {
       question: "What counts as one generation?",
@@ -141,7 +152,7 @@ const PRICING_CONTENT: PageContent = {
             name: "Can I cancel?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes, at any time. Cancelling stops the next charge, and your plan keeps running until the end of the month you already paid for.",
+              text: "Yes, at any time. Cancelling stops the next charge, and your plan keeps running until the end of the month you already paid for. You cancel from the Manage billing link on the pricing page.",
             },
           },
           {
@@ -213,11 +224,10 @@ export default function PricingPage() {
                 </a>
               )
             ) : null}
-            {requiresAuth ? (
-              <a className="signin-link" href="/api/auth/google/start" data-shipsite-google-login="true">
-                {t.signIn}
-              </a>
-            ) : null}
+            {requiresAuth ? <GoogleSignInLink label={t.signIn} /> : null}
+            <a className="signin-link" href="/api/pay/portal" data-shipsite-billing-portal="true">
+              {t.planManageBilling}
+            </a>
           </p>
         </div>
 

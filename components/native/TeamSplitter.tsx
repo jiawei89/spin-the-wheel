@@ -48,7 +48,9 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
   useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
 
   const split = useCallback(() => {
-    const names = namesText
+    // The box's DOM value is the truth (a visitor or a test can set it
+    // directly); the state mirrors it for the redraw.
+    const names = (namesRef.current?.value ?? namesText)
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean);

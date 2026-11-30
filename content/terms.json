@@ -2,13 +2,13 @@
   "title": "Terms of Use – Spin the Wheel",
   "description": "The plain terms for using Spin the Wheel: what the service is, what you may do with it, and what it is not.",
   "h1": "Terms of use",
-  "heroText": "Use the tools freely for real draws of your own. These terms say what the service is, what you may not do with it, and how the free service works.",
+  "heroText": "Use the tools freely for real draws of your own. These terms say what the service is, what you may not do with it, and how the subscription works.",
   "ctas": [],
   "sections": [
     {
       "id": "the-service",
       "title": "What the service is",
-      "body": "Spin the Wheel is an independent site run by its owner. It offers a random picker wheel, preset wheels and a random team generator, all free and running in your browser on your device. It is not affiliated with, endorsed by or connected to any other wheel, picker or random-draw site or brand."
+      "body": "Spin the Wheel is an independent site run by its owner. It offers a random picker wheel, preset wheels and a random team generator, free on your device, plus a paid Plus plan with a monthly allowance of cloud generations. It is not affiliated with, endorsed by or connected to any other wheel, picker or random-draw site or brand."
     },
     {
       "id": "fair-use",
@@ -18,7 +18,7 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions and changes",
-      "body": "Spin the Wheel is free. There are no paid plans, subscriptions or charges today: the wheel, the presets and the team splitter run on your device, with no account. If the site ever introduces paid features, this page will state their billing, cancellation and refund terms before anything is charged. The [privacy policy](/privacy/) explains what happens to data you send, and a problem with the site goes through the [contact form](/contact/)."
+      "body": "Plus renews at its stated price until cancelled, and cancelling stops the next charge. The Manage billing link on the [pricing page](/pricing/) opens the subscription portal where you can cancel or update your payment details. Billing questions and refund requests go through the [contact form](/contact/). Prices and allowances may change; the price shown at checkout is the one that applies to your purchase. The [privacy policy](/privacy/) explains what happens to data you send."
     }
   ],
   "schema": {

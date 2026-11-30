@@ -171,3 +171,27 @@ export async function createSession(env, accountId) {
     .run();
   return id;
 }
+
+// A browser navigation that lands on an API route must get a page, never raw
+// JSON: one plain notice page that says what happened and links back.
+export function noticePage(title, message, backHref = "/") {
+  const esc = (s) =>
+    String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return new Response(
+    `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+      `<meta name="viewport" content="width=device-width,initial-scale=1">` +
+      `<meta name="robots" content="noindex">` +
+      `<title>${esc(title)}</title>` +
+      `<style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f6f3ea;color:#22301f;display:grid;place-items:center;min-height:100vh}main{max-width:36rem;margin:1rem;padding:2.25rem;background:#fffdf6;border:1px solid #d9d2bd;border-radius:16px;text-align:center}h1{font-size:1.35rem;line-height:1.25;margin:0 0 .75rem}p{line-height:1.55;margin:.5rem 0}a{color:#2e6b3d;font-weight:600}</style>` +
+      `</head><body><main><h1>${esc(title)}</h1><p>${esc(message)}</p>` +
+      `<p><a href="${esc(backHref)}">Go back</a> &middot; <a href="/">Open the wheel</a></p></main></body></html>`,
+    {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    }
+  );
+}

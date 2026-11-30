@@ -1,6 +1,8 @@
 import {
   json,
   hex,
+  wantsHtml,
+  noticePage,
   sessionCookie,
   clearedSessionCookie,
   currentAccount,
@@ -28,6 +30,15 @@ function startResponse(url, env, state, returnTo) {
 async function handleStart(request, env, url) {
   const returnTo = url.searchParams.get("return") || "/";
   if (!googleConfigured(env)) {
+    // A browser navigation gets a page, never raw JSON; the page's own fetch
+    // calls keep the JSON answer.
+    if (wantsHtml(request)) {
+      return noticePage(
+        "Sign-in isn't set up yet",
+        "This site isn't connected to Google sign-in yet. Your wheel, presets and team generator all work without an account, so you can keep going right away.",
+        returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/pricing/"
+      );
+    }
     return json({
       error: "google_auth_not_configured",
       message: "Sign in with Google is not set up for this site yet.",
@@ -43,6 +54,15 @@ async function handleStart(request, env, url) {
 
 async function handleCallback(request, env, url) {
   if (!googleConfigured(env)) {
+    // A browser navigation lands here after the provider redirected it: it
+    // gets a page, never raw JSON.
+    if (wantsHtml(request)) {
+      return noticePage(
+        "Sign-in isn't set up yet",
+        "This site isn't connected to Google sign-in yet. Your wheel, presets and team generator all work without an account, so you can keep going right away.",
+        "/pricing/"
+      );
+    }
     return json({
       error: "google_auth_not_configured",
       message: "Sign in with Google is not set up for this site yet.",
@@ -104,6 +124,9 @@ async function handleCallback(request, env, url) {
 
 export async function handleAuth(request, env, url, path) {
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  if (path === "/api/auth/google/status" && request.method === "GET") {
+    return json({ configured: googleConfigured(env) });
+  }
   if (path === "/api/auth/google/start" && request.method === "GET") return handleStart(request, env, url);
   if (path === "/api/auth/google/callback" && request.method === "GET") return handleCallback(request, env, url);
   if (path === "/api/auth/me" && request.method === "GET") {

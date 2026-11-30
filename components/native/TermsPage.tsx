@@ -37,7 +37,7 @@ const TERMS_CONTENT: PageContent = {
       id: "subscriptions",
       title: "Subscriptions and changes",
       body:
-        "Plus renews at its stated price until cancelled, and cancelling stops the next charge. Billing questions and refund requests go through the [contact form](/contact/). Prices and allowances may change; the price shown at checkout is the one that applies to your purchase. The [privacy policy](/privacy/) explains what happens to data you send.",
+        "Plus renews at its stated price until cancelled, and cancelling stops the next charge. The Manage billing link on the [pricing page](/pricing/) opens the subscription portal where you can cancel or update your payment details. Billing questions and refund requests go through the [contact form](/contact/). Prices and allowances may change; the price shown at checkout is the one that applies to your purchase. The [privacy policy](/privacy/) explains what happens to data you send.",
     },
   ],
   schema: {

@@ -1,21 +1,11 @@
 import { json, hex, accountGate, currentAccount } from "./util.mjs";
 
-// Selling used to run on the owner's Creem account (the payment platform this
-// plan chose): Free $0; Plus $5/month, first month $2.99 for new customers
+// Selling runs on the owner's Creem account (the payment platform this plan
+// chose): Free $0; Plus $5/month, first month $2.99 for new customers
 // until INTRO_ENDS_AT; Plus $48/year billed yearly.
 const TIERS = {
   plus: { billing: "month", productVar: "PLUS_MONTHLY_PRODUCT_ID", introVar: "PLUS_MONTHLY_INTRO_PRODUCT_ID" },
   "plus-annual": { billing: "year", productVar: "PLUS_ANNUAL_PRODUCT_ID" },
-};
-
-// Owner decision (2026-11-27): the site is free — no paid plans are offered,
-// so checkout and the billing portal refuse instead of selling. The payment
-// keys stay configured for the later payments-on change, but meanwhile no
-// Creem product, price or webhook is created; the free wheel runs in the
-// visitor's browser and needs no account.
-const SALES_PAUSED = {
-  error: "sales_paused",
-  message: "The site is free — paid plans are not on sale today.",
 };
 
 const FREE_LIMITS = { cloudGenerations: { perMonth: 0 } };

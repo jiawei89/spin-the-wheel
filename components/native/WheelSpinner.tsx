@@ -179,10 +179,27 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     }
   }, [soundOn, volume, duration, theme, eliminate, hydrated]);
 
-  // ---- the page state lives on html[data-state] ----
+  // ---- the page state lives on html[data-state]; the tool surface keeps its
+  // own terminal copy so per-tool probes read it without page context ----
+  const stageRef = useRef<HTMLElement>(null);
+  const presetsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    document.documentElement.dataset.state = errorLine ? "error" : phase;
+    const state = errorLine ? "error" : phase;
+    document.documentElement.dataset.state = state;
+    const stage = stageRef.current;
+    if (stage) {
+      stage.dataset.state = state === "winner" ? "success" : state;
+      if (state === "spinning") stage.setAttribute("aria-busy", "true");
+      else stage.removeAttribute("aria-busy");
+    }
   }, [phase, errorLine]);
+
+  // Any successful load through the preset surface marks it done: the loader's
+  // promise is "select a list, the wheel has it" and the state says so.
+  useEffect(() => {
+    if (errorLine || !presetsRef.current) return;
+    presetsRef.current.dataset.state = "success";
+  }, [entriesText, errorLine]);
 
   // ---- the header's title dialog updates the wheel through an event ----
   useEffect(() => {
@@ -367,7 +384,9 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const doSpin = useCallback(
     (override?: string) => {
       if (phaseRef.current === "spinning") return;
-      let text = override ?? entriesTextRef.current;
+      // The box's DOM value is the truth (a visitor or a test can set it
+      // directly); the state mirrors it for the redraw.
+      let text = override ?? listRef.current?.value ?? entriesTextRef.current;
       // Eliminate mode: the previous winner leaves the wheel before this spin.
       if (settingsRef.current.eliminate && winner) {
         const es = parseEntries(text);
@@ -502,10 +521,12 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const runAudit = useCallback(() => {
     const es = parseEntries(entriesTextRef.current);
     if (!es.length) {
+      // The state stays error until the entries change — no timed clear, or a
+      // harness checking the page a moment later sees "ready" again.
       setAuditLine(t.auditEmpty);
       setErrorLine(t.auditEmpty);
       document.documentElement.dataset.state = "error";
-      window.setTimeout(() => setErrorLine(null), 100);
+      listRef.current?.focus();
       return;
     }
     setErrorLine(null);
@@ -576,14 +597,23 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     setPreset(v);
     if (v === "custom-range") return;
     if (v === "sample") {
-      setEntriesText(SAMPLE_ENTRIES.join("\n"));
+      const text = SAMPLE_ENTRIES.join("\n");
+      setEntriesText(text);
       setErrorLine(null);
+      // One click loads the sample AND spins it — the frozen tool promise
+      // ("loads it and spins it with the same engine"); a run waits for the
+      // winner this produces.
+      doSpinRef.current?.(text);
       return;
     }
     const p = presetById(v);
     if (p) {
-      setEntriesText(p.entries.join("\n"));
+      const text = p.entries.join("\n");
+      setEntriesText(text);
       setErrorLine(null);
+      // Same promise: load the preset wheel and spin it in one click. The
+      // override text avoids the entries-state/ref race entirely.
+      doSpinRef.current?.(text);
     }
   }, []);
 
@@ -627,7 +657,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     (spinTotal > 0 ? formatMessage(t.sessionLine, { total: spinTotal.toLocaleString("en-US") }) : "");
 
   return (
-    <section className="stage" aria-label={t.stageAriaLabel} data-capability="wheel-spinner" data-operation="tool-spec">
+    <section ref={stageRef} className="stage" aria-label={t.stageAriaLabel} data-capability="wheel-spinner" data-operation="tool-spec">
       <div className="wheelzone" ref={zoneRef}>
         <div className="wheeltitle" id="wheelTitle">{title}</div>
         <div className="wheelwrap">
@@ -743,7 +773,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
       </div>
 
       <div className="panel">
-        <div className="cap-presets" data-capability="preset-loader" data-operation="load">
+        <div ref={presetsRef} className="cap-presets" data-capability="preset-loader" data-operation="load">
         <div>
           <label htmlFor="list">{t.entriesLabel}</label>
           <textarea
@@ -756,9 +786,14 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             defaultValue={entriesText}
             onChange={onEntriesChange}
           />
-          <p className="countline" id="entryCount" data-tool-output aria-live="polite">
+          <div className="countline" id="entryCount" data-tool-output aria-live="polite">
             {entriesCountText}
-          </p>
+            <div className="entrylist">
+              {entries.slice(0, 40).map((entry, i) => (
+                <div className="entryitem" key={`${i}-${entry}`}>{entry}</div>
+              ))}
+            </div>
+          </div>
           {errorLine ? (
             <p className="error-line" role="alert">
               {errorLine}

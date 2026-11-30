@@ -1,107 +1,155 @@
 {
   "title": "Pricing – Spin the Wheel pricing",
-  "description": "Spin the Wheel is completely free: paste entries, spin the wheel, split teams and share results — no account, no ads, nothing to buy.",
+  "description": "Spin the Wheel is free to use on your device. Plus adds 50 cloud generations a month for $5, and your first month is $2.99.",
   "h1": "Spin the Wheel pricing",
-  "heroText": "Everything on this site is free. Paste your entries and [spin the wheel](/), split a name list with the [random team generator](/random-team-generator/) and audit the results — all in your browser, with no account and no ads. There is no paid plan, so there is nothing to check out.",
+  "heroText": "Everything on this site starts free: paste your entries and [spin the wheel](/), no account needed. Plus is for people who also want cloud generations, 50 every month, while the free wheel and the [random team generator](/random-team-generator/) keep working on your device with no count. Pick the monthly plan or save with the yearly one below.",
   "ctas": [
     {
-      "label": "Spin the wheel now",
-      "href": "/",
-      "primary": true
+      "label": "Start with Plus",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "One plan: free",
-      "body": "The whole tool set is the free plan. There is no paid tier on this site today, so there is no billing cycle, no card and no trial to remember to cancel.",
+      "title": "Plans",
+      "body": "Two ways to use Spin the Wheel: the free tool on your device, or Plus with a monthly allowance of cloud generations.",
       "items": [
         {
           "title": "Free",
-          "body": "The wheel, the presets, the random team generator and the fairness audit run on your device, with no sign-in, no ads and no usage count. What you save stays on your device and in the links you copy."
+          "body": "$0. The wheel, the presets and the random team generator run on your device, with no sign-in and no usage count. Generations are not part of the free plan."
+        },
+        {
+          "title": "Plus",
+          "body": "$5 a month, 50 generations a month. New customers pay $2.99 for the first month, then $5/month. Offer ends Dec 18, 2026."
+        },
+        {
+          "title": "Plus yearly",
+          "body": "$4 a month, save 20%, billed $48 yearly. The same 50 generations a month as the monthly plan."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What's included",
-      "body": "Everything the tool can do is included in the free plan.",
+      "title": "What separates the plans",
+      "body": "Only these rows differ.",
       "table": {
-        "caption": "What the free plan includes",
-        "columns": ["What you get", "Included"],
+        "caption": "Free vs Plus",
+        "columns": ["Free", "Plus"],
         "rows": [
-          { "cells": ["Wheel spins and entries", "Unlimited, in your browser"] },
-          { "cells": ["Elimination, accumulation and weighted modes", "Included"] },
-          { "cells": ["Preset wheels (yes/no, dice, coin, numbers, custom range)", "Included"] },
-          { "cells": ["Random team generator", "Included"] },
-          { "cells": ["Fairness audit (10,000 spins)", "Included"] },
-          { "cells": ["Saving a wheel", "On this device, no account"] },
-          { "cells": ["Share links and CSV export", "Included, no account"] },
-          { "cells": ["Themes and sounds", "Included"] },
-          { "cells": ["Price", "$0"] }
-        ]
+          {
+            "cells": ["Price", "$0", "$5 a month, $2.99 first month for new customers"],
+            "status": "working",
+            "recordKey": "price-row",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": ["Cloud generations a month", "None — generations are sold only", "50 a month"],
+            "status": "working",
+            "recordKey": "gen-row",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": ["Sign-in", "Not needed", "Optional"],
+            "status": "working",
+            "recordKey": "signin-row",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": ["Device use of the wheel", "Full, no count", "Full, no count"],
+            "status": "working",
+            "recordKey": "device-row",
+            "observedAt": "2026-11-27"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
       }
     },
     {
       "id": "faq",
-      "title": "Questions about free use",
-      "body": "The short answers on what free means here."
+      "title": "Billing questions",
+      "body": "The short answers on paying, cancelling and what a generation is."
     }
   ],
   "faq": [
     {
-      "question": "Is Spin the Wheel really free?",
-      "answer": "Yes. Every tool on the site — the wheel, the presets, the random team generator and the fairness audit — runs in your browser at no cost, with no ads. There is no paid plan, so there is no card to add and no trial to remember to cancel."
+      "question": "When does the $2.99 first month end and the $5 charge start?",
+      "answer": "Your first month costs $2.99 if you are a new customer. When that month is over, the plan renews at $5 a month unless you cancel before the renewal date. The offer ends Dec 18, 2026, so a subscription started after that date is charged $5 from the first month."
     },
     {
-      "question": "Do I need an account?",
-      "answer": "No. The tools run on your device. A wheel you save stays in your browser's local storage, and share links carry your entries in the URL itself, so nothing has to be stored on a server for the wheel to work."
+      "question": "Can I cancel?",
+      "answer": "Yes, at any time. Cancelling stops the next charge, and your plan keeps running until the end of the month you already paid for. After that, the site returns you to the free device tool, which needs no account. You cancel from the Manage billing link on this page: it opens your subscription portal with the payment provider."
     },
     {
-      "question": "How do I keep or share a wheel?",
-      "answer": "Use Share link on the wheel to copy a URL that encodes your entries and settings, or Export to download them as a CSV file. Both work without an account."
+      "question": "What counts as one generation?",
+      "answer": "Each cloud generation is one run. Loading a preset, splitting a name list into teams and running the 10,000-spin fairness check on your device are all free and never count against the 50."
     },
     {
-      "question": "Will paid plans come later?",
-      "answer": "Paid plans are not for sale on this site today. If that ever changes, this page and the [terms](/terms/) will describe the billing, cancellation and refund rules before anything is charged."
+      "question": "I was charged wrongly or a generation failed. What do I do?",
+      "answer": "Write through the form on the [contact page](/contact/) with the email your checkout used, the date of the charge and what happened. The owner reads every message and answers billing problems there."
+    },
+    {
+      "question": "Do you offer refunds?",
+      "answer": "There is no automatic refund policy. If a charge is wrong, or the paid allowance never worked for you, describe it in the contact form and the owner will put it right — by refund, credit or fix, case by case."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Product",
+        "name": "Spin the Wheel Plus",
+        "description": "50 cloud generations a month for the Spin the Wheel tool set.",
+        "offers": [
+          { "@type": "Offer", "name": "Plus monthly", "price": "5.00", "priceCurrency": "USD", "category": "subscription" },
+          { "@type": "Offer", "name": "Plus yearly", "price": "48.00", "priceCurrency": "USD", "category": "subscription" }
+        ]
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is Spin the Wheel really free?",
+            "name": "When does the $2.99 first month end and the $5 charge start?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every tool on the site — the wheel, the presets, the random team generator and the fairness audit — runs in your browser at no cost, with no ads. There is no paid plan, so there is no card to add and no trial to remember to cancel."
+              "text": "Your first month costs $2.99 if you are a new customer. When that month is over, the plan renews at $5 a month unless you cancel before the renewal date."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account?",
+            "name": "Can I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The tools run on your device. A wheel you save stays in your browser's local storage, and share links carry your entries in the URL itself, so nothing has to be stored on a server for the wheel to work."
+              "text": "Yes, at any time. Cancelling stops the next charge, and your plan keeps running until the end of the month you already paid for. You cancel from the Manage billing link on the pricing page."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I keep or share a wheel?",
+            "name": "What counts as one generation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use Share link on the wheel to copy a URL that encodes your entries and settings, or Export to download them as a CSV file. Both work without an account."
+              "text": "Each cloud generation is one run. Device use of the tools is free and never counts against the 50."
             }
           },
           {
             "@type": "Question",
-            "name": "Will paid plans come later?",
+            "name": "I was charged wrongly or a generation failed. What do I do?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Paid plans are not for sale on this site today. If that ever changes, the pricing page and the terms will describe the billing, cancellation and refund rules before anything is charged."
+              "text": "Write through the contact form with the email your checkout used, the date of the charge and what happened."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer refunds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no automatic refund policy. Wrong charges and failed allowances are put right case by case through the contact form."
             }
           }
         ]

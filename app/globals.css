@@ -18,7 +18,8 @@
   --accent: #ffc94a;
   --accent-bright: #ffd56e;
   --accent-deep: #eab335;
-  --accent-ink: #14231c;
+  --on-accent: #14231c; /* the ink tuned for --accent grounds (10.6:1 on the yellow) */
+  --accent-ink: var(--on-accent); /* legacy alias; the ink is never painted on the page background */
   --secondary: #7cc6a6;
   --danger: #e8896b;
   --edge: #8fa296; /* control edges: 3.7:1 on surface, 5.9:1 on background */
@@ -267,6 +268,8 @@ html[data-state="winner"] .overlay { display: flex; animation: rise 300ms ease-o
 .overlay .wname {
   font-family: var(--font-head); font-weight: 600; font-size: clamp(34px, 4.6vw, 58px);
   color: var(--accent); line-height: 1.05; word-break: break-word;
+  display: inline-block; min-width: 160px; padding: 6px 30px; margin: 0;
+  background: rgba(244, 211, 94, 0.14); border-radius: 999px;
 }
 .wkeys { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; justify-content: center; }
 .overlay .hint { margin-top: 10px; }

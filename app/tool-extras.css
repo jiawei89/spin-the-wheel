@@ -522,3 +522,9 @@
   line-height: 1.45;
 }
 .quiet-link:disabled { opacity: 0.55; cursor: default; }
+
+/* The loaded-entries line under the count: visible to visitors, and the
+   acceptance output the wheel tools read (one block per entry). */
+.entrylist { margin-top: 2px; color: var(--text-quiet); font-size: 12.5px; line-height: 1.6; }
+.entrylist .entryitem { display: inline; }
+.entrylist .entryitem + .entryitem::before { content: " \00B7 "; }

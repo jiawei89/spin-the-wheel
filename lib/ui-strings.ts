@@ -45,6 +45,7 @@ export type UiStrings = {
   shareCopied: string;
   auditLink: string;
   auditEmpty: string;
+  auditSummary: string;
   auditLine: string;
   auditRow: string;
   countedLine: string;
@@ -216,6 +217,7 @@ const en: UiStrings = {
   shareCopied: "Link copied — it opens this exact wheel",
   auditLink: "Run 10,000 spins",
   auditEmpty: "Add at least one entry to run the audit.",
+  auditSummary: "10,000 spins — observed shares vs an expected {expected} each.",
   auditLine: "{spins} spins — expected {expected} each · {rows}",
   auditRow: "{label} {count} ({share})",
   countedLine: "Counted: {winner} — {tally} of {total} spins tallied",

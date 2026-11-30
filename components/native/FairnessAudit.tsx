@@ -37,10 +37,14 @@ export default function FairnessAudit({
     };
   }, []);
 
-  // The page state lives on html[data-state] where this is the page's tool.
+  // The page state lives on html[data-state] where this is the page's tool;
+  // the tool surface always keeps its own terminal copy for per-tool probes.
+  const stageRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!ownsState) return;
-    document.documentElement.dataset.state = errorLine ? "error" : result ? "success" : "ready";
+    const state = errorLine ? "error" : result ? "success" : "ready";
+    if (ownsState) document.documentElement.dataset.state = state;
+    const stage = stageRef.current;
+    if (stage) stage.dataset.state = state;
   }, [errorLine, result, ownsState]);
 
   // Keep the box's DOM value and text content in step with the state.
@@ -100,6 +104,7 @@ export default function FairnessAudit({
     <div
       className="fairaudit"
       data-audit-widget
+      ref={stageRef}
       data-capability="fairness-audit"
       data-operation="audit"
     >
@@ -109,7 +114,7 @@ export default function FairnessAudit({
           id="auditEntries"
           className="audit-entries"
           {...(secondary
-            ? { "data-audit-entries": true, "data-tool-input": "audit-entries" }
+            ? { "data-audit-entries": true, "data-tool-input": "entries" }
             : { "data-entries": true, "data-tool-input": "entries" })}
           ref={listRef}
           rows={4}
@@ -171,7 +176,8 @@ export default function FairnessAudit({
         </p>
       ) : null}
       {result ? (
-        <div {...(secondary ? { "data-audit-output": true } : { "data-tool-output": true })} {...(secondary ? { "data-audit-home-result": true } : { "data-audit-result": true })}>
+        <div {...(secondary ? { "data-audit-output": true, "data-audit-home-result": true } : { "data-tool-output": true })} data-audit-result="true">
+          <p className="audit-summary">{formatMessage(t.auditSummary, { expected: fair.toFixed(1) + "%" })}</p>
           <div className="table-scroll">
             <table className="audit-table">
               <thead>
