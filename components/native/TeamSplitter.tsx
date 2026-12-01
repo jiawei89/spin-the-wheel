@@ -140,7 +140,7 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
   };
 
   return (
-    <section className="splitstage" aria-label={t.teamToolAria} data-capability="team-generator" data-operation="tool-spec">
+    <section className="splitstage" aria-label={t.teamToolAria} data-capability="team-generator" data-operation="tool-spec" data-state={errorLine ? "validation_error" : undefined}>
       <div className="splitpanel">
         <div className="field">
           <label htmlFor="names">{t.namesLabel}</label>

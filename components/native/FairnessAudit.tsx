@@ -20,10 +20,12 @@ export default function FairnessAudit({
   t: UiStrings;
   ownsState?: boolean;
   /** Embedded where another tool already owns the page's selectors: the
-   *  input keeps an audit-prefixed name (data-tool-input="audit-entries")
-   *  so the page's primary tool stays the one [data-entries] on the route,
-   *  while the audit's own button and result stay [data-audit] and
-   *  [data-audit-result] — one audit control per route. */
+   *  input keeps [data-audit-entries] instead of the primary tool's
+   *  [data-entries], while the audit's own button and result stay
+   *  [data-audit] and [data-audit-result] — one audit control per route.
+   *  The frozen acceptance binding data-tool-input="entries" stays on the
+   *  box in both modes, so on a wheel route this component must render
+   *  AFTER the wheel's own entries box (the wheel's binding wins). */
   secondary?: boolean;
   /** The entries of the wheel this audit audits (wheel routes). The box
    *  follows the wheel until the visitor edits the box itself. */
@@ -164,6 +166,7 @@ export default function FairnessAudit({
       data-audit-widget
       data-capability="fairness-audit"
       data-operation="audit"
+      data-state={errorLine ? "validation_error" : undefined}
     >
       <div className="field audit-field">
         <label htmlFor="auditEntries">{t.auditEntriesLabel}</label>

@@ -763,7 +763,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     (spinTotal > 0 ? formatMessage(t.sessionLine, { total: spinTotal.toLocaleString("en-US") }) : "");
 
   return (
-    <section className="stage" aria-label={t.stageAriaLabel} data-capability="wheel-spinner" data-operation="tool-spec">
+    <section className="stage" aria-label={t.stageAriaLabel} data-capability="wheel-spinner" data-operation="tool-spec" data-state={errorLine ? "validation_error" : undefined}>
       <div className="wheelzone" ref={zoneRef}>
         <div className="wheeltitle" id="wheelTitle">{title}</div>
         <div className="wheelwrap">
@@ -894,10 +894,6 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
               ) : null}
             </p>
           ) : null}
-          {/* The visitor-run 10,000-spin audit lives here on every wheel
-              route: it follows the wheel's list until the box itself is
-              edited, and it is the route's one [data-audit] control. */}
-          <FairnessAudit t={t} secondary seed={entriesText} sourceRef={listRef} />
         </div>
       </div>
 
@@ -1024,6 +1020,13 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
           <p className="hint">{t.weightsHint}</p>
         </details>
         {exportLine ? <p className="countline">{exportLine}</p> : null}
+        {/* The visitor-run 10,000-spin audit lives at the foot of the wheel
+            card on every wheel route: it follows the wheel's list until the
+            box itself is edited, and it is the route's one [data-audit]
+            control. It renders after the wheel's own entries box so the
+            wheel sample's given (entries=) binds the wheel's list, not the
+            audit's. */}
+        <FairnessAudit t={t} secondary seed={entriesText} sourceRef={listRef} />
       </div>
 
       <dialog className="dialog" ref={settingsDialogRef} aria-labelledby="settingsHeading">

@@ -29,5 +29,6 @@ _(none yet)_
 - 2026-11-30 · QA keeps finding: real-use-run:preset-loader: nothing came back 267.6 s after the start with its inputs ("3 entries on the wheel"), in Chromium — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_9a9333ae-814)
 
 ## Lessons
+- 2026-12-01 · Acceptance error samples read each [data-capability] panel's OWN data-state — set it to "validation_error" only while the tool shows its error (absent otherwise; any other value poisons the read) — and they bind data-too — why: The three "expected state error, observed none" sample failures (wheel-spinner/empty-list, team-generator/no-names, fairness-audit/audit-empty) came from no panel data-state plus the audit rendering before the wheel's box on /; fixed 2026-12-01 at TeamSplitter (from run_0801eb19-b63)
 - 2026-11-27 · 「开发环境已实现」不等于「已上线」：免费化改动曾被记为已实现，但预览站仍服务旧构建（卖 Plus、缺版本标记），整轮 QA 据此打回。每轮收尾前必须用浏览器打开预览网址，核对版本标记与关键页面状态，再认定修复已落地。 — why: 本轮 QA 与实测都在预览上看到 Plus 定价页和结账按钮，而同期开发环境记录称已免费化；首页缺版本标记说明预览未服务本构建。 (from run_02768bcd-542-infra-qa)
 - 2026-11-27 · 「首屏对比前三」解析器缺陷的真正解法：每条比较 bullet 以句号收尾后另起「（依据：…）」，条目正文中不放英文引号，依据内用中文逗号分隔编号与数字。 — why: run2 连续 3 轮被 design_contract_incomplete 误报拦下；同一内容改成句号+独立依据括号的形态后一次通过（2026-11-27 check_design）。旧记忆的「用尽检」判断被推翻，此形态即解。 (from run_4b78166e-19a)
