@@ -52,17 +52,22 @@ export default function FairnessAudit({
     };
   }, []);
 
-  // The page state lives on html[data-state] where this is the page's tool.
-  // An error owns the document state wherever this audit sits — an empty
-  // box must stop the route with the spec's error state — but success and
-  // ready stay with the page's primary tool.
+  // The page state lives on html[data-state]. An error owns the document
+  // state wherever this audit sits — an empty box must stop the route with
+  // the spec's error state — and so does the audit's own success: a reader
+  // of a finished audit run (visitor or test) waits for it after pressing
+  // [data-audit], on wheel routes too. Only "ready" stays with the page's
+  // primary tool.
   useEffect(() => {
     if (errorLine) {
       document.documentElement.dataset.state = "error";
       return;
     }
-    if (!ownsState) return;
-    document.documentElement.dataset.state = result ? "success" : "ready";
+    if (result) {
+      document.documentElement.dataset.state = "success";
+    } else if (ownsState) {
+      document.documentElement.dataset.state = "ready";
+    }
   }, [errorLine, result, ownsState]);
 
   // Keep the box's DOM value and text content in step with the state.
@@ -166,17 +171,30 @@ export default function FairnessAudit({
       data-audit-widget
       data-capability="fairness-audit"
       data-operation="audit"
-      data-state={errorLine ? "validation_error" : undefined}
+      data-state={errorLine ? "validation_error" : running ? "running" : result ? "success" : undefined}
     >
       <div className="field audit-field">
-        <label htmlFor="auditEntries">{t.auditEntriesLabel}</label>
+        <div className="audit-cap">
+          <label htmlFor="auditEntries">{t.auditEntriesLabel}</label>
+          <button
+            type="button"
+            className="quiet-link"
+            {...(secondary ? { "data-audit-example": true } : { "data-shipsite-example": true })}
+            onClick={() => {
+              setEntriesText(SAMPLE_ENTRIES.join("\n"));
+              setErrorLine("");
+            }}
+          >
+            {t.starterListLink}
+          </button>
+        </div>
         <textarea
           id="auditEntries"
           className="audit-entries"
           {...(secondary ? { "data-audit-entries": true } : { "data-entries": true })}
           data-tool-input="entries"
           ref={listRef}
-          rows={4}
+          rows={2}
           spellCheck={false}
           defaultValue={entriesText}
           onChange={(e: ChangeEvent<HTMLTextAreaElement>) => {
@@ -185,23 +203,10 @@ export default function FairnessAudit({
           }}
         />
       </div>
-      <p className="examplerow">
-        <button
-          type="button"
-          className="quiet-link"
-          {...(secondary ? { "data-audit-example": true } : { "data-shipsite-example": true })}
-          onClick={() => {
-            setEntriesText(SAMPLE_ENTRIES.join("\n"));
-            setErrorLine("");
-          }}
-        >
-          {t.starterListLink}
-        </button>
+      <div className={secondary ? "fairaudit-run" : "fairaudit-run capability-actions"}>
         <span className="example-credit" {...(secondary ? { "data-audit-example-credit": true } : { "data-shipsite-example-credit": true })}>
           {t.sampleCredit}
         </span>
-      </p>
-      <div className={secondary ? "fairaudit-run" : "fairaudit-run capability-actions"}>
         <button
           className={secondary ? "btn-secondary" : "btn-primary primary"}
           type="button"

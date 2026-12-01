@@ -72,7 +72,8 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const [exportLine, setExportLine] = useState("");
   const [lastRemoved, setLastRemoved] = useState<{ label: string; index: number } | null>(null);
   const [fsActive, setFsActive] = useState(false);
-  const [confettiOn, setConfettiOn] = useState(true);
+  // The burst runs only after a win; the settled celebration stays painted.
+  const [confettiOn, setConfettiOn] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
   const listRef = useRef<HTMLTextAreaElement>(null);
@@ -80,6 +81,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const zoneRef = useRef<HTMLDivElement>(null);
   const settingsDialogRef = useRef<HTMLDialogElement>(null);
   const confettiCanvasRef = useRef<HTMLCanvasElement>(null);
+  const weightStripRef = useRef<HTMLCanvasElement>(null);
   const audioRef = useRef<AudioContext | null>(null);
   const rafRef = useRef(0);
   const rotationRef = useRef(0);
@@ -303,7 +305,104 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     }
   }, []);
 
-  // ---- confetti, once per winner ----
+  // The settled celebration: a ring of theme confetti painted once on the
+  // canvas and left there until the next spin clears it. Reduced motion gets
+  // it straight away (no animation), and the animated burst settles into it,
+  // so a winner's canvas is never left blank.
+  const paintCelebration = useCallback(() => {
+    const canvas = confettiCanvasRef.current;
+    const wrap = canvas?.parentElement;
+    if (!canvas || !wrap) return;
+    const W = wrap.clientWidth || 320;
+    const H = wrap.clientHeight || 320;
+    if (canvas.width !== W) canvas.width = W;
+    if (canvas.height !== H) canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const colors = [...themeById(theme).colors, "#ffc94a"];
+    const cx = W / 2;
+    const cy = H / 2;
+    const rMax = Math.min(W, H) * 0.46;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = 0.9;
+    for (let i = 0; i < 64; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const r = rMax * (0.6 + Math.random() * 0.4);
+      const size = 5 + Math.random() * 6;
+      ctx.save();
+      ctx.translate(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r);
+      ctx.rotate(Math.random() * Math.PI);
+      ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+      if (Math.random() < 0.5) {
+        ctx.beginPath();
+        ctx.arc(0, 0, size / 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-size / 2, -size / 4, size, size / 2);
+      }
+      ctx.restore();
+    }
+  }, [theme]);
+
+    // ---- weight strip: a live canvas view of the entries list ----
+  // One tick per entry, height follows its weight. The tick for the line the
+  // visitor is editing lights up briefly, so the canvas mirrors the edit as
+  // it happens - including a retype of an unchanged list.
+  const [caretLine, setCaretLine] = useState<number | null>(null);
+  useEffect(() => {
+    const ta = listRef.current;
+    if (!ta) return;
+    const mark = () => {
+      const pos = ta.selectionStart ?? ta.value.length;
+      setCaretLine(ta.value.slice(0, pos).split("\n").length - 1);
+    };
+    ta.addEventListener("input", mark);
+    ta.addEventListener("click", mark);
+    ta.addEventListener("keyup", mark);
+    return () => {
+      ta.removeEventListener("input", mark);
+      ta.removeEventListener("click", mark);
+      ta.removeEventListener("keyup", mark);
+    };
+  }, []);
+  useEffect(() => {
+    if (caretLine == null) return;
+    const timer = window.setTimeout(() => setCaretLine(null), 1200);
+    return () => window.clearTimeout(timer);
+  }, [caretLine]);
+  useEffect(() => {
+    const canvas = weightStripRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth || 128;
+    const h = canvas.clientHeight || 18;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const n = entries.length;
+    if (!n) return;
+    const styles = getComputedStyle(document.body);
+    const accent = styles.getPropertyValue("--accent").trim() || "#0f766e";
+    const maxW = Math.max(...entries.map((e) => e.weight));
+    const buckets = Math.min(n, Math.max(4, Math.floor(w / 3)));
+    const bw = w / buckets;
+    for (let b = 0; b < buckets; b++) {
+      const start = Math.floor((b * n) / buckets);
+      const end = Math.max(start + 1, Math.floor(((b + 1) * n) / buckets));
+      let mw = 0;
+      for (let i = start; i < end && i < n; i++) mw = Math.max(mw, entries[i].weight);
+      const lit = caretLine != null && buckets === n && b === Math.min(caretLine, n - 1);
+      const bh = Math.max(2, Math.round((mw / maxW) * (h - 4)));
+      ctx.globalAlpha = lit ? 1 : 0.5;
+      ctx.fillStyle = accent;
+      ctx.fillRect(b * bw + 0.5, h - bh - 1, Math.max(1.5, bw - 1), bh);
+    }
+    ctx.globalAlpha = 1;
+  }, [entries, caretLine]);
+// ---- confetti, once per winner ----
   useEffect(() => {
     if (!confettiOn) return;
     const canvas = confettiCanvasRef.current;
@@ -356,11 +455,15 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
         ctx.restore();
       }
       if (p < 1) raf = requestAnimationFrame(frame);
-      else setConfettiOn(false);
+      else {
+        // The burst settles into the resting celebration, which stays.
+        paintCelebration();
+        setConfettiOn(false);
+      }
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [confettiOn, theme]);
+  }, [confettiOn, theme, paintCelebration]);
 
   // ---- Plus surfaces: cloud sync, result collection, AI entry ideas ----
   // Each posts to its store route and answers honestly in one line: a Plus
@@ -495,17 +598,22 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
       // every winner lands in the account's collected results.
       if (collectRef.current) void collectResult(seg.label);
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        /* no confetti under reduced motion */
+        // Reduced motion: paint the settled celebration straight away, so the
+        // winner is marked on the canvas without any animation.
+        paintCelebration();
       } else {
         setConfettiOn(true);
       }
     },
-    [collectResult, playWin],
+    [collectResult, playWin, paintCelebration],
   );
 
   const doSpin = useCallback(
     (override?: string) => {
       if (phaseRef.current === "spinning") return;
+      // A new spin clears the previous winner's settled confetti.
+      const cv = confettiCanvasRef.current;
+      if (cv) cv.getContext("2d")?.clearRect(0, 0, cv.width, cv.height);
       // The textarea's DOM value is the truth (a visitor or a test can write
       // it directly); the state mirrors it so the segments, the counter and
       // the autosave redraw from what the box actually holds.
@@ -610,6 +718,8 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   }, [plusCounts, spinTotal, t.countedLine, winner]);
 
   const closeOverlay = useCallback(() => {
+    const cv = confettiCanvasRef.current;
+    if (cv) cv.getContext("2d")?.clearRect(0, 0, cv.width, cv.height);
     setPhase("ready");
   }, []);
 
@@ -906,7 +1016,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             data-entries
             data-tool-input="entries"
             ref={listRef}
-            rows={4}
+            rows={3}
             spellCheck={false}
             defaultValue={entriesText}
             onChange={onEntriesChange}
@@ -918,6 +1028,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             aria-live="polite"
             role={errorLine ? "alert" : undefined}
           >
+            <canvas ref={weightStripRef} className="weightstrip" aria-hidden="true" />
             {errorLine || loadedLine || entriesCountText}
           </p>
         </div>

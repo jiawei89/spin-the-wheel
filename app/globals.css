@@ -66,13 +66,13 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 /* ---------- preview notice ---------- */
 .preview-note {
   background: var(--surface-raised); color: var(--text-quiet);
-  font-size: 13px; text-align: center; padding: 8px 16px;
+  font-size: 13px; text-align: center; padding: 4px 16px;
 }
 
 /* ---------- header ---------- */
 .site-header {
   display: flex; align-items: center; gap: 20px;
-  padding: 14px 32px; max-width: var(--container); margin: 0 auto; width: 100%;
+  padding: 8px 32px; max-width: var(--container); margin: 0 auto; width: 100%;
 }
 .brand {
   display: flex; align-items: center; gap: 10px;
@@ -126,11 +126,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 
 /* ---------- headline ---------- */
 .headline {
-  display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap;
-  padding: 10px 0 18px;
+  display: flex; align-items: baseline; gap: 8px 20px; flex-wrap: wrap;
+  padding: 0 0 6px;
 }
 .headline h1 {
-  font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.01em;
+  font-size: clamp(24px, 2.1vw, 30px); line-height: 1.15; letter-spacing: -0.01em;
 }
 .headline h1 em { font-style: normal; color: var(--accent); }
 .headline .lede { color: var(--text-quiet); font-size: 16px; max-width: var(--measure); }
@@ -169,7 +169,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 /* ---------- fields ---------- */
 label { font-size: 14px; color: var(--text-quiet); display: block; margin-bottom: 6px; }
 textarea {
-  width: 100%; min-height: 150px; resize: vertical;
+  width: 100%; min-height: 88px; resize: vertical;
   background: var(--surface-raised); color: var(--text);
   border: 2px solid var(--edge); border-radius: var(--radius-small);
   padding: 10px 12px; font: inherit; font-size: 16px;
@@ -207,17 +207,17 @@ input[type="range"] { accent-color: var(--accent); width: 100%; min-height: 44px
 .wheelzone {
   position: relative; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  padding: 24px 22px 18px;
+  padding: 12px 20px 8px;
   background: none;
 }
 .wheelzone:fullscreen { background: var(--background); justify-content: center; }
 .wheelzone:fullscreen .wheelwrap { width: min(86vh, 86vw); }
 .wheeltitle {
   text-align: center; font-family: var(--font-head); font-weight: 600;
-  font-size: 20px; color: var(--text); min-height: 26px; margin-bottom: 12px;
+  font-size: 17px; color: var(--text); min-height: 20px; margin-bottom: 6px;
 }
 .wheeltitle:empty { display: none; }
-.wheelwrap { position: relative; width: min(420px, 86vw); aspect-ratio: 1; }
+.wheelwrap { position: relative; width: min(340px, 82vw); aspect-ratio: 1; }
 .wheelbtn { display: block; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; }
 .wheelbtn svg,
 .wheelbtn canvas { width: 100%; height: 100%; display: block; transform-origin: 50% 50%; }
@@ -265,7 +265,7 @@ html[data-state="winner"] .hublabel { display: none; }
 html[data-state="winner"] .overlay { display: flex; animation: rise 300ms ease-out; }
 .overlay .wlabel { font-size: 14px; color: var(--text-quiet); }
 .overlay .wname {
-  font-family: var(--font-head); font-weight: 600; font-size: clamp(34px, 4.6vw, 58px);
+  font-family: var(--font-head); font-weight: 600; font-size: clamp(26px, 3.4vw, 44px);
   color: var(--accent); line-height: 1.05; word-break: break-word;
 }
 .wkeys { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; justify-content: center; }
@@ -273,7 +273,8 @@ html[data-state="winner"] .overlay { display: flex; animation: rise 300ms ease-o
 .overlay .undo-row { margin-top: 6px; }
 
 /* ---------- panel ---------- */
-.panel { padding: 18px 24px; display: flex; flex-direction: column; gap: 10px; }
+.panel { padding: 12px 18px; display: flex; flex-direction: column; gap: 6px; }
+.row2 label { margin-bottom: 2px; }
 .row2 { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
 .field { flex: 1; min-width: 130px; }
 .rangebox { display: none; gap: 8px; }
@@ -285,6 +286,7 @@ html[data-state="winner"] .overlay { display: flex; animation: rise 300ms ease-o
 .wkeys button:disabled { opacity: 0.55; cursor: not-allowed; }
 .quietlinks { display: flex; gap: 10px 14px; flex-wrap: wrap; font-size: 14px; }
 .countline { font-size: 13px; color: var(--text-quiet); min-height: 20px; }
+.countline .weightstrip { display: inline-block; width: 128px; height: 18px; vertical-align: -5px; margin-right: 8px; }
 details.advanced { font-size: 14px; color: var(--text-quiet); }
 details.advanced summary {
   cursor: pointer; color: var(--accent); text-decoration: underline;
