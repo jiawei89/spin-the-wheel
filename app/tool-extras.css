@@ -368,7 +368,7 @@
   padding: 8px 18px; min-height: 40px; cursor: pointer;
 }
 .billing-toggle button:hover { color: var(--accent); }
-.billing-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.billing-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--background); }
 .plan-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
   margin-top: 16px; max-width: 1020px;
@@ -522,3 +522,5 @@
   line-height: 1.45;
 }
 .quiet-link:disabled { opacity: 0.55; cursor: default; }
+
+.auditwrap { margin-top: 18px; }

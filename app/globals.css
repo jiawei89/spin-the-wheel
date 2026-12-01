@@ -474,3 +474,5 @@ details.advanced[open] summary { margin-bottom: 8px; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+.footer-updated { margin: 6px 0 0; font-size: 14px; color: var(--text-quiet); }

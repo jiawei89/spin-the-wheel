@@ -69,6 +69,9 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
     if (names.length === 0) {
       setTeams(null);
       setPeople(0);
+      // Synchronous: the route must read as stopped the moment the press
+      // lands, not only after the commit's effects run.
+      document.documentElement.dataset.state = "error";
       setErrorLine(t.teamError);
       namesRef.current?.focus();
       return;
@@ -157,7 +160,7 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
             {t.teamSampleLink}
           </button>
           <span className="example-credit" data-shipsite-example-credit>
-            {t.sampleCredit}
+            {t.teamSampleCredit}
           </span>
         </p>
         <div className="field field-count">

@@ -11,6 +11,16 @@ import type { SiteConfig } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { trackPageView } from "@/lib/analytics";
 
+// The freshness marker every page's footer carries: the build's own date,
+// so "last updated" names the build that is actually being served.
+const BUILD_DATE = new Date();
+const LAST_UPDATED = BUILD_DATE.toISOString().slice(0, 10);
+const LAST_UPDATED_HUMAN = BUILD_DATE.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
 // Trailing-slash-insensitive route compare, so "/pricing/" and "/pricing"
 // both mark the nav link as the current page.
 const sameRoute = (href: string, pathname: string) => {
@@ -151,6 +161,9 @@ export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) 
         ))}
       </div>
       <p className="footer-note">{config.footerNote ?? ""}</p>
+      <p className="footer-updated">
+        {t.lastUpdatedLabel}: <time dateTime={LAST_UPDATED}>{LAST_UPDATED_HUMAN}</time>
+      </p>
       <p className="footer-credit">
         © {new Date().getFullYear()} {config.brandName}. {t.madeWith}{" "}
         <a href="https://shipsite.ai">ShipSite.ai</a>

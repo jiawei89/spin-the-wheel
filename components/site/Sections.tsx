@@ -19,7 +19,7 @@ export function FaqList({ faq }: { faq: Faq[] }) {
   return (
     <div className="faq-list">
       {faq.map((f) => (
-        <details key={f.question}>
+        <details key={f.question} open>
           <summary>{f.question}</summary>
           <div className="faq-a">
             <RichText text={f.answer} />
@@ -67,6 +67,26 @@ export function SectionStack({ sections, faq, wideItems }: { sections: StackSect
           {s.id === "faq" && faq && faq.length > 0 ? <FaqList faq={faq} /> : null}
         </section>
       ))}
+      {sections.every((s) => s.id !== "faq") && faq && faq.length > 0 ? (
+        <section className="section" id="faq">
+          <h2>Frequently asked questions</h2>
+          <FaqList faq={faq} />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: faq.map((f) => ({
+                  "@type": "Question",
+                  name: f.question,
+                  acceptedAnswer: { "@type": "Answer", text: f.answer },
+                })),
+              }),
+            }}
+          />
+        </section>
+      ) : null}
     </>
   );
 }

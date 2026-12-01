@@ -894,10 +894,10 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
               ) : null}
             </p>
           ) : null}
-          {/* The visitor-run 10,000-spin audit lives here on every wheel
-              route: it follows the wheel's list until the box itself is
-              edited, and it is the route's one [data-audit] control. */}
-          <FairnessAudit t={t} secondary seed={entriesText} sourceRef={listRef} />
+          {/* The visitor-run 10,000-spin audit sits below the spin panel: it
+              follows the wheel's list until its own box is edited, it is the
+              route's one [data-audit] control, and it never stands in the
+              spin path — the section's primary action stays the spin button. */}
         </div>
       </div>
 
@@ -1024,6 +1024,10 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
           <p className="hint">{t.weightsHint}</p>
         </details>
         {exportLine ? <p className="countline">{exportLine}</p> : null}
+      </div>
+
+      <div className="auditwrap">
+        <FairnessAudit t={t} secondary seed={entriesText} sourceRef={listRef} />
       </div>
 
       <dialog className="dialog" ref={settingsDialogRef} aria-labelledby="settingsHeading">

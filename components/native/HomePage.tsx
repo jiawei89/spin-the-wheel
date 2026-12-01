@@ -235,6 +235,23 @@ export default async function HomePage() {
 
         <ContactBand t={t} />
 
+        {content.faq?.length ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: content.faq.map((f) => ({
+                  "@type": "Question",
+                  name: f.question,
+                  acceptedAnswer: { "@type": "Answer", text: f.answer },
+                })),
+              }),
+            }}
+          />
+        ) : null}
+
         {faqSection && !content.sections.some((s) => s.id === "faq") ? (
           <section className="section" id="faq">
             <h2>{faqSection.title}</h2>

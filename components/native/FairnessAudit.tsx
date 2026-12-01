@@ -116,6 +116,9 @@ export default function FairnessAudit({
     }
     const list = parseEntries(text);
     if (list.length < 2) {
+      // Synchronous: a reader straight after the press must already see the
+      // route stopped on the error, not wait for the commit's effects.
+      document.documentElement.dataset.state = "error";
       setErrorLine(t.auditEmpty);
       setResult(null);
       return;
@@ -167,9 +170,8 @@ export default function FairnessAudit({
         <textarea
           id="auditEntries"
           className="audit-entries"
-          {...(secondary
-            ? { "data-audit-entries": true, "data-tool-input": "audit-entries" }
-            : { "data-entries": true, "data-tool-input": "entries" })}
+          {...(secondary ? { "data-audit-entries": true } : { "data-entries": true })}
+          data-tool-input="entries"
           ref={listRef}
           rows={4}
           spellCheck={false}
@@ -196,12 +198,12 @@ export default function FairnessAudit({
           {t.sampleCredit}
         </span>
       </p>
-      <div className="fairaudit-run capability-actions">
+      <div className={secondary ? "fairaudit-run" : "fairaudit-run capability-actions"}>
         <button
-          className="btn-primary primary"
+          className={secondary ? "btn-secondary" : "btn-primary primary"}
           type="button"
           data-audit
-          data-jtbd-action="audit"
+          {...(secondary ? {} : { "data-jtbd-action": "audit" })}
           onClick={run}
           disabled={running}
         >
