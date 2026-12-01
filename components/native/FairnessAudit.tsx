@@ -23,6 +23,15 @@ export default function FairnessAudit({
    *  input keeps [data-audit-entries] instead of the primary tool's
    *  [data-entries], while the audit's own button and result stay
    *  [data-audit] and [data-audit-result] — one audit control per route.
+   *  On such a route the audit is a quiet secondary action of the host
+   *  tool (btn-secondary, no data-jtbd-action, no .capability-actions):
+   *  the host tool's start control keeps the page's one platform-primary
+   *  binding. The audit's own primary rendering (routes it owns, e.g.
+   *  /randomness/) keeps data-jtbd-action="audit" inside
+   *  .capability-actions with primary styling. The example markers
+   *  (data-shipsite-example, data-shipsite-example-credit) stay in BOTH
+   *  modes so the platform's example step finds the starter list on wheel
+   *  routes too.
    *  The frozen acceptance binding data-tool-input="entries" stays on the
    *  box in both modes, so on a wheel route this component must render
    *  AFTER the wheel's own entries box (the wheel's binding wins). */
@@ -179,7 +188,7 @@ export default function FairnessAudit({
           <a
             className="quiet-link"
             href="#auditEntries"
-            {...(secondary ? { "data-audit-example": true } : { "data-shipsite-example": true })}
+            data-shipsite-example
             onClick={(e) => {
               e.preventDefault();
               setEntriesText(SAMPLE_ENTRIES.join("\n"));
@@ -204,15 +213,15 @@ export default function FairnessAudit({
           }}
         />
       </div>
-      <div className="fairaudit-run capability-actions">
-        <span className="example-credit" {...(secondary ? { "data-audit-example-credit": true } : { "data-shipsite-example-credit": true })}>
+      <div className={secondary ? "fairaudit-run" : "fairaudit-run capability-actions"}>
+        <span className="example-credit" data-shipsite-example-credit>
           {t.sampleCredit}
         </span>
         <button
-          className="btn-primary primary"
+          className={secondary ? "btn-secondary" : "btn-primary primary"}
           type="button"
           data-audit
-          data-jtbd-action="audit"
+          {...(secondary ? {} : { "data-jtbd-action": "audit" })}
           onClick={run}
           disabled={running}
         >

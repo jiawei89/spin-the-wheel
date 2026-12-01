@@ -388,10 +388,11 @@ async function runWheelHome(page, ctx) {
   record("wheel file export downloads real JSON", exportOk, exportDetail);
 
   // 12. the visitor-run audit inside the wheel card answers with real counts
-  // (T11): it is the card's primary action (data-jtbd-action) and reads the
-  // wheel's current entries (6 after the range step) through the same
-  // pickIndex a spin uses.
-  await page.locator('[data-jtbd-action="audit"]').click();
+  // (T11): on the home the wheel's spin button is the card's one platform
+  // primary (one data-jtbd-action per tool); the audit runs through its own
+  // [data-audit] control and reads the wheel's current entries (6 after the
+  // range step) through the same pickIndex a spin uses.
+  await page.locator("[data-audit-widget] [data-audit]").click();
   await page.waitForSelector(".audit-table tbody tr", { timeout: 60000 });
   const audit = (((await page.locator("[data-audit-widget]").first().textContent()) ?? "") || "").trim();
   record(
