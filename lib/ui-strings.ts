@@ -23,6 +23,7 @@ export type UiStrings = {
   entriesLabel: string;
   entriesCountOne: string;
   entriesCountMany: string;
+  presetLoadedLine: string;
   presetLabel: string;
   presetSample: string;
   rangeLabel: string;
@@ -194,6 +195,7 @@ const en: UiStrings = {
   entriesLabel: "Entries, one per line",
   entriesCountOne: "1 entry on the wheel",
   entriesCountMany: "{n} entries on the wheel",
+  presetLoadedLine: "Loaded {title} — {n} entries: {labels}",
   presetLabel: "Load preset",
   presetSample: "Starter wheel (8 names)",
   rangeLabel: "Range",

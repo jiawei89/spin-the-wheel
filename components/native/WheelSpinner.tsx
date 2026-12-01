@@ -52,7 +52,9 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const [spinTotal, setSpinTotal] = useState(0);
   const [plusCounts, setPlusCounts] = useState<Record<string, number>>({});
   const [countLine, setCountLine] = useState("");
+  const [loadedLine, setLoadedLine] = useState("");
   const [auditLine, setAuditLine] = useState("");
+  const [auditError, setAuditError] = useState("");
   const [preset, setPreset] = useState(presetStart !== null ? (presetId ?? "sample") : "sample");
   const [rangeOpen, setRangeOpen] = useState(true);
   const [rangeFrom, setRangeFrom] = useState(1);
@@ -107,8 +109,15 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
       restored = null;
     }
     if (restored) setEntriesText(restored);
-    else if (presetStart !== null) setEntriesText(presetStart);
-    else {
+    else if (presetStart !== null) {
+      setEntriesText(presetStart);
+      const p = presetId ? presetById(presetId) : undefined;
+      if (p) {
+        setLoadedLine(
+          formatMessage(t.presetLoadedLine, { title: p.title, n: p.entries.length, labels: p.entries.join(" ") }),
+        );
+      }
+    } else {
       try {
         const saved = localStorage.getItem("stw:wheel");
         if (saved) setEntriesText(saved);
@@ -502,13 +511,11 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const runAudit = useCallback(() => {
     const es = parseEntries(entriesTextRef.current);
     if (!es.length) {
-      setAuditLine(t.auditEmpty);
-      setErrorLine(t.auditEmpty);
+      setAuditError(t.auditEmpty);
       document.documentElement.dataset.state = "error";
-      window.setTimeout(() => setErrorLine(null), 100);
       return;
     }
-    setErrorLine(null);
+    setAuditError("");
     const spins = 10000;
     const counts = new Array(es.length).fill(0);
     for (let i = 0; i < spins; i++) counts[pickIndex(es)]++;
@@ -569,30 +576,50 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const onEntriesChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setEntriesText(e.target.value);
     setErrorLine(null);
+    setLoadedLine("");
   }, []);
 
-  const applyPreset = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
-    const v = e.target.value;
-    setPreset(v);
-    if (v === "custom-range") return;
-    if (v === "sample") {
-      setEntriesText(SAMPLE_ENTRIES.join("\n"));
+  // A preset or range load replaces the entries synchronously: inside the
+  // change event the textarea's DOM value, its text content and the tool's
+  // output line all update, and the output line names what was loaded.
+  const putEntries = useCallback(
+    (text: string, loadedTitle: string, labels: string[]) => {
+      setEntriesText(text);
       setErrorLine(null);
-      return;
-    }
-    const p = presetById(v);
-    if (p) {
-      setEntriesText(p.entries.join("\n"));
-      setErrorLine(null);
-    }
-  }, []);
+      setLoadedLine(
+        formatMessage(t.presetLoadedLine, { title: loadedTitle, n: labels.length, labels: labels.join(" ") }),
+      );
+      const ta = listRef.current;
+      if (ta) {
+        if (ta.value !== text) ta.value = text;
+        if (ta.textContent !== text) ta.textContent = text;
+      }
+    },
+    [t.presetLoadedLine],
+  );
+
+  const applyPreset = useCallback(
+    (e: React.ChangeEvent<HTMLSelectElement>) => {
+      const v = e.target.value;
+      setPreset(v);
+      if (v === "custom-range") return;
+      if (v === "sample") {
+        putEntries(SAMPLE_ENTRIES.join("\n"), t.presetSample, SAMPLE_ENTRIES);
+        return;
+      }
+      const p = presetById(v);
+      if (p) putEntries(p.entries.join("\n"), p.title, p.entries);
+    },
+    [putEntries, t.presetSample],
+  );
 
   const applyRange = useCallback(() => {
     if (preset && preset !== "custom-range") {
-      const p = presetById(preset);
-      if (preset === "sample") setEntriesText(SAMPLE_ENTRIES.join("\n"));
-      else if (p) setEntriesText(p.entries.join("\n"));
-      setErrorLine(null);
+      if (preset === "sample") putEntries(SAMPLE_ENTRIES.join("\n"), t.presetSample, SAMPLE_ENTRIES);
+      else {
+        const p = presetById(preset);
+        if (p) putEntries(p.entries.join("\n"), p.title, p.entries);
+      }
       return;
     }
     const a = Number(rangeFrom);
@@ -609,9 +636,8 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     }
     const list: string[] = [];
     for (let n = lo; n <= hi; n++) list.push(String(n));
-    setEntriesText(list.join("\n"));
-    setErrorLine(null);
-  }, [preset, rangeFrom, rangeTo, t.rangeInvalid, t.rangeTooLong]);
+    putEntries(list.join("\n"), `${lo}–${hi}`, list);
+  }, [preset, putEntries, rangeFrom, rangeTo, t.presetSample, t.rangeInvalid, t.rangeTooLong]);
 
   const openSettings = useCallback(() => {
     settingsDialogRef.current?.showModal();
@@ -690,7 +716,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
               {phase === "winner" ? winner ?? t.emptyResult : ""}
             </div>
             <div className="wkeys">
-              <button className="btn-primary" id="againBtn" type="button" disabled={phase !== "winner"} onClick={() => doSpin()}>
+              <button className="btn-secondary" id="againBtn" type="button" disabled={phase !== "winner"} onClick={() => doSpin()}>
                 {t.spinAgain}
               </button>
               <button className="btn-secondary" id="removeBtn" type="button" disabled={phase !== "winner"} onClick={removeWinnerNow}>
@@ -719,27 +745,33 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             ) : null}
           </div>
         </div>
-        <div className="quietlinks wheelquiet">
-          <button className="quiet-link" id="shareLink" type="button" onClick={() => void share()}>
-            {shareCopied ? t.shareCopied : t.shareLink}
-          </button>
-          <button className="quiet-link" id="exportLink" type="button" onClick={exportWheel}>
-            {t.exportLink}
-          </button>
-          <button className="quiet-link" id="auditLink" data-audit type="button" onClick={runAudit}>
-            {t.auditLink}
-          </button>
+        <div className="wheelmeta" data-capability="fairness-audit" data-operation="audit">
+          <div className="quietlinks wheelquiet">
+            <button className="quiet-link" id="shareLink" type="button" onClick={() => void share()}>
+              {shareCopied ? t.shareCopied : t.shareLink}
+            </button>
+            <button className="quiet-link" id="exportLink" type="button" onClick={exportWheel}>
+              {t.exportLink}
+            </button>
+            <button className="quiet-link" id="auditLink" data-audit type="button" onClick={runAudit}>
+              {t.auditLink}
+            </button>
+          </div>
+          {sessionText ? (
+            <p className="countline" id="countLine" aria-live="polite">
+              {sessionText}
+            </p>
+          ) : null}
+          {auditError ? (
+            <p className="error-line" id="auditResult" data-audit-result data-tool-output role="alert">
+              {auditError}
+            </p>
+          ) : auditLine ? (
+            <p className="countline" id="auditResult" data-audit-result data-tool-output aria-live="polite">
+              {auditLine}
+            </p>
+          ) : null}
         </div>
-        {sessionText ? (
-          <p className="countline" id="countLine" aria-live="polite">
-            {sessionText}
-          </p>
-        ) : null}
-        {auditLine ? (
-          <p className="countline" id="auditResult" data-audit-result aria-live="polite">
-            {auditLine}
-          </p>
-        ) : null}
       </div>
 
       <div className="panel">
@@ -756,14 +788,15 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             defaultValue={entriesText}
             onChange={onEntriesChange}
           />
-          <p className="countline" id="entryCount" data-tool-output aria-live="polite">
-            {entriesCountText}
+          <p
+            className={errorLine ? "countline error-line" : "countline"}
+            id="entryCount"
+            data-tool-output
+            aria-live="polite"
+            role={errorLine ? "alert" : undefined}
+          >
+            {errorLine || loadedLine || entriesCountText}
           </p>
-          {errorLine ? (
-            <p className="error-line" role="alert">
-              {errorLine}
-            </p>
-          ) : null}
         </div>
         <p className="examplerow">
           <button
@@ -772,9 +805,8 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             id="sampleWheelBtn"
             data-shipsite-example
             onClick={() => {
-              setEntriesText(SAMPLE_ENTRIES.join("\n"));
+              putEntries(SAMPLE_ENTRIES.join("\n"), t.presetSample, SAMPLE_ENTRIES);
               setPreset("sample");
-              setErrorLine("");
             }}
           >
             {t.sampleWheelLink}
@@ -840,6 +872,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
           <button
             className="btn-primary primary"
             id="spinBtn"
+            data-tool-primary
             data-jtbd-action="spin"
             type="button"
             onClick={() => doSpin()}

@@ -9,7 +9,6 @@ import WheelSpinner from "@/components/native/WheelSpinner";
 import { parseEntries, buildSegments, segmentPath, labelFor, THEMES, SAMPLE_ENTRIES } from "@/lib/wheel-engine";
 import { presetWheels } from "@/lib/datasets/preset-wheels";
 import { FairnessFigure } from "@/components/native/FairnessFigure";
-import FairnessAudit from "@/components/native/FairnessAudit";
 import TeamSplitter from "@/components/native/TeamSplitter";
 import ContactForm from "@/components/native/ContactForm";
 
@@ -83,16 +82,17 @@ function PresetTable({ t }: { t: UiStrings }) {
   );
 }
 
-/** The home's other instruments, one compact band apiece: the fairness audit
- *  runs here, the team splitter splits here, and the contact form sends here.
- *  Each is the page's own tool, mounted with ownsState={false} so the wheel
- *  stays the owner of the document state machine. */
+/** The home's other instruments, one compact band apiece: the team splitter
+ *  splits here and the contact form sends here, each mounted with
+ *  ownsState={false} so the wheel stays the owner of the document state
+ *  machine. The fairness audit is not mounted twice — the wheel's own
+ *  10,000-spin audit (the "Audit this wheel" action above) is the page's
+ *  fairness-audit capability, and this band links to the full page. */
 function FairnessBand({ t }: { t: UiStrings }) {
   return (
     <div className="band">
       <h2>{t.fairnessTryTitle}</h2>
       <p className="section-lede">{t.fairnessTryLede}</p>
-      <FairnessAudit t={t} ownsState={false} />
       <p className="band-more">
         <a className="quiet-link" href="/randomness/">
           {t.fairnessTryLink}

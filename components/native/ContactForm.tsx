@@ -31,12 +31,11 @@ export default function ContactForm({ t, ownsState = true }: { t: UiStrings; own
     if (ownsState) document.documentElement.dataset.state = "ready";
   }, [ownsState]);
 
-  const setDocState = useCallback(
-    (s: "ready" | "working" | "success" | "error") => {
-      if (ownsState) document.documentElement.dataset.state = s;
-    },
-    [ownsState],
-  );
+  const setDocState = useCallback((s: "ready" | "working" | "success" | "error") => {
+    // The embedded form still drives the document state while it works: the
+    // page's primary tool only rewrites it on its own next action.
+    document.documentElement.dataset.state = s;
+  }, []);
 
   const submit = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {

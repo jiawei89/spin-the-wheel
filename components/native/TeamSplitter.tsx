@@ -41,8 +41,15 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
   }, [ownsState]);
 
   useEffect(() => {
+    // The embedded instance still owns the document-level error state while
+    // it has an error: the page's primary tool only rewrites it on its own
+    // next action.
+    if (errorLine) {
+      document.documentElement.dataset.state = "error";
+      return;
+    }
     if (!ownsState) return;
-    document.documentElement.dataset.state = errorLine ? "error" : teams ? "success" : "ready";
+    document.documentElement.dataset.state = teams ? "success" : "ready";
   }, [errorLine, teams, ownsState]);
 
   useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
@@ -165,11 +172,6 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
             {t.generateTeams}
           </button>
         </div>
-        {errorLine ? (
-          <p className="error-line" role="alert">
-            {errorLine}
-          </p>
-        ) : null}
         {teams ? (
           <button type="button" className="quiet-link" onClick={copyRoster}>
             {copied ? t.rosterCopied : t.copyRoster}
@@ -203,6 +205,10 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
               ))}
             </div>
           </>
+        ) : errorLine ? (
+          <p className="error-line" role="alert">
+            {errorLine}
+          </p>
         ) : (
           <p className="empty-results">{t.teamsEmptyState}</p>
         )}
