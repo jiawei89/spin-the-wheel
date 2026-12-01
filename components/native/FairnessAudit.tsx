@@ -102,6 +102,7 @@ export default function FairnessAudit({
       data-audit-widget
       data-capability="fairness-audit"
       data-operation="audit"
+      data-state={errorLine ? "error" : result ? "success" : "ready"}
     >
       <div className="field audit-field">
         <label htmlFor="auditEntries">{t.auditEntriesLabel}</label>
@@ -134,7 +135,7 @@ export default function FairnessAudit({
           {t.starterListLink}
         </button>
         <span className="example-credit" {...(secondary ? { "data-audit-example-credit": true } : { "data-shipsite-example-credit": true })}>
-          {t.sampleCredit}
+          {t.auditSampleCredit}
         </span>
       </p>
       <div className="fairaudit-run capability-actions">

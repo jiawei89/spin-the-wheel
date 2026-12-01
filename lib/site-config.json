@@ -42,7 +42,7 @@
       "copyContractRef": "copy:58e2c022b092b87b75a8a3ea60857c8f6d485b6c857147a720abd49b457fdfe1",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-27"
+      "lastModified": "2026-12-01"
     },
     {
       "path": "/pricing/",
@@ -71,7 +71,7 @@
       "copyContractRef": "copy:11539af09da6a77f789ea3e453ee893c8bee89f04ecf479995268ab6d068818d",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-27"
+      "lastModified": "2026-12-01"
     },
     {
       "path": "/random-team-generator/",

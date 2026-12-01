@@ -30,7 +30,7 @@ export function FaqList({ faq }: { faq: Faq[] }) {
   );
 }
 
-export function SectionStack({ sections, faq, wideItems }: { sections: StackSection[]; faq?: Faq[]; wideItems?: string[] }) {
+export function SectionStack({ sections, faq, wideItems, faqHeading }: { sections: StackSection[]; faq?: Faq[]; wideItems?: string[]; faqHeading?: string }) {
   return (
     <>
       {sections.map((s) => (
@@ -67,6 +67,12 @@ export function SectionStack({ sections, faq, wideItems }: { sections: StackSect
           {s.id === "faq" && faq && faq.length > 0 ? <FaqList faq={faq} /> : null}
         </section>
       ))}
+      {faq && faq.length > 0 && !sections.some((s) => s.id === "faq") ? (
+        <section className="section" id="faq">
+          <h2>{faqHeading ?? "Frequently asked questions"}</h2>
+          <FaqList faq={faq} />
+        </section>
+      ) : null}
     </>
   );
 }

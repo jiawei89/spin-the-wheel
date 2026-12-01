@@ -653,7 +653,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     (spinTotal > 0 ? formatMessage(t.sessionLine, { total: spinTotal.toLocaleString("en-US") }) : "");
 
   return (
-    <section className="stage" aria-label={t.stageAriaLabel} data-capability="wheel-spinner" data-operation="tool-spec">
+    <section className="stage" aria-label={t.stageAriaLabel} data-capability="wheel-spinner" data-operation="tool-spec" data-state={errorLine ? "error" : phase === "winner" ? "success" : "ready"}>
       <div className="wheelzone" ref={zoneRef}>
         <div className="wheeltitle" id="wheelTitle">{title}</div>
         <div className="wheelwrap">
@@ -745,7 +745,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             ) : null}
           </div>
         </div>
-        <div className="wheelmeta" data-capability="fairness-audit" data-operation="audit">
+        <div className="wheelmeta">
           <div className="quietlinks wheelquiet">
             <button className="quiet-link" id="shareLink" type="button" onClick={() => void share()}>
               {shareCopied ? t.shareCopied : t.shareLink}

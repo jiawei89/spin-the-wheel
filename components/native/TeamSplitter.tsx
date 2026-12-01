@@ -130,7 +130,7 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
   };
 
   return (
-    <section className="splitstage" aria-label={t.teamToolAria} data-capability="team-generator" data-operation="tool-spec">
+    <section className="splitstage" aria-label={t.teamToolAria} data-capability="team-generator" data-operation="tool-spec" data-state={errorLine ? "error" : teams ? "success" : "ready"}>
       <div className="splitpanel">
         <div className="field">
           <label htmlFor="names">{t.namesLabel}</label>
@@ -150,7 +150,7 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
             {t.teamSampleLink}
           </button>
           <span className="example-credit" data-shipsite-example-credit>
-            {t.sampleCredit}
+            {t.teamSampleCredit}
           </span>
         </p>
         <div className="field field-count">

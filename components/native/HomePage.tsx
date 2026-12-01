@@ -11,6 +11,7 @@ import { presetWheels } from "@/lib/datasets/preset-wheels";
 import { FairnessFigure } from "@/components/native/FairnessFigure";
 import TeamSplitter from "@/components/native/TeamSplitter";
 import ContactForm from "@/components/native/ContactForm";
+import FairnessAudit from "@/components/native/FairnessAudit";
 
 function WheelFigure({ t }: { t: UiStrings }) {
   const segs = buildSegments(parseEntries(SAMPLE_ENTRIES.join("\n")), THEMES[0].colors);
@@ -93,6 +94,7 @@ function FairnessBand({ t }: { t: UiStrings }) {
     <div className="band">
       <h2>{t.fairnessTryTitle}</h2>
       <p className="section-lede">{t.fairnessTryLede}</p>
+      <FairnessAudit t={t} />
       <p className="band-more">
         <a className="quiet-link" href="/randomness/">
           {t.fairnessTryLink}
