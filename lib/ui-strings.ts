@@ -62,6 +62,11 @@ export type UiStrings = {
   plusNeedSignIn: string;
   plusUpgrade: string;
   plusFailed: string;
+  cloudSavedLine: string;
+  collectOnLabel: string;
+  collectOnLine: string;
+  collectCountLine: string;
+  ideasCountLine: string;
   settingsLink: string;
   settingsTitle: string;
   soundLabel: string;
@@ -234,6 +239,11 @@ const en: UiStrings = {
   plusNeedSignIn: "Sign in first — cloud sync, collections and AI ideas live in your account.",
   plusUpgrade: "This one comes with Plus — see the pricing page.",
   plusFailed: "That did not go through. Try again in a moment.",
+  cloudSavedLine: "Saved to the cloud — {used} of {cap} wheels.",
+  collectOnLabel: "Collecting results (Plus)",
+  collectOnLine: "Collecting every winner — up to 100 results a month.",
+  collectCountLine: "Collecting — {used} of {cap} results this month.",
+  ideasCountLine: "{n} entry ideas added — {used} of {cap} this month.",
   settingsLink: "Settings",
   settingsTitle: "Wheel settings",
   soundLabel: "Sound",

@@ -85,9 +85,8 @@ function PresetTable({ t }: { t: UiStrings }) {
 /** The home's other instruments, one compact band apiece: the team splitter
  *  splits here and the contact form sends here, each mounted with
  *  ownsState={false} so the wheel stays the owner of the document state
- *  machine. The fairness audit is not mounted twice — the wheel's own
- *  10,000-spin audit (the "Audit this wheel" action above) is the page's
- *  fairness-audit capability, and this band links to the full page. */
+ *  machine. The fairness audit runs inside the wheel card above (one audit
+ *  control per route); this band links to the full randomness page. */
 function FairnessBand({ t }: { t: UiStrings }) {
   return (
     <div className="band">

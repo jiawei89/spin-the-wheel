@@ -18,8 +18,40 @@ const SALES_PAUSED = {
   message: "The site is free — paid plans are not on sale today.",
 };
 
-const FREE_LIMITS = { cloudGenerations: { perMonth: 0 } };
-const PLUS_LIMITS = { cloudGenerations: { perMonth: 50 } };
+// The pricing contract's per-plan limits (monetization/1.2): free keeps
+// everything on the device (no cloud wheels, no collected results, no AI
+// ideas); Plus syncs 20 wheels, collects 100 participant results a month
+// and generates 50 AI entry ideas a month. These are the exact numbers the
+// plan answer publishes and the store routes enforce.
+const FREE_LIMITS = {
+  metered_units_per_month: 0,
+  cloud_wheels: 0,
+  collected_results_per_month: 0,
+  ai_ideas_per_month: 0,
+};
+const PLUS_LIMITS = {
+  metered_units_per_month: 50,
+  cloud_wheels: 20,
+  collected_results_per_month: 100,
+  ai_ideas_per_month: 50,
+};
+
+// The contract's first-period offer (Plus, new customers only): the same
+// end the contract sells, published as offers[].ends_at and active until it
+// passes, so the urgency the pages show has a backend fact behind it.
+export function introOffer(env) {
+  const end = env.INTRO_ENDS_AT ? Date.parse(env.INTRO_ENDS_AT) : NaN;
+  if (Number.isNaN(end)) return null;
+  return {
+    plan: "plus",
+    kind: "first_period_price",
+    price_usd: 2.99,
+    label: "$2.99 for your first month — new customers only, then $5/month",
+    ends_at: new Date(end).toISOString(),
+    first_purchase_only: true,
+    active: Date.now() < end,
+  };
+}
 
 export function tierLimits(tier) {
   return tier && tier.startsWith("plus") ? PLUS_LIMITS : FREE_LIMITS;
@@ -174,19 +206,30 @@ async function handlePlan(request, env, url) {
   const tier = await paidTier(env, account);
   const used = account ? await generationsUsed(env, account) : 0;
   // GET /api/pay/plan is the fact sheet QA and the pricing page read: every
-  // tier's price and limits, straight from the contract constants above.
+  // tier's price and limits, straight from the contract constants above, and
+  // the intro offer with the contract's own end (offers[].ends_at, active
+  // until then).
+  const offer = introOffer(env);
   return json({
     paid: Boolean(tier),
     plan: tier || null,
     limits: tierLimits(tier),
     used: { metered_units_this_month: used },
+    offers: offer ? [offer] : [],
     plans: {
       free: { name: "Free", price_usd: 0, billing_period: null, limits: FREE_LIMITS },
       plus: {
         name: "Plus",
         price_usd: 5,
         billing_period: "month",
-        intro: { price_usd: 2.99, ends_at: env.INTRO_ENDS_AT || null },
+        intro: offer
+          ? {
+              price_usd: offer.price_usd,
+              ends_at: offer.ends_at,
+              active: offer.active,
+              first_purchase_only: true,
+            }
+          : null,
         limits: PLUS_LIMITS,
       },
       "plus-annual": { name: "Plus yearly", price_usd: 48, billing_period: "year", limits: PLUS_LIMITS },

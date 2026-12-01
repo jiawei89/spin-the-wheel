@@ -33,6 +33,7 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
   const [errorLine, setErrorLine] = useState("");
   const [copied, setCopied] = useState(false);
   const namesRef = useRef<HTMLTextAreaElement>(null);
+  const countRef = useRef<HTMLInputElement>(null);
   const startedRef = useRef(false);
   const copiedTimer = useRef<number>(0);
 
@@ -55,7 +56,13 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
   useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
 
   const split = useCallback(() => {
-    const names = namesText
+    // The textarea's DOM value is the truth (a visitor or a test can write
+    // it directly); the states mirror it so the redraw shows what was split.
+    const raw = namesRef.current?.value ?? namesText;
+    const rawCount = countRef.current?.value ?? teamCount;
+    if (raw !== namesText) setNamesText(raw);
+    if (rawCount !== teamCount) setTeamCount(rawCount);
+    const names = raw
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean);
@@ -66,7 +73,7 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
       namesRef.current?.focus();
       return;
     }
-    const requested = Number.parseInt(teamCount, 10);
+    const requested = Number.parseInt(rawCount, 10);
     if (!Number.isFinite(requested) || requested < 2 || requested > 50) {
       setErrorLine(t.teamCountInvalid);
       return;
@@ -159,6 +166,7 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
             id="teamCount"
             data-team-count
             data-tool-input="teamcount"
+            ref={countRef}
             type="number"
             min={2}
             max={50}

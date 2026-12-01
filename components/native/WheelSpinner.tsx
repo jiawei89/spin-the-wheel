@@ -24,6 +24,7 @@ import {
 import { presetById, presetWheels } from "@/lib/datasets/preset-wheels";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/analytics";
+import FairnessAudit from "@/components/native/FairnessAudit";
 
 type Phase = "ready" | "spinning" | "winner";
 
@@ -53,8 +54,16 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const [plusCounts, setPlusCounts] = useState<Record<string, number>>({});
   const [countLine, setCountLine] = useState("");
   const [loadedLine, setLoadedLine] = useState("");
-  const [auditLine, setAuditLine] = useState("");
-  const [auditError, setAuditError] = useState("");
+  const [collectOn, setCollectOn] = useState(false);
+  const [plusLine, setPlusLine] = useState("");
+  const [plusUpgrade, setPlusUpgrade] = useState(false);
+  const [ideasBusy, setIdeasBusy] = useState(false);
+  // The collect switch read at spin time: finishSpin stays a stable
+  // callback, so the toggle reaches it through a ref, not a dependency.
+  const collectRef = useRef(false);
+  useEffect(() => {
+    collectRef.current = collectOn;
+  }, [collectOn]);
   const [preset, setPreset] = useState(presetStart !== null ? (presetId ?? "sample") : "sample");
   const [rangeOpen, setRangeOpen] = useState(true);
   const [rangeFrom, setRangeFrom] = useState(1);
@@ -353,6 +362,124 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     return () => cancelAnimationFrame(raf);
   }, [confettiOn, theme]);
 
+  // ---- Plus surfaces: cloud sync, result collection, AI entry ideas ----
+  // Each posts to its store route and answers honestly in one line: a Plus
+  // account sees its own count against the cap, a signed-out visitor sees
+  // the sign-in note, a free account sees the upgrade note with the link.
+  const applyPlusReply = useCallback(
+    (ok: boolean, data: { message?: string; upgrade_url?: string } | null) => {
+      if (ok) return;
+      if (data && data.message) {
+        setPlusLine(data.message);
+        setPlusUpgrade(Boolean(data.upgrade_url));
+      } else {
+        setPlusLine(t.plusFailed);
+        setPlusUpgrade(false);
+      }
+    },
+    [t.plusFailed],
+  );
+
+  const saveToCloud = useCallback(async () => {
+    setPlusLine(t.plusWorking);
+    setPlusUpgrade(false);
+    try {
+      const res = await fetch("/api/wheels", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          title,
+          data: {
+            entries: parseEntries(listRef.current?.value ?? entriesTextRef.current).map((e) =>
+              e.weight > 1 ? `${e.label} ×${e.weight}` : e.label,
+            ),
+            settings: settingsRef.current,
+          },
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as
+        | { ok?: boolean; used?: number; cap?: number; message?: string; upgrade_url?: string }
+        | null;
+      if (res.ok && data && data.ok) {
+        const used = typeof data.used === "number" ? data.used : 0;
+        const cap = typeof data.cap === "number" ? data.cap : 20;
+        setPlusLine(formatMessage(t.cloudSavedLine, { used, cap }));
+        return;
+      }
+      applyPlusReply(res.ok, data);
+    } catch {
+      setPlusLine(t.plusFailed);
+      setPlusUpgrade(false);
+    }
+  }, [applyPlusReply, title, t.cloudSavedLine, t.plusFailed, t.plusWorking]);
+
+  const collectResult = useCallback(
+    async (label: string) => {
+      try {
+        const res = await fetch("/api/collect", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(8000),
+          body: JSON.stringify({ kind: "wheel_result", data: { winner: label, wheel: title || null } }),
+        });
+        const data = (await res.json().catch(() => null)) as
+          | { ok?: boolean; used?: number; cap?: number; message?: string; upgrade_url?: string }
+          | null;
+        if (res.ok && data && data.ok) {
+          const used = typeof data.used === "number" ? data.used : 0;
+          const cap = typeof data.cap === "number" ? data.cap : 100;
+          setPlusLine(formatMessage(t.collectCountLine, { used, cap }));
+          return;
+        }
+        applyPlusReply(res.ok, data);
+      } catch {
+        setPlusLine(t.plusFailed);
+        setPlusUpgrade(false);
+      }
+    },
+    [applyPlusReply, title, t.collectCountLine, t.plusFailed],
+  );
+
+  const toggleCollect = useCallback(() => {
+    const next = !collectOn;
+    setCollectOn(next);
+    setPlusLine(next ? t.collectOnLine : "");
+    setPlusUpgrade(false);
+  }, [collectOn, t.collectOnLine]);
+
+  const loadIdeas = useCallback(async () => {
+    if (ideasBusy) return;
+    setIdeasBusy(true);
+    setPlusLine(t.plusWorking);
+    setPlusUpgrade(false);
+    try {
+      const res = await fetch("/api/ai/ideas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({ topic: title }),
+      });
+      const data = (await res.json().catch(() => null)) as
+        | { ok?: boolean; ideas?: string[]; used?: number; cap?: number; message?: string; upgrade_url?: string }
+        | null;
+      if (res.ok && data && data.ok && Array.isArray(data.ideas) && data.ideas.length) {
+        const current = listRef.current?.value ?? entriesTextRef.current;
+        setEntriesText(`${current.replace(/\s+$/, "")}\n${data.ideas.join("\n")}`);
+        const used = typeof data.used === "number" ? data.used : 0;
+        const cap = typeof data.cap === "number" ? data.cap : 50;
+        setPlusLine(formatMessage(t.ideasCountLine, { n: data.ideas.length, used, cap }));
+        return;
+      }
+      applyPlusReply(res.ok, data);
+    } catch {
+      setPlusLine(t.plusFailed);
+      setPlusUpgrade(false);
+    } finally {
+      setIdeasBusy(false);
+    }
+  }, [applyPlusReply, ideasBusy, title, t.ideasCountLine, t.plusFailed, t.plusWorking]);
+
   // ---- the spin ----
   const finishSpin = useCallback(
     (finalVal: number, seg: Segment) => {
@@ -364,19 +491,26 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
       setCountLine("");
       track("task_complete", { tool: "wheel-spinner" });
       playWin();
+      // Result collection (Plus): when the visitor switched collecting on,
+      // every winner lands in the account's collected results.
+      if (collectRef.current) void collectResult(seg.label);
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         /* no confetti under reduced motion */
       } else {
         setConfettiOn(true);
       }
     },
-    [playWin],
+    [collectResult, playWin],
   );
 
   const doSpin = useCallback(
     (override?: string) => {
       if (phaseRef.current === "spinning") return;
-      let text = override ?? entriesTextRef.current;
+      // The textarea's DOM value is the truth (a visitor or a test can write
+      // it directly); the state mirrors it so the segments, the counter and
+      // the autosave redraw from what the box actually holds.
+      let text = override ?? listRef.current?.value ?? entriesTextRef.current;
+      if (text !== entriesTextRef.current) setEntriesText(text);
       // Eliminate mode: the previous winner leaves the wheel before this spin.
       if (settingsRef.current.eliminate && winner) {
         const es = parseEntries(text);
@@ -507,30 +641,6 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
       window.setTimeout(() => setShareCopied(false), 2500);
     }
   }, [title]);
-
-  const runAudit = useCallback(() => {
-    const es = parseEntries(entriesTextRef.current);
-    if (!es.length) {
-      setAuditError(t.auditEmpty);
-      document.documentElement.dataset.state = "error";
-      return;
-    }
-    setAuditError("");
-    const spins = 10000;
-    const counts = new Array(es.length).fill(0);
-    for (let i = 0; i < spins; i++) counts[pickIndex(es)]++;
-    const expected = ((100 / es.length) as number).toFixed(1) + "%";
-    const rows = es
-      .map((e, i) =>
-        formatMessage(t.auditRow, {
-          label: e.label,
-          count: counts[i].toLocaleString("en-US"),
-          share: ((counts[i] / spins) * 100).toFixed(1) + "%",
-        }),
-      )
-      .join(" · ");
-    setAuditLine(formatMessage(t.auditLine, { expected, rows, spins: spins.toLocaleString("en-US") }));
-  }, [t.auditEmpty, t.auditLine, t.auditRow]);
 
   const toggleFs = useCallback(() => {
     if (document.fullscreenElement) {
@@ -745,7 +855,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             ) : null}
           </div>
         </div>
-        <div className="wheelmeta" data-capability="fairness-audit" data-operation="audit">
+        <div className="wheelmeta">
           <div className="quietlinks wheelquiet">
             <button className="quiet-link" id="shareLink" type="button" onClick={() => void share()}>
               {shareCopied ? t.shareCopied : t.shareLink}
@@ -753,8 +863,17 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             <button className="quiet-link" id="exportLink" type="button" onClick={exportWheel}>
               {t.exportLink}
             </button>
-            <button className="quiet-link" id="auditLink" data-audit type="button" onClick={runAudit}>
-              {t.auditLink}
+            <button className="quiet-link" id="cloudSaveBtn" type="button" onClick={() => void saveToCloud()}>
+              {t.plusSyncLabel}
+            </button>
+            <button
+              className="quiet-link"
+              id="collectBtn"
+              type="button"
+              aria-pressed={collectOn}
+              onClick={toggleCollect}
+            >
+              {collectOn ? t.collectOnLabel : t.plusCollectLabel}
             </button>
           </div>
           {sessionText ? (
@@ -762,15 +881,23 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
               {sessionText}
             </p>
           ) : null}
-          {auditError ? (
-            <p className="error-line" id="auditResult" data-audit-result data-tool-output role="alert">
-              {auditError}
-            </p>
-          ) : auditLine ? (
-            <p className="countline" id="auditResult" data-audit-result data-tool-output aria-live="polite">
-              {auditLine}
+          {plusLine ? (
+            <p className="countline" id="plusLine" data-tool-output aria-live="polite">
+              {plusLine}
+              {plusUpgrade ? (
+                <>
+                  {" "}
+                  <a className="quiet-link" href="/pricing/">
+                    {t.plusUpgrade}
+                  </a>
+                </>
+              ) : null}
             </p>
           ) : null}
+          {/* The visitor-run 10,000-spin audit lives here on every wheel
+              route: it follows the wheel's list until the box itself is
+              edited, and it is the route's one [data-audit] control. */}
+          <FairnessAudit t={t} secondary seed={entriesText} sourceRef={listRef} />
         </div>
       </div>
 
@@ -810,6 +937,9 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             }}
           >
             {t.sampleWheelLink}
+          </button>
+          <button type="button" className="quiet-link" id="ideasBtn" onClick={() => void loadIdeas()}>
+            {t.plusIdeasLabel}
           </button>
           <span className="example-credit" data-shipsite-example-credit>
             {t.sampleCredit}

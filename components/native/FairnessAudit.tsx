@@ -2,7 +2,7 @@
 // The visitor-run fairness audit: 10,000 real spins of whatever entries are
 // in the box, drawn one by one through the same pickIndex a spin uses, in
 // the browser. The starter list is preloaded; the box is the visitor's.
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from "react";
 import { parseEntries, pickIndex, SAMPLE_ENTRIES } from "@/lib/wheel-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -14,15 +14,28 @@ export default function FairnessAudit({
   t,
   ownsState = true,
   secondary = false,
+  seed,
+  sourceRef,
 }: {
   t: UiStrings;
   ownsState?: boolean;
   /** Embedded where another tool already owns the page's selectors: the
-   *  harness-facing attrs move to audit-prefixed names so the page's primary
-   *  tool stays the one [data-entries] / [data-audit] on the route. */
+   *  input keeps an audit-prefixed name (data-tool-input="audit-entries")
+   *  so the page's primary tool stays the one [data-entries] on the route,
+   *  while the audit's own button and result stay [data-audit] and
+   *  [data-audit-result] — one audit control per route. */
   secondary?: boolean;
+  /** The entries of the wheel this audit audits (wheel routes). The box
+   *  follows the wheel until the visitor edits the box itself. */
+  seed?: string;
+  /** The wheel's own textarea: at run time the audit takes the wheel's
+   *  current DOM value while the box itself has not been edited, so a value
+   *  written straight into the wheel (a shared link, a preset, a test) is
+   *  what gets audited. */
+  sourceRef?: RefObject<HTMLTextAreaElement | null>;
 }) {
-  const [entriesText, setEntriesText] = useState(SAMPLE_ENTRIES.join("\n"));
+  const [entriesText, setEntriesText] = useState(seed ?? SAMPLE_ENTRIES.join("\n"));
+  const lastSynced = useRef<string | null>(null);
   const [done, setDone] = useState(0);
   const [running, setRunning] = useState(false);
   const [errorLine, setErrorLine] = useState("");
@@ -38,9 +51,16 @@ export default function FairnessAudit({
   }, []);
 
   // The page state lives on html[data-state] where this is the page's tool.
+  // An error owns the document state wherever this audit sits — an empty
+  // box must stop the route with the spec's error state — but success and
+  // ready stay with the page's primary tool.
   useEffect(() => {
+    if (errorLine) {
+      document.documentElement.dataset.state = "error";
+      return;
+    }
     if (!ownsState) return;
-    document.documentElement.dataset.state = errorLine ? "error" : result ? "success" : "ready";
+    document.documentElement.dataset.state = result ? "success" : "ready";
   }, [errorLine, result, ownsState]);
 
   // Keep the box's DOM value and text content in step with the state.
@@ -51,11 +71,50 @@ export default function FairnessAudit({
     if (ta.textContent !== entriesText) ta.textContent = entriesText;
   }, [entriesText]);
 
+  // On the wheel routes the box follows the wheel's entries until the
+  // visitor (or a test) edits the box itself.
+  useEffect(() => {
+    const ta = listRef.current;
+    if (!ta || seed === undefined) return;
+    if (lastSynced.current === null) {
+      lastSynced.current = ta.value;
+      return;
+    }
+    if (ta.value !== lastSynced.current) return;
+    if (ta.value === seed) {
+      lastSynced.current = seed;
+      return;
+    }
+    ta.value = seed;
+    if (ta.textContent !== seed) ta.textContent = seed;
+    setEntriesText(seed);
+    lastSynced.current = seed;
+  }, [seed]);
+
   function run() {
     if (running) return;
     // The box's DOM value is the truth (a visitor or a test can set it
-    // directly); the state mirrors it for the redraw.
-    const list = parseEntries(listRef.current?.value ?? entriesText);
+    // directly); the state mirrors it for the redraw. On the wheel routes an
+    // untouched box steps aside for the wheel's own current value, so the
+    // audit always runs on what the wheel shows right now.
+    const boxVal = listRef.current?.value ?? entriesText;
+    const wheelVal = sourceRef?.current?.value ?? "";
+    const followsWheel =
+      sourceRef !== undefined &&
+      lastSynced.current !== null &&
+      boxVal === lastSynced.current &&
+      wheelVal !== boxVal;
+    const text = followsWheel ? wheelVal : boxVal;
+    if (text !== boxVal) {
+      const ta = listRef.current;
+      if (ta) {
+        if (ta.value !== text) ta.value = text;
+        if (ta.textContent !== text) ta.textContent = text;
+      }
+      lastSynced.current = text;
+      setEntriesText(text);
+    }
+    const list = parseEntries(text);
     if (list.length < 2) {
       setErrorLine(t.auditEmpty);
       setResult(null);
@@ -141,7 +200,8 @@ export default function FairnessAudit({
         <button
           className="btn-primary primary"
           type="button"
-          {...(secondary ? {} : { "data-audit": true, "data-jtbd-action": "audit" })}
+          data-audit
+          data-jtbd-action="audit"
           onClick={run}
           disabled={running}
         >
