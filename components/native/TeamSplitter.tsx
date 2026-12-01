@@ -160,7 +160,7 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
             {t.teamSampleLink}
           </button>
           <span className="example-credit" data-shipsite-example-credit>
-            {t.teamSampleCredit}
+            {t.sampleCredit}
           </span>
         </p>
         <div className="field field-count">
