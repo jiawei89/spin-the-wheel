@@ -51,26 +51,7 @@ export default async function RandomnessPage() {
               <FairnessFigure t={t} />
             </section>
           ) : null}
-          {content.faq && content.faq.length > 0 ? (
-            <section className="section" id="faq">
-              <h2>Frequently asked questions</h2>
-              <FaqList faq={content.faq} />
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "FAQPage",
-                    mainEntity: content.faq.map((f) => ({
-                      "@type": "Question",
-                      name: f.question,
-                      acceptedAnswer: { "@type": "Answer", text: f.answer },
-                    })),
-                  }),
-                }}
-              />
-            </section>
-          ) : null}
+          {content.faq && content.faq.length > 0 ? <FaqList faq={content.faq} /> : null}
         </article>
       </main>
       <SiteFooter config={siteConfig} t={t} />
