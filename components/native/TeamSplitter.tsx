@@ -190,6 +190,11 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
         ) : null}
       </div>
       <div className="splitresults" data-teams data-tool-output aria-live="polite">
+        {errorLine ? (
+          <p className="error-line" role="alert">
+            {errorLine}
+          </p>
+        ) : null}
         {teams ? (
           <>
             <p className="countline">{formatMessage(t.teamsSummary, { teams: teams.length, people })}</p>
@@ -216,13 +221,9 @@ export default function TeamSplitter({ t, ownsState = true }: { t: UiStrings; ow
               ))}
             </div>
           </>
-        ) : errorLine ? (
-          <p className="error-line" role="alert">
-            {errorLine}
-          </p>
-        ) : (
+        ) : !errorLine ? (
           <p className="empty-results">{t.teamsEmptyState}</p>
-        )}
+        ) : null}
       </div>
     </section>
   );

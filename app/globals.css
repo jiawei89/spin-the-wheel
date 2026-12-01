@@ -134,7 +134,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 }
 .headline h1 em { font-style: normal; color: var(--accent); }
 .headline .lede { color: var(--text-quiet); font-size: 16px; max-width: var(--measure); }
-.headline .cta-row { display: flex; gap: 16px; align-items: center; width: 100%; }
+.headline .cta-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; width: 100%; }
 
 /* ---------- buttons ---------- */
 .btn-primary {
@@ -265,8 +265,9 @@ html[data-state="winner"] .hublabel { display: none; }
 html[data-state="winner"] .overlay { display: flex; animation: rise 300ms ease-out; }
 .overlay .wlabel { font-size: 14px; color: var(--text-quiet); }
 .overlay .wname {
-  font-family: var(--font-head); font-weight: 600; font-size: clamp(26px, 3.4vw, 44px);
+  font-family: var(--font-head); font-weight: 600; font-size: clamp(28px, 4.4vw, 60px);
   color: var(--accent); line-height: 1.05; word-break: break-word;
+  min-height: 60px; display: flex; align-items: center; justify-content: center;
 }
 .wkeys { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; justify-content: center; }
 .overlay .hint { margin-top: 10px; }

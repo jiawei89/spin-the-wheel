@@ -232,7 +232,7 @@ async function runWheelHome(page, ctx) {
   record("remove winner takes it out of the draw", ecAfterRemove === 3, `entryCount ${ecAfterRemove}`);
   const w2 = await spinAndWait(page);
   record("spin after removal picks from remaining", w2 !== undefined && names.includes(w2), `winner "${w2}"`);
-  const undo = page.locator(".wheelquiet a, .wheelquiet button").filter({ hasText: /ndo/i }).first();
+  const undo = page.locator(".stage a, .stage button").filter({ hasText: /ndo/i }).first();
   const hadUndo = (await undo.count()) > 0;
   if (hadUndo) {
     await undo.click();
@@ -323,6 +323,15 @@ async function runWheelHome(page, ctx) {
   const entriesForShare = (await page.locator("#list").inputValue()).split("\n");
   const shareLabel = page.locator("#shareLink");
   await shareLabel.click();
+  // The confirmation is React state set after the clipboard write resolves;
+  // wait for it instead of reading the label in the same tick as the click.
+  await page
+    .waitForFunction(
+      () => /copied/i.test(((document.querySelector("#shareLink")?.textContent ?? "") || "")),
+      null,
+      { timeout: 5000 },
+    )
+    .catch(() => {});
   const labelAfter = ((await shareLabel.textContent()) ?? "").trim();
   record("share button confirms the copy", /copied/i.test(labelAfter), `"${labelAfter.slice(0, 50)}"`);
   let shareUrl = "";
@@ -340,7 +349,17 @@ async function runWheelHome(page, ctx) {
   const fpage = await fresh.newPage();
   await watch(fpage);
   await fpage.goto(shareUrl, { waitUntil: "domcontentloaded" });
-  await fpage.locator("#list").waitFor({ state: "visible" });
+  // The shared wheel is applied right after React hydration; wait for the
+  // restored values instead of racing the first client render.
+  await fpage.waitForFunction(
+    ([w, t]) => {
+      const list = document.querySelector("#list");
+      const shown = (document.querySelector(".wheeltitle")?.textContent ?? "").trim();
+      return list !== null && list.value === w && shown === t;
+    },
+    [entriesForShare.join("\n"), "Friday draw"],
+    { timeout: 15000 },
+  );
   const restored = await fpage.locator("#list").inputValue();
   const restoredTitle = ((await fpage.locator(".wheeltitle").textContent()) ?? "").trim();
   shareOk =
@@ -368,31 +387,42 @@ async function runWheelHome(page, ctx) {
   downloads.push({ name: "wheel json export", ok: exportOk, type: "application/json", bytes: bytes.length });
   record("wheel file export downloads real JSON", exportOk, exportDetail);
 
-  // 12. the visitor-run audit link answers with real counts (T11)
-  await page.locator("#auditLink").click();
-  await page.waitForFunction(
-    () => ((document.querySelector("#auditResult")?.textContent ?? "") || "").trim().length > 0,
-    null,
-    { timeout: 30000 },
-  );
-  const audit = ((await page.locator("#auditResult").textContent()) ?? "").trim();
+  // 12. the visitor-run audit inside the wheel card answers with real counts
+  // (T11): it is the card's primary action (data-jtbd-action) and reads the
+  // wheel's current entries (6 after the range step) through the same
+  // pickIndex a spin uses.
+  await page.locator('[data-jtbd-action="audit"]').click();
+  await page.waitForSelector(".audit-table tbody tr", { timeout: 60000 });
+  const audit = (((await page.locator("[data-audit-widget]").first().textContent()) ?? "") || "").trim();
   record(
     "spin-fairness line shows the audit",
     audit.includes("16.7"),
     `"${audit.slice(0, 70)}"`,
   );
 
-  // 12b. free first (owner decision 2026-11-27): the account-gated use points
-  // stay out of the tool and no paywall copy rides on it; free use is on-device.
-  for (const id of ["#cloudSaveLink", "#collectLink", "#ideasLink"]) {
-    const gone = (await page.locator(id).count()) === 0;
-    record(`${id} stays out of the free tool`, gone, gone ? "absent" : "still present");
+  // 12b. optional Plus (owner decision 2026-12-01, pricing contract
+  // monetization/1.2): the three Plus use points sit beside the free tool,
+  // each labelled Plus; signed out, one answers with an honest sign-in line.
+  // Free use itself stays on-device.
+  for (const id of ["#cloudSaveBtn", "#collectBtn", "#ideasBtn"]) {
+    const present = (await page.locator(id).count()) === 1;
+    const label = present ? (((await page.locator(id).textContent()) ?? "") || "").trim() : "";
+    record(`${id} offers the optional Plus use`, present && /plus/i.test(label), `"${label.slice(0, 44)}"`);
   }
-  const bodyText = ((await page.locator("body").textContent()) ?? "").toLowerCase();
+  await page.locator("#cloudSaveBtn").click();
+  await page.waitForFunction(
+    () => {
+      const s = (((document.querySelector("#plusLine")?.textContent ?? "") || "")).trim();
+      return s.length > 0 && !/working/i.test(s);
+    },
+    null,
+    { timeout: 15000 },
+  );
+  const plusMsg = (((await page.locator("#plusLine").textContent()) ?? "") || "").trim();
   record(
-    "wheel page carries no paywall copy",
-    !bodyText.includes("part of plus") && (await page.locator("#plusNote").count()) === 0,
-    "#plusNote absent, no 'part of Plus' copy",
+    "Plus use signed out answers honestly",
+    /sign in|offline|account/i.test(plusMsg),
+    `"${plusMsg.slice(0, 70)}"`,
   );
   const storedEntries = await page.evaluate(() => localStorage.getItem("stw:wheel") ?? "");
   record(
@@ -405,7 +435,12 @@ async function runWheelHome(page, ctx) {
   if (isChromium) {
     try {
       await page.getByRole("button", { name: /fullscreen/i }).first().click();
-      const isFs = await page.evaluate(() => document.fullscreenElement !== null);
+      // requestFullscreen resolves asynchronously; wait for the element to be
+      // set instead of reading it in the same tick as the click.
+      const isFs = await page
+        .waitForFunction(() => document.fullscreenElement !== null, null, { timeout: 5000 })
+        .then(() => true)
+        .catch(() => false);
       record("fullscreen expands the wheel zone", isFs, `fullscreenElement set: ${isFs}`);
       await page.keyboard.press("Escape");
     } catch (e) {
@@ -413,7 +448,10 @@ async function runWheelHome(page, ctx) {
     }
   }
 
-  // 14. one-screen loop at 1440x900 (P4)
+  // 14. one-screen loop at 1440x900 (P4); measure from the top of the page so
+  // a scroll left by an earlier step can't push the loop above the fold.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(120);
   const rects = await page.evaluate(() => {
     const ids = ["#list", "#spinBtn", ".wheelzone", "details.advanced", "#winnerName"];
     const out = {};
@@ -564,27 +602,29 @@ async function runPresetPage(page) {
   record("preset page wheel spins", true, "winner shown");
 }
 
-// Free first (owner decision 2026-11-27): the pricing page says the whole site
-// is free, sends the visitor back to the wheel, and carries no checkout
-// control; the pay routes refuse sales while the site is free.
-async function runPricingFree(page) {
+// Optional Plus (owner decision 2026-12-01, pricing contract monetization/1.2):
+// the pricing page sells Free + optional Plus with a real checkout control and
+// a CTA back to the wheel, /api/pay/plan publishes every tier's contract
+// limits, and the checkout route gates a signed-out visitor to sign-in before
+// taking money.
+async function runPricing(page) {
   await page.goto(base + "/pricing/", { waitUntil: "domcontentloaded" });
   const checkouts = await page.locator("[data-shipsite-checkout]").count();
-  record("pricing: no checkout control", checkouts === 0, `${checkouts} checkout control(s)`);
+  record("pricing: checkout control present", checkouts >= 1, `${checkouts} checkout control(s)`);
   const main = ((await page.locator("main").textContent()) ?? "").toLowerCase();
-  record("pricing: says everything is free", main.includes("free"), `"${main.slice(0, 70)}"`);
+  record("pricing: says the core is free", main.includes("free"), `"${main.slice(0, 70)}"`);
   record(
-    "pricing: no paywall copy",
-    !main.includes("part of plus") && !main.includes("subscription") && !main.includes("$5"),
-    "no Plus price, offer or subscription copy",
+    "pricing: sells Plus at the contract price",
+    main.includes("$5") && main.includes("$48"),
+    "Plus $5/month and $48/year stated on the page",
   );
   const ctaCount = await page.locator('.pricing-cta a[href="/"]').count();
   record("pricing: main CTA goes back to the wheel", ctaCount >= 1, `${ctaCount} wheel CTA(s)`);
   const cards = await page.locator(".plan-card").count();
   const cardText = cards > 0 ? ((await page.locator(".plan-card").first().textContent()) ?? "") : "";
   record(
-    "pricing: the one plan is Free at $0",
-    cards === 1 && cardText.includes("$0"),
+    "pricing: Free and Plus cards side by side",
+    cards >= 2 && cardText.includes("$0"),
     `${cards} card(s), first "${cardText.slice(0, 60).trim()}"`,
   );
   const table = await page.locator("main table").count();
@@ -594,11 +634,22 @@ async function runPricingFree(page) {
     main.includes("is spin the wheel really free") && main.includes("do i need an account"),
     "free-use questions on the page",
   );
+  const planRes = await page.request.get(`${base}/api/pay/plan`);
+  const planJson = await planRes.json().catch(() => ({}));
+  const plusPlan = (((planJson || {}).plans || {}).plus) || {};
+  const plusLimits = plusPlan.limits || plusPlan;
+  record(
+    "plans in /api/pay/plan list the contract limits",
+    plusLimits.cloud_wheels === 20 &&
+      plusLimits.collected_results_per_month === 100 &&
+      plusLimits.ai_ideas_per_month === 50,
+    JSON.stringify(plusLimits).slice(0, 140),
+  );
   const res = await page.request.get(`${base}/api/pay/checkout?plan=plus`);
   const refused = await res.json().catch(() => ({}));
   record(
-    "pay route refuses: sales paused",
-    res.status() === 403 && refused.error === "sales_paused",
+    "checkout gates a signed-out visitor to sign-in",
+    res.status() === 401 && refused.error === "auth_not_configured",
     `GET /api/pay/checkout -> ${res.status()} ${refused.error ?? ""}`,
   );
 }
@@ -616,7 +667,7 @@ async function runPhone(browser) {
   await watch(page);
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   const box = await page.locator(".wheelbtn").boundingBox();
-  const top = box ? Math.round(box.top) : -1;
+  const top = box ? Math.round(box.y) : -1;
   record(
     "phone: wheel is on the first screen, thumb-reachable",
     top >= 0 && top < 520,
@@ -675,7 +726,7 @@ try {
     await phase("real input: fairness-audit on the full story", () => runRealAudit(page));
   }
 
-  await phase("pricing stays free: nothing is for sale", () => runPricingFree(page));
+  await phase("pricing: plans, Plus limits and the checkout gate", () => runPricing(page));
   await phase("wheel home: every control", () => runWheelHome(page, ctx));
   await phase("team generator: every control", () => runTeam(page));
   await phase("contact form: round trip", () => runContact(page));
@@ -689,12 +740,17 @@ try {
   await browser.close();
 }
 
+// A 401 the site's own gated actions fetch on purpose (the Plus buttons signed
+// out) is the designed honest answer, not a broken page; the browser logs it
+// as a console error regardless. Any other console error or failed request
+// still fails the run.
+const expectedGateNoise = (e) => /status of 401/.test(e) || / 401 /.test(e);
 const allOk =
   controls.every((c) => c.ok) &&
   downloads.every((d) => d.ok) &&
   shareOk &&
   overflows.length === 0 &&
-  consoleErrors.length === 0 &&
+  consoleErrors.filter((e) => !expectedGateNoise(e)).length === 0 &&
   failedRequests.length === 0 &&
   realInput.every((r) => r.ok);
 

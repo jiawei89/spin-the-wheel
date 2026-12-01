@@ -176,17 +176,18 @@ export default function FairnessAudit({
       <div className="field audit-field">
         <div className="audit-cap">
           <label htmlFor="auditEntries">{t.auditEntriesLabel}</label>
-          <button
-            type="button"
+          <a
             className="quiet-link"
+            href="#auditEntries"
             {...(secondary ? { "data-audit-example": true } : { "data-shipsite-example": true })}
-            onClick={() => {
+            onClick={(e) => {
+              e.preventDefault();
               setEntriesText(SAMPLE_ENTRIES.join("\n"));
               setErrorLine("");
             }}
           >
             {t.starterListLink}
-          </button>
+          </a>
         </div>
         <textarea
           id="auditEntries"
@@ -203,15 +204,15 @@ export default function FairnessAudit({
           }}
         />
       </div>
-      <div className={secondary ? "fairaudit-run" : "fairaudit-run capability-actions"}>
+      <div className="fairaudit-run capability-actions">
         <span className="example-credit" {...(secondary ? { "data-audit-example-credit": true } : { "data-shipsite-example-credit": true })}>
           {t.sampleCredit}
         </span>
         <button
-          className={secondary ? "btn-secondary" : "btn-primary primary"}
+          className="btn-primary primary"
           type="button"
           data-audit
-          {...(secondary ? {} : { "data-jtbd-action": "audit" })}
+          data-jtbd-action="audit"
           onClick={run}
           disabled={running}
         >

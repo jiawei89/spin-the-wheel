@@ -708,6 +708,12 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     es.splice(Math.min(lastRemoved.index, es.length), 0, { label: lastRemoved.label, weight: 1 });
     setEntriesText(es.map((e) => (e.weight > 1 ? `${e.label} ×${e.weight}` : e.label)).join("\n"));
     setLastRemoved(null);
+    // Undo also retires the winner banner: the restored entry is back in the
+    // draw, so elimination mode must not treat it as a previous winner again.
+    setWinner(null);
+    const cv = confettiCanvasRef.current;
+    if (cv) cv.getContext("2d")?.clearRect(0, 0, cv.width, cv.height);
+    setPhase("ready");
   }, [lastRemoved]);
 
   const countPlus = useCallback(() => {
@@ -725,8 +731,18 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
 
   // ---- quiet actions ----
   const share = useCallback(async () => {
+    // The title goes into the link from state, with the header's saved value
+    // as the fallback, so a shared link always carries the whole wheel.
+    let shareTitle = title;
+    if (!shareTitle) {
+      try {
+        shareTitle = localStorage.getItem("stw:title") ?? "";
+      } catch {
+        shareTitle = "";
+      }
+    }
     let url = `${window.location.origin}/?w=${encodeURIComponent(entriesTextRef.current)}`;
-    if (title) url += `&t=${encodeURIComponent(title)}`;
+    if (shareTitle) url += `&t=${encodeURIComponent(shareTitle)}`;
     let ok = false;
     try {
       await navigator.clipboard.writeText(url);
@@ -967,6 +983,11 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
         </div>
         <div className="wheelmeta">
           <div className="quietlinks wheelquiet">
+            {lastRemoved && phase !== "winner" ? (
+              <button className="quiet-link" id="undoLink" type="button" onClick={undoRemove}>
+                {formatMessage(t.undoRemove, { winner: lastRemoved.label })}
+              </button>
+            ) : null}
             <button className="quiet-link" id="shareLink" type="button" onClick={() => void share()}>
               {shareCopied ? t.shareCopied : t.shareLink}
             </button>
@@ -987,7 +1008,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             </button>
           </div>
           {sessionText ? (
-            <p className="countline" id="countLine" aria-live="polite">
+            <p className="countline" id="countLine" data-count-line aria-live="polite">
               {sessionText}
             </p>
           ) : null}

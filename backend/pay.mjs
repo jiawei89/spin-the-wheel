@@ -8,15 +8,11 @@ const TIERS = {
   "plus-annual": { billing: "year", productVar: "PLUS_ANNUAL_PRODUCT_ID" },
 };
 
-// Owner decision (2026-11-27): the site is free — no paid plans are offered,
-// so checkout and the billing portal refuse instead of selling. The payment
-// keys stay configured for the later payments-on change, but meanwhile no
-// Creem product, price or webhook is created; the free wheel runs in the
-// visitor's browser and needs no account.
-const SALES_PAUSED = {
-  error: "sales_paused",
-  message: "The site is free — paid plans are not on sale today.",
-};
+// Owner decision (2026-12-01, request orq_r1swogb71k): sell optional Plus
+// again per the pricing contract (monetization/1.2) — a free core plus Plus
+// at $5/month ($2.99 first month) or $48/year. A real checkout completes only
+// once the payment platform is configured; a signed-out visitor is gated to
+// sign-in first (accountGate in util.mjs).
 
 // The pricing contract's per-plan limits (monetization/1.2): free keeps
 // everything on the device (no cloud wheels, no collected results, no AI
@@ -232,7 +228,14 @@ async function handlePlan(request, env, url) {
           : null,
         limits: PLUS_LIMITS,
       },
-      "plus-annual": { name: "Plus yearly", price_usd: 48, billing_period: "year", limits: PLUS_LIMITS },
+      "plus-annual": {
+        name: "Plus yearly",
+        price_usd: 48,
+        billing_period: "year",
+        // The pricing page's "about $4/month": 48 / 12.
+        monthly_equivalent_usd: 4,
+        limits: PLUS_LIMITS,
+      },
     },
   });
 }
