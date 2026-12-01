@@ -151,18 +151,6 @@ export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) 
         ))}
       </div>
       <p className="footer-note">{config.footerNote ?? ""}</p>
-      {(() => {
-        const updated = (config.routes ?? [])
-          .map((r) => r.lastModified)
-          .filter((v): v is string => Boolean(v))
-          .sort()
-          .at(-1);
-        return updated ? (
-          <p className="footer-updated">
-            Content last updated <time dateTime={updated}>{updated}</time>
-          </p>
-        ) : null;
-      })()}
       <p className="footer-credit">
         © {new Date().getFullYear()} {config.brandName}. {t.madeWith}{" "}
         <a href="https://shipsite.ai">ShipSite.ai</a>

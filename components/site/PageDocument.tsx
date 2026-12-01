@@ -79,24 +79,6 @@ export default function PageDocument({
         <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
         {ogImage ? <meta name="twitter:image" content={absoluteSiteUrl(ogImage)} /> : null}
         {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /> : null}
-        {content.faq && content.faq.length > 0 ? (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(
-                rewriteSchemaUrls({
-                  "@context": "https://schema.org",
-                  "@type": "FAQPage",
-                  mainEntity: content.faq.map((f) => ({
-                    "@type": "Question",
-                    name: f.question,
-                    acceptedAnswer: { "@type": "Answer", text: f.answer },
-                  })),
-                }),
-              ),
-            }}
-          />
-        ) : null}
       </head>
       <body className={`${fredoka.variable} ${atkinson.variable}`}>
         {preview ? (
