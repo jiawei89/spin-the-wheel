@@ -6,6 +6,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import PageDocument from "@/components/site/PageDocument";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { SectionStack } from "@/components/site/Sections";
+import WheelSpinner from "@/components/native/WheelSpinner";
 import { presetWheels } from "@/lib/datasets/preset-wheels";
 import { parseEntries, buildSegments, segmentPath, THEMES } from "@/lib/wheel-engine";
 
@@ -34,6 +35,7 @@ export default async function WheelsHubPage() {
         <article>
           <h1>{content.h1}</h1>
           <p className="lede">{content.heroText}</p>
+          <WheelSpinner t={t} />
           <ul className="hub-grid">
             {presetWheels.map((p) => (
               <li key={p.id}>

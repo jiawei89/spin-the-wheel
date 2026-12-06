@@ -2044,5 +2044,11 @@
   "footerNote": "Spin the Wheel is an independent site run by its owner and is not affiliated with Wheel of Names, Picker Wheel or any other wheel site. Draws are random and are not a certified lottery or raffle system.",
   "contactEmail": "hello@spinthewheel.date",
   "publicSalesAllowed": true,
-  "attribution": false
+  "attribution": false,
+  "analyticsTags": {
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "spinthewheel.date"
+    }
+  }
 }
