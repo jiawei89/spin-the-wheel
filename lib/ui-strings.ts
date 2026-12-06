@@ -162,6 +162,7 @@ export type UiStrings = {
   auditMoreRows: string;
   sampleWheelLink: string;
   starterListLink: string;
+  wheelsHubLink: string;
   teamSampleLink: string;
   contactSampleLink: string;
   sampleCredit: string;
@@ -345,6 +346,7 @@ const en: UiStrings = {
   auditMoreRows: "+ {n} more entries — the gap reported covers every entry.",
   sampleWheelLink: "Try the starter wheel",
   starterListLink: "Use the starter list",
+  wheelsHubLink: "See all twelve preset wheels",
   teamSampleLink: "Load the sample class",
   contactSampleLink: "Fill with a sample note",
   sampleCredit: "Sample list: the Spin the Wheel starter set — our own list, reuse it freely.",

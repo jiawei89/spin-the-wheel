@@ -19,7 +19,7 @@ const PRICING_CONTENT: PageContent = {
     "Spin the Wheel is free to use on your device: paste entries, spin the wheel, split teams, share results. Optional Plus ($5/month or $48/year) adds cloud sync for 20 wheels, result collection (100 a month) and AI entry ideas (50 a month).",
   h1: "Spin the Wheel pricing",
   heroText:
-    "The whole tool set is free: paste your entries and [spin the wheel](/), split a list with the [random team generator](/random-team-generator/) and audit the results — all in your browser, no account needed. Plus is optional: cloud sync for 20 wheels, 100 collected results a month and 50 AI entry ideas a month, from $2.99 the first month for new customers. Pick monthly or yearly below.",
+    "The whole tool set is free: paste your entries and [spin the wheel](/), split a list with the [random team generator](/random-team-generator/) and audit the results — all in your browser, no account needed. Plus is optional: cloud sync for 20 wheels, 100 collected results a month and 50 AI entry ideas a month. Pick monthly or yearly below.",
   ctas: [
     {
       label: "Start with Plus",
@@ -33,7 +33,7 @@ const PRICING_CONTENT: PageContent = {
     {
       id: "plans",
       title: "Plans",
-      body: "Two ways to use Spin the Wheel: the whole tool set free on your device, or optional Plus for the cloud extras — sync, collected results and AI entry ideas.",
+      body: "Two ways to use Spin the Wheel: the whole tool set free on your device, or optional Plus for the cloud extras, priced in the cards and table below.",
       items: [
         {
           title: "Free",
@@ -43,12 +43,12 @@ const PRICING_CONTENT: PageContent = {
         {
           title: "Plus",
           body:
-            "New customers pay $2.99 for the first month (offer ends Dec 18, 2026), then $5/month. The comparison table below lists exactly what that buys, and the device tools keep running the same either way.",
+            "The new-customer price above runs for the first month (offer ends Dec 18, 2026). The comparison table below lists exactly what that buys, and the device tools keep running the same either way.",
         },
         {
           title: "Plus yearly",
           body:
-            "Billed $48 yearly — the same Plus at about $4 a month, 20% saved against paying monthly. One payment covers twelve months.",
+            "One payment covers twelve months of the same Plus — about a fifth less than paying monthly.",
         },
       ],
     },
@@ -60,7 +60,7 @@ const PRICING_CONTENT: PageContent = {
         caption: "Free vs Plus",
         columns: ["Free", "Plus"],
         rows: [
-          { cells: ["Price", "$0", "$5 a month — $2.99 first month for new customers — or $48 a year (about $4/month)"] },
+          { cells: ["Price", "$0", "Monthly or yearly — see the prices on the plan cards above; new customers pay less for the first month"] },
           { cells: ["Cloud wheel sync", "Wheels stay on this device", "20 wheels, synced across devices"] },
           { cells: ["Collected results a month", "Not included", "100 participant results a month"] },
           { cells: ["AI entry ideas a month", "Not included", "50 a month, marked as AI-generated"] },
@@ -87,9 +87,9 @@ const PRICING_CONTENT: PageContent = {
         "Not for the tools: share links carry your entries in the URL itself and exports download straight from the browser. An account is only needed for the Plus extras, which the comparison table above prices and limits.",
     },
     {
-      question: "When does the $2.99 first month end and the $5 charge start?",
+      question: "When does the discounted first month end, and what renews after it?",
       answer:
-        "Your first month costs $2.99 if you are a new customer. When that month is over, the plan renews at $5 a month unless you cancel before the renewal date. The offer ends Dec 18, 2026, so a subscription started after that date is charged $5 from the first month.",
+        "Your first month runs at the new-customer price shown on the Plus card above. When that month is over, the plan renews at Plus's regular monthly rate unless you cancel before the renewal date. The offer ends Dec 18, 2026, so a subscription started after that date pays the regular rate from the first month.",
     },
     {
       question: "Can I cancel?",
@@ -145,10 +145,10 @@ const PRICING_CONTENT: PageContent = {
           },
           {
             "@type": "Question",
-            name: "When does the $2.99 first month end and the $5 charge start?",
+            name: "When does the discounted first month end, and what renews after it?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Your first month costs $2.99 if you are a new customer. When that month is over, the plan renews at $5 a month unless you cancel before the renewal date. The offer ends Dec 18, 2026, so a subscription started after that date is charged $5 from the first month.",
+              text: "Your first month runs at the new-customer price shown on the Plus card above. When that month is over, the plan renews at Plus's regular monthly rate unless you cancel before the renewal date. The offer ends Dec 18, 2026, so a subscription started after that date pays the regular rate from the first month.",
             },
           },
           {
@@ -229,6 +229,8 @@ export default function PricingPage() {
                   className="btn-primary"
                   href={`/api/pay/checkout?plan=${checkoutPlan}`}
                   data-shipsite-checkout="true"
+                  data-shipsite-cta="checkout"
+                  data-shipsite-offer={checkoutPlan}
                   data-product={checkoutPlan}
                 >
                   {cta.label}

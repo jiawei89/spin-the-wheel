@@ -6,81 +6,7 @@ import PageDocument from "@/components/site/PageDocument";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
 import WheelSpinner from "@/components/native/WheelSpinner";
-import { parseEntries, buildSegments, segmentPath, labelFor, THEMES, SAMPLE_ENTRIES } from "@/lib/wheel-engine";
-import { presetWheels } from "@/lib/datasets/preset-wheels";
-import { FairnessFigure } from "@/components/native/FairnessFigure";
-import TeamSplitter from "@/components/native/TeamSplitter";
 import ContactForm from "@/components/native/ContactForm";
-
-function WheelFigure({ t }: { t: UiStrings }) {
-  const segs = buildSegments(parseEntries(SAMPLE_ENTRIES.join("\n")), THEMES[0].colors);
-  return (
-    <figure className="wheel-figure">
-      <svg viewBox="0 0 400 400" role="img" aria-label={t.wheelFigureAria}>
-        <g>
-          {segs.map((seg) => (
-            <path key={seg.index} d={segmentPath(seg)} fill={seg.fill} stroke="#14231c" strokeWidth="1.5" />
-          ))}
-          {segs.map((seg) => {
-            const l = labelFor(seg);
-            if (l.hidden) return null;
-            return (
-              <text
-                key={`t${seg.index}`}
-                x={l.x}
-                y={l.y}
-                fill={seg.textFill} style={{ color: seg.textFill }}
-                fontSize={l.size}
-                textAnchor="middle"
-                dominantBaseline="middle"
-                transform={`rotate(${l.rotate} ${l.x} ${l.y})`}
-              >
-                {l.text}
-              </text>
-            );
-          })}
-        </g>
-        <circle cx="200" cy="200" r="26" fill="var(--hub)" stroke="#14231c" strokeWidth="2" />
-      </svg>
-      <figcaption>{t.wheelFigureCaption}</figcaption>
-    </figure>
-  );
-}
-
-/** The preset wheels as data: the same twelve records the tool's menu loads. */
-function PresetTable({ t }: { t: UiStrings }) {
-  return (
-    <figure className="preset-table-fig">
-      <table className="preset-table">
-        <caption>{t.presetsTableCaption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t.presetsColPreset}</th>
-            <th scope="col">{t.presetsColLoads}</th>
-            <th scope="col">{t.presetsColFor}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {presetWheels.map((p) => {
-            const loads =
-              p.id === "custom-range"
-                ? p.description.replace(/\.$/, "")
-                : p.entries.length > 8
-                  ? `${p.entries[0]}–${p.entries[p.entries.length - 1]} — ${p.entries.length} segments`
-                  : p.entries.join(", ");
-            return (
-              <tr key={p.id}>
-                <th scope="row"><a href={`/wheels/${p.id}/`}>{p.title}</a></th>
-                <td data-label={t.presetsColLoads}>{loads}</td>
-                <td data-label={t.presetsColFor}>{p.useCase}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </figure>
-  );
-}
 
 /** The home's other instruments, one compact band apiece: the team splitter
  *  splits here and the contact form sends here, each mounted with
@@ -106,7 +32,6 @@ function TeamBand({ t }: { t: UiStrings }) {
     <div className="band">
       <h2>{t.teamBandTitle}</h2>
       <p className="section-lede">{t.teamBandLede}</p>
-      <TeamSplitter t={t} ownsState={false} />
       <p className="band-more">
         <a className="quiet-link" href="/random-team-generator/">
           {t.teamBandLink}
@@ -195,7 +120,6 @@ export default async function HomePage() {
                     </li>
                   ))}
                 </ol>
-                <WheelFigure t={t} />
               </section>
             );
           }
@@ -215,7 +139,11 @@ export default async function HomePage() {
                     </div>
                   ))}
                 </div>
-                {features ? <FairnessFigure t={t} /> : <PresetTable t={t} />}
+                <p className="band-more">
+                  <a className="quiet-link" href="/wheels/">
+                    {t.wheelsHubLink}
+                  </a>
+                </p>
                 {features ? <FairnessBand t={t} /> : null}
                 {!features ? <TeamBand t={t} /> : null}
               </section>

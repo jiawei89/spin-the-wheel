@@ -148,7 +148,7 @@ function installShipsiteFunnel(trackFn: (name: string, props: FunnelProps) => vo
         report("paywall_shown", tagsOf(el));
       } else if (!now && showing.has(el)) showing.delete(el);
     });
-    document.querySelectorAll("a[data-shipsite-cta]").forEach(function (a) {
+    document.querySelectorAll("a[data-shipsite-cta], a[data-shipsite-checkout]").forEach(function (a) {
       decorate(a as HTMLAnchorElement);
     });
   }
@@ -156,11 +156,17 @@ function installShipsiteFunnel(trackFn: (name: string, props: FunnelProps) => vo
     "click",
     function (event) {
       var target = event.target as Element | null;
-      var el = target && target.closest ? target.closest("[data-shipsite-cta]") : null;
+      var buy = target && target.closest ? target.closest("a[data-shipsite-checkout]") : null;
+      var el = target && target.closest ? target.closest("[data-shipsite-cta], a[data-shipsite-checkout]") : null;
       if (!el) return;
       var a = el.closest("a[href]") as HTMLAnchorElement | null;
       if (a) decorate(a);
       report("cta_click", tagsOf(el));
+      // The checkout moment: the visitor pressed upgrade or buy. The Worker
+      // adds checkout_started itself when the checkout route is reached.
+      if (buy) {
+        report("checkout", { plan_id: buy.getAttribute("data-product") || "plus" });
+      }
     },
     true,
   );
