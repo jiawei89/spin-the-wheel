@@ -144,7 +144,7 @@ export default function PageDocument({
         {updated ? (
           <p
             className="page-updated"
-            style={{ textAlign: "center", color: "#4a5a52", fontSize: "0.85rem", margin: 0, padding: "0 16px 28px" }}
+            style={{ textAlign: "center", color: "#C9C4B2", fontSize: "0.85rem", margin: 0, padding: "0 16px 28px" }}
           >
             {t.pageUpdated} <time dateTime={updated}>{formatUpdated(updated)}</time>
           </p>
