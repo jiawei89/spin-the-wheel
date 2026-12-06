@@ -393,6 +393,16 @@ export async function handlePay(request, env, url, path) {
     return handleCheckout(request, env, url);
   if (path === "/api/pay/portal" && request.method === "GET") return handlePortal(request, env, url);
   if (path === "/api/pay/return" && request.method === "GET") return handleReturn(request, env, url);
+  // The fact sheet Shipsite and QA read on the live site: whether the key the
+  // checkout charges with is bound and which mode it charges in. The mode is
+  // the one the environment was given: [env.preview] charges
+  // test-api.creem.io, [env.production] charges api.creem.io (the same
+  // default creem() below charges when the base var is absent). It names no
+  // key, id or secret.
+  if (path === "/api/pay/status" && request.method === "GET") {
+    const base = env.PAYMENT_API_BASE || "https://test-api.creem.io/v1";
+    return json({ keysBound: Boolean(env.PAYMENT_API_KEY), mode: base.includes("test-api") ? "test" : "live" });
+  }
   if (path === "/api/pay/webhook" && request.method === "POST") return handleWebhook(request, env);
   return json({ error: "not_found" }, 404);
 }

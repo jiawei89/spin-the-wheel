@@ -118,6 +118,31 @@ export function workersDevRedirectFor(requestUrl, siteUrl) {
   return site.toString();
 }
 
+// - Any other host bound to the production Worker (the www variant of the
+//   domain) points GET and HEAD requests at the canonical NEXT_PUBLIC_SITE_URL
+//   host, same path and query, so search and analytics see one host (P25:
+//   one of the pair redirects to the other). Only browser methods move: a
+//   webhook or API caller aimed at an alias is served where it stands, since
+//   a redirect it may not follow would eat its deliveries. workers.dev stays
+//   with workersDevRedirectFor above.
+export function canonicalHostRedirectFor(requestUrl, siteUrl, method) {
+  if (method !== "GET" && method !== "HEAD") return null;
+  let url;
+  let site;
+  try { url = new URL(requestUrl); } catch { return null; }
+  try { site = new URL(siteUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  const siteHost = site.hostname.toLowerCase();
+  if (!siteHost || host === siteHost) return null;
+  if (host === "workers.dev" || host.endsWith(".workers.dev")) return null;
+  if (url.protocol !== "https:") return null;
+  if (url.pathname === "/api" || url.pathname.startsWith("/api/")) return null;
+  site.protocol = "https:";
+  site.pathname = url.pathname;
+  site.search = url.search;
+  return site.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -139,10 +164,16 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    // Production-only: the workers.dev shadow address points at the domain.
+    // Production-only: the workers.dev shadow address points at the domain,
+    // and so does the www variant of it (P25: one host of the pair is
+    // canonical and the alias redirects to it). API routes are never
+    // redirected: a webhook or API caller aimed at an alias is served where
+    // it stands.
     if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
       const siteUrl = workersDevRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
       if (siteUrl) return new Response(null, { status: 301, headers: { Location: siteUrl, "Cache-Control": "public, max-age=3600" } });
+      const canonicalUrl = canonicalHostRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL, request.method);
+      if (canonicalUrl) return new Response(null, { status: 301, headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
     }
     // The site's own /api routes answer before the asset layer: they are
     // never treated as pages and never slash-redirected.

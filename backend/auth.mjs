@@ -28,10 +28,13 @@ function startResponse(url, env, state, returnTo) {
 async function handleStart(request, env, url) {
   const returnTo = url.searchParams.get("return") || "/";
   if (!googleConfigured(env)) {
-    return json({
-      error: "google_auth_not_configured",
-      message: "Sign in with Google is not set up for this site yet.",
-    });
+    // A script's call reads the plain 409; a visitor's navigation (a stale
+    // link to the start route before any client is saved) goes back to the
+    // site instead of raw JSON.
+    if (request.headers.get("sec-fetch-mode") === "navigate") {
+      return new Response(null, { status: 302, headers: { Location: new URL("/", url.origin).toString(), "Cache-Control": "no-store" } });
+    }
+    return json({ error: "google_auth_not_configured", message: "Sign in with Google is not set up for this site yet." }, 409);
   }
   const safeReturn = returnTo.startsWith("/") ? returnTo : "/";
   const state = hex(16);
@@ -43,10 +46,7 @@ async function handleStart(request, env, url) {
 
 async function handleCallback(request, env, url) {
   if (!googleConfigured(env)) {
-    return json({
-      error: "google_auth_not_configured",
-      message: "Sign in with Google is not set up for this site yet.",
-    });
+    return json({ error: "google_auth_not_configured", message: "Sign in with Google is not set up for this site yet." }, 409);
   }
   const code = url.searchParams.get("code");
   const stateRaw = url.searchParams.get("state") || "";
@@ -103,6 +103,12 @@ async function handleCallback(request, env, url) {
 }
 
 export async function handleAuth(request, env, url, path) {
+  // The sign-in readiness probe: exactly this object and nothing else,
+  // answered before any storage touch (readiness is knowable without the
+  // database).
+  if (path === "/api/auth/config" && request.method === "GET") {
+    return json({ sign_in_ready: googleConfigured(env) });
+  }
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
   if (path === "/api/auth/google/start" && request.method === "GET") return handleStart(request, env, url);
   if (path === "/api/auth/google/callback" && request.method === "GET") return handleCallback(request, env, url);
