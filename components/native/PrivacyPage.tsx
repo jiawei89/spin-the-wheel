@@ -37,7 +37,12 @@ const privacyContent: PageContent = {
       body: "You can ask for a message you sent to be deleted, or for your subscription to be cancelled, through the contact form. The site does not sell data and does not run advertising networks on the tool pages. The [terms of use](/terms/) govern your use of the site.",
     },
   ],
-  schema: { "@context": "https://schema.org", "@type": "Article", headline: "Privacy Policy – Spin the Wheel" },
+  schema: {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Privacy Policy – Spin the Wheel",
+    dateModified: "2026-12-06",
+  },
 };
 
 export default function PrivacyPage() {

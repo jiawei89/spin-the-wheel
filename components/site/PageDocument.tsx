@@ -32,6 +32,14 @@ function rewriteSchemaUrls(value: unknown): unknown {
   return value;
 }
 
+/** "2026-12-06" renders as "December 6, 2026" (UTC, so build and page agree). */
+function formatUpdated(iso: string): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(date.getTime())
+    ? iso
+    : date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
 /**
  * The shared document shell: one head (canonical, SERP fields, og card,
  * JSON-LD, preview noindex), the self-hosted fonts, the preview notice and
@@ -54,7 +62,50 @@ export default function PageDocument({
   const description = content.description ?? route.description;
   const ogCard = shareCard(content.hero?.src) ?? shareCard(siteConfig.ogImage) ?? shareCard(siteConfig.brandLogo);
   const ogImage = ogCard?.src ?? siteConfig.brandLogo ?? null;
-  const jsonLd = content.schema ? JSON.stringify(rewriteSchemaUrls(content.schema)) : null;
+  // The head's entities stay in step with the page: the copy's questions
+  // (content.faq) render as the page's FAQ, so the JSON-LD declares the
+  // matching FAQPage entity when the approved schema does not; and the page's
+  // freshness (a dateModified authored with the copy) travels into the head
+  // and into the visible "Last updated" line at the page's end.
+  const schema = content.schema ? (rewriteSchemaUrls(content.schema) as Record<string, unknown>) : null;
+  const graph = Array.isArray(schema?.["@graph"])
+    ? (schema["@graph"] as Record<string, unknown>[]).filter((n) => !!n && typeof n === "object")
+    : schema && typeof schema === "object"
+      ? [schema]
+      : [];
+  const declared = new Set(
+    graph.flatMap((n) => {
+      const raw = n["@type"];
+      return Array.isArray(raw) ? raw.map(String) : typeof raw === "string" ? [raw] : [];
+    }),
+  );
+  const additions: Record<string, unknown>[] = [];
+  if (content.faq?.length && !declared.has("FAQPage")) {
+    additions.push({
+      "@type": "FAQPage",
+      mainEntity: content.faq.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          // Markdown links become their label: the JSON-LD carries plain text.
+          text: f.answer.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1"),
+        },
+      })),
+    });
+  }
+  const updated =
+    graph.map((n) => (typeof n.dateModified === "string" ? n.dateModified : null)).find(Boolean) ?? null;
+  const merged = additions.length
+    ? {
+        "@context": (schema?.["@context"] as string) ?? "https://schema.org",
+        "@graph": [
+          ...(Array.isArray(schema?.["@graph"]) ? (schema["@graph"] as unknown[]) : schema ? [schema] : []),
+          ...additions,
+        ],
+      }
+    : schema;
+  const jsonLd = merged ? JSON.stringify(merged) : null;
 
   return (
     <html lang={siteConfig.language || "en"}>
@@ -90,6 +141,14 @@ export default function PageDocument({
           {t.skipToContent}
         </a>
         {children}
+        {updated ? (
+          <p
+            className="page-updated"
+            style={{ textAlign: "center", color: "#4a5a52", fontSize: "0.85rem", margin: 0, padding: "0 16px 28px" }}
+          >
+            {t.pageUpdated} <time dateTime={updated}>{formatUpdated(updated)}</time>
+          </p>
+        ) : null}
       </body>
     </html>
   );

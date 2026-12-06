@@ -215,7 +215,7 @@ export default function FairnessAudit({
       </div>
       <div className={secondary ? "fairaudit-run" : "fairaudit-run capability-actions"}>
         <span className="example-credit" data-shipsite-example-credit>
-          {t.sampleCredit}
+          {t.auditSampleCredit}
         </span>
         <button
           className={secondary ? "btn-secondary" : "btn-primary primary"}

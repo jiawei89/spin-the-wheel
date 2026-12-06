@@ -44,6 +44,7 @@ const TERMS_CONTENT: PageContent = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: "Terms of Use – Spin the Wheel",
+    dateModified: "2026-12-06",
   },
 };
 

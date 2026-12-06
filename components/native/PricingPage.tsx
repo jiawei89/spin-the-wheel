@@ -43,12 +43,12 @@ const PRICING_CONTENT: PageContent = {
         {
           title: "Plus",
           body:
-            "Everything in Free, plus cloud sync for 20 wheels, 100 collected results a month and 50 AI entry ideas a month. New customers pay $2.99 for the first month (offer ends Dec 18, 2026), then $5/month.",
+            "New customers pay $2.99 for the first month (offer ends Dec 18, 2026), then $5/month. The comparison table below lists exactly what that buys, and the device tools keep running the same either way.",
         },
         {
           title: "Plus yearly",
           body:
-            "Everything in Free — billed $48 yearly (about $4/month). Save 20% against monthly billing, with the same 20-wheel sync, 100 collected results a month and 50 AI entry ideas a month.",
+            "Billed $48 yearly — the same Plus at about $4 a month, 20% saved against paying monthly. One payment covers twelve months.",
         },
       ],
     },
@@ -79,12 +79,12 @@ const PRICING_CONTENT: PageContent = {
     {
       question: "Is Spin the Wheel really free?",
       answer:
-        "Yes. Every tool — the wheel, the presets, the random team generator and the fairness audit — runs in your browser at no cost, with no ads and no sign-up. Optional Plus is the only paid thing on the site, and the free core never becomes paid-only.",
+        "Yes, and not as a trial: the free core never becomes paid-only. The one paid thing on the site is the optional Plus tier, and its prices are on this page.",
     },
     {
       question: "Do I need an account?",
       answer:
-        "Not for the tools: the wheel, the presets, the team generator and the audit run on your device, share links carry your entries in the URL itself and exports download straight from the browser. An account is only needed if you want the Plus extras: cloud sync, result collection and AI entry ideas.",
+        "Not for the tools: share links carry your entries in the URL itself and exports download straight from the browser. An account is only needed for the Plus extras, which the comparison table above prices and limits.",
     },
     {
       question: "When does the $2.99 first month end and the $5 charge start?",
@@ -99,7 +99,7 @@ const PRICING_CONTENT: PageContent = {
     {
       question: "What does Plus include?",
       answer:
-        "Everything in Free, plus cloud sync for 20 wheels, collecting up to 100 participant results a month and 50 AI entry ideas a month. The tools themselves keep running on your device and never count against those limits.",
+        "Exactly what the comparison table on this page lists under Plus: the three cloud extras, each with its monthly limit. The tools themselves keep running on your device and never count against those limits.",
     },
     {
       question: "I was charged wrongly or a paid feature failed. What do I do?",
@@ -132,7 +132,7 @@ const PRICING_CONTENT: PageContent = {
             name: "Is Spin the Wheel really free?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. Every tool — the wheel, the presets, the random team generator and the fairness audit — runs in your browser at no cost, with no ads and no sign-up. Optional Plus is the only paid thing on the site, and the free core never becomes paid-only.",
+              text: "Yes, and not as a trial: the free core never becomes paid-only. The one paid thing on the site is the optional Plus tier, and its prices are on this page.",
             },
           },
           {
@@ -140,7 +140,7 @@ const PRICING_CONTENT: PageContent = {
             name: "Do I need an account?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Not for the tools: the wheel, the presets, the team generator and the audit run on your device, share links carry your entries in the URL itself and exports download straight from the browser. An account is only needed if you want the Plus extras: cloud sync, result collection and AI entry ideas.",
+              text: "Not for the tools: share links carry your entries in the URL itself and exports download straight from the browser. An account is only needed for the Plus extras, which the comparison table above prices and limits.",
             },
           },
           {
@@ -148,7 +148,7 @@ const PRICING_CONTENT: PageContent = {
             name: "When does the $2.99 first month end and the $5 charge start?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Your first month costs $2.99 if you are a new customer. When that month is over, the plan renews at $5 a month unless you cancel before the renewal date.",
+              text: "Your first month costs $2.99 if you are a new customer. When that month is over, the plan renews at $5 a month unless you cancel before the renewal date. The offer ends Dec 18, 2026, so a subscription started after that date is charged $5 from the first month.",
             },
           },
           {
@@ -164,7 +164,7 @@ const PRICING_CONTENT: PageContent = {
             name: "What does Plus include?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Everything in Free, plus cloud sync for 20 wheels, collecting up to 100 participant results a month and 50 AI entry ideas a month. The tools themselves keep running on your device and never count against those limits.",
+              text: "Exactly what the comparison table on this page lists under Plus: the three cloud extras, each with its monthly limit. The tools themselves keep running on your device and never count against those limits.",
             },
           },
           {
@@ -184,6 +184,11 @@ const PRICING_CONTENT: PageContent = {
             },
           },
         ],
+      },
+      {
+        "@type": "WebPage",
+        name: "Spin the Wheel pricing",
+        dateModified: "2026-12-06",
       },
     ],
   },

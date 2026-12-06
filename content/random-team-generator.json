@@ -62,6 +62,11 @@
           "body": "Breakout groups, table assignments and icebreaker pairs. The draw is visibly impartial, which matters most when the audience is watching you make it."
         }
       ]
+    },
+    {
+      "id": "faq",
+      "title": "Common questions",
+      "body": "Short answers before you paste your first list."
     }
   ],
   "faq": [
@@ -83,7 +88,7 @@
     },
     {
       "question": "Do I need an account, and is it really free?",
-      "answer": "No account and no payment. Splitting teams runs on your device for free, without a usage count — the whole site works this way: no plans, no ads, no sign-up."
+      "answer": "No account and no payment. Splitting teams runs on your device for free, without a usage count. The one paid thing on the site is the optional Plus tier, and the split itself never needs it."
     },
     {
       "question": "What can I use instead for a single random pick or a number?",
@@ -92,15 +97,25 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Spin the Wheel Random Team Generator",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web",
-    "description": "Splits a pasted name list into balanced random teams in the browser, free and without sign-up.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Spin the Wheel Random Team Generator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "Splits a pasted name list into balanced random teams in the browser, free and without sign-up.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "name": "Random team generator",
+        "url": "https://site.example/random-team-generator/",
+        "dateModified": "2026-12-06"
+      }
+    ]
   }
 }

@@ -166,6 +166,9 @@ export type UiStrings = {
   contactSampleLink: string;
   sampleCredit: string;
   contactSampleCredit: string;
+  teamSampleCredit: string;
+  auditSampleCredit: string;
+  pageUpdated: string;
   fairnessTryTitle: string;
   fairnessTryLede: string;
   fairnessTryLink: string;
@@ -346,6 +349,9 @@ const en: UiStrings = {
   contactSampleLink: "Fill with a sample note",
   sampleCredit: "Sample list: the Spin the Wheel starter set — our own list, reuse it freely.",
   contactSampleCredit: "Sample note written by us for this demo — nothing is sent until you press Send.",
+  teamSampleCredit: "Sample class: twelve names from our own roster — reuse it freely.",
+  auditSampleCredit: "Starter list: ours to audit with — reuse it freely.",
+  pageUpdated: "Last updated",
   fairnessTryTitle: "Don’t take our word for it — run the audit",
   fairnessTryLede: "This spins a wheel 10,000 times in your browser and counts every landing. The starter list is preloaded; paste your own entries to audit your wheel, not ours.",
   fairnessTryLink: "Read the full fairness page",

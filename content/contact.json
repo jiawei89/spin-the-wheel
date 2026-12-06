@@ -20,7 +20,7 @@
         },
         {
           "title": "A pricing question",
-          "body": "The whole site is free: no plans, no card, no ads. The [pricing page](/pricing/) explains what that covers and why."
+          "body": "The device tools are free to use; the [pricing page](/pricing/) lists the optional Plus extras and their prices."
         },
         {
           "title": "Privacy or deletion",
@@ -40,8 +40,9 @@
     }
   ],
   "schema": {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Spin the Wheel"
-  }
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Contact Spin the Wheel",
+      "dateModified": "2026-12-06"
+    }
 }
