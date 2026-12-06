@@ -22,6 +22,7 @@ _(none yet)_
 - 2026-11-27 · The wheel supports an optional custom title shown above the wheel, and the entry point for setting it sits in the header, not inside the tool card (owner: "可以允许用户设置一个标题显示在转轮上方，设置入口放在header里"). — why: Owner decision 2026-11-27; keeps the tool's working area uncluttered (matches P25). (from run_02768bcd-542)
 
 ## Open issues
+- 2026-12-06 · www.spinthewheel.date intermittently serves a stale cached "Page not found" at some Cloudflare colos — a leftover of an earlier broken production deploy. Site config is correct (wrangler.toml custom domains for apex and  — why: QA's owner-request replay failed twice with h1 "Page not found" while curl and a fresh browser from the runner served "Spin the Wheel"; downloading the live worker (e0a7ae5f) showed it predates the www redirect. It clears on the next production deploy (ships t (from run_5ac57eff-552)
 - 2026-12-01 · Open content-layer work from run_be749d01's quality ruler, answered not fixed: FAQPage JSON-LD missing on / (machinery already exists — PageRenderer.tsx:302, PricingPage.tsx:128 has the pattern); visible last-updated (ti — why: Build check passed on the repair (9f776ec) with these keys answered in self_review; the next content round should fix them at the root rather than re-derive them. (from run_be749d01-0fc)
 
 ## Lessons

@@ -7,6 +7,7 @@
 // dialog; share, audit, export and fullscreen are quiet actions.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { toolJob } from "@/lib/funnel";
 import {
   buildSegments,
   easeOutCubic,
@@ -98,6 +99,51 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
 
   // ---- keep refs in step with state so rAF closures read fresh values ----
   const settingsRef = useRef<WheelSettings>({ soundOn, volume, duration, theme, eliminate });
+  // The selling funnel's job report: one tool_job event per finished spin,
+  // naming the visitor's first action on the result.
+  const jobRef = useRef<{ ms: number; entries: number } | null>(null);
+  const jobDoneRef = useRef(true);
+  const jobStartRef = useRef(0);
+  useEffect(() => {
+    if (phase === "spinning") {
+      jobStartRef.current = performance.now();
+    } else if (phase === "winner" && winner) {
+      const lines = entriesTextRef.current.split("\n").filter((line) => line.trim().length > 0);
+      jobRef.current = {
+        ms: Math.max(0, Math.round(performance.now() - jobStartRef.current)),
+        entries: lines.length,
+      };
+      jobDoneRef.current = false;
+    }
+  }, [phase, winner]);
+  useEffect(() => {
+    const reportJob = (next: string) => {
+      const job = jobRef.current;
+      if (!job || jobDoneRef.current) return;
+      jobDoneRef.current = true;
+      toolJob({ next, outcome: "ok", ms: job.ms, lane: "device", entries: job.entries });
+    };
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as Element | null)?.closest?.("#spinBtn,#undoLink,#shareLink,#exportLink,#cloudSaveBtn,#collectBtn");
+      if (!el) return;
+      const next =
+        el.id === "spinBtn"
+          ? "retry"
+          : el.id === "shareLink"
+            ? "play"
+            : el.id === "exportLink" || el.id === "cloudSaveBtn" || el.id === "collectBtn"
+              ? "download"
+              : "adjust";
+      reportJob(next);
+    };
+    const onHide = () => reportJob("leave");
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("pagehide", onHide);
+    };
+  }, []);
   useEffect(() => {
     settingsRef.current = { soundOn, volume, duration, theme, eliminate };
   }, [soundOn, volume, duration, theme, eliminate]);
@@ -1110,7 +1156,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
                 aria-label={t.rangeTo}
                 onChange={(e) => setRangeTo(Number(e.target.value))}
               />
-              <button className="btn-secondary set-btn" id="setBtn" data-set-range type="button" onClick={applyRange}>
+              <button className="quiet-link set-btn" id="setBtn" data-set-range type="button" onClick={applyRange}>
                 {t.rangeSet}
               </button>
             </div>

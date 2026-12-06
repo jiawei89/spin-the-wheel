@@ -20,6 +20,7 @@ type CardSpec = {
   big?: string;
   strike?: string;
   unit?: string;
+  note?: string;
   period?: "monthly" | "annual";
   checkoutPlan?: string;
   ctaKey?: keyof UiStrings;
@@ -36,8 +37,11 @@ const CARD_SPECS: Record<string, CardSpec> = {
     ctaKey: "planCtaMonthly",
   },
   "Plus yearly": {
-    big: "$48",
-    unit: "/year",
+    // The big figure is the folded monthly price the buyer compares against;
+    // the yearly amount it bills and the saving sit in the note under it.
+    big: "$4",
+    unit: "/month",
+    note: "Billed $48 yearly · save 20%",
     period: "annual",
     checkoutPlan: "plus-annual",
     ctaKey: "planCtaAnnual",
@@ -73,6 +77,7 @@ export default function PlanCards({ t, items }: { t: UiStrings; items: PlanItem[
                   {spec.unit ? <span className="price-unit">{spec.unit}</span> : null}
                 </p>
               ) : null}
+              {spec.note ? <p className="plan-line">{spec.note}</p> : null}
               {item.body ? (
                 <div className="plan-line">
                   <RichText text={item.body} />

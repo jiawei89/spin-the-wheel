@@ -1,4 +1,5 @@
 import { json, hex, accountGate, currentAccount } from "./util.mjs";
+import { recordWorkerEvent } from "./events.mjs";
 
 // Selling used to run on the owner's Creem account (the payment platform this
 // plan chose): Free $0; Plus $5/month, first month $2.99 for new customers
@@ -285,6 +286,11 @@ async function handleCheckout(request, env, url) {
   )
     .bind(`ord_${hex(16)}`, account.id, plan, spec.billing, checkout.id, new Date().toISOString())
     .run();
+  await recordWorkerEvent(env, "checkout_started", url.pathname, {
+    plan,
+    billing: spec.billing,
+    intro: productId !== env[spec.productVar],
+  });
   if (request.method === "GET") {
     return new Response(null, {
       status: 302,
@@ -378,7 +384,18 @@ async function handleWebhook(request, env) {
   const type = eventTypeName(event);
   const obj = eventObject(event);
   try {
-    if (type === "checkout.completed") await applyCheckout(env, obj);
+    if (type === "checkout.completed") {
+      const granted = await applyCheckout(env, obj);
+      if (granted) {
+        // Once per checkout: the webhook's processed_events dedupe above
+        // keeps the return route from writing this a second time.
+        const meta = (obj && obj.metadata) || {};
+        await recordWorkerEvent(env, "checkout_completed", "/api/pay/webhook", {
+          plan: meta.tier || "plus",
+          billing: meta.billing || null,
+        });
+      }
+    }
     else if (type.startsWith("subscription")) await applySubscription(env, obj);
     else if (type === "refund.created") await applyRefund(env, obj);
   } catch (err) {

@@ -5,6 +5,7 @@ import {
   clearedSessionCookie,
   currentAccount,
   createSession,
+  wantsHtml,
 } from "./util.mjs";
 
 // Google sign-in runs the OAuth code flow with the owner's own client. No
@@ -12,6 +13,20 @@ import {
 // visitor sees that sign-in is not set up; a later secret turns it on.
 export function googleConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+// A visitor who opens a sign-in address while no Google client is saved gets
+// a page of the site, never raw JSON (GET /api/auth/config says the same
+// thing as sign_in_ready: false); a script keeps the plain JSON error.
+function notReady(request, url) {
+  if (!wantsHtml(request)) {
+    return json(
+      { error: "google_auth_not_configured", message: "Sign in with Google is not set up for this site yet." },
+      409
+    );
+  }
+  const target = new URL("/?signin=unavailable", url.origin);
+  return new Response(null, { status: 302, headers: { Location: target.toString(), "Cache-Control": "no-store" } });
 }
 
 function startResponse(url, env, state, returnTo) {
@@ -27,12 +42,7 @@ function startResponse(url, env, state, returnTo) {
 
 async function handleStart(request, env, url) {
   const returnTo = url.searchParams.get("return") || "/";
-  if (!googleConfigured(env)) {
-    return json({
-      error: "google_auth_not_configured",
-      message: "Sign in with Google is not set up for this site yet.",
-    });
-  }
+  if (!googleConfigured(env)) return notReady(request, url);
   const safeReturn = returnTo.startsWith("/") ? returnTo : "/";
   const state = hex(16);
   await env.DB.prepare("INSERT INTO oauth_states (state, return_to, created_at) VALUES (?, ?, ?)")
@@ -42,12 +52,7 @@ async function handleStart(request, env, url) {
 }
 
 async function handleCallback(request, env, url) {
-  if (!googleConfigured(env)) {
-    return json({
-      error: "google_auth_not_configured",
-      message: "Sign in with Google is not set up for this site yet.",
-    });
-  }
+  if (!googleConfigured(env)) return notReady(request, url);
   const code = url.searchParams.get("code");
   const stateRaw = url.searchParams.get("state") || "";
   const [state, encodedReturn] = stateRaw.split(":");
@@ -104,6 +109,13 @@ async function handleCallback(request, env, url) {
 
 export async function handleAuth(request, env, url, path) {
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  if (path === "/api/auth/config" && request.method === "GET") {
+    // Exactly {"sign_in_ready": true|false} and nothing else.
+    return new Response(JSON.stringify({ sign_in_ready: googleConfigured(env) }), {
+      status: 200,
+      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
   if (path === "/api/auth/google/start" && request.method === "GET") return handleStart(request, env, url);
   if (path === "/api/auth/google/callback" && request.method === "GET") return handleCallback(request, env, url);
   if (path === "/api/auth/me" && request.method === "GET") {

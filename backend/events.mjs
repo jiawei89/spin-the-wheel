@@ -6,6 +6,20 @@ function validEvent(e) {
   return e && typeof e.name === "string" && NAME_RE.test(e.name);
 }
 
+// A Worker-written event (checkout_started, checkout_completed): the page
+// route refuses these names, so every paid-funnel row in the owner's data
+// view comes from the Worker's own checkout route or webhook handler.
+export async function recordWorkerEvent(env, name, path, props = {}) {
+  if (!env.DB) return null;
+  const id = `evs_${hex(16)}`;
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)"
+  )
+    .bind(id, name, path, JSON.stringify(props), new Date().toISOString())
+    .run();
+  return id;
+}
+
 // POST /api/_site/events — the site's own analytics route. Accepts one event
 // or an {events: [...]} batch; each row is "evt_" + 16 lowercase hex chars.
 export async function handleEvents(request, env, url) {
@@ -20,6 +34,13 @@ export async function handleEvents(request, env, url) {
   const events = Array.isArray(body.events) ? body.events : [body];
   const good = events.filter(validEvent).slice(0, 20);
   if (good.length === 0) return json({ error: "invalid_event", message: "No valid event in the batch." }, 400);
+
+  // The paid-funnel events are the Worker's own word about a payment: a page
+  // (and so any browser) may never write them here.
+  const WORKER_ONLY = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+  if (good.some((e) => WORKER_ONLY.has(e.name))) {
+    return json({ error: "reserved_event", message: "Payment events are written by the site's server only." }, 400);
+  }
 
   const limited = await rateLimit(env.DB, `events:${visitorKey(request)}`, 120, 5 * 60 * 1000);
   if (!limited) return json({ error: "rate_limited" }, 429);

@@ -211,10 +211,11 @@ function completeJsonLd(
         : types.map((type) => (type === "Article" || type === "NewsArticle" || type === "BlogPosting" ? "WebPage" : type));
     }
   }
-  if (types.includes("WebPage") && !node.author && brandAuthor) {
+  const isPageEntity = types.includes("WebPage") || types.includes("AboutPage") || types.includes("ContactPage");
+  if (isPageEntity && !node.author && brandAuthor) {
     node.author = brandAuthor;
   }
-  if (types.includes("WebPage") && !node.dateModified && ctx.date) node.dateModified = ctx.date;
+  if (isPageEntity && !node.dateModified && ctx.date) node.dateModified = ctx.date;
   for (const [key, child] of Object.entries(node)) {
     if (key === "itemListElement") continue;
     node[key] = completeJsonLd(child, ctx);

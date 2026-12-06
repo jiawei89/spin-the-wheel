@@ -218,7 +218,7 @@ export default function FairnessAudit({
           {t.auditSampleCredit}
         </span>
         <button
-          className={secondary ? "btn-secondary" : "btn-primary primary"}
+          className={secondary ? "quiet-link audit-link" : "btn-primary primary"}
           type="button"
           data-audit
           {...(secondary ? {} : { "data-jtbd-action": "audit" })}

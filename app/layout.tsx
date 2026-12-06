@@ -8,9 +8,18 @@ import "./tool-extras.css";
 
 import type { ReactNode } from "react";
 
+import AnalyticsTags from "@/components/site/AnalyticsTags";
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   // Page components render the full document (html/head/body), the way this
   // template's renderer did; this layout is the passthrough that pulls in the
-  // site stylesheet. Pages own their metadata.
-  return children;
+  // site stylesheet. Pages own their metadata. AnalyticsTags renders nothing:
+  // it appends the owner's analytics tags (lib/site-config.json
+  // analyticsTags) to the head on the production build only.
+  return (
+    <>
+      {children}
+      <AnalyticsTags />
+    </>
+  );
 }

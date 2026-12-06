@@ -126,6 +126,13 @@ export default function PageDocument({
           content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"}
         />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <meta property="og:site_name" content={siteConfig.brandName} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
         {ogImage ? <meta property="og:image" content={absoluteSiteUrl(ogImage)} /> : null}
         <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
         {ogImage ? <meta name="twitter:image" content={absoluteSiteUrl(ogImage)} /> : null}

@@ -55,7 +55,7 @@ const PRICING_CONTENT: PageContent = {
     {
       id: "comparison",
       title: "What separates the plans",
-      body: "Everything else is the same on every plan: unlimited spins, elimination and weighted modes, presets, the team generator, the 10,000-spin audit, themes and sounds.",
+      body: "Everything else is the same on every plan: spin as many times as you like, elimination and weighted modes, presets, the team generator, the 10,000-spin audit, themes and sounds.",
       table: {
         caption: "Free vs Plus",
         columns: ["Free", "Plus"],
