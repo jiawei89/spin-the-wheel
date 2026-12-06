@@ -387,7 +387,17 @@ async function handleWebhook(request, env) {
   return json({ ok: true });
 }
 
+// GET /api/pay/status: the payments fact sheet the site's tooling reads —
+// whether a checkout can be created and which mode it would charge in. The
+// mode follows the environment's configured API base (the preview's test
+// base, production's live base), never by which keys happen to exist.
+export function handleStatus(env) {
+  const base = typeof env.PAYMENT_API_BASE === "string" ? env.PAYMENT_API_BASE : "";
+  return json({ keysBound: Boolean(env.PAYMENT_API_KEY), mode: base.includes("test-api") ? "test" : "live" });
+}
+
 export async function handlePay(request, env, url, path) {
+  if (path === "/api/pay/status" && request.method === "GET") return handleStatus(env);
   if (path === "/api/pay/plan" && request.method === "GET") return handlePlan(request, env, url);
   if (path === "/api/pay/checkout" && (request.method === "GET" || request.method === "POST"))
     return handleCheckout(request, env, url);

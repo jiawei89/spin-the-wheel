@@ -118,6 +118,23 @@ export function workersDevRedirectFor(requestUrl, siteUrl) {
   return site.toString();
 }
 
+// - Production's www.<domain> is a second address of the same site; P25 has
+//   one of the pair redirect to the canonical host, so a www visitor lands on
+//   the bare domain with the same path and query. Never on the preview.
+export function wwwRedirectFor(requestUrl, siteUrl) {
+  let url;
+  let site;
+  try { url = new URL(requestUrl); } catch { return null; }
+  try { site = new URL(siteUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  const siteHost = site.hostname.toLowerCase();
+  if (!siteHost || host !== `www.${siteHost}`) return null;
+  site.protocol = "https:";
+  site.pathname = url.pathname;
+  site.search = url.search;
+  return site.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -139,15 +156,23 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    // Production-only: the workers.dev shadow address points at the domain.
-    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
-      const siteUrl = workersDevRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
+    // The site's own /api routes answer before any shadow-address redirect
+    // and before the asset layer: they are never treated as pages, never
+    // slash-redirected, and the payment provider's webhook is registered on
+    // this Worker's own workers.dev address, so an /api request must be
+    // answered on that host too — a 301 here would drop the webhook's
+    // signature-verified body.
+    const requestPath = new URL(request.url).pathname;
+    const isApiRoute = requestPath === "/api" || requestPath.startsWith("/api/");
+    // Production-only: the workers.dev shadow address and the www variant of
+    // the domain point at the canonical site (P25: one of a domain pair
+    // redirects to the canonical form); API routes answer where they are
+    // called.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL && !isApiRoute) {
+      const siteUrl = workersDevRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL) || wwwRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
       if (siteUrl) return new Response(null, { status: 301, headers: { Location: siteUrl, "Cache-Control": "public, max-age=3600" } });
     }
-    // The site's own /api routes answer before the asset layer: they are
-    // never treated as pages and never slash-redirected.
-    const requestPath = new URL(request.url).pathname;
-    if (requestPath === "/api" || requestPath.startsWith("/api/")) {
+    if (isApiRoute) {
       const response = await handleApi(request, env);
       const headers = new Headers(response.headers);
       headers.set("X-Content-Type-Options", "nosniff");
