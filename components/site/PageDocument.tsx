@@ -4,6 +4,7 @@ import { absoluteSiteUrl, isPreviewDeployment, type Route, siteConfig } from "@/
 import type { PageContent } from "@/lib/content";
 import { shareCard } from "@/lib/share-card";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { latestCheckedAt } from "@/lib/page-schema";
 
 const fredoka = Fredoka({
   subsets: ["latin"],
@@ -32,6 +33,90 @@ function rewriteSchemaUrls(value: unknown): unknown {
   return value;
 }
 
+/** True when a JSON-LD value (object, array or @graph) declares the type. */
+function declaresType(value: unknown, type: string): boolean {
+  if (Array.isArray(value)) return value.some((item) => declaresType(item, type));
+  if (!value || typeof value !== "object") return false;
+  const record = value as Record<string, unknown>;
+  const nodeType = record["@type"];
+  const types = Array.isArray(nodeType) ? nodeType : [nodeType];
+  if (types.includes(type)) return true;
+  return Object.values(record).some((nested) => declaresType(nested, type));
+}
+
+/** The approved FAQ entries, mirrored into a declared FAQPage node. */
+function withFaqSchema(schema: unknown, entries: PageContent["faq"]): unknown {
+  if (!entries?.length) return schema;
+  const mainEntity = entries.map((entry) => ({
+    "@type": "Question",
+    name: entry.question,
+    acceptedAnswer: { "@type": "Answer", text: entry.answer },
+  }));
+  // An existing FAQPage is synchronized, not duplicated: its questions and
+  // answers become the page's approved ones.
+  const rewrite = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(rewrite);
+    if (!value || typeof value !== "object") return value;
+    const record = { ...(value as Record<string, unknown>) };
+    const nodeType = record["@type"];
+    const types = Array.isArray(nodeType) ? nodeType : [nodeType];
+    if (types.includes("FAQPage")) record.mainEntity = mainEntity;
+    const graph = record["@graph"];
+    if (Array.isArray(graph)) record["@graph"] = graph.map(rewrite);
+    return record;
+  };
+  const synced = rewrite(schema);
+  if (declaresType(synced, "FAQPage")) return synced;
+  const faqPage = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity,
+  };
+  if (Array.isArray(synced)) return [...synced, faqPage];
+  if (synced && typeof synced === "object") {
+    const record = synced as Record<string, unknown>;
+    if (Array.isArray(record["@graph"])) return { ...record, "@graph": [...record["@graph"], faqPage] };
+    return { "@context": "https://schema.org", "@graph": [synced, faqPage] };
+  }
+  return faqPage;
+}
+
+/** A plain WebPage node so every page carries a freshness home (dateModified). */
+function withPageNode(schema: unknown, title: string, url: string): unknown {
+  if (declaresType(schema, "WebPage")) return schema;
+  const webPage = { "@type": "WebPage", name: title, url };
+  if (Array.isArray(schema)) return [...schema, webPage];
+  if (schema && typeof schema === "object") {
+    const record = schema as Record<string, unknown>;
+    if (Array.isArray(record["@graph"])) return { ...record, "@graph": [...record["@graph"], webPage] };
+    return { "@context": "https://schema.org", "@graph": [schema, webPage] };
+  }
+  return webPage;
+}
+
+/** Stamp author and dates onto Article/WebPage nodes the way PageRenderer does. */
+function completeSchema(value: unknown, ctx: { date: string | null; author: string | null }): unknown {
+  if (Array.isArray(value)) return value.map((item) => completeSchema(item, ctx));
+  if (!value || typeof value !== "object") return value;
+  const record = { ...(value as Record<string, unknown>) };
+  const nodeType = record["@type"];
+  const types = Array.isArray(nodeType) ? nodeType : [nodeType];
+  if (types.includes("Article")) {
+    if (ctx.author) record.author = { "@type": "Organization", name: ctx.author };
+    if (ctx.date) {
+      record.datePublished = ctx.date;
+      record.dateModified = ctx.date;
+    }
+  }
+  if (types.includes("WebPage") || types.includes("ContactPage") || types.includes("AboutPage")) {
+    if (ctx.author && !record.author) record.author = { "@type": "Organization", name: ctx.author };
+    if (ctx.date) record.dateModified = ctx.date;
+  }
+  const graph = record["@graph"];
+  if (Array.isArray(graph)) record["@graph"] = graph.map((item) => completeSchema(item, ctx));
+  return record;
+}
+
 /**
  * The shared document shell: one head (canonical, SERP fields, og card,
  * JSON-LD, preview noindex), the self-hosted fonts, the preview notice and
@@ -54,7 +139,17 @@ export default function PageDocument({
   const description = content.description ?? route.description;
   const ogCard = shareCard(content.hero?.src) ?? shareCard(siteConfig.ogImage) ?? shareCard(siteConfig.brandLogo);
   const ogImage = ogCard?.src ?? siteConfig.brandLogo ?? null;
-  const jsonLd = content.schema ? JSON.stringify(rewriteSchemaUrls(content.schema)) : null;
+  // Freshness and completion: the page's own latest date (or the route's
+  // lastModified), a WebPage node to carry it, the FAQ mirrored into schema,
+  // and author/date stamps — the same rules the template renderer applies.
+  const pageDate = latestCheckedAt(content) ?? (route as Route & { lastModified?: string }).lastModified ?? null;
+  const schemaAuthor = siteConfig.brandName || null;
+  let schema: unknown = content.schema ?? null;
+  schema = withFaqSchema(schema, content.faq);
+  schema = withPageNode(schema, title, canonical);
+  const jsonLd = schema
+    ? JSON.stringify(completeSchema(rewriteSchemaUrls(schema), { date: pageDate, author: schemaAuthor }))
+    : null;
 
   return (
     <html lang={siteConfig.language || "en"}>
@@ -75,8 +170,16 @@ export default function PageDocument({
           content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"}
         />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <meta property="og:site_name" content={siteConfig.brandName} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        {pageDate ? <meta property="article:modified_time" content={pageDate} /> : null}
         {ogImage ? <meta property="og:image" content={absoluteSiteUrl(ogImage)} /> : null}
         <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
         {ogImage ? <meta name="twitter:image" content={absoluteSiteUrl(ogImage)} /> : null}
         {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /> : null}
       </head>

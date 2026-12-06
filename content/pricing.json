@@ -1,8 +1,8 @@
 {
   "title": "Pricing – Spin the Wheel pricing",
-  "description": "Spin the Wheel is free to use on your device: paste entries, spin the wheel, split teams, share results. Optional Plus ($5/month or $48/year) adds cloud sync for 20 wheels, result collection (100 a month) and AI entry ideas (50 a month).",
+  "description": "Spin the Wheel is free on your device: paste entries, spin, split teams, share results. Optional Plus adds cloud sync, result collection and AI entry ideas.",
   "h1": "Spin the Wheel pricing",
-  "heroText": "The whole tool set is free: paste your entries and [spin the wheel](/), split a list with the [random team generator](/random-team-generator/) and audit the results — all in your browser, no account needed. Plus is optional: cloud sync for 20 wheels, 100 collected results a month and 50 AI entry ideas a month, from $2.99 the first month for new customers. Pick monthly or yearly below.",
+  "heroText": "The whole tool set is free: paste your entries and [spin the wheel](/), split a list with the [random team generator](/random-team-generator/) and audit the results — all in your browser, no account needed. Plus adds the cloud extras on top, and new customers' first month is discounted. Pick monthly or yearly below.",
   "ctas": [
     {
       "label": "Start with Plus",
@@ -16,7 +16,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Two ways to use Spin the Wheel: the whole tool set free on your device, or optional Plus for the cloud extras — sync, collected results and AI entry ideas.",
+      "body": "Pick a plan below; the table underneath shows the exact line between Free and Plus.",
       "items": [
         {
           "title": "Free",
@@ -28,14 +28,14 @@
         },
         {
           "title": "Plus yearly",
-          "body": "Everything in Free — billed $48 yearly (about $4/month). Save 20% against monthly billing, with the same 20-wheel sync, 100 collected results a month and 50 AI entry ideas a month."
+          "body": "Everything in Free — billed $48 yearly, about $4/month. Save 20% against monthly billing for the same cloud extras as monthly Plus."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Everything else is the same on every plan: unlimited spins, elimination and weighted modes, presets, the team generator, the 10,000-spin audit, themes and sounds.",
+      "body": "Everything else is the same on every plan: elimination and weighted spin modes, presets, the team generator, the 10,000-spin audit, themes and sounds — with no usage count on the device tools.",
       "table": {
         "caption": "Free vs Plus",
         "columns": ["Free", "Plus"],
@@ -58,15 +58,15 @@
   "faq": [
     {
       "question": "Is Spin the Wheel really free?",
-      "answer": "Yes. Every tool — the wheel, the presets, the random team generator and the fairness audit — runs in your browser at no cost, with no ads and no sign-up. Optional Plus is the only paid thing on the site, and the free core never becomes paid-only."
+      "answer": "Yes, and the free core never becomes paid-only. Optional Plus is the only paid thing on the site; the table above shows the exact line between the free tools and the paid extras."
     },
     {
       "question": "Do I need an account?",
-      "answer": "Not for the tools: the wheel, the presets, the team generator and the audit run on your device, share links carry your entries in the URL itself and exports download straight from the browser. An account is only needed if you want the Plus extras: cloud sync, result collection and AI entry ideas."
+      "answer": "Not for the tools: they run on your device, share links carry your entries in the URL itself and exports download straight from the browser. An account is only needed for the Plus extras — signing in through Google is what attaches your synced wheels and collected results to you."
     },
     {
       "question": "When does the $2.99 first month end and the $5 charge start?",
-      "answer": "Your first month costs $2.99 if you are a new customer. When that month is over, the plan renews at $5 a month unless you cancel before the renewal date. The offer ends Dec 18, 2026, so a subscription started after that date is charged $5 from the first month."
+      "answer": "The discounted rate covers the first billing period only; from the second, the plan renews at $5 a month unless you cancel before the renewal date. The offer ends Dec 18, 2026 — a subscription started after that date is charged $5 from the first month."
     },
     {
       "question": "Can I cancel?",
@@ -74,7 +74,7 @@
     },
     {
       "question": "What does Plus include?",
-      "answer": "Everything in Free, plus cloud sync for 20 wheels, collecting up to 100 participant results a month and 50 AI entry ideas a month. The tools themselves keep running on your device and never count against those limits."
+      "answer": "Exactly what the Plus column of the table above lists, and nothing inside the tools changes: no extra modes, no faster engine. When a monthly allowance runs out, that cloud feature pauses until the month resets — the wheel itself never does."
     },
     {
       "question": "I was charged wrongly or a paid feature failed. What do I do?",

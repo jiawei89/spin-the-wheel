@@ -79,15 +79,15 @@
     },
     {
       "question": "Can I weight entries or run elimination mode?",
-      "answer": "Not here, and not yet. Every name counts equally and each draw is independent; there are no weighted entries and no elimination mode that removes picked names. If you need a name gone for the rest of a session, delete the line and redraw. The [truth or dare wheel](/) and other presets work the same fair way."
+      "answer": "Not here, and not yet. Every name counts equally and each draw is independent; there are no weighted entries and no elimination mode that removes picked names. If you need a name gone for the rest of a session, delete the line and redraw. The [truth or dare wheel](/wheels/truth-or-dare/) and other presets work the same fair way."
     },
     {
       "question": "Do I need an account, and is it really free?",
-      "answer": "No account and no payment. Splitting teams runs on your device for free, without a usage count — the whole site works this way: no plans, no ads, no sign-up."
+      "answer": "No account and no payment: splitting teams runs on your device for free, without a usage count. The only paid thing on the site is optional Plus, which adds cloud extras for people who want them — the [pricing page](/pricing/) has the details. The tools never need it."
     },
     {
       "question": "What can I use instead for a single random pick or a number?",
-      "answer": "For one winner, use the wheel on the home page. For a random number, the [random number wheel](/) preset covers 1–10 or a custom range, and dice and coin-flip presets are one click away there too."
+      "answer": "For one winner, use the wheel on the home page. For a random number, the [random number wheel](/wheels/numbers-1-10/) preset covers 1–10 or a custom range, and dice and coin-flip presets are one click away there too."
     }
   ],
   "schema": {

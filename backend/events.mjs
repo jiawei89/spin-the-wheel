@@ -18,7 +18,14 @@ export async function handleEvents(request, env, url) {
     return json({ error: "invalid_json" }, 400);
   }
   const events = Array.isArray(body.events) ? body.events : [body];
+  // The payment funnel's rows are the Worker's to write (checkout route and
+  // signed webhook, ids "evs_…"): a page can no more claim a purchase than it
+  // can sign the webhook, so those names are refused here with a 400.
+  const SERVER_ONLY = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
   const good = events.filter(validEvent).slice(0, 20);
+  if (good.some((e) => SERVER_ONLY.has(e.name))) {
+    return json({ error: "server_only_event", message: "Checkout and purchase events are written by the Worker, not accepted from a page." }, 400);
+  }
   if (good.length === 0) return json({ error: "invalid_event", message: "No valid event in the batch." }, 400);
 
   const limited = await rateLimit(env.DB, `events:${visitorKey(request)}`, 120, 5 * 60 * 1000);

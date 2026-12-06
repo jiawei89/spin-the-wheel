@@ -1,5 +1,20 @@
 import { json, hex, accountGate, currentAccount } from "./util.mjs";
 
+// The selling funnel's Worker-side rows (checkout_started by this route once
+// the provider accepted the checkout; checkout_completed by the webhook once
+// its signature verified and the order was granted): ids prefixed "evs_".
+// The page event route refuses these names, so a page cannot forge them.
+async function writeFunnelEvent(env, name, props) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(`evs_${hex(16)}`, name, "/api/pay/", JSON.stringify(props), new Date().toISOString())
+      .run();
+  } catch {
+    // An event row never blocks the payment itself.
+  }
+}
+
 // Selling used to run on the owner's Creem account (the payment platform this
 // plan chose): Free $0; Plus $5/month, first month $2.99 for new customers
 // until INTRO_ENDS_AT; Plus $48/year billed yearly.
@@ -285,6 +300,7 @@ async function handleCheckout(request, env, url) {
   )
     .bind(`ord_${hex(16)}`, account.id, plan, spec.billing, checkout.id, new Date().toISOString())
     .run();
+  await writeFunnelEvent(env, "checkout_started", { plan, billing: spec.billing });
   if (request.method === "GET") {
     return new Response(null, {
       status: 302,
@@ -378,7 +394,19 @@ async function handleWebhook(request, env) {
   const type = eventTypeName(event);
   const obj = eventObject(event);
   try {
-    if (type === "checkout.completed") await applyCheckout(env, obj);
+    if (type === "checkout.completed") {
+      const granted = await applyCheckout(env, obj);
+      if (granted) {
+        const meta = (obj && obj.metadata) || {};
+        await writeFunnelEvent(env, "checkout_completed", {
+          tier: meta.tier || null,
+          // Creem's amounts are cents (the yearly product's price is 4800).
+          amount_usd:
+            obj && obj.order && typeof obj.order.amount === "number" ? obj.order.amount / 100 : null,
+          provider: "creem",
+        });
+      }
+    }
     else if (type.startsWith("subscription")) await applySubscription(env, obj);
     else if (type === "refund.created") await applyRefund(env, obj);
   } catch (err) {

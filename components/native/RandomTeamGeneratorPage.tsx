@@ -3,7 +3,7 @@ import { loadPageContent } from "@/lib/content-loader";
 import { uiStringsFor, splitLede } from "@/lib/ui-strings";
 import PageDocument from "@/components/site/PageDocument";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { SectionStack } from "@/components/site/Sections";
+import { FaqList, SectionStack } from "@/components/site/Sections";
 import TeamSplitter from "@/components/native/TeamSplitter";
 
 export default async function RandomTeamGeneratorPage() {
@@ -22,6 +22,12 @@ export default async function RandomTeamGeneratorPage() {
         <TeamSplitter t={t} />
         {ledeRest ? <p className="afterstage">{ledeRest}</p> : null}
         <SectionStack sections={content.sections ?? []} faq={content.faq} />
+        {content.faq?.length ? (
+          <section className="section" id="faq">
+            <h2>Frequently asked questions</h2>
+            <FaqList faq={content.faq} />
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={siteConfig} t={t} />
     </PageDocument>
