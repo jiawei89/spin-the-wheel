@@ -50,6 +50,11 @@ a { color: var(--accent); }
 
 h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1.2; }
 
+/* Keep headings and prose wrapped between phrases, never on a short orphan
+   line (reading rhythm). */
+h1, h2, h3, .headline .lede, .page-lede, .section-lede { text-wrap: balance; }
+p, li, .faq-a { text-wrap: pretty; }
+
 /* ---------- focus ---------- */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
@@ -331,7 +336,7 @@ details.advanced[open] summary { margin-bottom: 8px; }
 
 /* ---------- sections below ---------- */
 .section { margin-top: 64px; }
-.section > h2 { font-size: 26px; margin-bottom: 10px; }
+.section > h2 { font-size: 26px; margin-bottom: 10px; max-width: var(--measure); }
 .section > .section-body { color: var(--text-quiet); max-width: var(--measure); }
 .steps-list { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 16px; max-width: var(--measure); }
 .steps-list li { display: flex; gap: 14px; align-items: baseline; }
@@ -345,6 +350,7 @@ details.advanced[open] summary { margin-bottom: 8px; }
   background: var(--surface); border-radius: var(--radius);
   padding: 32px 28px; margin-top: 20px;
 }
+.band > p, .faq-a { max-width: var(--measure); }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-top: 24px; }
 .card { background: var(--surface); border-radius: var(--radius); padding: 20px 22px; }
 .card h3 { font-size: 18px; margin-bottom: 6px; }
@@ -479,3 +485,20 @@ details.advanced[open] summary { margin-bottom: 8px; }
 }
 
 .footer-updated { margin: 6px 0 0; font-size: 14px; color: var(--text-quiet); }
+
+/* ---------- one vertical rhythm + split sections ---------- */
+/* Every same-level block opens with the section token (64px), so the
+   page reads on one beat instead of 0/32/123px jumps. */
+main > .band { margin-top: 64px; }
+
+/* Split sections: reading copy keeps the one measure, the space beside
+   it carries the figure that shows what the text says. */
+.section.split { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
+.section.split .split-copy { max-width: var(--measure); }
+.section.split figure { margin: 0; }
+@media (min-width: 901px) {
+  .section.split { grid-template-columns: minmax(0, var(--measure)) minmax(300px, 1fr); gap: 56px; }
+}
+.split-figure svg { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--edge-soft); border-radius: var(--radius); }
+.split-figure figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--text-quiet); max-width: 460px; }
+.closing-band a { color: var(--accent); text-decoration: underline; }

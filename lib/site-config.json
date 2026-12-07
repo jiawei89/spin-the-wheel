@@ -582,7 +582,7 @@
       "contentKey": "random-name-picker",
       "role": "tool_variant",
       "title": "Random Name Picker – Pick a Name with a Spinning Wheel",
-      "description": "Paste your list of names, spin the wheel, and get a fair random name in seconds. Free, no sign-up, no limits — with elimination mode for no repeats.",
+      "description": "Paste your list of names, spin the wheel, and get a fair random name in seconds. Free, no sign-up, runs in your browser — with elimination mode for no repeats.",
       "index": true,
       "navLabel": "Name picker",
       "lastModified": "2026-12-07",

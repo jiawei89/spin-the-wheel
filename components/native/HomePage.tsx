@@ -75,7 +75,9 @@ export default async function HomePage() {
           ) : null}
         </div>
 
-        <WheelSpinner t={t} />
+        <div id="tool">
+          <WheelSpinner t={t} />
+        </div>
 
         {ledeRest ? <p className="afterstage">{ledeRest}</p> : null}
 
@@ -102,24 +104,46 @@ export default async function HomePage() {
           }
           if (section.id === "how-it-works" && section.steps?.length) {
             return (
-              <section className="section" id={section.id} key={section.id}>
-                <h2>{section.title}</h2>
-                <div className="section-body">
-                  <RichText text={section.body} />
+              <section className="section split" id={section.id} key={section.id}>
+                <div className="split-copy">
+                  <h2>{section.title}</h2>
+                  <div className="section-body">
+                    <RichText text={section.body} />
+                  </div>
+                  <ol className="steps-list">
+                    {section.steps.map((step, i) => (
+                      <li key={step.title}>
+                        <span className="step-no" aria-hidden="true">
+                          {i + 1}.
+                        </span>
+                        <div>
+                          <h3>{step.title}</h3>
+                          <RichText text={step.body} />
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
-                <ol className="steps-list">
-                  {section.steps.map((step, i) => (
-                    <li key={step.title}>
-                      <span className="step-no" aria-hidden="true">
-                        {i + 1}.
-                      </span>
-                      <div>
-                        <h3>{step.title}</h3>
-                        <RichText text={step.body} />
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+                <figure className="split-figure">
+                  <svg viewBox="0 0 420 340" role="img" aria-label="Diagram of the wheel: your entries become segments, the spin slows for two to five seconds, and the winner fills the card">
+                    <polygon points="210,14 196,44 224,44" fill="var(--accent)" stroke="var(--background)" strokeWidth="2" />
+                    <g transform="translate(210 178)">
+                      <circle r="132" fill="var(--surface-raised)" />
+                      <path d="M 0 -132 A 132 132 0 0 1 114.3 -66 L 0 0 Z" fill="var(--accent)" />
+                      <path d="M 114.3 -66 A 132 132 0 0 1 114.3 66 L 0 0 Z" fill="var(--secondary)" />
+                      <path d="M 114.3 66 A 132 132 0 0 1 0 132 L 0 0 Z" fill="var(--accent-deep)" />
+                      <path d="M 0 132 A 132 132 0 0 1 -114.3 66 L 0 0 Z" fill="var(--surface)" stroke="var(--edge-soft)" strokeWidth="1.5" />
+                      <path d="M -114.3 66 A 132 132 0 0 1 -114.3 -66 L 0 0 Z" fill="var(--danger)" />
+                      <path d="M -114.3 -66 A 132 132 0 0 1 0 -132 L 0 0 Z" fill="var(--accent-bright)" />
+                      <circle r="34" fill="var(--hub)" stroke="var(--background)" strokeWidth="3" />
+                    </g>
+                    <g className="fig-note" fontSize="15">
+                      <text x="210" y="86" textAnchor="middle" fill="var(--accent-ink)">Each line → one segment</text>
+                      <text x="210" y="332" textAnchor="middle" fill="var(--text)">Spin 2–5 s → winner fills the card</text>
+                    </g>
+                  </svg>
+                  <figcaption>Entries become segments, the spin slows, the winner reads across the room.</figcaption>
+                </figure>
               </section>
             );
           }
@@ -139,11 +163,13 @@ export default async function HomePage() {
                     </div>
                   ))}
                 </div>
-                <p className="band-more">
-                  <a className="quiet-link" href="/wheels/">
-                    {t.wheelsHubLink}
-                  </a>
-                </p>
+                {!features ? (
+                  <p className="band-more">
+                    <a className="quiet-link" href="/wheels/">
+                      {t.wheelsHubLink}
+                    </a>
+                  </p>
+                ) : null}
                 {features ? <FairnessBand t={t} /> : null}
                 {!features ? <TeamBand t={t} /> : null}
               </section>
@@ -162,6 +188,12 @@ export default async function HomePage() {
         })}
 
         <ContactBand t={t} />
+
+        <div className="band closing-band">
+          <p className="section-lede">
+            Your entries are still in the wheel — <a href="#tool">spin the wheel</a> for the next pick.
+          </p>
+        </div>
 
         {faqSection && !content.sections.some((s) => s.id === "faq") ? (
           <section className="section" id="faq">

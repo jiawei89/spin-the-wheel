@@ -1,6 +1,6 @@
 {
   "title": "Random Name Picker – Pick a Name with a Spinning Wheel",
-  "description": "Paste your list of names, spin the wheel, and get a fair random name in seconds. Free, no sign-up, no limits — with elimination mode for no repeats.",
+  "description": "Paste your list of names, spin the wheel, and get a fair random name in seconds. Free, no sign-up, runs in your browser — with elimination mode for no repeats.",
   "h1": "Random Name Picker",
   "heroText": "The wheel above is already set up for names. Paste your list, spin, and one name comes up big on screen — fair, instant, and visible to the whole room.",
   "ctas": [
@@ -61,8 +61,8 @@
     },
     {
       "id": "free-and-private",
-      "title": "Free, unlimited, and yours",
-      "body": "The name picker is free to use with unlimited names and unlimited spins — no sign-up, no quota, no paywall on any part of picking a name. Your list is saved locally in your browser by default, so your names stay on your device unless you choose to share them, and you can export your saved wheels to a file and take them anywhere. That combination — full features, no account, data you can carry off — is the whole deal, not a trial of it."
+      "title": "Free to use, and yours",
+      "body": "The name picker is free to use — there is no sign-up between you and a spin, and no stated cap on the entries and spins in your browser. Your list is saved locally in your browser by default, so your names stay on your device unless you choose to share them, and you can export your saved wheels to a file and take them anywhere. That combination — free picking, no account, data you can carry off — is the whole deal, not a trial of it."
     },
     {
       "id": "pick-a-name-now",
@@ -81,7 +81,7 @@
     },
     {
       "question": "How many names can I add?",
-      "answer": "As many as your list needs — there is no cap to work around. Paste a full class roster or a long entry list and the wheel gives every name its own slice."
+      "answer": "Your list decides — paste a full class roster or a long entry list and the wheel gives every name its own slice. The picking itself runs in your browser with no stated cap on entries or spins."
     },
     {
       "question": "Do I need an account?",
