@@ -1,0 +1,237 @@
+{
+  "title": "Random Number Wheel – Spin to Pick a Number in Any Range",
+  "description": "Spin a random number wheel in any range you set. Enter a min and a max, spin, and get a fair number drawn on your own device. Free, no sign-up.",
+  "h1": "Random number wheel: spin for any number you set",
+  "heroText": "Set a minimum and a maximum, spin the wheel, and one whole number in that range comes up. The draw happens on your own device, it is free, and there is nothing to sign up for. Every number in the range has exactly the same chance, so it works as a classroom number picker, a raffle draw, or the fairest way to settle who goes first.",
+  "ctas": [
+    {
+      "label": "Pick my number",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See preset number wheels",
+      "href": "/wheels/custom-range/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the number wheel works",
+      "body": "Three steps, and the whole draw stays on your device.",
+      "steps": [
+        {
+          "title": "Set the range",
+          "body": "Type the smallest number you want and the largest. The wheel redraws its slices to match, from a 1 to 10 draw to a custom range in the thousands."
+        },
+        {
+          "title": "Spin the wheel",
+          "body": "Click the wheel and it spins, slowing to a stop the way a prize wheel does. The pointer lands on one slice."
+        },
+        {
+          "title": "Read the result",
+          "body": "The number under the pointer is your draw. It is picked with the same random method browsers use for security keys, so no slice is favoured."
+        },
+        {
+          "title": "Drawing several numbers",
+          "body": "Turn on remove-winner mode when you need several different numbers, for a raffle with more than one prize. Each winning slice is taken off the wheel before the next spin, so no number can come up twice."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What people use it for",
+      "body": "Any time a number has to be chosen and no one should be able to argue with the choice.",
+      "items": [
+        {
+          "title": "Classroom number draws",
+          "body": "Ask for a number between 1 and 30 and everyone watches the same wheel stop. Teachers use it for cold-calling by student number and for picking a page or a question."
+        },
+        {
+          "title": "Raffles and giveaways",
+          "body": "Number the entries, set the range, and spin. With remove-winner mode you can draw second and third prize from the same entries."
+        },
+        {
+          "title": "Games and challenges",
+          "body": "A random number decides the round: how many reps, how many minutes, which player goes first. The spin makes the number feel earned rather than arbitrary."
+        },
+        {
+          "title": "Sport and drills",
+          "body": "Coaches number their drills or stations and spin to set the order, so the session plan is not up to anyone's preference."
+        }
+      ]
+    },
+    {
+      "id": "range-examples",
+      "title": "Ranges people set most",
+      "body": "The wheel handles any whole-number range you type. These presets open with the range already set, starting with the [custom number wheel](/wheels/custom-range/).",
+      "table": {
+        "caption": "Common number ranges and where they are used",
+        "columns": [
+          "Range",
+          "Typical use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1 to 10",
+              "Quick draws and small groups"
+            ],
+            "status": "working",
+            "recordKey": "rng-1-10",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "1 to 20",
+              "Classroom number picks"
+            ],
+            "status": "working",
+            "recordKey": "rng-1-20",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "1 to 6",
+              "A fair online dice roll"
+            ],
+            "status": "working",
+            "recordKey": "rng-1-6",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "1 to 100",
+              "Raffles and prize draws"
+            ],
+            "status": "working",
+            "recordKey": "rng-1-100",
+            "observedAt": "2026-11-27"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "fairness",
+      "title": "Why the draw is fair",
+      "body": "A cardboard prize wheel wears: pegs catch, slices get uneven, and regulars start to notice which slice wins too often. This wheel has no moving parts to wear out. Each spin picks its number with a cryptographic random generator before the animation plays, so the slices you see are only a picture of a draw that has already been made fairly. The short version of how and why that holds is on [the fairness page](/randomness/)."
+    },
+    {
+      "id": "faq",
+      "title": "Random number wheel FAQ",
+      "body": "Quick answers before you spin, so you know what the wheel will and will not do."
+    },
+    {
+      "id": "start-spinning",
+      "title": "Ready when you are",
+      "body": "Set your range and spin. For a name instead of a number, the [random name picker](/random-name-picker/) takes any list and draws fairly from it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How big a range can the wheel handle?",
+      "answer": "Any range of whole numbers you can type. A draw between 1 and 10 spins as smoothly as a draw between 1 and 10,000, and every number in the range keeps the same chance of coming up."
+    },
+    {
+      "question": "Is the result really random, or does the wheel favour some slices?",
+      "answer": "It is really random. The number is chosen with a cryptographic random generator, the kind browsers use to create security keys, before the animation plays. No slice is bigger or luckier than another. The [fairness page](/randomness/) explains it in more detail."
+    },
+    {
+      "question": "Can I draw several numbers without repeats?",
+      "answer": "Yes. Remove-winner mode takes each winning slice off the wheel, so you can draw first, second and third prize from the same range and no number comes up twice."
+    },
+    {
+      "question": "Do I need an account to use it?",
+      "answer": "No. The wheel runs on your own device, the numbers never leave it, and there is no sign-up and no daily limit to keep track of. A paid plan exists only for cloud-generated draws, which this page does not need."
+    },
+    {
+      "question": "Can I make the wheel fill the screen?",
+      "answer": "The wheel already takes most of the page. For a projector or a big group, your browser's own fullscreen mode, usually the F11 key, fills the whole screen with the page and nothing else."
+    },
+    {
+      "question": "Can it pick names instead of numbers?",
+      "answer": "Yes, on a different wheel. Paste your list into the [random name picker](/random-name-picker/) and it draws a person the same fair way."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Random Number Wheel – Spin to Pick a Number in Any Range",
+        "url": "https://spinthewheel.date/random-number-wheel/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Random Number Wheel",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Spin the Wheel",
+          "url": "https://spinthewheel.date/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How big a range can the wheel handle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any range of whole numbers you can type. A draw between 1 and 10 spins as smoothly as a draw between 1 and 10,000, and every number in the range keeps the same chance of coming up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the result really random, or does the wheel favour some slices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is really random. The number is chosen with a cryptographic random generator, the kind browsers use to create security keys, before the animation plays. No slice is bigger or luckier than another."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I draw several numbers without repeats?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Remove-winner mode takes each winning slice off the wheel, so you can draw first, second and third prize from the same range and no number comes up twice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The wheel runs on your own device, the numbers never leave it, and there is no sign-up and no daily limit to keep track of."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make the wheel fill the screen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The wheel already takes most of the page. For a projector or a big group, your browser's own fullscreen mode, usually the F11 key, fills the whole screen with the page and nothing else."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it pick names instead of numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, on a different wheel. Paste your list into the random name picker and it draws a person the same fair way."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

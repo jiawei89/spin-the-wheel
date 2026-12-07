@@ -1,0 +1,103 @@
+{
+  "title": "Chore Wheel – Spin for Who Does the Chore | Spin the Wheel",
+  "description": "The chore wheel spins your household names and picks who does the chore. Equal odds, drawn on your device, free and no sign-up.",
+  "h1": "Chore wheel: spin for who does the chore",
+  "heroText": "The chore wheel ends the who-does-what argument. Put your household's names on the wheel, spin once, and one name is drawn with an equal chance, on your own device, free, with no sign-up.",
+  "ctas": [
+    {
+      "label": "Spin for a name now",
+      "href": "/wheels/chores/",
+      "primary": true
+    },
+    {
+      "label": "Split names into teams",
+      "href": "/random-team-generator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Paste the names, spin, done.",
+      "steps": [
+        {
+          "title": "Add the household",
+          "body": "Type each person's name as its own line; every name becomes one equal slice."
+        },
+        {
+          "title": "Spin",
+          "body": "Click the wheel. It turns, slows and stops with the pointer on one name."
+        },
+        {
+          "title": "Swap in the chore",
+          "body": "The named person takes the chore. Spin again for the next chore, or remove the winner so no one is picked twice in one round."
+        }
+      ]
+    },
+    {
+      "id": "why-it-works",
+      "title": "Why a spinner keeps the peace",
+      "body": "Rotas fail because someone always contests the assignment. A draw is harder to argue with: every name on the wheel has exactly the same chance, and the result appears to the whole room at once.",
+      "items": [
+        {
+          "title": "No favourites",
+          "body": "The wheel does not know who cleaned last week, so it cannot be accused of sparing anyone."
+        },
+        {
+          "title": "One chore, one spin",
+          "body": "Draw dishes and floors in separate spins instead of bundling them into a deal."
+        },
+        {
+          "title": "Fair for two or ten",
+          "body": "Two flatmates and a family of six use the same wheel; only the number of slices changes."
+        }
+      ]
+    },
+    {
+      "id": "bigger-groups",
+      "title": "For bigger groups",
+      "body": "When the job is not one chore but the whole split, the random team generator divides a list of names into fair teams in one step. The wheel handles the single picks, the generator handles the full rota."
+    },
+    {
+      "id": "fair-results",
+      "title": "Fair and local",
+      "body": "Names stay on your device: the draw happens when you spin and nothing is uploaded. Each name carries an equal chance on every spin."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I stop one person being picked twice?",
+      "answer": "Yes. Use the remove-winner mode and the wheel takes the drawn name off before the next spin, so every person gets exactly one chore per round."
+    },
+    {
+      "question": "Does it work with just two people?",
+      "answer": "Yes. Two names make two slices and the wheel acts like a fair coin toss between you, with the same 50-50 chance a coin gives."
+    },
+    {
+      "question": "Is it fairer than a written rota?",
+      "answer": "Different, not automatically fairer. A rota is fair if everyone trusts it; the wheel is fair in a way nobody has to trust, because each name is drawn with the same chance on the spot."
+    },
+    {
+      "question": "Can I use it in a classroom?",
+      "answer": "Yes. Teachers use it the same way: list the students, spin, and the named student takes the task. The draw runs locally, so it also works on a school device without a sign-in."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Chore Wheel",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Spin the Wheel",
+      "url": "https://spinthewheel.date/"
+    }
+  }
+}

@@ -1,29 +1,39 @@
 {
   "title": "Privacy Policy – Spin the Wheel",
-  "description": "What Spin the Wheel collects, what a generation sends to its server, and how to ask for deletion, in plain language.",
+  "description": "What Spin the Wheel collects: nothing from free on-device spins; your contact messages and, if you buy Plus, the billing details Stripe handles.",
   "h1": "Privacy policy",
-  "heroText": "Short version: every tool on this site runs on your device. This page explains what the site counts, what a contact message keeps, and how to have data removed.",
+  "heroText": "This site is run by its owner. The short version: free spins never leave your device, and we only keep what you deliberately send us.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-runs-where",
-      "title": "Where your work happens",
-      "body": "Splitting teams, the wheel and the preset tools run in your browser on your device; those runs are not sent anywhere and are not stored. Nothing is uploaded unless you choose a cloud feature (Plus): saving a wheel to your account, collecting results or generating entry ideas sends only that wheel's own data to this site's server, so it can be stored for your account and shown back to you."
+      "id": "free-spins",
+      "title": "Free spins",
+      "body": "The wheel runs in your browser. The names, numbers and ranges you enter stay on your device and are never uploaded to us. We do not see them and cannot recover them."
     },
     {
-      "id": "what-is-collected",
-      "title": "What is collected",
-      "body": "No account is needed to use the site: the wheel, the presets and the team splitter work without one. Sign in with Google, and the optional Plus subscription (cloud sync, collected results, AI entry ideas), are the only things that ask for an account, and a signed-in account keeps only your email and name so the site can recognise your subscription. The site counts anonymous, aggregate usage events — that a spin started and finished, never the entries themselves — to steer what gets fixed next. Messages sent through the [contact form](/contact/) are kept so the owner can read and answer them."
+      "id": "cloud-generations",
+      "title": "Plus generations",
+      "body": "A Plus generation runs on the site's server, so the input for that spin is sent to the server to produce the result. We keep only what is needed to deliver it and count it against the plan's monthly allowance."
     },
     {
-      "id": "your-choices",
-      "title": "Your choices",
-      "body": "You can ask for a message you sent to be deleted through the contact form, or by email to [hello@spinthewheel.date](mailto:hello@spinthewheel.date). The site does not sell data and does not run advertising networks on the tool pages. The [terms of use](/terms/) govern your use of the site."
+      "id": "messages-and-payments",
+      "title": "Messages and payments",
+      "body": "The contact form stores your message so the owner can answer it. Purchases are processed by Stripe; we never receive your card details, only the billing status of your plan. To have a message or purchase record deleted, write through the contact form."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "If this policy changes, the new version appears on this page with its date. Questions go through the [contact form](/contact/), and the [terms of use](/terms/) cover the site's rules of use."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy – Spin the Wheel"
+    "@type": "WebPage",
+    "name": "Privacy Policy – Spin the Wheel",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Spin the Wheel",
+      "url": "https://spinthewheel.date/"
+    }
   }
 }

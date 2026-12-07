@@ -1,29 +1,44 @@
 {
   "title": "Terms of Use – Spin the Wheel",
-  "description": "The plain terms for using Spin the Wheel: what the service is, what you may do with it, and what it is not.",
+  "description": "The rules for using Spin the Wheel: free on-device spins, Plus billing and refunds, and what the site's random results may and may not be used for.",
   "h1": "Terms of use",
-  "heroText": "Use the tools freely for real draws of your own. These terms say what the service is, what you may not do with it, and how the free service works.",
+  "heroText": "By using this site you agree to these rules. They are short on purpose.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service is",
-      "body": "Spin the Wheel is an independent site run by its owner. It offers a random picker wheel, preset wheels and a random team generator, all free and running in your browser on your device. It is not affiliated with, endorsed by or connected to any other wheel, picker or random-draw site or brand."
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "The free wheel runs on your own device and is provided as is, without a warranty of fitness for any particular purpose. Do not use the site to break the law or another service's rules."
     },
     {
-      "id": "fair-use",
-      "title": "How you may use it",
-      "body": "You may use the tools for classrooms, games, giveaways and decisions of your own, and share results you produce. You may not disrupt or automate the site in ways that degrade it for others, or resell the service as your own. Draws are random; a result is final once shown, and the site does not mediate disputes about outcomes."
+      "id": "results",
+      "title": "What the results are for",
+      "body": "A spin is a random pick for everyday decisions, games and classroom use. It is not a certified draw for a legally binding raffle or lottery, and results cannot be appealed. Whether a draw needs certification is your responsibility to check."
     },
     {
-      "id": "subscriptions",
-      "title": "Subscriptions and changes",
-      "body": "The wheel, the presets and the team splitter are free, run on your device and need no account. There is also an optional Plus subscription — cloud sync for your wheels, collected results and AI entry ideas — billed monthly or yearly. The [pricing page](/pricing/) states the current price, what it includes, and its billing, cancellation and refund terms before anything is charged. The [privacy policy](/privacy/) explains what happens to data you send, and a problem with the site goes through the [contact form](/contact/) or email to [hello@spinthewheel.date](mailto:hello@spinthewheel.date)."
+      "id": "plus-billing",
+      "title": "Plus billing",
+      "body": "Plus costs $5 a month or $48 a year and includes 50 server-run generations a month; unused generations do not roll over. You can cancel anytime and the plan runs to the end of the period you paid for. If you have used no generations in the current period, write through the [contact form](/contact/) within 14 days of the charge for a full refund. The intro price of $2.99 applies to your first month only and ends Dec 18, 2026."
+    },
+    {
+      "id": "independence-and-content",
+      "title": "Independence and content",
+      "body": "Spin the Wheel is an independent site run by its owner and is not affiliated with, endorsed by, or connected to any other wheel or picker product. The site's own text and design belong to its owner. Other product names belong to their owners and are used only to describe them."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update these terms; the current version is always on this page. Continued use after a change means you accept it. Questions go through the [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Use – Spin the Wheel"
+    "@type": "WebPage",
+    "name": "Terms of Use – Spin the Wheel",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Spin the Wheel",
+      "url": "https://spinthewheel.date/"
+    }
   }
 }

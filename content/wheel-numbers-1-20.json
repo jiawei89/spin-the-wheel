@@ -1,0 +1,103 @@
+{
+  "title": "Number Wheel 1–20 – Spin for a Random Number | Spin the Wheel",
+  "description": "Spin the 1–20 number wheel for one random number between 1 and 20. Equal odds, drawn on your device, free and no sign-up.",
+  "h1": "Number wheel 1–20: spin for a random number",
+  "heroText": "This number wheel 1–20 draws one random number between 1 and 20 in a single spin. The twenty values sit on twenty equal slices, the draw happens on your own device, and it is free with no sign-up.",
+  "ctas": [
+    {
+      "label": "Spin for a number now",
+      "href": "/wheels/numbers-1-20/",
+      "primary": true
+    },
+    {
+      "label": "Set a custom range",
+      "href": "/wheels/custom-range/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "One tap, one number between 1 and 20.",
+      "steps": [
+        {
+          "title": "Spin",
+          "body": "Click the wheel. It turns, slows and stops with the pointer on one of the twenty numbers."
+        },
+        {
+          "title": "Read the number",
+          "body": "The number under the pointer is the result, shown large so a class or a stream can see it."
+        },
+        {
+          "title": "Spin again",
+          "body": "Every spin starts fresh: previous results do not change the odds of the next one."
+        }
+      ]
+    },
+    {
+      "id": "fairness",
+      "title": "How the draw stays fair",
+      "body": "Each spin draws one integer between 1 and 20 using crypto.getRandomValues, the same cryptographic function browsers reserve for security work, not a shortcut that can lean toward favourite numbers. Each of the twenty numbers therefore has exactly a 1-in-20 chance on every spin."
+    },
+    {
+      "id": "when-to-use",
+      "title": "What people use it for",
+      "body": "Twenty options cover the everyday draws: a student number in a class of twenty, a square on a 1–20 game board, a day of the month, a pick from twenty tagged prizes.",
+      "items": [
+        {
+          "title": "Classrooms",
+          "body": "Call a student number without favourites; hands go up and the wheel answers."
+        },
+        {
+          "title": "Games night",
+          "body": "Any board or card rule that says pick a number 1 to 20."
+        },
+        {
+          "title": "Small raffles",
+          "body": "Number the tickets and let the wheel draw the winning number."
+        }
+      ]
+    },
+    {
+      "id": "other-ranges",
+      "title": "Need a different range?",
+      "body": "The 1–10 wheel suits the smallest draws and dice-style turns. For anything else, the custom range wheel takes the lowest and highest number you name and draws one integer between them."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How is this different from the 1–10 wheel?",
+      "answer": "Only the range. The 1–10 wheel draws ten numbers, this one twenty, so it fits bigger classes, bigger boards and more tickets. Both draw each number with equal chance."
+    },
+    {
+      "question": "Can I draw from 1 to 100?",
+      "answer": "Yes, on the custom range wheel. Type 1 as the lowest and 100 as the highest value and it draws one integer in that range, the same way this page draws 1 to 20."
+    },
+    {
+      "question": "Can the drawn number be removed for the next spin?",
+      "answer": "Yes. The custom range wheel has an optional remove-winner mode, so a number that has been drawn is left out of the next spin. Useful when every number must be used exactly once."
+    },
+    {
+      "question": "Is one number more likely than another?",
+      "answer": "No. The draw is made with a cryptographic random function in your browser, so all twenty numbers carry the same 1-in-20 chance on every spin."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Number Wheel 1–20",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Spin the Wheel",
+      "url": "https://spinthewheel.date/"
+    }
+  }
+}

@@ -1,7 +1,40 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27T04:14:35.513Z",
+  "updatedAt": "2026-12-07T21:20:35.878Z",
   "assets": {
+    "/images/abacus.png": {
+      "path": "/images/abacus.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#b8ab95",
+        "#a99c88",
+        "#9c896e",
+        "#ada18b",
+        "#8d7275"
+      ],
+      "contentDescription": "A black-framed abacus with white beads on red rods, photographed from above on a woven straw mat.",
+      "subjectTags": [
+        "abacus",
+        "counting",
+        "math",
+        "beads",
+        "education"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "entity-icon"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "095760d0a29790aea6237b70d4694d6c"
+    },
     "/images/carnival-wheel.png": {
       "path": "/images/carnival-wheel.png",
       "width": 836,
@@ -68,6 +101,237 @@
       "annotatedAt": "2026-11-27T04:14:35.513Z",
       "sourceEtag": "cc130d194c67b9d12d1b847ca3ff30eb"
     },
+    "/images/cleaning-supplies.png": {
+      "path": "/images/cleaning-supplies.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#e6e7e9",
+        "#edeef1",
+        "#d7d9dd",
+        "#dcdde1",
+        "#dde1e3"
+      ],
+      "contentDescription": "A blue spray bottle with a green trigger, filled with soapy liquid, positioned at the bottom of a white marble surface with large empty space above.",
+      "subjectTags": [
+        "cleaning",
+        "spray bottle",
+        "household",
+        "marble",
+        "minimal"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:20:35.878Z",
+      "sourceEtag": "55e6af32d3657e843b6e23c66f9bd199"
+    },
+    "/images/coffee-notes.png": {
+      "path": "/images/coffee-notes.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#e7e9e3",
+        "#878379",
+        "#3b241c",
+        "#7c7d75",
+        "#727169"
+      ],
+      "contentDescription": "A spiral notebook with handwritten blue ink notes lies on a wooden table beside a black fountain pen, a small coffee cup printed with 1963, and a toy car.",
+      "subjectTags": [
+        "notebook",
+        "handwriting",
+        "coffee",
+        "pen",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "4c21e440ce60707f88dd3bd83d8d33dd"
+    },
+    "/images/coin-hand.png": {
+      "path": "/images/coin-hand.png",
+      "width": 731,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#e2a6ae",
+        "#dea3aa",
+        "#d59da3",
+        "#845545",
+        "#b29ca5"
+      ],
+      "contentDescription": "3D-rendered hand with thumb raised next to a silver coin mid-flip against a plain pink background.",
+      "subjectTags": [
+        "hand",
+        "coin",
+        "flip",
+        "3d-render",
+        "pink-background"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "a3339f5b20bedf9f3ffe06d03584fbff"
+    },
+    "/images/coin-toss.png": {
+      "path": "/images/coin-toss.png",
+      "width": 731,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#d9a194",
+        "#c29985",
+        "#d49d8f",
+        "#be9a84",
+        "#b58d75"
+      ],
+      "contentDescription": "3D render of a cartoon hand flicking upward as a silver coin marked with the number 1 flies above it, on a plain pink background.",
+      "subjectTags": [
+        "coin",
+        "hand",
+        "coin toss",
+        "3d render",
+        "chance"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "entity-icon"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "e64e77220e3ccb98f787e2e6367a0cd1"
+    },
+    "/images/dice-cup.png": {
+      "path": "/images/dice-cup.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#d7d8d5",
+        "#cbcac7",
+        "#e9e8e7",
+        "#d3d3ce",
+        "#b9b2a8"
+      ],
+      "contentDescription": "Four blue dice lying on a speckled table with a stack of cards and a blurred person in the background; shallow depth of field.",
+      "subjectTags": [
+        "dice",
+        "tabletop-game",
+        "blue",
+        "cards",
+        "table"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "11b1dab136064a94d78638cbfd9eddac"
+    },
+    "/images/dice-table.png": {
+      "path": "/images/dice-table.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#d7d8d5",
+        "#cbcac7",
+        "#e9e8e7",
+        "#d3d3ce",
+        "#b9b2a8"
+      ],
+      "contentDescription": "Four blue dice with white pips on a speckled countertop, with a stack of cards blurred in the background.",
+      "subjectTags": [
+        "dice",
+        "game",
+        "board game",
+        "table",
+        "cards"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "11b1dab136064a94d78638cbfd9eddac"
+    },
+    "/images/friends-laughing.png": {
+      "path": "/images/friends-laughing.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#190314",
+        "#b185ba",
+        "#8453a2",
+        "#0a0937",
+        "#371a45"
+      ],
+      "contentDescription": "Three men smiling together in a living room with purple lighting; one reaches toward a board game box on a table.",
+      "subjectTags": [
+        "friends",
+        "board game",
+        "living room",
+        "smiling",
+        "leisure",
+        "people"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "1a1c84052ebade71cde28612c0019de8"
+    },
     "/images/game-night.png": {
       "path": "/images/game-night.png",
       "width": 1880,
@@ -102,6 +366,206 @@
       "annotatedAt": "2026-11-27T04:14:35.513Z",
       "sourceEtag": "ad20a4785ff26a4245faa46d39b0745e"
     },
+    "/images/letter-tiles.png": {
+      "path": "/images/letter-tiles.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#937b64",
+        "#887665",
+        "#856d57",
+        "#8a715b",
+        "#7d6754"
+      ],
+      "contentDescription": "White letter tiles scattered on a wooden surface, with several tiles arranged to spell the word SCHOOL in the center.",
+      "subjectTags": [
+        "letter tiles",
+        "scrabble",
+        "words",
+        "wood",
+        "school"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "df9f7ec62b56e749277c7b2ff35070bb"
+    },
+    "/images/measuring-tape.png": {
+      "path": "/images/measuring-tape.png",
+      "width": 1880,
+      "height": 1183,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#878787",
+        "#e6e6e6",
+        "#b9b9b9",
+        "#6a6a6a",
+        "#464646"
+      ],
+      "contentDescription": "Black and white close-up of a curved measuring tape with numbered markings from 36 to 44 visible against a blurred background.",
+      "subjectTags": [
+        "measuring tape",
+        "ruler",
+        "numbers",
+        "monochrome",
+        "macro"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "bce4ce9fa8abf90f248a75d7a6f2d0c0"
+    },
+    "/images/number-blocks.png": {
+      "path": "/images/number-blocks.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#7d6c65",
+        "#6a3011",
+        "#95796a",
+        "#5a4848",
+        "#988a83"
+      ],
+      "contentDescription": "A wooden counting toy with stacked rings above carved numbers 1 through 5 on a wooden base, with blurred children and wooden blocks in the background.",
+      "subjectTags": [
+        "wooden-toy",
+        "numbers",
+        "counting",
+        "children",
+        "montessori"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "7409abc2f08df694683ea46668c80f46"
+    },
+    "/images/numbered-tickets.png": {
+      "path": "/images/numbered-tickets.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#56584b",
+        "#666d67",
+        "#5b625a",
+        "#646255",
+        "#252923"
+      ],
+      "contentDescription": "Tattooed hand holding two strips of numbered raffle tickets (e.g. 74, 129, 56) with blurred confetti-like paper on the ground behind.",
+      "subjectTags": [
+        "raffle-tickets",
+        "numbers",
+        "hand",
+        "tattoo",
+        "draw",
+        "confetti"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "dbea157b1c5bbb4caefcf15e36787da4"
+    },
+    "/images/pizza-dinner.png": {
+      "path": "/images/pizza-dinner.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#cb9d78",
+        "#847a6c",
+        "#645746",
+        "#a69789",
+        "#967961"
+      ],
+      "contentDescription": "Two pizzas on white plates on a wooden outdoor table beside a copper pitcher, with chairs and a building wall in the background.",
+      "subjectTags": [
+        "pizza",
+        "food",
+        "table",
+        "outdoor dining",
+        "copper pitcher"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "54c89c4b97e50dfac73038af0bb3f84a"
+    },
+    "/images/planning-desk.png": {
+      "path": "/images/planning-desk.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#d6d6d6",
+        "#cacac8",
+        "#cabeb2",
+        "#bab9b6",
+        "#9c9994"
+      ],
+      "contentDescription": "A white desk holding stacked notebooks, a spiral planner with a grid calendar, a cup of cereal with a spoon, a pen holder with pens, and a small parts container.",
+      "subjectTags": [
+        "desk",
+        "notebook",
+        "planner",
+        "stationery",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "c88e1879f2ef271ee65d7d4d5bba2a09"
+    },
     "/images/raffle-drum.png": {
       "path": "/images/raffle-drum.png",
       "width": 1880,
@@ -135,6 +599,73 @@
       "annotatedAt": "2026-11-27T04:14:35.513Z",
       "sourceEtag": "dbea157b1c5bbb4caefcf15e36787da4"
     },
+    "/images/signpost-choice.png": {
+      "path": "/images/signpost-choice.png",
+      "width": 870,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#8aabc4",
+        "#6a95b5",
+        "#97b4ca",
+        "#b5c7d2",
+        "#cdd3d3"
+      ],
+      "contentDescription": "A circular red and white traffic sign on a white pole against a blue sky, showing one black arrow pointing down and one pointing up.",
+      "subjectTags": [
+        "traffic-sign",
+        "arrows",
+        "sky",
+        "direction",
+        "roadsign"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "fb1bdd1be019df017cf3b88c5d6c8a6b"
+    },
+    "/images/teacher-board.png": {
+      "path": "/images/teacher-board.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d6d7d8",
+        "#c7c7c7",
+        "#bbbcbb",
+        "#e2e3e4",
+        "#b6b2ac"
+      ],
+      "contentDescription": "Smiling woman with short curly hair wearing a fox-patterned shirt stands in front of a whiteboard with blurred writing reading hello school.",
+      "subjectTags": [
+        "teacher",
+        "woman",
+        "whiteboard",
+        "classroom",
+        "smiling",
+        "school"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "e371e21ea67b21d3f3f34c0bf8a5b908"
+    },
     "/images/team-lineup.png": {
       "path": "/images/team-lineup.png",
       "width": 1880,
@@ -167,9 +698,42 @@
       "annotator": "vlm",
       "annotatedAt": "2026-11-27T04:14:35.513Z",
       "sourceEtag": "16ac9712560f856923ac6a26c38f1af1"
+    },
+    "/images/week-calendar.png": {
+      "path": "/images/week-calendar.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#e8eaea",
+        "#cad8d4",
+        "#d5e1de",
+        "#bed1cc",
+        "#d4dad9"
+      ],
+      "contentDescription": "A weekly planner notepad with green border labeled 'THIS WEEK' with day headings, placed on a white desk next to a pen.",
+      "subjectTags": [
+        "calendar",
+        "planner",
+        "week",
+        "desk",
+        "pen",
+        "organization"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:17:56.987Z",
+      "sourceEtag": "9fca10f04899303bb02187650e04dc97"
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-11-27T04:14:35.513Z"
+    "lastVlmSuccessAt": "2026-12-07T21:20:35.878Z"
   }
 }

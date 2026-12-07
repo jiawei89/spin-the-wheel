@@ -1,0 +1,196 @@
+{
+  "title": "Custom Number Wheel – Set Your Own Range | Spin the Wheel",
+  "description": "Set your own minimum and maximum and spin for one random integer in that range. Optional remove-winner mode for draws without repeats. Free, runs on your device.",
+  "h1": "Custom number wheel",
+  "heroText": "Set a minimum and a maximum, and this custom number wheel redraws itself with one slice per whole number in between. Spin, and it returns one random integer in your range, drawn on your device with a cryptographically secure random generator. An optional remove-winner mode clears each drawn number so it cannot come up twice.",
+  "ctas": [
+    {
+      "label": "Spin now",
+      "href": "/wheels/custom-range/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "set-your-range",
+      "title": "Set your range",
+      "body": "Two numbers are all the setup the wheel needs.",
+      "steps": [
+        {
+          "title": "Enter the minimum",
+          "body": "The lowest whole number you want in play."
+        },
+        {
+          "title": "Enter the maximum",
+          "body": "The highest number. The wheel builds one slice for every integer from minimum to maximum."
+        },
+        {
+          "title": "Spin",
+          "body": "One click returns a single random integer drawn from your range with crypto.getRandomValues, the browser's cryptographically secure random generator (see the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues))."
+        },
+        {
+          "title": "Repeat or remove",
+          "body": "Spin again as often as you like. Switch on remove-winner mode and each drawn number leaves the wheel until the range is empty."
+        }
+      ]
+    },
+    {
+      "id": "elimination-mode",
+      "title": "Elimination mode: every number once",
+      "body": "Remove-winner mode turns the wheel into an elimination draw: every number comes up exactly once, in random order.",
+      "items": [
+        {
+          "title": "Raffles and prize draws",
+          "body": "Number the tickets from 1 to however many you sold, then draw without repeats until every prize has a winner."
+        },
+        {
+          "title": "Classroom order",
+          "body": "Number the students once and spin between turns; nobody presents twice before everyone has gone."
+        },
+        {
+          "title": "Fair turn order",
+          "body": "Any list you can number can be ordered this way, from who rides shotgun to who answers first in a quiz."
+        }
+      ]
+    },
+    {
+      "id": "example-ranges",
+      "title": "Ranges people set",
+      "body": "A few worked examples, from a single spin to a full elimination draw.",
+      "table": {
+        "caption": "Example ranges and how they are used",
+        "columns": [
+          "Use case",
+          "Minimum",
+          "Maximum",
+          "Repeats?"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Raffle with 40 tickets",
+              "1",
+              "40",
+              "Off until a ticket wins, then on"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Classroom of 28 students",
+              "1",
+              "28",
+              "On: each student presents once"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Workout rep counts",
+              "4",
+              "12",
+              "Off"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Countdown to a decision",
+              "1",
+              "5",
+              "Off"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "spin-now",
+      "title": "Your range, your wheel",
+      "body": "Set the two numbers above and the wheel is ready to spin."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How large can the range be?",
+      "answer": "The range you enter is the range you get, one slice per number. With hundreds of slices the wheel becomes more decoration than display, but the draw stays uniform across every number."
+    },
+    {
+      "question": "Can I stop numbers from repeating?",
+      "answer": "Yes. Remove-winner mode is the [elimination draw](#elimination-mode): each number that comes up is removed from the wheel, so a full range produces a random order with no repeats."
+    },
+    {
+      "question": "What numbers can I set?",
+      "answer": "Whatever minimum and maximum whole numbers you enter, as long as the minimum is below the maximum. The wheel draws one integer between them."
+    },
+    {
+      "question": "What if I just need 1 to 10 or 1 to 20?",
+      "answer": "Those two presets are ready to spin on the [1–10 wheel](/wheels/numbers-1-10/) and the [1–20 wheel](/wheels/numbers-1-20/), with no typing."
+    },
+    {
+      "question": "I am choosing between named options, not numbers. Which wheel?",
+      "answer": "The [what to eat wheel](/wheels/what-to-eat/) is the dinner version, and the [random name picker](/random-name-picker/) spins any list you type, from restaurants to chores."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Custom Number Wheel",
+        "url": "https://spinthewheel.date/wheels/custom-range/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern browser",
+        "isAccessibleForFree": true,
+        "description": "Set any minimum and maximum whole number, spin, and get one random integer in that range, with an optional remove-winner mode."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How large can the range be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One slice per number; very wide ranges still draw uniformly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I stop numbers from repeating?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, remove-winner mode removes each drawn number from the wheel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What numbers can I set?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any minimum and maximum whole numbers, minimum below maximum."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I just need 1 to 10 or 1 to 20?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ready-made presets exist for both ranges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I am choosing between named options, not numbers. Which wheel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The random name picker spins any typed list."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

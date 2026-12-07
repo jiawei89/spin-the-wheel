@@ -1,0 +1,144 @@
+{
+  "title": "Coin Flip Wheel – Flip a Coin Online | Spin the Wheel",
+  "description": "Heads or tails in one click. A coin flip wheel with two equal slices and a fair, cryptographically secure result drawn on your own device. Free, no sign-up.",
+  "h1": "Coin flip wheel",
+  "heroText": "This coin flip wheel gives you heads or tails in one click. Two equal slices, a visible spin, and one fair result drawn on your device with a cryptographically secure random generator. No sign-up, no app, nothing uploaded.",
+  "ctas": [
+    {
+      "label": "Flip now",
+      "href": "/wheels/coin-flip/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Two slices, two outcomes, nothing to configure.",
+      "steps": [
+        {
+          "title": "Open the wheel",
+          "body": "It is set to two equal slices, Heads and Tails."
+        },
+        {
+          "title": "Flip",
+          "body": "One click. The wheel turns and stops on one side."
+        },
+        {
+          "title": "Take the call",
+          "body": "Heads or tails, decided before the wheel stops. Flip again for the next call."
+        }
+      ]
+    },
+    {
+      "id": "moments-a-flip-settles",
+      "title": "Moments a flip settles",
+      "body": "A coin toss is the oldest tiebreaker there is, and most of its uses come down to two fair outcomes.",
+      "items": [
+        {
+          "title": "Who goes first",
+          "body": "Kick-offs, first move, which team starts. The traditional use, minus the search for an actual coin."
+        },
+        {
+          "title": "Two options, both fine",
+          "body": "Movie A or movie B, the left route or the right one. When the debate costs more than either outcome."
+        },
+        {
+          "title": "A chain of small calls",
+          "body": "Flip once per question and a long list of tiny decisions settles itself."
+        }
+      ]
+    },
+    {
+      "id": "is-it-really-50-50",
+      "title": "Is it really 50/50?",
+      "body": "Yes. The slice the wheel stops on is chosen by crypto.getRandomValues, the browser's cryptographically secure random generator (see the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)), so heads and tails each come up half the time over many spins. A physical toss is close to fair too, but a flip everyone can watch on one screen ends the \"I call the other side\" squabbles faster. For a straight question rather than two sides, the [yes or no wheel](/wheels/yes-no/) works the same way."
+    },
+    {
+      "id": "spin-now",
+      "title": "Heads or tails?",
+      "body": "The wheel above is set: one click, one call."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I flip more than one coin at a time?",
+      "answer": "One flip per spin, so spin again for the second call. Each result is independent, like two separate tosses. If there are actually six outcomes, [roll a die](/wheels/dice-1-6/) instead."
+    },
+    {
+      "question": "Does it cost anything?",
+      "answer": "No. The wheel runs on your own device, so flips are free and there is no sign-up."
+    },
+    {
+      "question": "Is this better than flipping a real coin?",
+      "answer": "The odds are the same. The wheel wins when there is no coin in reach, when the group wants to watch the call together, or when you are already on the screen where the decision has to happen."
+    },
+    {
+      "question": "Can the wheel land on its edge?",
+      "answer": "No. The result is heads or tails only, chosen by a secure generator rather than read off the animation."
+    },
+    {
+      "question": "Where can I read how the randomness works?",
+      "answer": "The [fairness page](/randomness/) explains the generator behind every spin and why the animation cannot change the result."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Coin Flip Wheel",
+        "url": "https://spinthewheel.date/wheels/coin-flip/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern browser",
+        "isAccessibleForFree": true,
+        "description": "A two-slice wheel that gives a fair heads or tails call per spin, in the browser."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I flip more than one coin at a time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One flip per spin; spin again for each extra call."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it cost anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, the wheel runs on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this better than flipping a real coin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Same odds; the wheel wins when no coin is near or a group watches one screen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the wheel land on its edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, the result is heads or tails only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I read how the randomness works?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the site's fairness page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

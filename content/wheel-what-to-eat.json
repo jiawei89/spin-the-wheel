@@ -1,0 +1,127 @@
+{
+  "title": "What to Eat Wheel – Spin to Decide Dinner | Spin the Wheel",
+  "description": "Open the what to eat wheel, spin once and dinner is decided. Eight preset options, equal odds, free and no sign-up.",
+  "h1": "What to eat wheel: spin to decide dinner",
+  "heroText": "The what to eat wheel settles dinner in one spin. Eight common options are already on the wheel, every slice has the same chance, and the result is made on your own device, free, with nothing to sign up for.",
+  "ctas": [
+    {
+      "label": "Spin for dinner now",
+      "href": "/wheels/what-to-eat/",
+      "primary": true
+    },
+    {
+      "label": "See every preset wheel",
+      "href": "/wheels/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three moves, about ten seconds.",
+      "steps": [
+        {
+          "title": "Open the wheel",
+          "body": "The dinner wheel is ready when the page loads: eight meals, one slice each. No setup screen, no account."
+        },
+        {
+          "title": "Spin",
+          "body": "Click or tap the wheel. It turns, slows, and stops on one slice."
+        },
+        {
+          "title": "Cook or book",
+          "body": "The slice under the pointer is tonight's answer. Spin again only if you truly want a redraw."
+        }
+      ],
+      "image": {
+        "src": "/images/game-night.png",
+        "alt": "Friends around a table during a games and pizza night",
+        "credit": "cottonbro studio via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/women-snacking-on-pizza-while-playing-monopoly-4004432/"
+      }
+    },
+    {
+      "id": "why-a-wheel",
+      "title": "Why a wheel beats asking",
+      "body": "The endless \"I don't mind, you choose\" loop is a real cost: it wastes the hungriest twenty minutes of the day. A wheel is a decision maker that ends the loop without anyone having to argue for a favourite.",
+      "items": [
+        {
+          "title": "Nobody has to defend a choice",
+          "body": "A spinner carries no preference, so no one feels talked into curry."
+        },
+        {
+          "title": "Every option is equal",
+          "body": "Each of the eight slices is drawn with the same chance; no meal is quietly favoured."
+        },
+        {
+          "title": "It works for groups",
+          "body": "Read the result out loud and the table accepts it the way it accepts a coin toss."
+        }
+      ]
+    },
+    {
+      "id": "fair-results",
+      "title": "Fair, local, instant",
+      "body": "The result is drawn on your own device the moment you spin, so nothing is uploaded and no account is needed. Each slice carries an equal 1-in-8 chance."
+    },
+    {
+      "id": "next-steps",
+      "title": "Other decisions this site settles",
+      "body": "Dinner is one of many ties a wheel can break.",
+      "items": [
+        {
+          "title": "Yes or no",
+          "body": "For two-option calls, the yes or no wheel answers in one spin."
+        },
+        {
+          "title": "Any number range",
+          "body": "The random number wheel picks any number between limits you set."
+        },
+        {
+          "title": "Pick a person",
+          "body": "The random name spinner chooses who cooks, who pays or who goes first."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I change the meals on the wheel?",
+      "answer": "This page ships with eight preset meals so you can spin immediately. To add or replace options, open the main picker wheel, paste your own list, and each line becomes a slice."
+    },
+    {
+      "question": "Is the result really random?",
+      "answer": "Yes. Each spin draws one of the eight options with equal chance, computed on your device when you click. Nothing is stored and nothing is uploaded."
+    },
+    {
+      "question": "Does it work for two people deciding dinner?",
+      "answer": "It works best for exactly that case. Instead of trading offers, spin once and both of you accept the result the way you would accept a coin toss."
+    },
+    {
+      "question": "Can I use it offline?",
+      "answer": "Once the page has loaded, the wheel runs on your device, so a dropped connection does not stop a spin that has started. Reload the page to bring it back."
+    },
+    {
+      "question": "What if I want breakfast or lunch instead?",
+      "answer": "The wheel does not care about the clock. If the preset meals do not fit the meal, list your real options in the main picker wheel and spin those."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "What to Eat Wheel",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Spin the Wheel",
+      "url": "https://spinthewheel.date/"
+    }
+  }
+}

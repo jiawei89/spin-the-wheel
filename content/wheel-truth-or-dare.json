@@ -1,0 +1,144 @@
+{
+  "title": "Truth or Dare Wheel – Spin for Your Next Turn | Spin the Wheel",
+  "description": "One spin lands on Truth or Dare, chosen fairly on your device. Your group supplies the challenge; the wheel supplies the fairness. Free, no sign-up.",
+  "h1": "Truth or dare wheel",
+  "heroText": "The truth or dare wheel takes the argument out of the classic game. One spin lands on Truth or Dare, chosen fairly on your device with a cryptographically secure random generator. Your group supplies the question or the challenge; the wheel supplies the fairness.",
+  "ctas": [
+    {
+      "label": "Spin now",
+      "href": "/wheels/truth-or-dare/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Two slices, one turn at a time.",
+      "steps": [
+        {
+          "title": "Open the wheel",
+          "body": "It is set to two equal slices, Truth and Dare."
+        },
+        {
+          "title": "Spin before each turn",
+          "body": "Hand the screen to whoever is up, and one click decides truth or dare."
+        },
+        {
+          "title": "Pass it on",
+          "body": "The player answers or performs, then the screen moves to the next person for a fresh spin."
+        }
+      ]
+    },
+    {
+      "id": "house-rules",
+      "title": "House rules that keep it fun",
+      "body": "The wheel is fair; the game is only as good as the rules the group sets around it.",
+      "items": [
+        {
+          "title": "Keep challenges kind",
+          "body": "A dare should end with everyone laughing, not one person embarrassed. Agree the group's limits before the first spin."
+        },
+        {
+          "title": "No rerolling",
+          "body": "The fun of the wheel is that nobody chose the outcome. Spinning until it lands how you wanted is just choosing with extra steps."
+        },
+        {
+          "title": "One spin per turn",
+          "body": "Whoever holds the screen spins once. It keeps the game moving and stops turn-hogging."
+        }
+      ]
+    },
+    {
+      "id": "why-the-game-stays-fair",
+      "title": "Why the game stays fair",
+      "body": "The pointer does not decide the result. The draw is made with crypto.getRandomValues, the browser's cryptographically secure random generator (see the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)), before the wheel stops, so no player — and no player holding the phone — can influence where it lands. To pick who goes first, spin the [random name picker](/random-name-picker/) with the players' names."
+    },
+    {
+      "id": "spin-now",
+      "title": "Truth or dare?",
+      "body": "The wheel above is set: one spin decides the next turn."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the wheel come with truths and dares written for us?",
+      "answer": "No. The wheel decides Truth or Dare; your group thinks of the question or challenge. That keeps the content yours and the game different every time."
+    },
+    {
+      "question": "Can we add a third option, like Skip?",
+      "answer": "This preset has two slices. For a longer set of outcomes, type your own list and spin it — any list of options works, on the [random name picker](/random-name-picker/) or one of [all the preset wheels](/wheels/)."
+    },
+    {
+      "question": "Is one result more likely than the other?",
+      "answer": "No. Truth and Dare each cover half the wheel, and the draw uses a cryptographically secure generator, so both come up half the time."
+    },
+    {
+      "question": "Does it cost anything to play?",
+      "answer": "No. The wheel runs on your own device, so the game is free and there is no sign-up."
+    },
+    {
+      "question": "What do we play when the party moves on?",
+      "answer": "The same fairness, different slices: the [what to eat wheel](/wheels/what-to-eat/) settles dinner arguments, and the [yes or no wheel](/wheels/yes-no/) handles straight calls."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Truth or Dare Wheel",
+        "url": "https://spinthewheel.date/wheels/truth-or-dare/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any modern browser",
+        "isAccessibleForFree": true,
+        "description": "A two-slice wheel that fairly decides Truth or Dare for each turn of the game."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the wheel come with truths and dares written for us?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No; the group supplies the content, the wheel supplies the fairness."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we add a third option?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Type your own list of outcomes and spin it as a custom list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is one result more likely than the other?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, both slices are equal and the draw is cryptographically secure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it cost anything to play?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, the wheel runs on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do we play when the party moves on?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The what to eat wheel and the yes or no wheel cover the next decisions."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

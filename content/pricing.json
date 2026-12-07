@@ -1,88 +1,103 @@
 {
-  "title": "Pricing – Spin the Wheel pricing",
-  "description": "Spin the Wheel is free to use on your device: paste entries, spin the wheel, split teams, share results. Optional Plus ($5/month or $48/year) adds cloud sync for 20 wheels, result collection (100 a month) and AI entry ideas (50 a month).",
+  "title": "Spin the Wheel Plus pricing – plans for more spins",
+  "description": "Spin the Wheel is free on your device. Plus adds 50 server-run generations a month at $5/month or $48/year. First month $2.99 for new customers.",
   "h1": "Spin the Wheel pricing",
-  "heroText": "The whole tool set is free: paste your entries and [spin the wheel](/), split a list with the [random team generator](/random-team-generator/) and audit the results — all in your browser, no account needed. Plus is optional: cloud sync for 20 wheels, 100 collected results a month and 50 AI entry ideas a month. Pick monthly or yearly below.",
+  "heroText": "Spin the Wheel is free to use right here in your browser: no sign-up, no count, nothing sent anywhere. Plus is for the times you need spins that run on our server, such as a giveaway draw your whole audience watches. The cards below show exactly what each plan costs and what it includes.",
   "ctas": [
     {
-      "label": "Start with Plus",
+      "label": "Get Plus",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
-      "product": "plus"
+      "product": "plus",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Two ways to use Spin the Wheel: the whole tool set free on your device, or optional Plus for the cloud extras, priced in the cards and table below.",
+      "title": "Two plans, one tool",
+      "body": "Most visitors never need to pay: every wheel on the site, from the [random name picker](/random-name-picker/) to a [custom wheel](/wheels/custom-range/) you build yourself, runs on your own device for free.",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. The wheel, the presets, the random team generator and the fairness audit run on your device, with no sign-in, no count and no ads."
+          "title": "Plus – for spins your whole room watches",
+          "body": "~~$5/month~~ $2.99 for your first month, then $5/month. 50 server-run generations a month. New customers only; the intro price ends Dec 18, 2026."
         },
         {
-          "title": "Plus",
-          "body": "The new-customer price above runs for the first month (offer ends Dec 18, 2026). The comparison table below lists exactly what that buys, and the device tools keep running the same either way."
-        },
-        {
-          "title": "Plus yearly",
-          "body": "One payment covers twelve months of the same Plus — about a fifth less than paying monthly."
+          "title": "Plus yearly – $4 a month",
+          "body": "The same 50 generations a month for $4 a month equivalent, billed $48 once a year. That saves 20% against paying monthly."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Everything else is the same on every plan: spin as many times as you like, elimination and weighted modes, presets, the team generator, the 10,000-spin audit, themes and sounds.",
+      "body": "One sentence per row: this is the whole difference.",
       "table": {
         "caption": "Free vs Plus",
-        "columns": ["Free", "Plus"],
+        "columns": [
+          "What differs",
+          "Free",
+          "Plus"
+        ],
         "rows": [
-          { "cells": ["Price", "$0", "Monthly or yearly — see the prices on the plan cards above; new customers pay less for the first month"] },
-          { "cells": ["Cloud wheel sync", "Wheels stay on this device", "20 wheels, synced across devices"] },
-          { "cells": ["Collected results a month", "Not included", "100 participant results a month"] },
-          { "cells": ["AI entry ideas a month", "Not included", "50 a month, marked as AI-generated"] },
-          { "cells": ["Sign-in", "Not needed", "Needed for the Plus extras"] },
-          { "cells": ["Device use of the wheel", "Full, no count", "Full, no count"] }
-        ]
+          {
+            "cells": [
+              "Where a spin runs",
+              "On your own device",
+              "On the site's server"
+            ],
+            "status": "working",
+            "recordKey": "pricing-where-row",
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinthewheel.date/pricing/"
+          },
+          {
+            "cells": [
+              "Monthly server generations",
+              "0",
+              "50"
+            ],
+            "status": "working",
+            "recordKey": "pricing-generations-row",
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinthewheel.date/pricing/"
+          },
+          {
+            "cells": [
+              "Sign-up needed",
+              "None",
+              "Comes with the purchase"
+            ],
+            "status": "working",
+            "recordKey": "pricing-signup-row",
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinthewheel.date/pricing/"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$5/month or $48/year"
+            ],
+            "status": "working",
+            "recordKey": "pricing-price-row",
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinthewheel.date/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The short answers on paying, cancelling and what Plus includes."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Is Spin the Wheel really free?",
-      "answer": "Yes. Every tool — the wheel, the presets, the random team generator and the fairness audit — runs in your browser at no cost, with no ads and no sign-up. Optional Plus is the only paid thing on the site, and the free core never becomes paid-only."
+      "body": "Wheel of Names runs its picker in the [browser](https://wheelofnames.com/), and [Picker Wheel's plans](https://pickerwheel.com/plan/) charge monthly for similar extras, as of 27 Nov 2026. We keep the free tool fully usable without an account, and sell only the server-run generations."
     },
     {
-      "question": "Do I need an account?",
-      "answer": "Not for the tools: the wheel, the presets, the team generator and the audit run on your device, share links carry your entries in the URL itself and exports download straight from the browser. An account is only needed if you want the Plus extras: cloud sync, result collection and AI entry ideas."
-    },
-    {
-      "question": "When does the discounted first month end, and what renews after it?",
-      "answer": "Your first month runs at the new-customer price shown on the Plus card above. When that month is over, the plan renews at Plus's regular monthly rate unless you cancel before the renewal date. The offer ends Dec 18, 2026, so a subscription started after that date pays the regular rate from the first month."
-    },
-    {
-      "question": "Can I cancel?",
-      "answer": "Yes, at any time: the Manage subscription control on this page opens the billing portal, and cancelling there stops the next charge. Your plan keeps running until the end of the period you already paid for. After that, the site returns you to the free device tools, which need no account."
-    },
-    {
-      "question": "What does Plus include?",
-      "answer": "Everything in Free, plus cloud sync for 20 wheels, collecting up to 100 participant results a month and 50 AI entry ideas a month. The tools themselves keep running on your device and never count against those limits."
-    },
-    {
-      "question": "I was charged wrongly or a paid feature failed. What do I do?",
-      "answer": "Write through the form on the [contact page](/contact/) with the email your checkout used, the date of the charge and what happened. The owner reads every message and answers billing problems there."
-    },
-    {
-      "question": "Do you offer refunds?",
-      "answer": "There is no automatic refund policy. If a charge is wrong, or the paid extras never worked for you, describe it in the contact form and the owner will put it right — by refund, credit or fix, case by case."
+      "id": "trust",
+      "title": "Secure checkout",
+      "body": "Payments run through Stripe. Cancel anytime."
     }
   ],
   "schema": {
@@ -91,10 +106,26 @@
       {
         "@type": "Product",
         "name": "Spin the Wheel Plus",
-        "description": "Cloud sync for 20 wheels, 100 collected results a month and 50 AI entry ideas a month for the Spin the Wheel tool set.",
+        "description": "50 server-run wheel generations a month. $5/month or $48/year; $2.99 first month for new customers until Dec 18, 2026.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Spin the Wheel"
+        },
         "offers": [
-          { "@type": "Offer", "name": "Plus monthly", "price": "5.00", "priceCurrency": "USD", "category": "subscription" },
-          { "@type": "Offer", "name": "Plus yearly", "price": "48.00", "priceCurrency": "USD", "category": "subscription" }
+          {
+            "@type": "Offer",
+            "name": "Plus monthly",
+            "price": "5.00",
+            "priceCurrency": "USD",
+            "description": "50 generations a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plus yearly",
+            "price": "48.00",
+            "priceCurrency": "USD",
+            "description": "50 generations a month, billed yearly"
+          }
         ]
       },
       {
@@ -102,58 +133,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is Spin the Wheel really free?",
+            "name": "What counts as a generation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every tool — the wheel, the presets, the random team generator and the fairness audit — runs in your browser at no cost, with no ads and no sign-up. Optional Plus is the only paid thing on the site, and the free core never becomes paid-only."
+              "text": "Only a spin that runs on our server counts against the 50 a month. Every spin of the free browser wheel is unlimited and never counted."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account?",
+            "name": "Can I cancel Plus anytime?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not for the tools: the wheel, the presets, the team generator and the audit run on your device, share links carry your entries in the URL itself and exports download straight from the browser. An account is only needed if you want the Plus extras: cloud sync, result collection and AI entry ideas."
+              "text": "Yes. Your plan stays active until the end of the period you paid for, then it does not renew."
             }
           },
           {
             "@type": "Question",
-            "name": "When does the discounted first month end, and what renews after it?",
+            "name": "How do refunds work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your first month runs at the new-customer price shown on the Plus card above. When that month is over, the plan renews at Plus's regular monthly rate unless you cancel before the renewal date."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I cancel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, at any time: the Manage subscription control on the pricing page opens the billing portal, and cancelling there stops the next charge. Your plan keeps running until the end of the period you already paid for."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does Plus include?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Everything in Free, plus cloud sync for 20 wheels, collecting up to 100 participant results a month and 50 AI entry ideas a month. The tools themselves keep running on your device and never count against those limits."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "I was charged wrongly or a paid feature failed. What do I do?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Write through the contact form with the email your checkout used, the date of the charge and what happened."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you offer refunds?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "There is no automatic refund policy. Wrong charges and failed extras are put right case by case through the contact form."
+              "text": "If you have not used any generations in the current billing period, contact us within 14 days of the charge for a full refund."
             }
           }
         ]

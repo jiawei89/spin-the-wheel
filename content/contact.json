@@ -1,48 +1,53 @@
 {
   "title": "Contact Spin the Wheel",
-  "description": "Write to the owner of Spin the Wheel through the message form: wrong results, missing features, pricing or privacy requests.",
+  "description": "Write to Spin the Wheel through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
   "h1": "Contact Spin the Wheel",
-  "heroText": "This site is run by its owner, and the form below goes straight to them. Write about a result that looks wrong, a feature you miss, a question about why the site is free or a privacy request, and you will get a personal answer.",
-  "ctas": [],
+  "heroText": "Use the message form on this page. It goes straight to the site's owner, who reads every message.",
+  "ctas": [
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Each kind of message is easiest to answer with the right details.",
+      "title": "What to include",
+      "body": "A short message is enough if it says what you were doing and what you expected.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Include what you entered and the result you expected. For a team split, paste the list and the team count; for a wheel spin, name the entries."
+          "title": "A result that looked wrong",
+          "body": "Tell us the list or range you entered, the result you got, and the result you expected. The [fairness page](/randomness/) explains how draws are made; your numbers help us check whether something broke."
         },
         {
           "title": "A missing feature",
-          "body": "Say what you were trying to do and what you expected the tool to do. Feature requests steer what gets built next."
+          "body": "Say what you tried to do and where you got stuck. Requests shape what we build next."
         },
         {
-          "title": "A pricing question",
-          "body": "The device tools are free to use; the [pricing page](/pricing/) lists the optional Plus extras and their prices."
+          "title": "A billing question",
+          "body": "Give the email address you paid with and roughly when. The [pricing page](/pricing/) lists what each plan costs; see also our [privacy policy](/privacy/) for how we handle what you send."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "Say what you want removed and where it appeared. See the [privacy policy](/privacy/) for what the site keeps."
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted and the email the account or purchase uses. Our [privacy policy](/privacy/) describes what we keep."
         }
       ]
     },
     {
-      "id": "expectations",
-      "title": "What to expect",
-      "body": "Messages are read by the owner, usually answered within a few days. There is no phone line and no support team; the form and [hello@spinthewheel.date](mailto:hello@spinthewheel.date) are the way in, and both reach a person."
-    },
-    {
-      "id": "not-handled",
-      "title": "What this site cannot help with",
-      "body": "Spin the Wheel makes random draws; it cannot recover a purchase made on another site, mediate the outcome of your draw, or settle a dispute about who won your giveaway. Legal questions about your own event are yours to take to whoever runs it."
+      "id": "cannot-help",
+      "title": "What we cannot help with",
+      "body": "We cannot overturn a spin's result, certify a draw for a legally binding raffle, or advise on gambling. We are an independent site run by its owner and are not affiliated with any other wheel maker."
     }
   ],
   "schema": {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Contact Spin the Wheel",
-      "dateModified": "2026-12-06"
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Spin the Wheel",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Spin the Wheel",
+      "url": "https://spinthewheel.date/"
     }
+  }
 }
