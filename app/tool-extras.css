@@ -167,6 +167,14 @@
   gap: 16px;
 }
 
+.contact-email-line {
+  margin: 14px 2px 0;
+  color: var(--text-quiet);
+  font-size: 14px;
+}
+
+.contact-email-line a { color: var(--text); }
+
 .field-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
