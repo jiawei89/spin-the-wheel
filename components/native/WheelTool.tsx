@@ -1,0 +1,550 @@
+"use client";
+// The wheel spinner itself: one bounded tool used by the home page and the tool pages.
+// The markup and the class names come from the approved first-screen comp
+// (.shipsite/plan/approved-drafts/home.html); the engine is lib/wheel-engine.ts
+// (crypto.getRandomValues, uniform pick, ease-out spin).
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  buildSegments,
+  parseEntries,
+  pickIndex,
+  randomInt,
+  finalRotation,
+  segmentPath,
+  labelFor,
+  textColorFor,
+  easeOutCubic,
+} from "@/lib/wheel-engine";
+
+export type WheelStrings = {
+  tapToSpin: string;
+  spinning: string;
+  winnerLabel: string;
+  spinButton: string;
+  spinAgain: string;
+  removeWinner: string;
+  countOne: string;
+  spinNow: string;
+  addEntries: string;
+  setRange: string;
+  namesLabel: string;
+  namesPlaceholder: string;
+  rangeLabel: string;
+  minLabel: string;
+  maxLabel: string;
+  modeLabel: string;
+  keepRange: string;
+  removeWinnerNumber: string;
+  eliminateLabel: string;
+  presetLabel: string;
+  presetChoose: string;
+  shareLink: string;
+  downloadLink: string;
+  resetLink: string;
+  linkCopied: string;
+  downloaded: string;
+  resetDone: string;
+  errorMaxMin: string;
+  errorEmpty: string;
+  fairLine: string;
+  namesTab: string;
+  rangeTab: string;
+  ariaWheel: string;
+  wheelTitleLabel: string;
+  entriesOnWheel: string;
+  rangeOnWheel: string;
+  winsLine: string;
+};
+
+export function fill(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(vars[key] ?? ""));
+}
+
+export const WHEEL_PALETTE = ["#FFC24B", "#F6F1E4", "#E8896B", "#7CC6A6"];
+
+export type WheelPreset = {
+  id: string;
+  label: string;
+  mode: "entries" | "range";
+  entries?: string;
+  min?: number;
+  max?: number;
+};
+
+export type WheelToolProps = {
+  toolId: string;
+  strings: WheelStrings;
+  presets?: WheelPreset[];
+  defaultEntries?: string;
+  defaultMin?: number;
+  defaultMax?: number;
+  /** Which modes the visitor can pick; null hides the switch and locks the mode. */
+  modes?: Array<"entries" | "range"> | null;
+  defaultMode?: "entries" | "range";
+  showCount?: boolean;
+  showShare?: boolean;
+  fairLine?: string;
+};
+
+const MAX_SLICES = 500;
+const SPIN_MS = 2600;
+
+type Mode = "entries" | "range";
+type ToolState = "ready" | "spinning" | "winner" | "error";
+
+function parseRange(minRaw: string, maxRaw: string): { min: number; max: number } | null {
+  const min = Number.parseInt(minRaw, 10);
+  const max = Number.parseInt(maxRaw, 10);
+  if (!Number.isFinite(min) || !Number.isFinite(max)) return null;
+  return { min, max };
+}
+
+export function WheelTool({
+  toolId,
+  strings: s,
+  presets,
+  defaultEntries = "Maya\nLeo\nPriya\nSam\nAisha\nDiego",
+  defaultMin = 1,
+  defaultMax = 100,
+  modes = ["entries", "range"],
+  defaultMode = "entries",
+  showCount = true,
+  showShare = true,
+  fairLine,
+}: WheelToolProps) {
+  const [mode, setMode] = useState<Mode>(defaultMode);
+  const [entriesRaw, setEntriesRaw] = useState(defaultEntries);
+  const [minRaw, setMinRaw] = useState(String(defaultMin));
+  const [maxRaw, setMaxRaw] = useState(String(defaultMax));
+  const [eliminate, setEliminate] = useState(false);
+  const [removed, setRemoved] = useState<Set<string>>(new Set());
+  const [wins, setWins] = useState<Record<string, number>>({});
+  const [state, setState] = useState<ToolState>("ready");
+  const [error, setError] = useState<string | null>(null);
+  const [winner, setWinner] = useState<string | null>(null);
+  const [rotation, setRotation] = useState(0);
+  const [status, setStatus] = useState("");
+  const rotationRef = useRef(0);
+  const rafRef = useRef(0);
+
+  // Restore a shared link's state once on mount.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const q = new URLSearchParams(window.location.search);
+    if (![...q.keys()].length) return;
+    if (q.get("m") === "range" || q.get("m") === "entries") setMode(q.get("m") as Mode);
+    if (q.get("e") !== null && q.get("e") !== "") setEntriesRaw(q.get("e") as string);
+    if (q.get("min")) setMinRaw(q.get("min") as string);
+    if (q.get("max")) setMaxRaw(q.get("max") as string);
+  }, []);
+
+  // The pool of labels the wheel is drawn from right now.
+  const pool = useMemo(() => {
+    if (mode === "entries") {
+      return parseEntries(entriesRaw).map((e) => e.label);
+    }
+    const r = parseRange(minRaw, maxRaw);
+    if (!r) return [];
+    if (r.max < r.min) return [];
+    const out: string[] = [];
+    for (let n = r.min; n <= r.max && out.length < MAX_SLICES; n += 1) out.push(String(n));
+    return out;
+  }, [mode, entriesRaw, minRaw, maxRaw]);
+
+  const live = useMemo(() => pool.filter((label) => !removed.has(label)), [pool, removed]);
+
+  // Live validation: an impossible range is an error state before any spin.
+  useEffect(() => {
+    const r = parseRange(minRaw, maxRaw);
+    if (mode === "range" && r && r.max < r.min) {
+      setError(s.errorMaxMin);
+      setState("error");
+    } else {
+      setError(null);
+      setState((cur) => (cur === "error" ? "ready" : cur));
+    }
+  }, [mode, minRaw, maxRaw, s.errorMaxMin]);
+
+  const segments = useMemo(
+    () => buildSegments(live.map((label) => ({ label, weight: 1 })), WHEEL_PALETTE),
+    [live],
+  );
+
+  const ready = live.length >= 1 && state !== "spinning" && !error;
+
+  const spin = useCallback(() => {
+    if (state === "spinning") return;
+    if (live.length === 0) {
+      setError(mode === "entries" ? s.errorEmpty : s.errorMaxMin);
+      setState("error");
+      return;
+    }
+    setError(null);
+    setState("spinning");
+    setWinner(null);
+    setStatus("");
+    const idx = pickIndex(live.map((label) => ({ label, weight: 1 })));
+    const seg = segments[Math.min(idx, segments.length - 1)];
+    const target = finalRotation(rotationRef.current, seg, 5, 0.4);
+    const from = rotationRef.current;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / SPIN_MS);
+      const value = from + (target - from) * easeOutCubic(t);
+      rotationRef.current = value;
+      setRotation(value);
+      if (t < 1) {
+        rafRef.current = requestAnimationFrame(step);
+      } else {
+        rotationRef.current = target % 360;
+        setRotation(target % 360);
+        const chosen = live[idx] ?? live[0];
+        setWinner(chosen);
+        setState("winner");
+        if (eliminate) {
+          setRemoved((cur) => new Set(cur).add(chosen));
+        }
+      }
+    };
+    rafRef.current = requestAnimationFrame(step);
+  }, [state, live, segments, eliminate, mode, s.errorEmpty, s.errorMaxMin]);
+
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+
+  const removeWinner = () => {
+    if (winner === null) return;
+    setRemoved((cur) => new Set(cur).add(winner));
+    setWinner(null);
+    setState("ready");
+    setStatus(s.resetDone);
+  };
+
+  const countWin = () => {
+    if (winner === null) return;
+    setWins((cur) => ({ ...cur, [winner]: (cur[winner] ?? 0) + 1 }));
+    setStatus(fill(s.winsLine, { name: winner, n: (wins[winner] ?? 0) + 1 }));
+  };
+
+  const share = async () => {
+    const q = new URLSearchParams();
+    q.set("m", mode);
+    if (mode === "entries") q.set("e", entriesRaw);
+    else {
+      q.set("min", minRaw);
+      q.set("max", maxRaw);
+    }
+    const url = `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus(s.linkCopied);
+    } catch {
+      setStatus(url);
+    }
+  };
+
+  const download = () => {
+    const lines = [`Result: ${winner ?? "(no spin yet)"}`, `Wheel: ${toolId}`, ""];
+    if (mode === "entries") lines.push("Entries:", ...pool.map((l) => `- ${l}`));
+    else {
+      const r = parseRange(minRaw, maxRaw);
+      if (r) lines.push(`Range: ${r.min}-${r.max}`);
+    }
+    const blob = new Blob([lines.join("\n")], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "wheel-result.txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    setStatus(s.downloaded);
+  };
+
+  const resetRemoved = () => {
+    setRemoved(new Set());
+    setWinner(null);
+    setState("ready");
+    setStatus(s.resetDone);
+  };
+
+  const applyPreset = (id: string) => {
+    const preset = presets?.find((p) => p.id === id);
+    if (!preset) return;
+    setMode(preset.mode);
+    if (preset.mode === "entries") setEntriesRaw(preset.entries ?? "");
+    else {
+      setMinRaw(String(preset.min ?? 1));
+      setMaxRaw(String(preset.max ?? 100));
+    }
+    setRemoved(new Set());
+    setWinner(null);
+    setState("ready");
+  };
+
+  const hubText = state === "spinning" ? s.spinning : winner ? winner : s.tapToSpin;
+
+  const [wheelTitle, setWheelTitle] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("stw:title");
+      if (saved) setWheelTitle(saved);
+    } catch {
+      /* private mode */
+    }
+    const onTitle = () => {
+      try {
+        setWheelTitle(window.localStorage.getItem("stw:title"));
+      } catch {
+        /* private mode */
+      }
+    };
+    window.addEventListener("stw:title", onTitle);
+    return () => window.removeEventListener("stw:title", onTitle);
+  }, []);
+  const bothModes = (modes?.length ?? 0) === 2;
+
+  const primaryLabel =
+    state === "spinning"
+      ? s.spinning
+      : !ready && live.length === 0 && mode === "entries"
+        ? s.addEntries
+        : state === "winner"
+          ? s.spinAgain
+          : s.spinButton;
+
+  return (
+    <section
+      className="stage"
+      aria-label={s.ariaWheel}
+      data-tool={toolId}
+      data-tool-id={toolId}
+      data-state={state}
+    >
+      <div className="wheelzone">
+        {wheelTitle ? <p className="wheel-title">{wheelTitle}</p> : null}
+        <div className="wheelwrap">
+          <div className="pointer" aria-hidden="true" />
+          <svg
+            viewBox="0 0 400 400"
+            role="button"
+            tabIndex={0}
+            data-wheelsvg
+            aria-label={s.spinButton}
+            onClick={spin}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                spin();
+              }
+            }}
+          >
+            <g className="wheelspin" transform={`rotate(${rotation} 200 200)`}>
+              {segments.map((seg) => {
+                const lab = labelFor(seg);
+                return (
+                  <g key={seg.label}>
+                    <path
+                      d={segmentPath(seg)}
+                      fill={seg.fill}
+                      stroke="#0F2B23"
+                      strokeWidth={1}
+                    />
+                    {lab.text ? (
+                      <text
+                        x={lab.x}
+                        y={lab.y}
+                        rotate={lab.rotate}
+                        fill={textColorFor(seg.fill)}
+                        fontSize={lab.size}
+                        fontWeight={600}
+                        textAnchor="middle"
+                        display={lab.hidden ? "none" : undefined}
+                      >
+                        {lab.text}
+                      </text>
+                    ) : null}
+                  </g>
+                );
+              })}
+            </g>
+            <circle cx="200" cy="200" r="26" fill="#F6F1E4" />
+          </svg>
+          <div className="hublabel" aria-hidden="true">
+            <span>{hubText}</span>
+          </div>
+          {winner ? (
+            <div className="overlay" data-state="winner">
+              <div className="wlabel">{s.winnerLabel}</div>
+              <div className="wname" data-winner>
+                {winner}
+              </div>
+              <div className="wkeys">
+                <button className="btn-secondary" type="button" onClick={spin}>
+                  {s.spinAgain}
+                </button>
+                <button className="btn-secondary" type="button" onClick={removeWinner} data-remove-winner>
+                  {s.removeWinner}
+                </button>
+                {showCount ? (
+                  <button className="btn-secondary" type="button" onClick={countWin}>
+                    {s.countOne}
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+        </div>
+        <p className="fairline">{fairLine ?? s.fairLine}</p>
+      </div>
+
+      <div className="panel">
+        {bothModes ? (
+          <div className="tabs" role="tablist" aria-label={s.modeLabel}>
+            {modes!.map((m) => (
+              <button
+                key={m}
+                role="tab"
+                type="button"
+                aria-selected={mode === m}
+                onClick={() => {
+                  setMode(m);
+                  setRemoved(new Set());
+                  setWinner(null);
+                  setState("ready");
+                }}
+              >
+                {m === "entries" ? s.namesTab : s.rangeTab}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
+        {mode === "entries" ? (
+          <div>
+            <label htmlFor="list">{s.namesLabel}</label>
+            <textarea
+              id="list"
+              data-entries
+              spellCheck={false}
+              value={entriesRaw}
+              onChange={(e) => setEntriesRaw(e.target.value)}
+              placeholder={s.namesPlaceholder}
+            />
+            <p className="countbadge" data-entry-row>
+              {fill(s.entriesOnWheel, { n: live.length })}
+            </p>
+          </div>
+        ) : null}
+
+        {mode === "range" ? (
+          <div>
+            <span className="panellabel">{s.rangeLabel}</span>
+            <div className="rangebox open">
+              <div className="field">
+                <label htmlFor="minN">{s.minLabel}</label>
+                <input id="minN" data-min type="number" value={minRaw} onChange={(e) => setMinRaw(e.target.value)} />
+              </div>
+              <div className="field">
+                <label htmlFor="maxN">{s.maxLabel}</label>
+                <input id="maxN" data-max type="number" value={maxRaw} onChange={(e) => setMaxRaw(e.target.value)} />
+              </div>
+            </div>
+            <p className="countbadge" data-entry-row>
+              {live.length > 0
+                ? fill(s.rangeOnWheel, { a: Number(minRaw), b: Number(maxRaw), n: live.length })
+                : s.errorMaxMin}
+            </p>
+          </div>
+        ) : null}
+
+        {presets && presets.length > 0 ? (
+          <div>
+            <label htmlFor="preset">{s.presetLabel}</label>
+            <select
+              id="preset"
+              data-preset
+              defaultValue=""
+              onChange={(e) => applyPreset(e.target.value)}
+            >
+              <option value="">{s.presetChoose}</option>
+              {presets.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : null}
+
+        <label className="mode">
+          <input
+            type="checkbox"
+            checked={eliminate}
+            onChange={(e) => {
+              setEliminate(e.target.checked);
+              if (!e.target.checked) setRemoved(new Set());
+            }}
+          />
+          {s.eliminateLabel}
+        </label>
+
+        <div className="spinrow">
+          <button
+            className="btn-primary"
+            type="button"
+            data-jtbd-action="start"
+            data-tool-primary
+            aria-disabled={state === "spinning" ? "true" : undefined}
+            onClick={() => {
+              if (state === "spinning") return;
+              spin();
+            }}
+          >
+            {primaryLabel}
+          </button>
+        </div>
+
+        <div className="quietlinks">
+          {showShare ? (
+            <a
+              href="#share"
+              onClick={(e) => {
+                e.preventDefault();
+                void share();
+              }}
+            >
+              {s.shareLink}
+            </a>
+          ) : null}
+          <a
+            href="#download"
+            data-download-result
+            onClick={(e) => {
+              e.preventDefault();
+              download();
+            }}
+          >
+            {s.downloadLink}
+          </a>
+          <a
+            href="#reset"
+            onClick={(e) => {
+              e.preventDefault();
+              resetRemoved();
+            }}
+          >
+            {s.resetLink}
+          </a>
+        </div>
+
+        {error ? (
+          <p className="countbadge tool-error" role="alert">
+            {error}
+          </p>
+        ) : null}
+        <p className="countbadge" id="statusLine" aria-live="polite">
+          {status}
+        </p>
+      </div>
+    </section>
+  );
+}

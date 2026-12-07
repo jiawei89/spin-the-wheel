@@ -52,3 +52,86 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
+
+// The wheel tool's own words (labels, states, results), by key, passed into
+// the client tool as props — never literals inside the component.
+export type WheelStringsType = {
+  tapToSpin: string;
+  spinning: string;
+  winnerLabel: string;
+  spinButton: string;
+  spinAgain: string;
+  removeWinner: string;
+  countOne: string;
+  addEntries: string;
+  namesLabel: string;
+  namesPlaceholder: string;
+  rangeLabel: string;
+  minLabel: string;
+  maxLabel: string;
+  keepRange: string;
+  eliminateLabel: string;
+  presetLabel: string;
+  presetChoose: string;
+  shareLink: string;
+  downloadLink: string;
+  resetLink: string;
+  linkCopied: string;
+  downloaded: string;
+  resetDone: string;
+  errorMaxMin: string;
+  errorEmpty: string;
+  fairLine: string;
+  namesTab: string;
+  rangeTab: string;
+  ariaWheel: string;
+  wheelTitleLabel: string;
+  spinNow: string;
+  setRange: string;
+  modeLabel: string;
+  removeWinnerNumber: string;
+  entriesOnWheel: string;
+  rangeOnWheel: string;
+  winsLine: string;
+};
+
+export const WHEEL_STRINGS: WheelStringsType = {
+  tapToSpin: "Tap to spin",
+  spinning: "Spinning…",
+  winnerLabel: "Winner",
+  spinButton: "Spin the wheel",
+  spinAgain: "Spin again",
+  removeWinner: "Remove winner",
+  countOne: "Count +1",
+  addEntries: "Add at least one option",
+  namesLabel: "Names or options, one per line",
+  namesPlaceholder: "Maya\nLeo\nPriya\nSam",
+  rangeLabel: "Number range",
+  minLabel: "Minimum",
+  maxLabel: "Maximum",
+  keepRange: "Keep the range",
+  eliminateLabel: "Remove the winner each spin (elimination)",
+  presetLabel: "Load a preset",
+  presetChoose: "Choose…",
+  shareLink: "Copy share link",
+  downloadLink: "Download result as text",
+  resetLink: "Reset removed entries",
+  linkCopied: "Share link copied to your clipboard",
+  downloaded: "Result downloaded as wheel-result.txt",
+  resetDone: "Removed entries restored",
+  spinNow: "Spin now",
+  setRange: "Set a range",
+  modeLabel: "Wheel type",
+  removeWinnerNumber: "Remove the winning number",
+  entriesOnWheel: "{n} options on the wheel",
+  rangeOnWheel: "Numbers {a} to {b}: {n} slices on the wheel",
+  winsLine: "{name}: {n} wins",
+  errorMaxMin: "Maximum must be greater than minimum",
+  errorEmpty: "Add at least one option to spin",
+  fairLine: "Every spin is a fresh random event — the same winner twice is normal. Nothing leaves your device.",
+  namesTab: "Names / options",
+  rangeTab: "Number range",
+  ariaWheel: "Wheel spinner",
+  wheelTitleLabel: "Wheel name",
+};
+
