@@ -93,6 +93,10 @@ export type WheelStringsType = {
   entriesOnWheel: string;
   rangeOnWheel: string;
   winsLine: string;
+  afterSpinLabel: string;
+  keepEntries: string;
+  removeWinnerOption: string;
+  countOption: string;
 };
 
 export const WHEEL_STRINGS: WheelStringsType = {
@@ -126,6 +130,10 @@ export const WHEEL_STRINGS: WheelStringsType = {
   entriesOnWheel: "{n} options on the wheel",
   rangeOnWheel: "Numbers {a} to {b}: {n} slices on the wheel",
   winsLine: "{name}: {n} wins",
+  afterSpinLabel: "After the spin",
+  keepEntries: "Keep all options",
+  removeWinnerOption: "Remove the winner",
+  countOption: "Keep and count wins",
   errorMaxMin: "Maximum must be greater than minimum",
   errorEmpty: "Add at least one option to spin",
   fairLine: "Every spin is a fresh random event — the same winner twice is normal. Nothing leaves your device.",

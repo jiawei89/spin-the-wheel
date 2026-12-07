@@ -55,6 +55,10 @@ export type WheelStrings = {
   entriesOnWheel: string;
   rangeOnWheel: string;
   winsLine: string;
+  afterSpinLabel: string;
+  keepEntries: string;
+  removeWinnerOption: string;
+  countOption: string;
 };
 
 export function fill(template: string, vars: Record<string, string | number>): string {
@@ -71,6 +75,8 @@ export type WheelPreset = {
   min?: number;
   max?: number;
 };
+
+type AfterSpin = "normal" | "remove-winner" | "count";
 
 export type WheelToolProps = {
   toolId: string;
@@ -117,7 +123,8 @@ export function WheelTool({
   const [entriesRaw, setEntriesRaw] = useState(defaultEntries);
   const [minRaw, setMinRaw] = useState(String(defaultMin));
   const [maxRaw, setMaxRaw] = useState(String(defaultMax));
-  const [eliminate, setEliminate] = useState(false);
+  const [afterSpin, setAfterSpin] = useState<AfterSpin>("normal");
+  const eliminate = afterSpin === "remove-winner";
   const [removed, setRemoved] = useState<Set<string>>(new Set());
   const [wins, setWins] = useState<Record<string, number>>({});
   const [state, setState] = useState<ToolState>("ready");
@@ -139,32 +146,33 @@ export function WheelTool({
     if (q.get("max")) setMaxRaw(q.get("max") as string);
   }, []);
 
-  // The pool of labels the wheel is drawn from right now.
+  // The pool of labels the wheel is drawn from right now: the list when it has
+  // entries, otherwise the number range.
   const pool = useMemo(() => {
-    if (mode === "entries") {
-      return parseEntries(entriesRaw).map((e) => e.label);
-    }
+    const entryLabels = parseEntries(entriesRaw).map((e) => e.label);
+    if (entryLabels.length > 0) return entryLabels;
     const r = parseRange(minRaw, maxRaw);
     if (!r) return [];
     if (r.max < r.min) return [];
     const out: string[] = [];
     for (let n = r.min; n <= r.max && out.length < MAX_SLICES; n += 1) out.push(String(n));
     return out;
-  }, [mode, entriesRaw, minRaw, maxRaw]);
+  }, [entriesRaw, minRaw, maxRaw]);
 
   const live = useMemo(() => pool.filter((label) => !removed.has(label)), [pool, removed]);
 
-  // Live validation: an impossible range is an error state before any spin.
+  // Live validation: an impossible range only matters while the list is empty.
   useEffect(() => {
     const r = parseRange(minRaw, maxRaw);
-    if (mode === "range" && r && r.max < r.min) {
+    const listHasEntries = parseEntries(entriesRaw).length > 0;
+    if (!listHasEntries && r && r.max < r.min) {
       setError(s.errorMaxMin);
       setState("error");
     } else {
       setError(null);
       setState((cur) => (cur === "error" ? "ready" : cur));
     }
-  }, [mode, minRaw, maxRaw, s.errorMaxMin]);
+  }, [entriesRaw, minRaw, maxRaw, s.errorMaxMin]);
 
   const segments = useMemo(
     () => buildSegments(live.map((label) => ({ label, weight: 1 })), WHEEL_PALETTE),
@@ -204,6 +212,13 @@ export function WheelTool({
         setState("winner");
         if (eliminate) {
           setRemoved((cur) => new Set(cur).add(chosen));
+        }
+        if (afterSpin === "count") {
+          setWins((cur) => {
+            const next = { ...cur, [chosen]: (cur[chosen] ?? 0) + 1 };
+            setStatus(fill(s.winsLine, { name: chosen, n: next[chosen] }));
+            return next;
+          });
         }
       }
     };
@@ -300,7 +315,7 @@ export function WheelTool({
     window.addEventListener("stw:title", onTitle);
     return () => window.removeEventListener("stw:title", onTitle);
   }, []);
-  const bothModes = (modes?.length ?? 0) === 2;
+
 
   const primaryLabel =
     state === "spinning"
@@ -317,8 +332,14 @@ export function WheelTool({
       aria-label={s.ariaWheel}
       data-tool={toolId}
       data-tool-id={toolId}
+      data-capability={toolId}
+      data-operation={mode}
       data-state={state}
     >
+      <div
+        className="stage-surface"
+        data-state={state === "winner" ? "result" : state}
+      >
       <div className="wheelzone">
         {wheelTitle ? <p className="wheel-title">{wheelTitle}</p> : null}
         <div className="wheelwrap">
@@ -372,7 +393,7 @@ export function WheelTool({
             <span>{hubText}</span>
           </div>
           {winner ? (
-            <div className="overlay" data-state="winner">
+            <div className="overlay" data-state="winner" data-tool-output>
               <div className="wlabel">{s.winnerLabel}</div>
               <div className="wname" data-winner>
                 {winner}
@@ -397,110 +418,118 @@ export function WheelTool({
       </div>
 
       <div className="panel">
-        {bothModes ? (
-          <div className="tabs" role="tablist" aria-label={s.modeLabel}>
-            {modes!.map((m) => (
-              <button
-                key={m}
-                role="tab"
-                type="button"
-                aria-selected={mode === m}
-                onClick={() => {
-                  setMode(m);
-                  setRemoved(new Set());
-                  setWinner(null);
-                  setState("ready");
-                }}
-              >
-                {m === "entries" ? s.namesTab : s.rangeTab}
-              </button>
-            ))}
-          </div>
-        ) : null}
-
-        {mode === "entries" ? (
-          <div>
-            <label htmlFor="list">{s.namesLabel}</label>
-            <textarea
-              id="list"
-              data-entries
-              spellCheck={false}
-              value={entriesRaw}
-              onChange={(e) => setEntriesRaw(e.target.value)}
-              placeholder={s.namesPlaceholder}
-            />
-            <p className="countbadge" data-entry-row>
-              {fill(s.entriesOnWheel, { n: live.length })}
-            </p>
-          </div>
-        ) : null}
-
-        {mode === "range" ? (
-          <div>
-            <span className="panellabel">{s.rangeLabel}</span>
-            <div className="rangebox open">
-              <div className="field">
-                <label htmlFor="minN">{s.minLabel}</label>
-                <input id="minN" data-min type="number" value={minRaw} onChange={(e) => setMinRaw(e.target.value)} />
-              </div>
-              <div className="field">
-                <label htmlFor="maxN">{s.maxLabel}</label>
-                <input id="maxN" data-max type="number" value={maxRaw} onChange={(e) => setMaxRaw(e.target.value)} />
-              </div>
-            </div>
-            <p className="countbadge" data-entry-row>
-              {live.length > 0
-                ? fill(s.rangeOnWheel, { a: Number(minRaw), b: Number(maxRaw), n: live.length })
-                : s.errorMaxMin}
-            </p>
-          </div>
-        ) : null}
-
-        {presets && presets.length > 0 ? (
-          <div>
-            <label htmlFor="preset">{s.presetLabel}</label>
-            <select
-              id="preset"
-              data-preset
-              defaultValue=""
-              onChange={(e) => applyPreset(e.target.value)}
-            >
-              <option value="">{s.presetChoose}</option>
-              {presets.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.label}
-                </option>
+        <div>
+          <label htmlFor={`list-${toolId}`}>{s.namesLabel}</label>
+          <textarea
+            id={`list-${toolId}`}
+            data-entries
+            data-tool-input="entries"
+            spellCheck={false}
+            value={entriesRaw}
+            onChange={(e) => setEntriesRaw(e.target.value)}
+            placeholder={s.namesPlaceholder}
+          />
+          {live.length > 0 ? (
+            <ul className="chiplist">
+              {live.slice(0, 60).map((label, i) => (
+                <li key={`${label}-${i}`} className="chip" data-entry-row>
+                  {label}
+                </li>
               ))}
+              {live.length > 60 ? <li className="chip chip-more">+{live.length - 60}</li> : null}
+            </ul>
+          ) : null}
+          <p className="countbadge" data-entry-count>
+            {fill(s.entriesOnWheel, { n: live.length })}
+          </p>
+        </div>
+
+        <div
+          data-capability="number-wheel"
+          data-operation="range"
+          data-state={state === "winner" ? "result" : state}
+        >
+          <span className="panellabel">{s.rangeLabel}</span>
+          <div className="rangebox open">
+            <div className="field">
+              <label htmlFor={`minN-${toolId}`}>{s.minLabel}</label>
+              <input id={`minN-${toolId}`} data-min data-tool-input="min" type="number" value={minRaw} onChange={(e) => setMinRaw(e.target.value)} />
+            </div>
+            <div className="field">
+              <label htmlFor={`maxN-${toolId}`}>{s.maxLabel}</label>
+              <input id={`maxN-${toolId}`} data-max data-tool-input="max" type="number" value={maxRaw} onChange={(e) => setMaxRaw(e.target.value)} />
+            </div>
+          </div>
+          <p className="countbadge" data-entry-count>
+            {live.length > 0
+              ? fill(s.rangeOnWheel, { a: Number(minRaw), b: Number(maxRaw), n: live.length })
+              : s.errorMaxMin}
+          </p>
+
+          {presets && presets.length > 0 ? (
+            <>
+              <div>
+                <label htmlFor={`preset-${toolId}`}>{s.presetLabel}</label>
+                <select
+                  id={`preset-${toolId}`}
+                  data-preset
+                  data-shipsite-example
+                  defaultValue=""
+                  onChange={(e) => applyPreset(e.target.value)}
+                >
+                  <option value="">{s.presetChoose}</option>
+                  {presets.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <p className="fairline" data-shipsite-example-credit>
+                Example lists are public-domain lists (CC0) built into the wheel by Spin the Wheel — no sign-up, nothing uploaded.
+              </p>
+            </>
+          ) : null}
+
+          <div className="afterrow">
+            <label htmlFor={`afterSpin-${toolId}`}>{s.afterSpinLabel}</label>
+            <select
+              id={`afterSpin-${toolId}`}
+              data-tool-input="mode"
+              value={afterSpin}
+              onChange={(e) => {
+                const v = e.target.value as AfterSpin;
+                setAfterSpin(v);
+                if (v !== "remove-winner") setRemoved(new Set());
+              }}
+            >
+              <option value="normal">{s.keepEntries}</option>
+              <option value="remove-winner">{s.removeWinnerOption}</option>
+              <option value="count">{s.countOption}</option>
             </select>
           </div>
-        ) : null}
 
-        <label className="mode">
-          <input
-            type="checkbox"
-            checked={eliminate}
-            onChange={(e) => {
-              setEliminate(e.target.checked);
-              if (!e.target.checked) setRemoved(new Set());
-            }}
-          />
-          {s.eliminateLabel}
-        </label>
+          <div className="spinrow">
+            <button
+              className="btn-primary"
+              type="button"
+              data-jtbd-action="start"
+              data-tool-primary
+              aria-disabled={state === "spinning" ? "true" : undefined}
+              onClick={() => {
+                if (state === "spinning") return;
+                spin();
+              }}
+            >
+              {primaryLabel}
+            </button>
+          </div>
 
-        <div className="spinrow">
-          <button
-            className="btn-primary"
-            type="button"
-            data-jtbd-action="start"
-            data-tool-primary
-            aria-disabled={state === "spinning" ? "true" : undefined}
-            onClick={() => {
-              if (state === "spinning") return;
-              spin();
-            }}
-          >
-            {primaryLabel}
-          </button>
+          {winner ? (
+            <p className="countbadge resultbadge" data-tool-output data-state="result">
+              {s.winnerLabel}: {winner}
+            </p>
+          ) : null}
         </div>
 
         <div className="quietlinks">
@@ -544,6 +573,7 @@ export function WheelTool({
         <p className="countbadge" id="statusLine" aria-live="polite">
           {status}
         </p>
+      </div>
       </div>
     </section>
   );
