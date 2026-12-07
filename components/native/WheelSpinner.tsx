@@ -538,11 +538,10 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     [t.plusFailed],
   );
 
-  // The upgrade prompt reports itself exactly once, when it appears.
-  useEffect(() => {
-    if (!paywallReason) return;
-    track("paywall_shown", { where: "tool", reason: paywallReason, moment: "limit", offer_id: "plus" });
-  }, [paywallReason]);
+  // The upgrade card reports paywall_shown itself: the site's funnel delegate
+  // (lib/funnel.ts) fires it once, when the card carrying
+  // data-shipsite-paywall becomes visible, with the moment, offer and variant
+  // read from its data attributes.
 
   const saveToCloud = useCallback(async () => {
     setPlusLine(t.plusWorking);
@@ -649,6 +648,47 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
       setIdeasBusy(false);
     }
   }, [applyPlusReply, ideasBusy, title, t.ideasCountLine, t.plusFailed, t.plusWorking]);
+
+  // The entry-offer card shown at every Plus moment (cloud-sync cap, result
+  // cap, AI-ideas cap). It leads with the pricing contract's intro offer:
+  // the contract bullets, one large button straight to Plus checkout, and
+  // the renewal terms under it. It reports paywall_shown itself through its
+  // data-shipsite-paywall attribute and cta_click through the button's
+  // data-shipsite-cta (lib/funnel.ts), so the tool adds no manual track call.
+  const plusOfferCard = (lede: string) => (
+    <div
+      className="upgrade-card plus-offer-card"
+      role="note"
+      aria-label={t.plusOfferTitle}
+      id="plusLine"
+      data-tool-output
+      aria-live="polite"
+      data-shipsite-paywall="plus-intro"
+      data-shipsite-moment="limit"
+      data-shipsite-offer="plus-intro"
+      data-shipsite-variant="tool_inline"
+    >
+      {lede ? <p className="upgrade-copy">{lede}</p> : null}
+      <p className="offer-title">{t.plusOfferTitle}</p>
+      <ul className="offer-bullets">
+        <li>{t.plusOfferSync}</li>
+        <li>{t.plusOfferCollect}</li>
+        <li>{t.plusOfferIdeas}</li>
+      </ul>
+      <a
+        className="btn-primary offer-btn"
+        href="/api/pay/checkout?plan=plus"
+        data-shipsite-checkout
+        data-shipsite-cta
+        data-shipsite-moment="limit"
+        data-shipsite-offer="plus-intro"
+        data-shipsite-variant="tool_inline"
+      >
+        {t.plusOfferCta}
+      </a>
+      <p className="offer-terms">{t.plusOfferTerms}</p>
+    </div>
+  );
 
   // ---- the spin ----
   const finishSpin = useCallback(
@@ -1079,26 +1119,8 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
               {sessionText}
             </p>
           ) : null}
-          {plusUpgrade ? (
-            <div
-              className="upgrade-card"
-              role="note"
-              aria-label={t.plusUpgrade}
-              id="plusLine"
-              data-tool-output
-              aria-live="polite"
-            >
-              <p className="upgrade-copy">{plusLine}</p>
-              <a
-                className="btn-secondary upgrade-btn"
-                href="/pricing/"
-                data-shipsite-cta
-                data-shipsite-moment="limit"
-                data-shipsite-offer="plus"
-              >
-                {t.plusUpgradeCta}
-              </a>
-            </div>
+          {paywallReason === "ai_ideas_limit" ? null : plusUpgrade ? (
+            plusOfferCard(plusLine)
           ) : plusLine ? (
             <p className="countline" id="plusLine" data-tool-output aria-live="polite">
               {plusLine}
@@ -1152,6 +1174,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
             {t.sampleCredit}
           </span>
         </p>
+        {plusUpgrade && paywallReason === "ai_ideas_limit" ? plusOfferCard(plusLine) : null}
         <div className="row2">
           <div className="field">
             <label htmlFor="preset">{t.presetLabel}</label>

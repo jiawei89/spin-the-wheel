@@ -60,8 +60,12 @@ export type UiStrings = {
   plusCollectLabel: string;
   plusWorking: string;
   plusNeedSignIn: string;
-  plusUpgrade: string;
-  plusUpgradeCta: string;
+  plusOfferTitle: string;
+  plusOfferSync: string;
+  plusOfferCollect: string;
+  plusOfferIdeas: string;
+  plusOfferCta: string;
+  plusOfferTerms: string;
   plusFailed: string;
   cloudSavedLine: string;
   collectOnLabel: string;
@@ -242,8 +246,12 @@ const en: UiStrings = {
   plusCollectLabel: "Collect result (Plus)",
   plusWorking: "Working…",
   plusNeedSignIn: "Sign in first — cloud sync, collections and AI ideas live in your account.",
-  plusUpgrade: "This one comes with Plus — see the pricing page.",
-  plusUpgradeCta: "See Plus pricing",
+  plusOfferTitle: "Unlock Plus — cloud sync, collecting and AI ideas",
+  plusOfferSync: "Sync up to 20 wheels",
+  plusOfferCollect: "Collect up to 100 participant results a month",
+  plusOfferIdeas: "50 AI entry ideas a month",
+  plusOfferCta: "Get Plus — $2.99 first month",
+  plusOfferTerms: "Then $5/month.",
   plusFailed: "That did not go through. Try again in a moment.",
   cloudSavedLine: "Saved to the cloud — {used} of {cap} wheels.",
   collectOnLabel: "Collecting results (Plus)",

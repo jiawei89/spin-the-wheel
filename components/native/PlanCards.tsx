@@ -89,7 +89,9 @@ export default function PlanCards({ t, items }: { t: UiStrings; items: PlanItem[
                   href={`/api/pay/checkout?plan=${spec.checkoutPlan}`}
                   data-shipsite-checkout="true"
                   data-shipsite-cta="checkout"
+                  data-shipsite-moment="page"
                   data-shipsite-offer={spec.checkoutPlan}
+                  data-shipsite-variant="pricing_page"
                   data-product={spec.checkoutPlan}
                 >
                   {spec.ctaKey ? t[spec.ctaKey] : ""}

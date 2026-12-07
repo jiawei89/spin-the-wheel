@@ -14,10 +14,11 @@
       "action": "link"
     },
     {
-      "label": "See what Plus adds",
-      "href": "/pricing/",
+      "label": "Get Plus — $2.99 first month",
+      "href": "/api/pay/checkout?plan=plus",
       "primary": false,
-      "action": "link"
+      "action": "checkout",
+      "product": "plus"
     }
   ],
   "sections": [

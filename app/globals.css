@@ -303,6 +303,14 @@ html[data-state="winner"] .overlay { display: flex; animation: rise 300ms ease-o
 }
 .upgrade-card .upgrade-copy { font-size: 14px; color: var(--text); flex: 1 1 240px; }
 .upgrade-card .upgrade-btn { flex: 0 0 auto; }
+/* The Plus entry offer at a paid moment: the contract's value, its bullets,
+   one full-width primary checkout button and the renewal terms under it. */
+.plus-offer-card { display: block; }
+.plus-offer-card .offer-title { font-size: 16px; font-weight: 700; color: var(--text); margin: 8px 0 6px; }
+.plus-offer-card .offer-bullets { margin: 0 0 10px; padding-left: 20px; color: var(--text); font-size: 14px; line-height: 1.5; }
+.plus-offer-card .offer-bullets li { margin-bottom: 4px; }
+.plus-offer-card .offer-btn { display: block; width: 100%; text-align: center; min-height: 48px; }
+.plus-offer-card .offer-terms { font-size: 13px; color: var(--text-quiet); margin-top: 8px; text-align: center; }
 details.advanced { font-size: 14px; color: var(--text-quiet); }
 details.advanced summary {
   cursor: pointer; color: var(--accent); text-decoration: underline;

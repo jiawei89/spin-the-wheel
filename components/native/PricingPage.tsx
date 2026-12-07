@@ -230,7 +230,9 @@ export default function PricingPage() {
                   href={`/api/pay/checkout?plan=${checkoutPlan}`}
                   data-shipsite-checkout="true"
                   data-shipsite-cta="checkout"
+                  data-shipsite-moment="page"
                   data-shipsite-offer={checkoutPlan}
+                  data-shipsite-variant="pricing_page"
                   data-product={checkoutPlan}
                 >
                   {cta.label}

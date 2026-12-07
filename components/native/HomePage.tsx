@@ -67,11 +67,28 @@ export default async function HomePage() {
           <h1>{content.h1}</h1>
           <p className="lede">{ledeFirst}</p>
           {secondaryCta ? (
-            <div className="cta-row">
-              <a className="quiet-link" href={secondaryCta.href}>
-                {secondaryCta.label}
-              </a>
-            </div>
+            secondaryCta.action === "checkout" || secondaryCta.href.startsWith("/api/pay/checkout") ? (
+              <div className="cta-row">
+                <a
+                  className="btn-secondary cta-button"
+                  href={secondaryCta.href}
+                  data-shipsite-checkout="true"
+                  data-shipsite-cta="checkout"
+                  data-shipsite-moment="page"
+                  data-shipsite-offer="plus-intro"
+                  data-shipsite-variant="home_hero"
+                  data-product={secondaryCta.product ?? "plus"}
+                >
+                  {secondaryCta.label}
+                </a>
+              </div>
+            ) : (
+              <div className="cta-row">
+                <a className="quiet-link" href={secondaryCta.href}>
+                  {secondaryCta.label}
+                </a>
+              </div>
+            )
           ) : null}
         </div>
 
