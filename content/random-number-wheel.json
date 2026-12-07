@@ -19,46 +19,42 @@
     {
       "id": "how-it-works",
       "title": "How the number wheel works",
-      "body": "Three steps, and the whole draw stays on your device.",
+      "body": "Set a range, spin, and read one fair number.",
       "steps": [
         {
-          "title": "Set the range",
-          "body": "Type the smallest number you want and the largest. The wheel redraws its slices to match, from a 1 to 10 draw to a custom range in the thousands."
+          "title": "Set your range",
+          "body": "Switch to the Number range tab and type a minimum and a maximum — 1 to 10, 1 to 100, or anything whole numbers in between. The wheel draws one slice per number in the range and relabels itself as you type."
         },
         {
-          "title": "Spin the wheel",
-          "body": "Click the wheel and it spins, slowing to a stop the way a prize wheel does. The pointer lands on one slice."
+          "title": "Spin",
+          "body": "Press the big Spin button. The draw happens with your browser's cryptographic random generator before the animation plays, so slowing graphics can never bend the result."
         },
         {
-          "title": "Read the result",
-          "body": "The number under the pointer is your draw. It is picked with the same random method browsers use for security keys, so no slice is favoured."
-        },
-        {
-          "title": "Drawing several numbers",
-          "body": "Turn on remove-winner mode when you need several different numbers, for a raffle with more than one prize. Each winning slice is taken off the wheel before the next spin, so no number can come up twice."
+          "title": "Read and repeat",
+          "body": "The number lands on the pointer with a running count of spins. Turn on Remove each winner to draw without repeats — useful for raffles where each number can win once."
         }
       ]
     },
     {
       "id": "use-cases",
       "title": "What people use it for",
-      "body": "Any time a number has to be chosen and no one should be able to argue with the choice.",
+      "body": "A fair number beats a coin flip when the answer has more than two sides.",
       "items": [
         {
-          "title": "Classroom number draws",
-          "body": "Ask for a number between 1 and 30 and everyone watches the same wheel stop. Teachers use it for cold-calling by student number and for picking a page or a question."
+          "title": "Classroom number picks",
+          "body": "Students call out a range, the wheel answers, and the argument about whose turn it is ends in one spin."
         },
         {
-          "title": "Raffles and giveaways",
-          "body": "Number the entries, set the range, and spin. With remove-winner mode you can draw second and third prize from the same entries."
+          "title": "Raffles and prize draws",
+          "body": "Number the entrants, set the matching range, and let Remove each winner take each ticket off the wheel as it wins."
         },
         {
           "title": "Games and challenges",
-          "body": "A random number decides the round: how many reps, how many minutes, which player goes first. The spin makes the number feel earned rather than arbitrary."
+          "body": "A 1–6 wheel is an online dice, a 1–20 wheel fits party games, and a custom range covers anything else the game invents."
         },
         {
-          "title": "Sport and drills",
-          "body": "Coaches number their drills or stations and spin to set the order, so the session plan is not up to anyone's preference."
+          "title": "Sampling and spot checks",
+          "body": "Give each item a number, set the range, and let the wheel pick which ones get checked."
         }
       ]
     },
@@ -116,17 +112,17 @@
     {
       "id": "fairness",
       "title": "Why the draw is fair",
-      "body": "A cardboard prize wheel wears: pegs catch, slices get uneven, and regulars start to notice which slice wins too often. This wheel has no moving parts to wear out. Each spin picks its number with a cryptographic random generator before the animation plays, so the slices you see are only a picture of a draw that has already been made fairly. The short version of how and why that holds is on [the fairness page](/randomness/)."
+      "body": "Two things decide a spin: the draw and the animation. They are deliberately kept apart. When you press Spin, the page asks your browser's cryptographic random number generator — the same source browsers use for security keys — for one whole number in your range. Only then does the wheel animate, easing to rest with that number on the pointer. The wheel cannot slow down on a favourite slice, and there is no server involved that could weigh one number over another: the whole draw happens on your own device. Every number in the range occupies an exactly equal slice, so a 1–10 wheel gives each number one chance in ten on every spin, spin after spin. That is why a long run of spins settles towards an even spread rather than towards any slice the wheel happens to favour — and there is no such slice."
     },
     {
       "id": "faq",
       "title": "Random number wheel FAQ",
-      "body": "Quick answers before you spin, so you know what the wheel will and will not do."
+      "body": "The questions people ask before trusting a draw to a wheel."
     },
     {
       "id": "start-spinning",
       "title": "Ready when you are",
-      "body": "Set your range and spin. For a name instead of a number, the [random name picker](/random-name-picker/) takes any list and draws fairly from it."
+      "body": "Set your minimum and maximum above and press Spin. For the ranges that come up again and again — 1–10, 1–20, 1–6, 1–100 — the preset number wheels open already set, so the first spin is one click away."
     }
   ],
   "faq": [
