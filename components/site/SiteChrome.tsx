@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { trackPageView } from "@/lib/analytics";
+import AccountArea from "@/components/AccountArea";
 
 // Trailing-slash-insensitive route compare, so "/pricing/" and "/pricing"
 // both mark the nav link as the current page.
@@ -84,6 +85,7 @@ export function SiteHeader({
         <button className="title-set" id="titleBtn" type="button" onClick={openTitle}>
           {t.setWheelTitle}
         </button>
+        <AccountArea signInLabel={t.signIn} signOutLabel={t.signOut} />
       </div>
       <button
         className="menu-btn"
@@ -99,6 +101,7 @@ export function SiteHeader({
         <button className="title-set" type="button" onClick={openTitle}>
           {t.setWheelTitle}
         </button>
+        <AccountArea signInLabel={t.signIn} signOutLabel={t.signOut} />
       </div>
 
       <dialog className="dialog" ref={titleDialogRef} aria-labelledby="wheelTitleDialogHeading">

@@ -57,12 +57,11 @@ PLUS_ANNUAL_PRODUCT_ID = "prod_AYxBq49OzAtravJ1Y3jRz"
 [env.production]
 name = "shipsite-site-prj-8d697547-d10-spin-the-wheel"
 workers_dev = true
-# The owner's domain (spinthewheel.date, apex + www). Recorded here so the
-# go-live deploy attaches both as custom domains, DNS records included. Until
-# that deploy nothing serves the domain: no route, no DNS record, no redirect
-# is created for it beforehand (the production Worker has no approved version
-# until the owner approves go-live, and would answer 1101).
-routes = [{ pattern = "spinthewheel.date", custom_domain = true }, { pattern = "www.spinthewheel.date", custom_domain = true }]
+# The owner's domain (spinthewheel.date) is NOT recorded as a route or
+# custom_domain here on purpose: the production deploy attaches apex + www
+# itself, once Shipsite's own read of the zone finds nothing else on them.
+# The Worker answers its workers.dev address with a 301 to
+# https://spinthewheel.date (NEXT_PUBLIC_SITE_URL below), production only.
 
 [env.production.assets]
 directory = "dist"
