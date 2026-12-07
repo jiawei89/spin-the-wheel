@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
+import { AccountArea } from "@/components/AccountArea";
 
 const sameRoute = (href: string, pathname: string) => {
   const norm = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
@@ -78,6 +79,7 @@ export function SiteHeader({
         <button className="title-set" type="button" onClick={openTitle}>
           Name this wheel
         </button>
+        <AccountArea />
       </div>
       <button
         className="menu-btn"
@@ -93,6 +95,7 @@ export function SiteHeader({
         <button className="title-set" type="button" onClick={openTitle}>
           Name this wheel
         </button>
+        <AccountArea layout="list" />
       </div>
 
       <dialog
