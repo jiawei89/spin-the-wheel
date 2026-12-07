@@ -1,0 +1,91 @@
+{
+  "title": "Random Name Picker – Pick a Name with a Spinning Wheel",
+  "description": "Paste your list of names, spin the wheel, and get a fair random name in seconds. Free, no sign-up, no limits — with elimination mode for no repeats.",
+  "h1": "Random Name Picker",
+  "heroText": "The wheel above is already set up for names. Paste your list, spin, and one name comes up big on screen — fair, instant, and visible to the whole room.",
+  "ctas": [
+    {
+      "label": "Spin the wheel",
+      "href": "/random-name-picker/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "One list, one spin, one name",
+      "body": "This is the Spin The Wheel engine with its options already chosen for picking names. Type or paste your names into the list — one per line, in any order — and the wheel builds itself, one slice per name. Click spin and the wheel turns through the full circle before settling on a single entry, which appears large in the centre of the screen with a chime, sized to be read from the back of a classroom or across a stream. There is nothing to configure before your first pick: the default setup speaks names, not weights or modes. When you want more, the same wheel supports weights, themes, fullscreen and more, all reached from the controls on the tool above. Most visitors go from pasting a list to a called-out winner in under a minute, and the next spin is ready the moment the last one lands."
+    },
+    {
+      "id": "steps",
+      "title": "Three steps, nothing else",
+      "body": "Picking a name here takes three moves, and none of them involve an account, an upload or a download. Everything runs in your browser — your list never leaves your device — and every result comes from the browser's own crypto-grade random source, the same mechanism behind our published fairness audit.",
+      "items": [
+        {
+          "title": "Enter your names",
+          "body": "Paste a list or type names one per line. The wheel redraws itself as you edit, so you can add or remove a name right up to the moment you spin."
+        },
+        {
+          "title": "Spin the wheel",
+          "body": "One click starts the spin. The winner is drawn from the browser's cryptographic random source — if you want to see exactly how that works and check it yourself, the fairness page shows the full audit."
+        },
+        {
+          "title": "Read the winner",
+          "body": "The chosen name fills the screen with sound and motion, so everyone watching can see the result at the same moment. One click removes the winner or starts the next spin."
+        }
+      ]
+    },
+    {
+      "id": "elimination-mode",
+      "title": "Elimination mode: every name gets a turn",
+      "body": "Normal mode gives every name a fresh, equal chance on every spin. Elimination mode is the other way to run a list: each winner is taken off the wheel automatically, so no name comes up twice and the list works its way to the end. That is what you want for a class roll-call where every student answers once, or for drawing a turn order where nobody goes twice. If you would rather keep the winner in play — a name can win again on the next spin — that is the default, one toggle away. Both modes share the same list, so you can switch mid-session without retyping anything. Ready-made wheel templates for common lists are on the wheels page if you would rather start from a template than a blank list."
+    },
+    {
+      "id": "use-cases",
+      "title": "Who picks names this way",
+      "body": "The same wheel serves a few very different rooms, and the difference is only the list you paste in. Each one needs the same thing: a result everyone watching accepts, on the spot.",
+      "items": [
+        {
+          "title": "Teachers calling on a student",
+          "body": "Put your class list in and spin instead of choosing by eye — the wheel answers the question of who's next before anyone can call it unfair."
+        },
+        {
+          "title": "Groups drawing an order",
+          "body": "Paste the team names, switch on elimination, and spin down the list to settle who presents first, who bats first, or who goes first in the queue."
+        },
+        {
+          "title": "Hosts drawing a winner",
+          "body": "Drop in your entry list, spin live, and the name that fills the screen is your winner — with a second spin ready if you have runner-up prizes."
+        }
+      ]
+    },
+    {
+      "id": "free-and-private",
+      "title": "Free, unlimited, and yours",
+      "body": "The name picker is free to use with unlimited names and unlimited spins — no sign-up, no quota, no paywall on any part of picking a name. Your list is saved locally in your browser by default, so your names stay on your device unless you choose to share them, and you can export your saved wheels to a file and take them anywhere. That combination — full features, no account, data you can carry off — is the whole deal, not a trial of it."
+    },
+    {
+      "id": "pick-a-name-now",
+      "title": "Ready when your list is",
+      "body": "The wheel at the top of this page is waiting for your names. Paste them in and spin — that is the whole job. And if today's task is bigger than one name, the same list can be split into teams in seconds with the [random team generator](/random-team-generator/), or opened in the full custom wheel editor on our home page for weights, labels and every other option."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really random?",
+      "answer": "Yes. Every spin draws from your browser's cryptographic random source — the mechanism browsers reserve for encryption — with no memory of previous winners and no pattern to predict. The fairness page publishes a 100,000-spin audit of the same code path your spin uses, and lets you run your own audit in the browser."
+    },
+    {
+      "question": "Can I remove a name after it's picked?",
+      "answer": "Yes. After any spin you can remove the winner from the wheel with one click, so they cannot be picked again — or leave them in for the next spin. Elimination mode automates the removal for the whole list."
+    },
+    {
+      "question": "How many names can I add?",
+      "answer": "As many as your list needs — there is no cap to work around. Paste a full class roster or a long entry list and the wheel gives every name its own slice."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. The picker runs entirely in your browser and there is nothing to register for — open the page, paste your names, spin."
+    }
+  ]
+}

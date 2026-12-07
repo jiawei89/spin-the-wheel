@@ -51,7 +51,7 @@
       "items": [
         {
           "title": "Classroom groups",
-          "body": "A [classroom name picker](/) and a team splitter solve different moments of the same lesson: pick one student to answer, then split the class into project groups. Teachers paste the roster once and redraw per activity."
+          "body": "A [classroom name picker](/random-name-picker/) and a team splitter solve different moments of the same lesson: pick one student to answer, then split the class into project groups. Teachers paste the roster once and redraw per activity."
         },
         {
           "title": "Sports and games",
@@ -80,7 +80,7 @@
     },
     {
       "question": "Is this different from the random name picker on the home page?",
-      "answer": "Yes. The home page wheel is a [random name picker](/): one entry wins a single spin. This page divides a whole list into groups in one draw. Use the picker when you need one winner, this generator when you need everyone placed."
+      "answer": "Yes. The home page wheel is a [random name picker](/random-name-picker/): one entry wins a single spin. This page divides a whole list into groups in one draw. Use the picker when you need one winner, this generator when you need everyone placed."
     },
     {
       "question": "Can I weight entries or run elimination mode?",
