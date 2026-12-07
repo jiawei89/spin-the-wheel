@@ -149,7 +149,12 @@
       {
         "@type": "Organization",
         "name": "Spin the Wheel",
-        "url": "https://site.example/"
+        "url": "https://site.example/",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "hello@spinthewheel.date",
+          "contactType": "customer support"
+        }
       },
       {
         "@type": "SoftwareApplication",

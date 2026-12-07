@@ -2065,6 +2065,9 @@
   "publicSalesAllowed": true,
   "attribution": false,
   "analyticsTags": {
+    "ga4": "G-ZKYFQW6N7Y",
+    "clarity": "zpdaufvc11",
+    "cloudflare": "487608b524904be585342ff4ea2e3efb",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "spinthewheel.date"

@@ -24,6 +24,11 @@ export default async function ContactPage() {
         <div className="contact-card">
           <ContactForm t={t} />
         </div>
+        {siteConfig.contactEmail ? (
+          <p className="contact-email-line">
+            Prefer email? Write to <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+          </p>
+        ) : null}
         <SectionStack sections={content.sections ?? []} faq={content.faq} wideItems={["what-to-write"]} />
       </main>
       <SiteFooter config={siteConfig} t={t} />

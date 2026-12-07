@@ -154,6 +154,11 @@ export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) 
         ))}
       </div>
       <p className="footer-note">{config.footerNote ?? ""}</p>
+      {config.contactEmail ? (
+        <p className="footer-email">
+          <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+        </p>
+      ) : null}
       <p className="footer-credit">
         © {new Date().getFullYear()} {config.brandName}. {t.madeWith}{" "}
         <a href="https://shipsite.ai">ShipSite.ai</a>

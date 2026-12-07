@@ -466,6 +466,9 @@ details.advanced[open] summary { margin-bottom: 8px; }
 .footer-group a { color: var(--text-quiet); text-decoration: none; display: inline-block; padding: 8px 10px; }
 .footer-group a:hover { color: var(--accent); }
 .footer-note { max-width: 78ch; line-height: 1.5; }
+.footer-email { margin: 6px 0 0; }
+.footer-email a { color: var(--text-quiet); }
+.footer-email a:hover { color: var(--accent); }
 .footer-credit { margin-top: 10px; }
 .footer-credit a { color: var(--text-quiet); }
 
