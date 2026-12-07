@@ -1,18 +1,23 @@
 {
+  "path": "/",
+  "index": true,
+  "primary_keyword": "spin the wheel",
   "title": "Spin the Wheel – Free Random Picker & Wheel Spinner",
   "description": "Spin the wheel to pick a random name, number, or winner. Free, no sign-up, and nothing covers your result. Paste your list and spin.",
   "h1": "Spin the Wheel",
-  "heroText": "Paste your list, click spin, and a winner is picked in two to five seconds: free, no sign-up. Every entry gets its own segment on the wheel, a ticking sound marks the turn, and the result lands bigger than anything else on screen.",
+  "heroText": "Paste your list, click spin, and a winner is picked in two to five seconds: free, no sign-up. Every entry gets its own segment on the wheel, a ticking sound marks the turn, and the result lands bigger than anything else on screen. Nothing to install, nothing to pay: the wheel is ready above, and it works right on this page.",
   "ctas": [
     {
       "label": "Spin the wheel",
       "href": "/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     },
     {
-      "label": "Split names into teams",
-      "href": "/random-team-generator/",
-      "primary": false
+      "label": "See what Plus adds",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
@@ -23,19 +28,19 @@
       "steps": [
         {
           "title": "Add your entries",
-          "body": "Type one option per line, or paste a whole list at once. Each line becomes a wheel segment the moment you enter it."
+          "body": "Type one option per line, or paste a whole list at once. Each line becomes a segment on the wheel the moment you enter it, so you can check the wheel against your list before you spin."
         },
         {
           "title": "Spin it",
-          "body": "Click the wheel, or press Enter or Ctrl+Enter. It turns two to five seconds with a tick, then stops on one entry."
+          "body": "Click the wheel, press Enter, or press Ctrl+Enter. The wheel turns for two to five seconds with a ticking sound, then stops on one entry picked at random."
         },
         {
           "title": "Read the winner",
-          "body": "The winner fills the screen, readable across a classroom. Spin again right away, or clear the list for the next round."
+          "body": "The winning entry appears as the largest element on the screen, so a whole class or a livestream audience can read it from across the room. Spin again right away, or clear the list for the next round."
         },
         {
           "title": "Check it yourself",
-          "body": "Run 10,000 spins and watch each segment land against its even share — drawn with your browser's crypto random."
+          "body": "Run 10,000 spins of the wheel you built and see how often each segment came up against the even share it should get. The winner on every spin is drawn with crypto.getRandomValues, the random function built into your browser for exactly this kind of job."
         }
       ]
     },
@@ -55,6 +60,18 @@
         {
           "title": "Yes or no wheel",
           "body": "Two options, one spin. The yes or no wheel preset settles it when a group is deadlocked on a small call."
+        },
+        {
+          "title": "What to eat wheel",
+          "body": "Load the what to eat wheel with tonight's options and let the spin end the debate. Works just as well for movies, weekend plans or who does the next chore."
+        },
+        {
+          "title": "Games and parties",
+          "body": "The dice, coin flip, letters and truth or dare wheel presets give a party a fair referee without anyone hunting for a real die."
+        },
+        {
+          "title": "Splitting a list into teams",
+          "body": "When the job is groups rather than one winner, the random team generator on this site takes the same pasted list and splits it into evenly sized teams, each roster ready to copy."
         }
       ]
     },
@@ -87,19 +104,21 @@
     },
     {
       "id": "plus",
-      "title": "Free core, optional Plus",
-      "body": "The wheel, the preset wheels, the team generator and the 10,000-spin fairness audit run on your device free — no ads and no daily count. Optional Plus ($5/month or $48/year) adds cloud sync for 20 wheels, result collection (100 a month) and AI entry ideas (50 a month); the [pricing page](/pricing/) has the details and checkout."
+      "title": "The paid plan, in one line",
+      "body": "The wheel is free with no sign-up and no daily count. Plus, at $5 a month, adds 50 AI entry ideas a month for building lists faster: new customers get their first month for $2.99, an offer that ends Dec 18, 2026. The yearly plan costs $48. Details are on the [pricing page](/pricing/).",
+      "items": []
     },
     {
       "id": "faq",
       "title": "Frequently asked questions",
-      "body": "Quick answers to the questions people ask before their first spin."
+      "body": "Quick answers to the questions people ask before their first spin.",
+      "items": []
     }
   ],
   "faq": [
     {
       "question": "Is this wheel really free?",
-      "answer": "Yes. You can paste a list, spin, split teams and check the 10,000-spin results without an account, a payment or a daily limit: the wheel itself has no stated cap on entries or spins. The one paid thing on the site is the optional Plus tier, and the [pricing page](/pricing/) holds its prices and limits."
+      "answer": "Yes. You can paste a list, spin, split teams and check the 10,000-spin results without an account, a payment or a daily limit: the wheel itself has no stated cap on entries or spins. The only paid part is Plus, a $5-a-month plan that adds AI-generated entry ideas. You never need it to spin."
     },
     {
       "question": "How random is the result?",
@@ -144,14 +163,15 @@
             "name": "Free",
             "price": "0",
             "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plus",
+            "price": "5.00",
+            "priceCurrency": "USD",
+            "description": "Monthly subscription adding 50 AI entry ideas a month; $2.99 first month for new customers until Dec 18, 2026."
           }
         ]
-      },
-      {
-        "@type": "WebPage",
-        "name": "Spin the Wheel",
-        "url": "https://site.example/",
-        "dateModified": "2026-12-06"
       }
     ]
   }

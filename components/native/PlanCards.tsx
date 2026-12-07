@@ -85,7 +85,7 @@ export default function PlanCards({ t, items }: { t: UiStrings; items: PlanItem[
               ) : null}
               {spec.checkoutPlan ? (
                 <a
-                  className={featured ? "btn-primary plan-cta" : "btn-secondary plan-cta"}
+                  className="btn-primary plan-cta"
                   href={`/api/pay/checkout?plan=${spec.checkoutPlan}`}
                   data-shipsite-checkout="true"
                   data-shipsite-cta="checkout"
