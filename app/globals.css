@@ -293,6 +293,16 @@ html[data-state="winner"] .overlay { display: flex; animation: rise 300ms ease-o
 .quietlinks { display: flex; gap: 10px 14px; flex-wrap: wrap; font-size: 14px; }
 .countline { font-size: 13px; color: var(--text-quiet); min-height: 20px; }
 .countline .weightstrip { display: inline-block; width: 128px; height: 18px; vertical-align: -5px; margin-right: 8px; }
+/* The inline upgrade prompt shown when a Plus meter (cloud wheels, collected
+   results, AI ideas) or the sign-in gate stops a click. */
+.upgrade-card {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px 16px; flex-wrap: wrap;
+  background: var(--surface-raised); border: 2px solid var(--edge);
+  border-radius: var(--radius-small); padding: 10px 14px;
+}
+.upgrade-card .upgrade-copy { font-size: 14px; color: var(--text); flex: 1 1 240px; }
+.upgrade-card .upgrade-btn { flex: 0 0 auto; }
 details.advanced { font-size: 14px; color: var(--text-quiet); }
 details.advanced summary {
   cursor: pointer; color: var(--accent); text-decoration: underline;
@@ -464,6 +474,7 @@ details.advanced[open] summary { margin-bottom: 8px; }
   .panel { order: 3; }
   .quietlinks.wheelquiet { order: 4; justify-content: center; }
   .countline { order: 5; text-align: center; }
+  .upgrade-card { order: 5; }
   .notes { grid-template-columns: 1fr; }
   .headline { flex-direction: column; gap: 8px; }
   .feature-list { grid-template-columns: 1fr; }

@@ -61,6 +61,7 @@ export type UiStrings = {
   plusWorking: string;
   plusNeedSignIn: string;
   plusUpgrade: string;
+  plusUpgradeCta: string;
   plusFailed: string;
   cloudSavedLine: string;
   collectOnLabel: string;
@@ -242,6 +243,7 @@ const en: UiStrings = {
   plusWorking: "Working…",
   plusNeedSignIn: "Sign in first — cloud sync, collections and AI ideas live in your account.",
   plusUpgrade: "This one comes with Plus — see the pricing page.",
+  plusUpgradeCta: "See Plus pricing",
   plusFailed: "That did not go through. Try again in a moment.",
   cloudSavedLine: "Saved to the cloud — {used} of {cap} wheels.",
   collectOnLabel: "Collecting results (Plus)",

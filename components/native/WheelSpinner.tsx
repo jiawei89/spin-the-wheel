@@ -58,6 +58,9 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   const [collectOn, setCollectOn] = useState(false);
   const [plusLine, setPlusLine] = useState("");
   const [plusUpgrade, setPlusUpgrade] = useState(false);
+  // The limit (or sign-in gate) behind the upgrade prompt currently on
+  // screen: "cloud_wheel_limit" | "results_limit" | "ai_ideas_limit" | null.
+  const [paywallReason, setPaywallReason] = useState<string | null>(null);
   const [ideasBusy, setIdeasBusy] = useState(false);
   // The collect switch read at spin time: finishSpin stays a stable
   // callback, so the toggle reaches it through a ref, not a dependency.
@@ -515,23 +518,36 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
   // Each posts to its store route and answers honestly in one line: a Plus
   // account sees its own count against the cap, a signed-out visitor sees
   // the sign-in note, a free account sees the upgrade note with the link.
+  // reason names the surface that hit its cap (cloud_wheel_limit,
+  // results_limit, ai_ideas_limit); it rides the paywall_shown event that
+  // fires once, when the inline upgrade prompt below appears.
   const applyPlusReply = useCallback(
-    (ok: boolean, data: { message?: string; upgrade_url?: string } | null) => {
+    (ok: boolean, data: { message?: string; upgrade_url?: string } | null, reason: string) => {
       if (ok) return;
       if (data && data.message) {
         setPlusLine(data.message);
-        setPlusUpgrade(Boolean(data.upgrade_url));
+        const wantsUpgrade = Boolean(data.upgrade_url);
+        setPlusUpgrade(wantsUpgrade);
+        setPaywallReason(wantsUpgrade ? reason : null);
       } else {
         setPlusLine(t.plusFailed);
         setPlusUpgrade(false);
+        setPaywallReason(null);
       }
     },
     [t.plusFailed],
   );
 
+  // The upgrade prompt reports itself exactly once, when it appears.
+  useEffect(() => {
+    if (!paywallReason) return;
+    track("paywall_shown", { where: "tool", reason: paywallReason, moment: "limit", offer_id: "plus" });
+  }, [paywallReason]);
+
   const saveToCloud = useCallback(async () => {
     setPlusLine(t.plusWorking);
     setPlusUpgrade(false);
+    setPaywallReason(null);
     try {
       const res = await fetch("/api/wheels", {
         method: "POST",
@@ -556,10 +572,11 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
         setPlusLine(formatMessage(t.cloudSavedLine, { used, cap }));
         return;
       }
-      applyPlusReply(res.ok, data);
+      applyPlusReply(res.ok, data, "cloud_wheel_limit");
     } catch {
       setPlusLine(t.plusFailed);
       setPlusUpgrade(false);
+      setPaywallReason(null);
     }
   }, [applyPlusReply, title, t.cloudSavedLine, t.plusFailed, t.plusWorking]);
 
@@ -581,10 +598,11 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
           setPlusLine(formatMessage(t.collectCountLine, { used, cap }));
           return;
         }
-        applyPlusReply(res.ok, data);
+        applyPlusReply(res.ok, data, "results_limit");
       } catch {
         setPlusLine(t.plusFailed);
         setPlusUpgrade(false);
+        setPaywallReason(null);
       }
     },
     [applyPlusReply, title, t.collectCountLine, t.plusFailed],
@@ -595,6 +613,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     setCollectOn(next);
     setPlusLine(next ? t.collectOnLine : "");
     setPlusUpgrade(false);
+    setPaywallReason(null);
   }, [collectOn, t.collectOnLine]);
 
   const loadIdeas = useCallback(async () => {
@@ -602,6 +621,7 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
     setIdeasBusy(true);
     setPlusLine(t.plusWorking);
     setPlusUpgrade(false);
+    setPaywallReason(null);
     try {
       const res = await fetch("/api/ai/ideas", {
         method: "POST",
@@ -620,10 +640,11 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
         setPlusLine(formatMessage(t.ideasCountLine, { n: data.ideas.length, used, cap }));
         return;
       }
-      applyPlusReply(res.ok, data);
+      applyPlusReply(res.ok, data, "ai_ideas_limit");
     } catch {
       setPlusLine(t.plusFailed);
       setPlusUpgrade(false);
+      setPaywallReason(null);
     } finally {
       setIdeasBusy(false);
     }
@@ -1058,17 +1079,29 @@ export default function WheelSpinner({ t, presetId }: { t: UiStrings; presetId?:
               {sessionText}
             </p>
           ) : null}
-          {plusLine ? (
+          {plusUpgrade ? (
+            <div
+              className="upgrade-card"
+              role="note"
+              aria-label={t.plusUpgrade}
+              id="plusLine"
+              data-tool-output
+              aria-live="polite"
+            >
+              <p className="upgrade-copy">{plusLine}</p>
+              <a
+                className="btn-secondary upgrade-btn"
+                href="/pricing/"
+                data-shipsite-cta
+                data-shipsite-moment="limit"
+                data-shipsite-offer="plus"
+              >
+                {t.plusUpgradeCta}
+              </a>
+            </div>
+          ) : plusLine ? (
             <p className="countline" id="plusLine" data-tool-output aria-live="polite">
               {plusLine}
-              {plusUpgrade ? (
-                <>
-                  {" "}
-                  <a className="quiet-link" href="/pricing/">
-                    {t.plusUpgrade}
-                  </a>
-                </>
-              ) : null}
             </p>
           ) : null}
         </div>
