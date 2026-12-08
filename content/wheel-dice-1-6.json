@@ -1,85 +1,81 @@
 {
-  "title": "Dice Wheel 1–6 – Roll a Die Online | Spin the Wheel",
-  "description": "No die within reach? Roll 1 to 6 with one click. Six equal slices, one fair result drawn in your browser. Free, no sign-up, nothing uploaded.",
-  "h1": "Dice wheel 1–6",
-  "heroText": "Lost the die under the sofa? This dice wheel rolls 1 to 6 for you: six equal slices, one click, one number drawn on your device with a cryptographically secure random generator. It works wherever a browser opens, and nothing is uploaded.",
+  "title": "Dice Wheel 1–6 – Free Online Dice Roller | Spin the Wheel",
+  "description": "Roll a die in the browser: six slices numbered 1 to 6, one click, one even cryptographic draw. Free, no sign-up, runs on your device.",
+  "h1": "Dice Wheel 1–6",
+  "heroText": "Lost the die under the sofa again? This preset wheel stands in for a standard six-sided die: six slices numbered 1 to 6, one click, and the result is drawn with an even cryptographic chance on your device. It is free, needs no sign-up, and nothing is uploaded.",
   "ctas": [
     {
-      "label": "Roll now",
+      "label": "Roll the dice wheel",
       "href": "/wheels/dice-1-6/",
       "primary": true
+    },
+    {
+      "label": "Flip a coin instead",
+      "href": "/wheels/coin-flip/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "One preset, one click, one face.",
+      "body": "No dice cup, no counting pips.",
       "steps": [
         {
-          "title": "Open the wheel",
-          "body": "Six slices, numbered 1 through 6, laid out like the faces of a die."
+          "title": "Open the page",
+          "body": "The wheel already carries the six numbers 1 to 6 as evenly sized slices. There is nothing to type."
         },
         {
-          "title": "Roll",
-          "body": "Click the wheel or the roll button. It turns briefly and stops on one number."
+          "title": "Click to roll",
+          "body": "One click spins the wheel, and the result is drawn with crypto.getRandomValues, so each face has exactly a one-in-six chance."
         },
         {
           "title": "Play on",
-          "body": "Each roll is independent, so roll again whenever the game needs a new number."
+          "body": "Move your piece six spaces, take six sips of water, or answer question 4. Click again for the next roll."
         }
       ]
     },
     {
-      "id": "when-the-wheel-die-helps",
-      "title": "When the wheel die helps",
-      "body": "A real die is fine until it is not there, too small to see, or too loud for the room.",
+      "id": "when-a-wheel-replaces-a-die",
+      "title": "When the wheel replaces a real die",
+      "body": "A wheel is not a better die; it is a die that cannot be lost or argued with.",
       "items": [
         {
-          "title": "The physical die is gone",
-          "body": "Under the couch, in another room, or left at a friend's house years ago. The wheel is on whatever screen is nearest."
+          "title": "The die is missing",
+          "body": "Board games stall on a lost die. Open this page on any phone and the game goes on."
         },
         {
-          "title": "Big groups, one screen",
-          "body": "Open the page on a tablet or a shared screen and everyone sees the same roll. No passing a single die around a crowded table."
+          "title": "A neutral roller",
+          "body": "Nobody shakes the wheel harder than anyone else, and each roll is drawn the same way. The fairness page documents how."
         },
         {
-          "title": "Quiet rooms",
-          "body": "No dice bouncing across a library table or waking a sleeping baby. One click, one number."
+          "title": "Big screens",
+          "body": "A classroom projector shows the wheel to the whole room, so everyone sees the roll at once."
         }
       ]
     },
     {
-      "id": "fair-roll",
-      "title": "A fair roll",
-      "body": "A fair die gives each face one chance in six, and so does this wheel: the result is drawn with crypto.getRandomValues rather than read off where the animation happens to stop, as the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues) describe. The spin is the theatre; the number is decided by the same kind of generator that protects browser logins. More on how the site stays honest: [how the wheel stays random](/randomness/)."
-    },
-    {
-      "id": "spin-now",
-      "title": "Need a roll?",
-      "body": "The wheel above is ready: one click, one number from 1 to 6."
+      "id": "other-random-picks",
+      "title": "Other quick random picks",
+      "body": "Some decisions want a die; others want a different preset. For two options, the [yes or no spinner](/wheels/yes-no/) does it in one spin; for ten numbers, the [1–10 preset wheel](/wheels/numbers-1-10/); for how the draw stays honest, read [Is the wheel random?](/randomness/)."
     }
   ],
   "faq": [
     {
-      "question": "Does the wheel roll the same numbers as a real die?",
-      "answer": "Yes: 1 through 6, each with an equal one-in-six chance, drawn with a cryptographically secure generator."
+      "question": "Are all six numbers equally likely?",
+      "answer": "Yes. Every roll draws its face with crypto.getRandomValues in your browser, which gives each number exactly one chance in six, roll after roll."
     },
     {
       "question": "Can I roll two dice at once?",
-      "answer": "Not on one spin. Spin twice, once per die. Each roll is independent, which is exactly what two real dice give you. Need only two outcomes instead of six? [Flip a coin](/wheels/coin-flip/) instead."
+      "answer": "No. This preset rolls one die per click. Click twice and add the results yourself when your game needs two dice."
     },
     {
-      "question": "Can I use it for board games?",
-      "answer": "Yes. Any game that needs a six-sided die works, from a race around a board to deciding how many squares to move."
+      "question": "Is this fairer than a real die?",
+      "answer": "A worn or badly made die can be slightly biased. Each roll here is drawn uniformly on your device, so the odds cannot drift the way a physical die's can."
     },
     {
-      "question": "Can I roll a bigger range, like 1 to 20?",
-      "answer": "Yes. Use the ready-made [number wheel 1–20](/wheels/numbers-1-20/), or set any minimum and maximum yourself on the custom range page."
-    },
-    {
-      "question": "Does it cost anything?",
-      "answer": "No. The wheel runs on your own device, so rolls are free, with no sign-up and no limit."
+      "question": "Do I need to install anything?",
+      "answer": "No. The wheel runs in the browser on your device. There is no app to install, no account to create and nothing to pay."
     }
   ],
   "schema": {
@@ -88,53 +84,27 @@
       {
         "@type": "SoftwareApplication",
         "name": "Dice Wheel 1–6",
-        "url": "https://spinthewheel.date/wheels/dice-1-6/",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any modern browser",
-        "isAccessibleForFree": true,
-        "description": "A six-slice wheel that rolls one fair number from 1 to 6 per spin, in the browser."
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Spin the Wheel"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does the wheel roll the same numbers as a real die?",
+            "name": "Are all six numbers equally likely?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, 1 to 6 with equal chances."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I roll two dice at once?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Spin twice; each roll is independent."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use it for board games?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, anywhere a six-sided die is needed."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I roll a bigger range?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use the 1–20 preset or set any range on the custom range page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it cost anything?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, the wheel runs on your own device with no sign-up."
+              "text": "Yes. Every roll draws its face with crypto.getRandomValues in your browser, giving each number one chance in six."
             }
           }
         ]

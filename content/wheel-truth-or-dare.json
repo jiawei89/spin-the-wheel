@@ -1,85 +1,76 @@
 {
-  "title": "Truth or Dare Wheel – Spin for Your Next Turn | Spin the Wheel",
-  "description": "One spin lands on Truth or Dare, chosen fairly on your device. Your group supplies the challenge; the wheel supplies the fairness. Free, no sign-up.",
-  "h1": "Truth or dare wheel",
-  "heroText": "The truth or dare wheel takes the argument out of the classic game. One spin lands on Truth or Dare, chosen fairly on your device with a cryptographically secure random generator. Your group supplies the question or the challenge; the wheel supplies the fairness.",
+  "title": "Truth or Dare Wheel – Free Party Spinner | Spin the Wheel",
+  "description": "A truth or dare wheel with two slices and one tap. The draw is even, cryptographic and made on your device. Free, no sign-up.",
+  "h1": "Truth or Dare Wheel",
+  "heroText": "Party stalled because nobody wants to choose the next victim? This preset wheel has two slices, Truth and Dare, and one click draws one of them with an even cryptographic chance on your device. The players still set the questions and dares, so the party stays yours. Free, no sign-up, nothing uploaded.",
   "ctas": [
     {
-      "label": "Spin now",
+      "label": "Spin truth or dare",
       "href": "/wheels/truth-or-dare/",
       "primary": true
+    },
+    {
+      "label": "Pick who goes first",
+      "href": "/random-name-picker/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Two slices, one turn at a time.",
+      "body": "The wheel decides the type, the players decide the content.",
       "steps": [
         {
-          "title": "Open the wheel",
-          "body": "It is set to two equal slices, Truth and Dare."
+          "title": "Choose who spins",
+          "body": "Use any order you like, or let the random name picker draw the next player from your list."
         },
         {
-          "title": "Spin before each turn",
-          "body": "Hand the screen to whoever is up, and one click decides truth or dare."
+          "title": "Click the wheel",
+          "body": "One click lands on Truth or Dare. The draw uses crypto.getRandomValues, so both slices carry exactly a one-in-two chance."
         },
         {
-          "title": "Pass it on",
-          "body": "The player answers or performs, then the screen moves to the next person for a fresh spin."
+          "title": "Play the round",
+          "body": "The group asks the truth question or sets the dare, the spinner answers, and the wheel passes to the next player."
         }
       ]
     },
     {
-      "id": "house-rules",
-      "title": "House rules that keep it fun",
-      "body": "The wheel is fair; the game is only as good as the rules the group sets around it.",
+      "id": "party-nights",
+      "title": "One wheel, many party games",
+      "body": "A fixed two-slice preset travels well beyond truth or dare.",
       "items": [
         {
-          "title": "Keep challenges kind",
-          "body": "A dare should end with everyone laughing, not one person embarrassed. Agree the group's limits before the first spin."
+          "title": "Would you rather",
+          "body": "Label the two outcomes in your head as option A and option B: the wheel picks which dilemma the group debates."
         },
         {
-          "title": "No rerolling",
-          "body": "The fun of the wheel is that nobody chose the outcome. Spinning until it lands how you wanted is just choosing with extra steps."
+          "title": "Charades assignments",
+          "body": "Truth sends a player to answer a question about themselves; Dare sends them to act out a film or an animal."
         },
         {
-          "title": "One spin per turn",
-          "body": "Whoever holds the screen spins once. It keeps the game moving and stops turn-hogging."
+          "title": "More food and party presets",
+          "body": "For dinner decisions there is a [what to eat wheel](/wheels/what-to-eat/), and for handing out small prizes the [prize draw wheel](/wheels/prize-draw/) draws one winning ticket at a time."
         }
       ]
-    },
-    {
-      "id": "why-the-game-stays-fair",
-      "title": "Why the game stays fair",
-      "body": "The pointer does not decide the result. The draw is made with crypto.getRandomValues, the browser's cryptographically secure random generator (see the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)), before the wheel stops, so no player — and no player holding the phone — can influence where it lands. To pick who goes first, spin the [random name picker](/random-name-picker/) with the players' names."
-    },
-    {
-      "id": "spin-now",
-      "title": "Truth or dare?",
-      "body": "The wheel above is set: one spin decides the next turn."
     }
   ],
   "faq": [
     {
-      "question": "Does the wheel come with truths and dares written for us?",
-      "answer": "No. The wheel decides Truth or Dare; your group thinks of the question or challenge. That keeps the content yours and the game different every time."
+      "question": "Does the wheel include the questions and dares?",
+      "answer": "No. The wheel draws Truth or Dare only. Your group invents the questions and dares, which keeps every round inside what your players are comfortable with."
     },
     {
-      "question": "Can we add a third option, like Skip?",
-      "answer": "This preset has two slices. For a longer set of outcomes, type your own list and spin it — any list of options works, on the [random name picker](/random-name-picker/) or one of [all the preset wheels](/wheels/)."
+      "question": "Is Truth and Dare an even 50/50 draw?",
+      "answer": "Yes. Each spin uses crypto.getRandomValues on your device, so Truth and Dare each have exactly the same chance every spin."
     },
     {
-      "question": "Is one result more likely than the other?",
-      "answer": "No. Truth and Dare each cover half the wheel, and the draw uses a cryptographically secure generator, so both come up half the time."
+      "question": "Can I add my own questions to the wheel?",
+      "answer": "Not on this preset. For a wheel with your own prompts on the slices, open the homepage builder, paste your list and spin that instead."
     },
     {
-      "question": "Does it cost anything to play?",
-      "answer": "No. The wheel runs on your own device, so the game is free and there is no sign-up."
-    },
-    {
-      "question": "What do we play when the party moves on?",
-      "answer": "The same fairness, different slices: the [what to eat wheel](/wheels/what-to-eat/) settles dinner arguments, and the [yes or no wheel](/wheels/yes-no/) handles straight calls."
+      "question": "Is it suitable for kids' parties?",
+      "answer": "The tool is neutral: it draws one of two slices. Because your group writes every question and dare, you keep the game age-appropriate."
     }
   ],
   "schema": {
@@ -88,53 +79,27 @@
       {
         "@type": "SoftwareApplication",
         "name": "Truth or Dare Wheel",
-        "url": "https://spinthewheel.date/wheels/truth-or-dare/",
         "applicationCategory": "GameApplication",
-        "operatingSystem": "Any modern browser",
-        "isAccessibleForFree": true,
-        "description": "A two-slice wheel that fairly decides Truth or Dare for each turn of the game."
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Spin the Wheel"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does the wheel come with truths and dares written for us?",
+            "name": "Does the wheel include the questions and dares?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No; the group supplies the content, the wheel supplies the fairness."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can we add a third option?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Type your own list of outcomes and spin it as a custom list."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is one result more likely than the other?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, both slices are equal and the draw is cryptographically secure."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it cost anything to play?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, the wheel runs on your own device."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What do we play when the party moves on?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The what to eat wheel and the yes or no wheel cover the next decisions."
+              "text": "No. The wheel draws Truth or Dare only; your group invents the questions and dares."
             }
           }
         ]

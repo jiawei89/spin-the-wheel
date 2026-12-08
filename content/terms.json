@@ -1,44 +1,45 @@
 {
   "title": "Terms of Use – Spin the Wheel",
-  "description": "The rules for using Spin the Wheel: free on-device spins, Plus billing and refunds, and what the site's random results may and may not be used for.",
-  "h1": "Terms of use",
-  "heroText": "By using this site you agree to these rules. They are short on purpose.",
-  "ctas": [],
+  "description": "The terms that govern Spin the Wheel: free use of the wheels, what the Plus plan charges and includes, acceptable use, and the limits of the service.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover using Spin the Wheel: what the free tool does, what the paid plan charges, and the rules for both. Using the site means you accept them.",
+  "ctas": [
+    {
+      "label": "Back to the wheel",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "using-the-site",
       "title": "Using the site",
-      "body": "The free wheel runs on your own device and is provided as is, without a warranty of fitness for any particular purpose. Do not use the site to break the law or another service's rules."
+      "body": "The wheels, pickers and generators are free to use on your own device, with no account. They are provided as they are, without warranty: a draw is random, not a certified process, so do not use it where a certified draw is legally required. You are responsible for how you use the results."
     },
     {
-      "id": "results",
-      "title": "What the results are for",
-      "body": "A spin is a random pick for everyday decisions, games and classroom use. It is not a certified draw for a legally binding raffle or lottery, and results cannot be appealed. Whether a draw needs certification is your responsibility to check."
+      "id": "paid-plan",
+      "title": "The Plus plan",
+      "body": "Plus costs $5 a month (or $48 a year) and includes 50 cloud generations a month. The intro price of $2.99 applies to your first month only, for new customers, and runs through Dec 18, 2026. You can cancel any time; cancellation stops the next charge and the plan runs to the end of the period you paid for. Billing is handled by Stripe."
     },
     {
-      "id": "plus-billing",
-      "title": "Plus billing",
-      "body": "Plus costs $5 a month or $48 a year and includes 50 server-run generations a month; unused generations do not roll over. You can cancel anytime through the billing portal — the Manage subscription link on the pricing page, or in your account menu after sign-in — and the plan runs to the end of the period you paid for. If you have used no generations in the current period, write through the [contact form](/contact/) within 14 days of the charge for a full refund. The intro price of $2.99 applies to your first month only and ends Dec 18, 2026."
-    },
-    {
-      "id": "independence-and-content",
-      "title": "Independence and content",
-      "body": "Spin the Wheel is an independent site run by its owner and is not affiliated with, endorsed by, or connected to any other wheel or picker product. The site's own text and design belong to its owner. Other product names belong to their owners and are used only to describe them."
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the site to break the law or another service's rules, and do not attempt to disrupt or overload it. Spin the Wheel is an independent site and is not affiliated with, endorsed by, or connected to any other wheel or picker tool named on it."
     },
     {
       "id": "changes",
       "title": "Changes to these terms",
-      "body": "We may update these terms; the current version is always on this page. Continued use after a change means you accept it. Questions go through the [contact form](/contact/)."
+      "body": "If these terms change, the new version is published on this page. Questions about them go through the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use – Spin the Wheel",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "url": "https://spinthewheel.date/terms/",
     "publisher": {
       "@type": "Organization",
-      "name": "Spin the Wheel",
-      "url": "https://spinthewheel.date/"
+      "name": "Spin the Wheel"
     }
   }
 }

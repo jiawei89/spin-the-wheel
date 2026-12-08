@@ -9,19 +9,26 @@ type TableSpec = {
 
 /**
  * Renders the approved sections of a copy page in their approved order:
- * heading, lede, steps, items, table, body. One visual language for every
- * page that reads as a document.
+ * heading, lede, image, steps, items, table, body. One visual language for
+ * every page that reads as a document. A page passes its FAQ list once; the
+ * section the copy gives it to (id "faq", or the last section when the page
+ * has a list and no faq section) carries it.
  */
 export function ContentSections({
   sections,
   headingIdPrefix,
   closing,
+  faq,
+  faqHeading = "Frequently asked questions",
 }: {
   sections: PageSection[];
   headingIdPrefix: string;
   /** Rendered after the last section: the page's one action back to the tool. */
   closing?: React.ReactNode;
+  faq?: { question: string; answer: string }[];
+  faqHeading?: string;
 }) {
+  const faqSectionId = sections.find((s) => s.id === "faq")?.id;
   return (
     <>
       {sections.map((section: PageSection, index) => {
@@ -29,10 +36,32 @@ export function ContentSections({
         const items = (section as { items?: { title: string; body: string }[] }).items;
         const steps = section.steps;
         const table = (section as { table?: TableSpec }).table;
+        const image = section.image;
+        const isFaqSection = faq && section.id === faqSectionId;
         return (
-          <section key={section.id} className="notes" aria-labelledby={headingId}>
+          <section key={section.id} className={isFaqSection ? "notes faq" : "notes"} aria-labelledby={headingId}>
             <h2 id={headingId}>{richCopy(section.title)}</h2>
             {section.body && <p className="notes-lede">{richCopy(section.body)}</p>}
+            {image && (
+              <figure className="photocards">
+                <img src={image.src} alt={image.alt} loading="lazy" />
+                {(image.caption || image.credit) && (
+                  <figcaption>
+                    {image.caption ? richCopy(image.caption) : null}
+                    {image.credit && image.sourceUrl ? (
+                      <>
+                        {" "}
+                        <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
+                          {image.credit}
+                        </a>
+                      </>
+                    ) : image.credit ? (
+                      <> {image.credit}</>
+                    ) : null}
+                  </figcaption>
+                )}
+              </figure>
+            )}
             {steps && (
               <ol className="steps">
                 {steps.map((step) => (
@@ -87,9 +116,36 @@ export function ContentSections({
                 </table>
               </div>
             )}
+            {isFaqSection && (
+              <ol className="faqlist">
+                {faq!.map((item) => (
+                  <li key={item.question}>
+                    <details>
+                      <summary>{item.question}</summary>
+                      <p>{richCopy(item.answer)}</p>
+                    </details>
+                  </li>
+                ))}
+              </ol>
+            )}
           </section>
         );
       })}
+      {faq && !faqSectionId && (
+        <section className="notes faq" aria-labelledby={`${headingIdPrefix}-faq`}>
+          <h2 id={`${headingIdPrefix}-faq`}>{faqHeading}</h2>
+          <ol className="faqlist">
+            {faq.map((item) => (
+              <li key={item.question}>
+                <details>
+                  <summary>{item.question}</summary>
+                  <p>{richCopy(item.answer)}</p>
+                </details>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {closing}
     </>
   );

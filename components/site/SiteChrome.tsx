@@ -7,8 +7,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import type { SiteConfig } from "@/lib/site-config";
 import { AccountArea } from "@/components/AccountArea";
+import type { SiteConfig } from "@/lib/site-config";
 
 const sameRoute = (href: string, pathname: string) => {
   const norm = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
@@ -54,7 +54,9 @@ export function SiteHeader({
     dialogRef.current?.close();
   }, []);
 
-  const navLinks = config.nav.map((item) => (
+  const navLinks = config.nav
+    .filter((item) => item.href !== "/")
+    .map((item) => (
     <a
       key={item.href}
       href={item.href}
@@ -66,6 +68,7 @@ export function SiteHeader({
 
   return (
     <header className="site-header">
+      <div className="wrap">
       <a className="brand" href="/">
         {config.brandLogo ? (
           <img className="brand-logo" src={config.brandLogo} width={30} height={30} alt="" />
@@ -92,10 +95,11 @@ export function SiteHeader({
       </button>
       <div className={menuOpen ? "mobile-nav open" : "mobile-nav"} id="mobileNav">
         {navLinks}
+        <AccountArea layout="list" />
         <button className="title-set" type="button" onClick={openTitle}>
           Name this wheel
         </button>
-        <AccountArea layout="list" />
+      </div>
       </div>
 
       <dialog
@@ -138,6 +142,7 @@ export function SiteHeader({
 export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
     <footer className="site-footer">
+      <div className="wrap">
       <div className="footerwrap">
         {(config.footerGroups ?? []).map((group) => (
           <div className="footergroup" key={group.title}>
@@ -158,6 +163,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
           </p>
         ) : null}
+      </div>
       </div>
     </footer>
   );

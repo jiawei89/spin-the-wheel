@@ -1,8 +1,8 @@
 {
-  "title": "Random Name Picker – Spin to Pick Names Fairly",
-  "description": "Paste your list of names, spin the wheel, and a random name picker draws one fairly on your own device. Free, no sign-up, nothing uploaded.",
-  "h1": "Random name picker: draw one name, fairly",
-  "heroText": "Paste the names, spin, and one name comes up — every name the same chance, drawn on your own device, with the list never uploaded.",
+  "title": "Random Name Picker – Free Name Wheel | Spin the Wheel",
+  "description": "Free random name picker that runs in your browser. Paste your list, spin the wheel and get one fair winner. No sign-up, nothing uploaded.",
+  "h1": "Random Name Picker – Free Name Wheel",
+  "heroText": "Paste your class list, your guests or your raffle entries, click spin, and one name comes up. This free random name picker draws its winner on your own device with a cryptographically secure random draw, so there is no account to make and nothing to upload.",
   "ctas": [
     {
       "label": "Pick a name now",
@@ -10,127 +10,97 @@
       "primary": true
     },
     {
-      "label": "Split names into fair teams",
-      "href": "/random-team-generator/",
+      "label": "Browse preset wheels",
+      "href": "/wheels/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the name picker works",
-      "body": "From a pasted list to a fair pick in three steps.",
+      "title": "How the name wheel works",
+      "body": "Three short steps, and the pick is done. The wheel is drawn from your list, so what you see is exactly what can win.",
       "steps": [
         {
-          "title": "Paste your list of names",
-          "body": "Type or paste names into the entries box, one per line — a class roster, an entrant list, a standup order. Each name becomes its own equal slice of the wheel, and the wheel relabels itself as the list changes."
+          "title": "Type or paste your names",
+          "body": "One name per line, in any order. A handful of names or a full class roster both work; every entry gets its own slice on the wheel."
         },
         {
-          "title": "Add a title, if you want one",
-          "body": "Give the wheel a heading when the room should see what is being drawn for — \"Friday demo order\", \"Prize draw #3\". The title sits above the wheel while you spin."
+          "title": "Spin",
+          "body": "One click starts the wheel. The result is picked with the browser's cryptographic random number generator, the same kind of random source browsers use for security keys, so the draw cannot be guessed or nudged. [How fair is the draw?](/randomness/)"
         },
         {
-          "title": "Spin and announce",
-          "body": "Press Spin and watch the draw land. The winner shows in a result line with the count of spins so far. Turn on Remove each winner and each picked name comes off the wheel, so the next spin draws only from the names still in."
+          "title": "Read the winner",
+          "body": "The wheel stops on one name and shows it plainly. Spin again for the next pick; the whole list stays in place."
         }
       ]
     },
     {
       "id": "use-cases",
-      "title": "Where the name wheel beats a hat",
-      "body": "Same fairness, none of the paper.",
+      "title": "Where people use it",
+      "body": "Any time one name has to come out of many, and the pick has to look fair to everyone watching.",
       "items": [
         {
-          "title": "Cold-calling in class",
-          "body": "Paste the roster once, spin on the projector, and every student sees the pick was the wheel's, not the teacher's."
+          "title": "Classroom name picker",
+          "body": "Teachers paste the class roster and let the wheel choose who answers, presents or goes first. A visible spin settles it faster than picking yourself, and nobody argues the order was personal."
         },
         {
-          "title": "Giveaway winners",
-          "body": "Run the draw live on stream or on screen. Remove each winner keeps second and third prizes drawing from the entrants who have not won yet."
+          "title": "Raffles and prize draws",
+          "body": "Enter customers, donors or contest entries and spin for the winner on a call or livestream. For a ready-made raffle format, the [prize draw wheel](/wheels/prize-draw/) has the slices already set."
         },
         {
-          "title": "Game night turns",
-          "body": "Settle who goes first, then keep spinning with Remove each winner on for a fair turn order."
+          "title": "Game nights and parties",
+          "body": "Decide who starts, who is 'it', or who answers the next question. Pair it with the [truth or dare wheel](/wheels/truth-or-dare/) when the evening needs a next move too."
         },
         {
-          "title": "Standups and meetings",
-          "body": "Let the wheel set the speaking order so the same person never always goes last."
+          "title": "Splitting a group",
+          "body": "When the job is not one winner but even teams, the [random team generator](/random-team-generator/) takes the same pasted list and balances everyone into groups."
         }
       ]
     },
     {
-      "id": "fairness",
-      "title": "Why it is fairer than folded papers",
-      "body": "Folded papers can be felt through the paper, picked from the top, and quietly dropped back in. This wheel cannot.",
+      "id": "alternatives",
+      "title": "Compared with other name pickers",
+      "body": "Most name wheels do the same core job. The differences worth knowing are where your list lives and what the tool asks of you.",
       "items": [
         {
-          "title": "The draw is the browser's strongest randomness",
-          "body": "The pick uses your browser's cryptographic random number generator — the same source it uses for security keys — and it chooses one name before the animation plays a single frame."
+          "title": "Wheel of Names",
+          "body": "A popular picker that saves wheels to the cloud and generates share links ([wheelofnames.com](https://wheelofnames.com/), read 27 Nov 2026). Useful when you want a wheel stored; this site's picker keeps your list on your device and needs no account."
         },
         {
-          "title": "The spin you watch is a replay",
-          "body": "The result is already fixed, easing to rest with the winner on the pointer, so the animation has no way to steer the outcome."
-        },
-        {
-          "title": "Every name occupies an exactly equal slice",
-          "body": "Twenty names means each has one chance in twenty on every spin, and no name sits on a bigger slice. Because the whole draw happens on your device, there is no server keeping score of who has won before."
-        },
-        {
-          "title": "Remove each winner stops repeats",
-          "body": "With Remove each winner on, a picked name is taken off the wheel before the next spin, so nobody is drawn twice unless you want them to be."
+          "title": "Picker Wheel",
+          "body": "Offers several pick modes and file storage ([pickerwheel.com](https://pickerwheel.com/), read 27 Nov 2026). If you just need one fair winner from a pasted list, this page gets you there with fewer settings."
         }
       ]
-    },
-    {
-      "id": "faq",
-      "title": "Random name picker FAQ",
-      "body": "What people ask before putting a real draw on the wheel."
-    },
-    {
-      "id": "start-spinning",
-      "title": "Spin for your first name",
-      "body": "Paste your list above and press Spin — the first pick is seconds away. For a whole session of picks, leave Remove each winner on and the wheel works through the list without a repeat."
     }
   ],
   "faq": [
     {
-      "question": "How many names can the wheel take?",
-      "answer": "Hundreds will load and draw correctly. On screen the slices get thin past about 50 names, so very long lists draw fairly but read best if you split the draw into rounds."
+      "question": "Is the pick actually fair?",
+      "answer": "Yes. Each name on the wheel has exactly the same chance, one out of the number of entries, and the winner comes from your browser's cryptographic random number generator rather than a simple pattern. Nothing about the list order or spin timing changes who wins. A fuller explanation of the random source lives on our fairness page: [Is the wheel random?](/randomness/)"
     },
     {
-      "question": "Can the same name win twice?",
-      "answer": "Only if you want it to. Leave Remove each winner off and every spin draws from the full list; switch it on and each winner comes off the wheel before the next spin."
+      "question": "How many names can I add?",
+      "answer": "The wheel draws a slice for every entry you type or paste, from a handful to a whole class, so the picture always matches the list. With very many names the slices get thin, but the draw itself stays exactly as fair as with three names."
     },
     {
-      "question": "Is it free to use?",
-      "answer": "Yes. Picking names, removing winners and counting wins are all free, with no account. The optional Plus plan only adds cloud-saved wheels and collected results."
+      "question": "Do I need an account, and is my list saved anywhere?",
+      "answer": "No account and no sign-up. The free name picker runs on your own device, and your list never leaves it. Some other pickers store wheels in the cloud ([wheelofnames.com](https://wheelofnames.com/), read 27 Nov 2026); that is a real feature of theirs, but it means your entries sit on their servers. Here, closing the tab clears the list."
     },
     {
-      "question": "Is this suitable for a public giveaway draw?",
-      "answer": "Yes. The draw runs on your device with a cryptographic random generator, and you can run it live on screen or stream so entrants watch it happen. It is a fair draw; if your promotion has legal rules about draws, follow those as well."
-    },
-    {
-      "question": "Will it work on a phone or a projector?",
-      "answer": "Yes. The wheel fills the screen on phones and scales up on projectors and large displays, so a room can watch the spin."
-    },
-    {
-      "question": "Can it split a list into teams instead of picking one name?",
-      "answer": "Yes — that is what the [random team generator](/random-team-generator/) is for. It uses the same wheel to draft names one pick at a time."
+      "question": "What does the paid plan add?",
+      "answer": "The free wheel above covers the everyday job completely. Spin the Wheel Plus is for cloud generation: 50 generations a month at $5 a month, bought after you try the free tool, with the first month at $2.99 for new customers until Dec 18, 2026. The details are on the [pricing page](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "name": "Random Name Picker – Spin to Pick Names Fairly",
-        "url": "https://spinthewheel.date/random-name-picker/"
-      },
-      {
         "@type": "SoftwareApplication",
-        "name": "Random Name Picker",
+        "name": "Spin the Wheel Random Name Picker",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any",
+        "operatingSystem": "Any (browser)",
+        "url": "https://spinthewheel.date/random-name-picker/",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -138,8 +108,7 @@
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Spin the Wheel",
-          "url": "https://spinthewheel.date/"
+          "name": "Spin the Wheel"
         }
       },
       {
@@ -147,50 +116,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How many names can the wheel take?",
+            "name": "Is the pick actually fair?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Paste as many as your draw needs. Every name becomes one equal slice, whether the wheel holds a team of six or a lecture hall's worth, and each name keeps the same chance of being picked."
+              "text": "Yes. Each name on the wheel has exactly the same chance, and the winner comes from your browser's cryptographic random number generator."
             }
           },
           {
             "@type": "Question",
-            "name": "Can the same name win twice?",
+            "name": "How many names can I add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Each spin is a fresh draw from the whole list, so in a long session a name can come up again. That is what makes it fair: no name is ever held back or favoured."
+              "text": "From a handful to a whole class. The wheel redraws a slice for every entry you paste."
             }
           },
           {
             "@type": "Question",
-            "name": "Is it free to use?",
+            "name": "Do I need an account, and is my list saved anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The draw runs on your own device, your list is never uploaded, and there is no sign-up."
+              "text": "No account. The free name picker runs on your own device and your list never leaves it."
             }
           },
           {
             "@type": "Question",
-            "name": "Is this suitable for a public giveaway draw?",
+            "name": "What does the paid plan add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Hosts spin the wheel on stream or on camera, and every entry can watch it stop on the winner. The giveaway winner picker page sets up a prize draw like this."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will it work on a phone or a projector?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Both. The page adapts to a phone screen, and for a room, your browser's fullscreen mode, usually F11, puts the wheel alone on the projector so the whole class or crowd can watch the spin."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can it split a list into teams instead of picking one name?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The random team generator takes the same pasted list and splits it into balanced teams, when the job is grouping people rather than choosing one."
+              "text": "Spin the Wheel Plus adds cloud generation: 50 generations a month at $5 a month, with the first month at $2.99 for new customers until Dec 18, 2026."
             }
           }
         ]

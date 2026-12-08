@@ -101,7 +101,11 @@ export function labelFor(seg: Segment): { x: number; y: number; rotate: number; 
   const maxChars = Math.max(4, Math.floor(seg.shareDeg / 4.2));
   const text = seg.label.length > maxChars ? seg.label.slice(0, Math.max(3, maxChars - 1)) + "…" : seg.label;
   const size = seg.shareDeg < 14 ? 13 : seg.shareDeg < 24 ? 14 : 15;
-  return { x: tx, y: ty, rotate: seg.midAngle, text, hidden: seg.shareDeg < 9, size };
+  // Text runs along the radius (rotate the whole element about its anchor),
+  // flipped 180° on the left half so no label reads upside down.
+  const norm = ((seg.midAngle % 360) + 360) % 360;
+  const rotate = norm > 90 && norm < 270 ? seg.midAngle + 180 : seg.midAngle;
+  return { x: tx, y: ty, rotate, text, hidden: seg.shareDeg < 9, size };
 }
 
 /** Cryptographically random integer in [0, max). Rejection sampling — no modulo bias. */

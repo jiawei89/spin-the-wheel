@@ -1,140 +1,129 @@
 {
-  "title": "Yes or No Wheel – Spin for an Instant Decision | Spin the Wheel",
-  "description": "Stuck between two options? This free yes or no wheel gives one clear answer in a single spin. Runs in your browser on your own device, no sign-up, nothing uploaded.",
-  "h1": "Yes or no wheel",
-  "heroText": "This yes or no wheel answers the question you keep going back and forth on. Two equal slices, one click, one answer: Yes or No. The result is drawn on your own device with a cryptographically secure random generator, so nothing is uploaded and no sign-up is needed.",
+  "title": "Yes or No Spinner – Free Preset Wheel | Spin the Wheel",
+  "description": "A free yes or no wheel with two slices and one tap. The answer comes from a uniform cryptographic draw on your device. No sign-up, nothing uploaded.",
+  "h1": "Yes or No Spinner",
+  "heroText": "Flip a mental coin without the coin. This preset wheel has exactly two slices, Yes and No, and every spin draws one of them with the same uniform cryptographic method the fairness page documents. It is free, needs no sign-up, and runs on your device, so nothing you do here is uploaded.",
   "ctas": [
     {
-      "label": "Spin now",
+      "label": "Spin for yes or no",
       "href": "/wheels/yes-no/",
       "primary": true
+    },
+    {
+      "label": "Read how winners are picked",
+      "href": "/randomness/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "There is nothing to set up. The wheel arrives ready to spin.",
+      "body": "Nothing to set up: the wheel arrives already built.",
       "steps": [
         {
           "title": "Open the page",
-          "body": "The wheel is already set to two slices, Yes and No. No list to type, no options to choose."
+          "body": "The two slices, Yes and No, are already on the wheel. There is no list to type and no setting to choose."
         },
         {
-          "title": "Spin",
-          "body": "Press the spin button or click the wheel itself. It turns for a moment and stops on one slice."
+          "title": "Click the wheel",
+          "body": "One click spins it. The result is drawn with crypto.getRandomValues, so each slice has exactly a one-in-two chance."
         },
         {
-          "title": "Act on the answer",
-          "body": "Yes means go, No means drop it. Spin again only if you have a new question, not if you dislike the first answer."
+          "title": "Read the answer",
+          "body": "The pointer stops on Yes or No. Spin again for another draw; the odds never drift."
         }
       ]
     },
     {
-      "id": "when-to-let-the-wheel-decide",
-      "title": "When to let the wheel decide",
-      "body": "A wheel earns its place when both outcomes are fine and the delay is the real cost.",
+      "id": "when-it-fits",
+      "title": "When two slices are enough",
+      "body": "A preset with a fixed pair of answers suits moments where you would otherwise stare at two options.",
       "items": [
         {
-          "title": "Small daily calls",
-          "body": "Lunch spot, reply now or later, walk or ride. Anything where either answer works and another five minutes of thinking helps nobody."
+          "title": "Tie-breaks",
+          "body": "Two restaurants, two films, two meeting times. Let the wheel close the debate instead of the loudest voice."
         },
         {
-          "title": "Ending a group tie",
-          "body": "Two films, two meeting times, two names for the cat. A visible spin settles it faster than a debate, and nobody can argue the result."
+          "title": "Stand-up calls",
+          "body": "Quick yes-or-no questions in a team call get a neutral answer nobody has to own."
         },
         {
-          "title": "Breaking your own loop",
-          "body": "If you have re-read the same message five times, one spin is a cleaner tiebreaker than a sixth."
+          "title": "Classroom warm-ups",
+          "body": "Ask a question, spin for the true-or-false answer, then reveal whether the class guessed right."
         }
       ]
     },
     {
-      "id": "why-the-answer-is-fair",
-      "title": "Why the answer is fair",
-      "body": "Each slice covers half the wheel, and the winning slice is drawn with crypto.getRandomValues, the browser's cryptographically secure random generator described in the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues). Both answers are exactly as likely as a fair coin toss, and nothing you do changes the odds. For other quick calls, [all the preset wheels](/wheels/) sit on one page."
-    },
-    {
-      "id": "spin-now",
-      "title": "Ready for your answer?",
-      "body": "The wheel above is set: one click, one answer."
+      "id": "modes-compared",
+      "title": "Why this preset stays simple",
+      "body": "Some tools split this job into modes. Picker Wheel offers normal, elimination and accumulation modes for its wheels, which adds choices before you get an answer. This preset keeps the job to one click.",
+      "items": [
+        {
+          "title": "One decision per spin",
+          "body": "You need a yes or a no, not a streak or a tally. A fixed two-slice wheel gives exactly that."
+        },
+        {
+          "title": "Need your own labels?",
+          "body": "Paste any two options into the builder on the homepage and spin a wheel with your own words on the slices."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Can I make Yes come up more often than No?",
-      "answer": "No, and that is the point: both slices are equal. If one outcome genuinely deserves a bigger chance, list it twice on the [custom number wheel](/wheels/custom-range/) instead of distorting a coin-style call."
+      "question": "Is the answer really 50/50?",
+      "answer": "Yes. Each spin draws its result with crypto.getRandomValues in your browser, which gives Yes and No an equal chance. The fairness page explains the method and its limits."
     },
     {
-      "question": "Is the result truly random?",
-      "answer": "Yes. The winning slice comes from crypto.getRandomValues, the same cryptographically secure generator browsers use for security keys, not from a predictable pattern. Where the pointer lands visually has no effect on the draw. The [fairness page](/randomness/) explains it in full."
+      "question": "Do I need an account to spin?",
+      "answer": "No. The wheel works straight away in your browser, with no sign-up and no payment. The paid Plus plan only applies to cloud generations, which this preset does not use."
+    },
+    {
+      "question": "Can I change Yes and No to my own options?",
+      "answer": "This preset is fixed to Yes and No. For your own labels, open the homepage builder, paste your two options as a list, and spin that wheel instead."
     },
     {
       "question": "Does it work on a phone?",
-      "answer": "Yes. The wheel runs entirely in your browser, on phones, tablets, laptops and desktops. Nothing is installed and nothing is uploaded."
-    },
-    {
-      "question": "Can it choose between three or more options?",
-      "answer": "This preset has two slices. For a longer list, type your options and spin them on the [random name picker](/random-name-picker/), which handles any list."
-    },
-    {
-      "question": "Why not just flip a real coin?",
-      "answer": "You can, and the odds are the same. The wheel wins when no coin is within reach, or when the whole group wants to watch the decision made together on one screen."
+      "answer": "Yes. The wheel runs in the browser on your device, so it works on phones, tablets and computers. Nothing is uploaded, and no list of yours is stored."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
+    "@type": "WebPage",
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Yes or No Wheel",
-        "url": "https://spinthewheel.date/wheels/yes-no/",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any modern browser",
-        "isAccessibleForFree": true,
-        "description": "A two-slice wheel that answers any question with a fair, instantly drawn Yes or No, in the browser."
+        "name": "Yes or No Spinner",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Spin the Wheel"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I make Yes come up more often than No?",
+            "name": "Is the answer really 50/50?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No, both slices are equal. If one outcome deserves a bigger chance, list it twice on the custom number wheel instead."
+              "text": "Yes. Each spin draws its result with crypto.getRandomValues in your browser, which gives Yes and No an equal chance."
             }
           },
           {
             "@type": "Question",
-            "name": "Is the result truly random?",
+            "name": "Do I need an account to spin?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The winning slice comes from crypto.getRandomValues, a cryptographically secure generator."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it work on a phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, in any browser. Nothing is installed or uploaded."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can it choose between three or more options?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For a longer list, spin your own options on the random name picker."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why not just flip a real coin?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The odds are the same; the wheel wins when no coin is near or a group watches one screen."
+              "text": "No. The wheel works straight away in your browser, with no sign-up and no payment."
             }
           }
         ]

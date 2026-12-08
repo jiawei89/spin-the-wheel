@@ -97,6 +97,7 @@ export type WheelStringsType = {
   keepEntries: string;
   removeWinnerOption: string;
   countOption: string;
+  spinCount: string;
 };
 
 export const WHEEL_STRINGS: WheelStringsType = {
@@ -127,19 +128,49 @@ export const WHEEL_STRINGS: WheelStringsType = {
   setRange: "Set a range",
   modeLabel: "Wheel type",
   removeWinnerNumber: "Remove the winning number",
-  entriesOnWheel: "{n} options on the wheel",
-  rangeOnWheel: "Numbers {a} to {b}: {n} slices on the wheel",
+  entriesOnWheel: "{n} entries on the wheel",
+  rangeOnWheel: "Numbers {a}–{b}: {n} slices on the wheel",
   winsLine: "{name}: {n} wins",
   afterSpinLabel: "After the spin",
   keepEntries: "Keep all options",
   removeWinnerOption: "Remove the winner",
   countOption: "Keep and count wins",
+  spinCount: "Spins completed here: {n}",
   errorMaxMin: "Maximum must be greater than minimum",
-  errorEmpty: "Add at least one option to spin",
+  errorEmpty: "Add at least one entry to spin",
   fairLine: "Every spin is a fresh random event — the same winner twice is normal. Nothing leaves your device.",
   namesTab: "Names / options",
   rangeTab: "Number range",
   ariaWheel: "Wheel spinner",
   wheelTitleLabel: "Wheel name",
+};
+
+/** The team generator tool's own words, by key, passed into it as props. */
+export type TeamStringsType = {
+  namesLabel: string;
+  namesPlaceholder: string;
+  teamsLabel: string;
+  generateButton: string;
+  redraw: string;
+  errorTeamsFew: string;
+  errorTeamsEmpty: string;
+  privacyLine: string;
+  namesCount: string;
+  drawnLine: string;
+  teamName: string;
+};
+
+export const TEAM_STRINGS: TeamStringsType = {
+  namesLabel: "Names, one per line",
+  namesPlaceholder: "Ava\nBen\nCara\nDan\nEli\nFay",
+  teamsLabel: "Number of teams",
+  generateButton: "Generate teams",
+  redraw: "Re-draw",
+  errorTeamsFew: "Pick at least 1 team",
+  errorTeamsEmpty: "Add at least one name",
+  privacyLine: "Names stay on your device — nothing is uploaded.",
+  namesCount: "{n} names ready",
+  drawnLine: "{n} names split into {t} teams",
+  teamName: "Team {n}",
 };
 

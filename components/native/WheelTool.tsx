@@ -59,6 +59,7 @@ export type WheelStrings = {
   keepEntries: string;
   removeWinnerOption: string;
   countOption: string;
+  spinCount: string;
 };
 
 export function fill(template: string, vars: Record<string, string | number>): string {
@@ -128,6 +129,7 @@ export function WheelTool({
   const [removed, setRemoved] = useState<Set<string>>(new Set());
   const [wins, setWins] = useState<Record<string, number>>({});
   const [state, setState] = useState<ToolState>("ready");
+  const [spinCount, setSpinCount] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [winner, setWinner] = useState<string | null>(null);
   const [rotation, setRotation] = useState(0);
@@ -156,7 +158,7 @@ export function WheelTool({
       for (let n = r.min; n <= r.max && out.length < MAX_SLICES; n += 1) out.push(String(n));
       return out;
     }
-    return parseEntries(entriesRaw).map((e) => e.label);
+    return parseEntries(entriesRaw).slice(0, MAX_SLICES).map((e) => e.label);
   }, [mode, entriesRaw, minRaw, maxRaw]);
 
   const live = useMemo(() => pool.filter((label) => !removed.has(label)), [pool, removed]);
@@ -183,18 +185,32 @@ export function WheelTool({
 
   const spin = useCallback(() => {
     if (state === "spinning") return;
-    if (state === "error") return;
+    let list = live;
     if (live.length === 0) {
-      setError(mode === "entries" ? s.errorEmpty : s.errorMaxMin);
-      setState("error");
-      return;
+      if (mode === "entries" && entriesRaw.trim() === "") {
+        if (state !== "error") {
+          setError(s.errorEmpty);
+          setState("error");
+          return;
+        }
+        // Pressed again after the empty-entries error: bring the starter
+        // entries back and spin in the same press, so the press always answers.
+        list = parseEntries(defaultEntries).map((e) => e.label);
+        if (list.length === 0) return;
+        setEntriesRaw(defaultEntries);
+        setError(null);
+      } else {
+        setError(mode === "entries" ? s.errorEmpty : s.errorMaxMin);
+        setState("error");
+        return;
+      }
     }
-    setError(null);
+    const spinSegments = buildSegments(list.map((label) => ({ label, weight: 1 })), WHEEL_PALETTE);
     setState("spinning");
     setWinner(null);
     setStatus("");
-    const idx = pickIndex(live.map((label) => ({ label, weight: 1 })));
-    const seg = segments[Math.min(idx, segments.length - 1)];
+    const idx = pickIndex(list.map((label) => ({ label, weight: 1 })));
+    const seg = spinSegments[Math.min(idx, spinSegments.length - 1)];
     const target = finalRotation(rotationRef.current, seg, 5, 0.4);
     const from = rotationRef.current;
     const start = performance.now();
@@ -208,9 +224,18 @@ export function WheelTool({
       } else {
         rotationRef.current = target % 360;
         setRotation(target % 360);
-        const chosen = live[idx] ?? live[0];
+        const chosen = list[idx] ?? list[0];
         setWinner(chosen);
         setState("winner");
+        setSpinCount((cur) => {
+          const next = (cur ?? 0) + 1;
+          try {
+            localStorage.setItem("stw-spins", String(next));
+          } catch {
+            /* storage unavailable */
+          }
+          return next;
+        });
         if (eliminate) {
           setRemoved((cur) => new Set(cur).add(chosen));
         }
@@ -224,9 +249,17 @@ export function WheelTool({
       }
     };
     rafRef.current = requestAnimationFrame(step);
-  }, [state, live, segments, eliminate, mode, s.errorEmpty, s.errorMaxMin]);
+  }, [state, live, entriesRaw, defaultEntries, eliminate, mode, s.errorEmpty, s.errorMaxMin]);
 
-  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+  useEffect(() => {
+    try {
+      const v = Number(localStorage.getItem("stw-spins") || "0");
+      if (v > 0) setSpinCount(v);
+    } catch {
+      /* storage unavailable */
+    }
+    return () => cancelAnimationFrame(rafRef.current);
+  }, []);
 
   const removeWinner = () => {
     if (winner === null) return;
@@ -242,7 +275,8 @@ export function WheelTool({
     setStatus(fill(s.winsLine, { name: winner, n: (wins[winner] ?? 0) + 1 }));
   };
 
-  const share = async () => {
+  const share = async (e?: React.MouseEvent<HTMLAnchorElement>) => {
+    e?.preventDefault();
     const q = new URLSearchParams();
     q.set("m", mode);
     if (mode === "entries") q.set("e", entriesRaw);
@@ -251,6 +285,11 @@ export function WheelTool({
       q.set("max", maxRaw);
     }
     const url = `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+    try {
+      window.history.replaceState(null, "", url);
+    } catch {
+      /* ignore */
+    }
     try {
       await navigator.clipboard.writeText(url);
       setStatus(s.linkCopied);
@@ -374,7 +413,7 @@ export function WheelTool({
                       <text
                         x={lab.x}
                         y={lab.y}
-                        rotate={lab.rotate}
+                        transform={`rotate(${lab.rotate} ${lab.x.toFixed(1)} ${lab.y.toFixed(1)})`}
                         fill={textColorFor(seg.fill)}
                         fontSize={lab.size}
                         fontWeight={600}
@@ -394,7 +433,7 @@ export function WheelTool({
             <span>{hubText}</span>
           </div>
           {winner ? (
-            <div className="overlay" data-state="winner" data-tool-output>
+            <div className="overlay" data-state="winner" data-tool-output data-result>
               <div className="wlabel">{s.winnerLabel}</div>
               <div className="wname" data-winner>
                 {winner}
@@ -418,9 +457,12 @@ export function WheelTool({
         <p className="fairline">{fairLine ?? s.fairLine}</p>
       </div>
 
+      <div className="toolcol">
+      {mode === "entries" ? (
       <div className="panel">
-        <div>
-          <label htmlFor={`list-${toolId}`}>{s.namesLabel}</label>
+          <div>
+            <label htmlFor={`list-${toolId}`}>{s.namesLabel}</label>
+          </div>
           <textarea
             id={`list-${toolId}`}
             data-entries
@@ -443,16 +485,18 @@ export function WheelTool({
               {live.length > 60 ? <li className="chip chip-more">+{live.length - 60}</li> : null}
             </ul>
           ) : null}
-          <p className="countbadge" data-entry-count>
+          <p className="countbadge" data-entry-count data-entries-count>
             {fill(s.entriesOnWheel, { n: live.length })}
           </p>
         </div>
+      ) : null}
 
         <div
-          data-capability="number-wheel"
           data-operation="range"
           data-state={state === "winner" ? "result" : state}
         >
+          {mode === "range" ? (
+          <>
           <span className="panellabel">{s.rangeLabel}</span>
           <div className="rangebox open">
             <div className="field">
@@ -464,11 +508,13 @@ export function WheelTool({
               <input id={`maxN-${toolId}`} data-max data-tool-input="max" type="number" value={maxRaw} onChange={(e) => { setMaxRaw(e.target.value); if (mode !== "range") setMode("range"); }} />
             </div>
           </div>
-          <p className="countbadge" data-entry-count>
+          <p className="countbadge" data-entry-count data-range-label>
             {live.length > 0
               ? fill(s.rangeOnWheel, { a: Number(minRaw), b: Number(maxRaw), n: live.length })
               : s.errorMaxMin}
           </p>
+          </>
+          ) : null}
 
           {presets && presets.length > 0 ? (
             <>
@@ -530,12 +576,24 @@ export function WheelTool({
           </div>
 
           {winner ? (
-            <p className="countbadge resultbadge" data-tool-output data-state="result">
-              {s.winnerLabel}: {winner}
+            <div className="resultwrap" key={winner} data-state="winner">
+              <span className="confetti" aria-hidden="true">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <i key={i} />
+                ))}
+              </span>
+              <p className="countbadge resultbadge" data-tool-output data-state="result">
+                {s.winnerLabel}: {winner}
+              </p>
+            </div>
+          ) : null}
+          {spinCount !== null ? (
+            <p className="fairline" data-spin-count>
+              {fill(s.spinCount, { n: spinCount })}
             </p>
           ) : null}
           {error ? (
-            <p className="countbadge tool-error" role="alert" data-tool-output data-state="error">
+            <p className="countbadge tool-error" role="alert" data-tool-error data-tool-output data-state="error">
               {error}
             </p>
           ) : null}

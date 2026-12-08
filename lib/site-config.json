@@ -1,6 +1,6 @@
 {
-  "title": "Spin the Wheel – Free Random Picker Wheel",
-  "description": "Spin the wheel to pick a name, number or option in seconds. Free, no sign-up, no quotas — your wheels stay on your device and share with a link.",
+  "title": "Spin the Wheel – Free Wheel Spinner & Random Picker",
+  "description": "Free wheel spinner that runs in your browser. Paste your list, spin, and get a fair random winner in seconds — no sign-up, no ads, no quotas.",
   "brandName": "Spin the Wheel",
   "domain": "spinthewheel.date",
   "language": "en",
@@ -9,11 +9,11 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Spin the Wheel – Free Random Picker Wheel",
-      "description": "Spin the wheel to pick a name, a number or a decision. A free wheel spinner that runs in your browser: no sign-up, no counting, results in seconds.",
+      "title": "Spin the Wheel – Free Wheel Spinner & Random Picker",
+      "description": "Spin the wheel to pick a name, number or option in seconds. Free, no sign-up: paste your list, spin once and get a fair, visible result everyone can trust.",
       "index": true,
       "canonical": "/",
-      "navLabel": "Home",
+      "navLabel": "Spin the Wheel",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -21,7 +21,7 @@
       "compositionIdOrTemplateFamily": "route:/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "619ea53ec8367c3fbb6e7527446f965a120fd8d8f8eaabd134ccd1457df52328",
+      "designIrHash": "99c8fb0667a450926a3ea1a0cffd48c0d64373f8aa8ff16d7ad6c5a0a3ddca8c",
       "requiredStates": [
         "empty",
         "selected_or_uploaded",
@@ -39,16 +39,44 @@
         "download",
         "replace_or_reset"
       ],
-      "copyContractRef": "copy:b2707aa45a356de976ee6d38173b0f98357054174d1cf2958d797a7d14ced85c",
+      "copyContractRef": "copy:ba37413ffda9e7b868f0b8fcce4f7b9b50abafb1bc1e928168d5e1c9565a1844",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/yes-no-wheel/",
+      "contentKey": "yes-no-wheel",
+      "title": "Yes or No Wheel – Spin to Decide | Spin the Wheel",
+      "description": "A yes or no wheel already set up for you. Click Spin and get a fair 50/50 answer in seconds, right in your browser. Free, no sign-up.",
+      "index": true,
+      "canonical": "/yes-no-wheel/",
+      "navLabel": "Yes or No",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/yes-no-wheel/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "23924dddc78d5cce857ee00e63defeacabb065e06b3489458d3c198ac6002096",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:cf6293121f2810865be5f57fed96eb6eb2aae1218faddb7db770221b79a58d95",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/random-number-wheel/",
       "contentKey": "random-number-wheel",
-      "title": "Random Number Wheel – Spin to Pick a Number in Any Range",
-      "description": "Spin a random number wheel in any range you set. Enter a min and a max, spin, and get a fair number drawn on your own device. Free, no sign-up.",
+      "title": "Random Number Wheel – Free Number Spinner | Spin the Wheel",
+      "description": "Set a minimum and maximum, spin the random number wheel, and get one fair number from your range. Optional remove-winner mode. Free, no sign-up.",
       "index": true,
       "canonical": "/random-number-wheel/",
       "navLabel": "Number Wheel",
@@ -59,7 +87,7 @@
       "compositionIdOrTemplateFamily": "route:/random-number-wheel/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "81f8d91e233b22d5893a3c36ebc03ceb04785445271583e9695d2a8eb6f41b6d",
+      "designIrHash": "f35709eaebaa8647348fb9ae43cc2e906bf66c5f1d1ababec43604b4859e412d",
       "requiredStates": [
         "ready"
       ],
@@ -67,16 +95,16 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:eefc1e2918ec565f7343ad9d9e061557149d89625559d09d26d91bd177884e5e",
+      "copyContractRef": "copy:45a384cb702beba95cc623a60bc6c511dcd8afb1ffe94a58b835bf576b80f0d2",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/random-name-picker/",
       "contentKey": "random-name-picker",
-      "title": "Random Name Picker – Spin to Pick Names Fairly",
-      "description": "Paste your list of names, spin the wheel, and a random name picker draws one fairly on your own device. Free, no sign-up, nothing uploaded.",
+      "title": "Random Name Picker – Free Name Wheel | Spin the Wheel",
+      "description": "Free random name picker that runs in your browser. Paste your list, spin the wheel and get one fair winner. No sign-up, nothing uploaded.",
       "index": true,
       "canonical": "/random-name-picker/",
       "navLabel": "Name Picker",
@@ -87,7 +115,7 @@
       "compositionIdOrTemplateFamily": "route:/random-name-picker/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "2a625a8357ed6a98f699f681a68c64e73a74ffaf2c74108523144496160b4bfe",
+      "designIrHash": "71f3768b5d58cf73dc402f2a97b40755aafc09d1d2e3c9bcb464533b364fd154",
       "requiredStates": [
         "ready"
       ],
@@ -95,16 +123,16 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:ee43640d4d4043e383be0f253aa5c4d17b940c1c1ab8fc5bd7cee38ed90778c9",
+      "copyContractRef": "copy:9ccade6e034d9daa700930bd58d5d5588e5b8843a9bce354665f2fbb614b5eb2",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/random-team-generator/",
       "contentKey": "random-team-generator",
-      "title": "Random Team Generator – Split Any List into Fair Teams",
-      "description": "Split a class, gym group or game night roster into fair teams with Spin the Wheel: paste your list into a custom wheel and spin for every pick. Free, no sign-up.",
+      "title": "Random Team Generator – Free Group Maker",
+      "description": "Paste a list, set the number of teams, and this free random team generator assigns balanced groups with cryptographic randomness on your own device. No sign-up.",
       "index": true,
       "canonical": "/random-team-generator/",
       "navLabel": "Team Generator",
@@ -115,7 +143,7 @@
       "compositionIdOrTemplateFamily": "route:/random-team-generator/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "40e248f42a94abc8536c304d827f05ff01a3e97c65340cbc97aee7ec09b1477f",
+      "designIrHash": "ee1e766d9821e75ae749d8e78f327f1c5539b5c0384d9ed7552f9985a8421634",
       "requiredStates": [
         "ready"
       ],
@@ -123,19 +151,19 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:cce730a656b9cc2b555ff755c26f339d40e4297f46e721389a3726bd0c1d6224",
+      "copyContractRef": "copy:12aa2ccd68f0e6f8c303e749edee50402acecb74ca161e7e131c0b420acb6e5d",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/",
       "contentKey": "wheels",
-      "title": "Wheel Templates – All Preset Wheels | Spin the Wheel",
-      "description": "Browse every preset wheel on Spin the Wheel: yes or no, dice, numbers, letters, chores and more. Free in your browser, no sign-up, nothing uploaded.",
+      "title": "Wheel Templates – Ready-Made Wheels | Spin the Wheel",
+      "description": "Free wheel templates you can spin right away: yes or no, numbers, dice, coin flip, letters, truth or dare, chores and more. Open one and spin.",
       "index": true,
       "canonical": "/wheels/",
-      "navLabel": "All Wheels",
+      "navLabel": "Preset Wheels",
       "role": "directory",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -143,7 +171,7 @@
       "compositionIdOrTemplateFamily": "route:/wheels/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "944b28cd1ac578d7433bea8816da337d79167d72eefe3dc73626602abc3b0c99",
+      "designIrHash": "8f5ff0bf50828b28d8a972c5112838550dc38d89e4e2c532300ec931b5abc7c6",
       "requiredStates": [
         "ready"
       ],
@@ -151,20 +179,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:b36269f0b9f5345b383d77ae90391e9d00680fa53bcf8484926f6845f1fd36a8",
+      "copyContractRef": "copy:248696ec5d42fb48e3b584a4e41e58c98f9e85007dcf4ad0360f4f40534ea061",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/yes-no/",
       "contentKey": "wheel-yes-no",
-      "title": "Yes or No Wheel – Spin for an Instant Decision | Spin the Wheel",
-      "description": "Stuck between two options? This free yes or no wheel gives one clear answer in a single spin. Runs in your browser on your own device, no sign-up, nothing uploaded.",
+      "title": "Yes or No Spinner – Free Preset Wheel | Spin the Wheel",
+      "description": "A free yes or no wheel with two slices and one tap. The answer comes from a uniform cryptographic draw on your device. No sign-up, nothing uploaded.",
       "index": true,
       "canonical": "/wheels/yes-no/",
       "navLabel": "Yes or No",
-      "role": "tool_variant",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -179,20 +207,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:3eb95c325540177ea7c66968ebd7beb446e7daf9eaac36313230b461ff460302",
+      "copyContractRef": "copy:d9b81931ed37e941b9184fb33d4f75872ff2605d4be002eea1e0b7afabef00a0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/numbers-1-10/",
       "contentKey": "wheel-numbers-1-10",
-      "title": "Number Wheel 1–10 – Spin for a Random Number | Spin the Wheel",
-      "description": "Spin for a random number between 1 and 10. Ten equal slices, one fair result drawn on your device. Free, no sign-up, and nothing is uploaded.",
+      "title": "Number Wheel 1–10 – Free Preset Spinner | Spin the Wheel",
+      "description": "Spin a number wheel with the digits 1 to 10 already set. One click, one uniform draw made on your device. Free, no sign-up, nothing uploaded.",
       "index": true,
       "canonical": "/wheels/numbers-1-10/",
-      "navLabel": "Numbers 1–10",
-      "role": "tool_variant",
+      "navLabel": "1–10",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -207,20 +235,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:f5d4665dcc4e7a9ea973cc24985f931fba2b3cabb3828ae42132cb7ea8facaf2",
+      "copyContractRef": "copy:c78a3f2f88d2795b2219a4d1ead06d24ab41ffad6ddefd2246ab066525fe03dd",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/custom-range/",
       "contentKey": "wheel-custom-range",
-      "title": "Custom Number Wheel – Set Your Own Range | Spin the Wheel",
-      "description": "Set your own minimum and maximum and spin for one random integer in that range. Optional remove-winner mode for draws without repeats. Free, runs on your device.",
+      "title": "Custom Number Range Wheel – Set Your Own Range | Spin the Wheel",
+      "description": "Set any minimum and maximum whole number and spin a wheel built for that range, with an optional remove-winner mode. Free, on your device.",
       "index": true,
       "canonical": "/wheels/custom-range/",
       "navLabel": "Custom Range",
-      "role": "tool_variant",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -235,20 +263,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:ca425cffd001cfe0ed73291913eb0d55f71ed11ce11f7b15fa5243d9a12ed682",
+      "copyContractRef": "copy:8b68b6eb16525c62372c349955cf521031fc94e202323f59c1eca465df047bed",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/dice-1-6/",
       "contentKey": "wheel-dice-1-6",
-      "title": "Dice Wheel 1–6 – Roll a Die Online | Spin the Wheel",
-      "description": "No die within reach? Roll 1 to 6 with one click. Six equal slices, one fair result drawn in your browser. Free, no sign-up, nothing uploaded.",
+      "title": "Dice Wheel 1–6 – Free Online Dice Roller | Spin the Wheel",
+      "description": "Roll a die in the browser: six slices numbered 1 to 6, one click, one even cryptographic draw. Free, no sign-up, runs on your device.",
       "index": true,
       "canonical": "/wheels/dice-1-6/",
-      "navLabel": "Dice",
-      "role": "tool_variant",
+      "navLabel": "Dice 1–6",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -263,20 +291,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:2819f6dd4b610293182464677d85cbc751558dd984904502bafbebe53d6bfda9",
+      "copyContractRef": "copy:37cf2a8da724d4f5e96424a411ecd4aca918546e507e62ba5f167fef05df2429",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/coin-flip/",
       "contentKey": "wheel-coin-flip",
-      "title": "Coin Flip Wheel – Flip a Coin Online | Spin the Wheel",
-      "description": "Heads or tails in one click. A coin flip wheel with two equal slices and a fair, cryptographically secure result drawn on your own device. Free, no sign-up.",
+      "title": "Coin Flip Wheel – Free Online Coin Toss | Spin the Wheel",
+      "description": "Flip a coin online: a two-slice wheel with Heads and Tails, one click, an even cryptographic draw. Free, no sign-up, nothing uploaded.",
       "index": true,
       "canonical": "/wheels/coin-flip/",
       "navLabel": "Coin Flip",
-      "role": "tool_variant",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -291,20 +319,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:77181c2b7c97be63448a26e3f38d9617899a86a2333f61ae1e395e03eb5fc7d3",
+      "copyContractRef": "copy:a705c3cc353fadaa3ab1cd515932cad1fe6f334ef174927761efdf7ef78e561d",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/letters/",
       "contentKey": "wheel-letters",
-      "title": "Letter Wheel A–Z – Spin for a Random Letter | Spin the Wheel",
-      "description": "Spin the alphabet for one random letter from A to Z. Twenty-six equal slices, one fair result in your browser. Free, no sign-up, nothing uploaded.",
+      "title": "Letter Wheel A–Z – Free Random Letter Picker | Spin the Wheel",
+      "description": "Pick a random letter from A to Z: 26 slices, one click, one even cryptographic draw in your browser. Free, no sign-up, nothing uploaded.",
       "index": true,
       "canonical": "/wheels/letters/",
       "navLabel": "Letters",
-      "role": "tool_variant",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -319,20 +347,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:f6fbc2e8f383b5fc7ee3e1d95d82f5dc98abb2c28790d26d1effe76d6bc68e1c",
+      "copyContractRef": "copy:97fe1132a1dc41b00659cbf90094e4a3bcb6b60151c2bda67f0ad9f5a2d80cb3",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/truth-or-dare/",
       "contentKey": "wheel-truth-or-dare",
-      "title": "Truth or Dare Wheel – Spin for Your Next Turn | Spin the Wheel",
-      "description": "One spin lands on Truth or Dare, chosen fairly on your device. Your group supplies the challenge; the wheel supplies the fairness. Free, no sign-up.",
+      "title": "Truth or Dare Wheel – Free Party Spinner | Spin the Wheel",
+      "description": "A truth or dare wheel with two slices and one tap. The draw is even, cryptographic and made on your device. Free, no sign-up.",
       "index": true,
       "canonical": "/wheels/truth-or-dare/",
       "navLabel": "Truth or Dare",
-      "role": "tool_variant",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -347,20 +375,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:9340cf9fe455b2611201d55e7f6f3f9d58658e4538c82841dd8c5b44e8e3affa",
+      "copyContractRef": "copy:d07918f4644e240c3f3d175303d6b87e522ffc1e457ef209b117e62f55ce6c4b",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/what-to-eat/",
       "contentKey": "wheel-what-to-eat",
-      "title": "What to Eat Wheel – Spin to Decide Dinner | Spin the Wheel",
-      "description": "Open the what to eat wheel, spin once and dinner is decided. Eight preset options, equal odds, free and no sign-up.",
+      "title": "Spin the Wheel – What to Eat Wheel: Free Food Spinner",
+      "description": "Stuck on dinner? The what to eat wheel picks pizza, sushi, tacos or whatever you load. Free, runs in your browser, no sign-up.",
       "index": true,
       "canonical": "/wheels/what-to-eat/",
       "navLabel": "What to Eat",
-      "role": "tool_variant",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -375,20 +403,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:00193eb4b8d77340e1d422f4914173f20a893806d3839b8170f7aad8905b30f1",
+      "copyContractRef": "copy:5baf1a902dd3410fa1ab5ccc7ffb371386422ceda7dc24b5d916e1d4d33dac3f",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/numbers-1-20/",
       "contentKey": "wheel-numbers-1-20",
-      "title": "Number Wheel 1–20 – Spin for a Random Number | Spin the Wheel",
-      "description": "Spin the 1–20 number wheel for one random number between 1 and 20. Equal odds, drawn on your device, free and no sign-up.",
+      "title": "Spin the Wheel – Number Wheel 1–20, Free Preset Spinner",
+      "description": "A free number wheel set to 1–20. Spin for a uniform random number between 1 and 20, optionally remove each winner, no sign-up.",
       "index": true,
       "canonical": "/wheels/numbers-1-20/",
-      "navLabel": "Numbers 1–20",
-      "role": "tool_variant",
+      "navLabel": "1–20",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -403,20 +431,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:9e77bbff9408a79f2ed0cb3effb96f30db391f7bdfa26d19645c0ad45ccc6239",
+      "copyContractRef": "copy:7bb7f55dfb5e301706e0dc7aa507b69728a35ca54e2d452062995feb0cf5dfe2",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/weekdays/",
       "contentKey": "wheel-weekdays",
-      "title": "Weekday Wheel – Spin to Pick a Day | Spin the Wheel",
-      "description": "Let the weekday wheel pick the day: seven slices from Monday to Sunday, equal odds, free, no sign-up, runs on your device.",
+      "title": "Spin the Wheel – Weekday Wheel: Free Day Picker",
+      "description": "A free weekday wheel with seven slices, Monday to Sunday. Spin once and let it pick the day, right in your browser, no sign-up.",
       "index": true,
       "canonical": "/wheels/weekdays/",
       "navLabel": "Weekdays",
-      "role": "tool_variant",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -431,20 +459,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:74abf17684f1265407c9e2f3fcc4a654065c2fe4db55a634049432968a899936",
+      "copyContractRef": "copy:1a4cc3df07462a5ec4fe1e712c08ca9f27ea1fcf2a2a1e493ce12dddc49dcc8a",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/chores/",
       "contentKey": "wheel-chores",
-      "title": "Chore Wheel – Spin for Who Does the Chore | Spin the Wheel",
-      "description": "The chore wheel spins your household names and picks who does the chore. Equal odds, drawn on your device, free and no sign-up.",
+      "title": "Spin the Wheel – Chores Wheel: Free Family Chore Picker",
+      "description": "A free chores wheel with eight common chores preset. Spin to settle who does what tonight, in your browser, no sign-up.",
       "index": true,
       "canonical": "/wheels/chores/",
       "navLabel": "Chores",
-      "role": "tool_variant",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -459,20 +487,20 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:7df8ca2a57ecf5250a6bed6ec6ea8ff24fb03113cf1615eb8f735bf1f8ad4911",
+      "copyContractRef": "copy:16861d09eb69fa1983006075ae32ab09779cc39efdc32d05a67930eb5c802a38",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wheels/prize-draw/",
       "contentKey": "wheel-prize-draw",
-      "title": "Prize Draw Wheel – Spin to Pick a Winner | Spin the Wheel",
-      "description": "Spin the prize draw wheel to pick a winner from your entrant list, with an optional remove-winner mode for multiple prizes. Free, no sign-up.",
+      "title": "Spin the Wheel – Prize Draw Wheel: Free Raffle Spinner",
+      "description": "Paste your entrants and spin a free prize draw wheel. Every entry gets the same chance, the draw runs in your browser, no sign-up.",
       "index": true,
       "canonical": "/wheels/prize-draw/",
       "navLabel": "Prize Draw",
-      "role": "tool_variant",
+      "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -487,16 +515,16 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:c8e24c9fd4596474eca19830b64bb10418df7e855413e486390a1c174fd9f7d4",
+      "copyContractRef": "copy:cdaed4eccc13b3b97b7b94e9444f0e380f79c23eb4335b8ab85d89ba59744d54",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/randomness/",
       "contentKey": "randomness",
-      "title": "Is the Wheel Random? How Spin the Wheel Stays Fair",
-      "description": "Yes. Spin the Wheel draws every result with a cryptographic random number generator inside your own browser. See exactly how it works, and test it yourself with 100 spins.",
+      "title": "Is the Wheel Random? How Spin the Wheel Picks Winners",
+      "description": "Spin the Wheel draws every winner with a cryptographic random function that runs on your own device. See exactly how the pick is made, and how to audit it yourself.",
       "index": true,
       "canonical": "/randomness/",
       "navLabel": "Fairness",
@@ -507,7 +535,7 @@
       "compositionIdOrTemplateFamily": "route:/randomness/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "5bb91d2688c6e7af8ef849410f35b3c5faf4d679d18affc7be42ee28ae90692c",
+      "designIrHash": "2f1892b26ef6ade42a4ff1bfecdf6afc7fb8dc3f5f8efed75e30901f4b7af2ea",
       "requiredStates": [
         "ready"
       ],
@@ -515,16 +543,16 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:11023c0813624af7f2dd21a1f2711e1c6be07d56dc25818438eef3f63588c140",
+      "copyContractRef": "copy:6618e3d21eb69abfbdfc552eda4756dfba911dd092aabcc471b7375668a4b3bd",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Spin the Wheel Plus pricing – plans for more spins",
-      "description": "Spin the Wheel is free on your device. Plus adds 50 server-run generations a month at $5/month or $48/year. First month $2.99 for new customers.",
+      "title": "Pricing – Spin the Wheel Plus",
+      "description": "Spin the Wheel pricing: the free tool runs entirely on your own device. Plus adds 50 cloud generations a month at $5/month, or $48 billed yearly.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -535,7 +563,7 @@
       "compositionIdOrTemplateFamily": "route:/pricing/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "0039f6d849c06e956aa673aad2ddcb5897fe7af690235732a10860d272652a0f",
+      "designIrHash": "108661b5851bd5ba6677093b887d4641f75b877a8c0ddb0e92d520e035cf1f15",
       "requiredStates": [
         "plans_ready",
         "checkout_unavailable_or_removed"
@@ -544,16 +572,16 @@
         "inspect_plan_limits",
         "select_plan_or_contact"
       ],
-      "copyContractRef": "copy:e7ab939e21d3a0b4b2c7c720312187c123bd9411481a5e53369c0e42c7d235a2",
+      "copyContractRef": "copy:d17a388f219cb556a927a0eb34adad80165b15237dadcd057b589e62f75dea07",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Spin the Wheel",
-      "description": "Write to Spin the Wheel through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+      "description": "Write to the team behind Spin the Wheel: report a result that looks wrong, ask about a missing feature, or raise a billing or privacy question.",
       "index": true,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -564,7 +592,7 @@
       "compositionIdOrTemplateFamily": "route:/contact/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "994c02534ae5415e6450e422ef84040692ab2f93e4a1ac4d850487a1860b6b9b",
+      "designIrHash": "9a60c30176da6ed25176cabc8db9b551282e6ea312c7f00b3ec4c700eeeaa806",
       "requiredStates": [
         "ready"
       ],
@@ -572,16 +600,16 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:610ef5e05e891cea9ce9e0534b76bc5494f16b12e2dfd6d10c0f5c45389dd886",
+      "copyContractRef": "copy:8062c1a4cdb6c2810c0015933dafd0c1f524eb33925d28f2eac2feb6dcb49133",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Spin the Wheel",
-      "description": "What Spin the Wheel collects: nothing from free on-device spins; your contact messages and, if you buy Plus, the billing details Stripe handles.",
+      "description": "How Spin the Wheel handles your data: free spins stay on your device, cloud generations send only your input to our server, and payment details go to Stripe.",
       "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -600,16 +628,16 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:f82d25a0aea6176d5eeeecf7a1b94fdcaf32af4ee509bae83f09831d5955b01e",
+      "copyContractRef": "copy:a779e4e79888a4df08c4d17a25daf972abea1f2195f5a80705aef85dbe69a413",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Terms of Use – Spin the Wheel",
-      "description": "The rules for using Spin the Wheel: free on-device spins, Plus billing and refunds, and what the site's random results may and may not be used for.",
+      "description": "The terms that govern Spin the Wheel: free use of the wheels, what the Plus plan charges and includes, acceptable use, and the limits of the service.",
       "index": true,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -628,13 +656,17 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:c12e9e3a78d98df4371a5eeaf8596bad84b9fa4911a8170b10c9ec54e38b539e",
+      "copyContractRef": "copy:2b30fa00eb6b82d5ffc690484e38d88542a38cede74d67d3be4420987f62f4a3",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     }
   ],
   "nav": [
+    {
+      "label": "Spin the Wheel",
+      "href": "/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"
@@ -645,16 +677,12 @@
       "label": "Guides",
       "items": [
         {
-          "label": "All Wheels",
+          "label": "Preset Wheels",
           "href": "/wheels/"
         },
         {
           "label": "Number Wheel",
           "href": "/random-number-wheel/"
-        },
-        {
-          "label": "Name Picker",
-          "href": "/random-name-picker/"
         },
         {
           "label": "Fairness",
@@ -672,34 +700,35 @@
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "one dark midway stage per page: a full-width tool stage near",
-    "navigationModel": "header with grouped links and one drawer on phones; every pr",
-    "heroComposition": "one-line headline plus one lede on the brand ground, the too",
-    "radiusFamily": "soft but modest: 16px on panels and cards, 10px on controls,",
-    "buttonGeometry": "filled rectangles, 48px min height, one amber primary per sc",
-    "surfaceTreatment": "panels are one tone step of the green, no outlines at rest,",
-    "backgroundTexture": "none — the flat committed green field is the texture",
-    "dataDisplay": "slice swatches and simple three-column tables; results alway",
-    "iconLanguage": "simple filled geometric icons in cream, drawn with the same",
+    "layoutArchetype": "One bounded tool stage on a saturated brand field, followed",
+    "navigationModel": "Header carries the four visitor jobs (spin, wheels, fairness",
+    "heroComposition": "One headline line and one sentence above the tool card; the",
+    "radiusFamily": "One generous radius family: 18px panels, 10px controls; nest",
+    "buttonGeometry": "Solid fill, 48px tall, 10px radius; one amber filled primary",
+    "surfaceTreatment": "Panels are one tone step from the ground (raised evergreen),",
+    "backgroundTexture": "None: flat deep evergreen, the wheel supplies all the colour",
+    "dataDisplay": "Facts as data lines (count, range, observation date) in a qu",
+    "iconLanguage": "Simple filled geometric glyphs drawn in the palette, one wei",
     "sectionSequence": [
       "tool-stage",
-      "how-it-works",
-      "where-it-is-used",
-      "free-vs-paid-facts",
+      "how-it-works-beside-the-finder",
+      "use-cases-with-photographs",
+      "presets-and-themes",
       "faq",
-      "back-to-the-tool"
+      "closing-action",
+      "footer"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "idle wheel breathe (4s scale 1.012)",
-      "spin deceleration 2.2-2.6s ease-out with ticking",
-      "winner card rise 300ms with one confetti burst"
+      "idle wheel breathes (scale 1.012, 4s loop)",
+      "spin decelerates cubic-bezier(0.22,0.9,0.3,1) over ~2.4s",
+      "winner rises 10px with a one-time confetti burst"
     ],
-    "typeScale": 1.45,
+    "typeScale": 1.33,
     "headingWeight": 600,
     "headingCase": "none",
-    "contentMeasure": 72,
+    "contentMeasure": 78,
     "maxWidth": 1180,
     "colors": {
       "background": "#0f2b23",
@@ -716,18 +745,17 @@
       "headingFont": "'Fredoka','Trebuchet MS',sans-serif"
     },
     "variantDefaults": {
-      "hero": "one-line display headline with one amber word, never an eyeb",
-      "tool": "one bounded stage card: wheel canvas left, controls right, e"
+      "hero": "one balanced headline line, one sentence, nothing else above"
     },
-    "aestheticDirection": "midway night",
+    "aestheticDirection": "midway at dusk",
     "customDialect": {
       "space": {
         "related": 1,
-        "group": 1.15,
+        "group": 1.1,
         "section": 1.2
       },
       "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.1,
+      "displayFloorBoost": 1,
       "textureOpacity": 0,
       "motion": {
         "duration": 1,
@@ -737,8 +765,8 @@
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Let the wheel decide.",
-      "lede": "Paste your names or set a range, tap once, and one fair result lands on your screen in seconds."
+      "headline": "One spin settles it.",
+      "lede": "Paste your list, spin once, and one fair result lands on your screen in seconds — no sign-up, no ads."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -751,105 +779,60 @@
           "type": "nav"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "single-line h1 with one amber word, left-aligned on the gree",
-              "emphasis": "lead",
-              "span": 12
-            }
-          ]
+          "type": "hero",
+          "variant": "tool-first: one headline line and one sentence, nothing else",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "stage: one bounded card, wheel left, entries panel right, mo",
+          "span": 12,
+          "capability": "wheel-spinner",
+          "motion": "wheel breathes while idle, decelerates with ease-out, one co"
         },
         {
           "type": "row",
           "children": [
             {
               "type": "group",
-              "variant": "tool stage: one bounded card, wheel canvas left, entries pan",
-              "span": 12,
+              "span": 7,
               "children": [
                 {
-                  "type": "tool",
-                  "capability": "wheel-spinner",
-                  "motion": "wheel idles with a gentle 4s breathe; spin decelerates ease-"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "steps",
+                  "type": "prose",
                   "source": "how-it-works"
                 }
               ]
             },
             {
               "type": "group",
-              "span": 8,
+              "span": 5,
               "children": [
                 {
-                  "type": "cards",
-                  "variant": "two wide photo cards of the moments the wheel settles: class",
-                  "source": "use-cases"
+                  "type": "tool",
+                  "variant": "compact finder: three selects and a results list",
+                  "capability": "tool-finder"
                 }
               ]
             }
           ]
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "free tool vs paid-competitor comparison, three columns",
-                  "source": "features"
-                }
-              ]
-            }
-          ]
+          "type": "cards",
+          "variant": "photo-duo: two wide photographs with captions",
+          "source": "use-cases"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "faq",
-                  "source": "faq"
-                }
-              ]
-            }
-          ]
+          "type": "dataGrid",
+          "variant": "preset strip: preset wheels and themes as named tiles with o",
+          "source": "features"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "closing band that scrolls back to the tool",
-                  "source": "start-spinning"
-                }
-              ]
-            }
-          ]
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "closing: one solid amber button saying the tool's verb, link"
         },
         {
           "type": "footer"
@@ -858,307 +841,6 @@
     }
   },
   "routeCompositions": {
-    "/random-number-wheel/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "emphasis": "lead",
-                "span": 5
-              },
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "min/max fields under the wheel, one amber Spin button",
-                    "capability": "number-wheel"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "use-cases"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "range-examples"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "fairness"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "faq",
-                    "source": "faq"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "actions",
-                    "source": "start-spinning"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/random-name-picker/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "emphasis": "lead",
-                "span": 5
-              },
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "capability": "wheel-spinner"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "use-cases"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "fairness"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "faq",
-                    "source": "faq"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "actions",
-                    "source": "start-spinning"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/random-team-generator/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "emphasis": "lead",
-                "span": 5
-              },
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "capability": "wheel-spinner"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "fair-teams"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "team-lineup photo cut into a tall rounded arch",
-                    "source": "fair-teams"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "where-it-fits"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "actions",
-                    "variant": "closing link back to the tool: Split your list now"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
     "/wheels/": {
       "root": {
         "type": "shell",
@@ -1170,64 +852,114 @@
             "type": "row",
             "children": [
               {
-                "type": "hero",
-                "emphasis": "lead",
-                "span": 7
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  }
+                ]
               },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "booth photo cropped tall on the right of the headline"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "dataGrid",
+            "variant": "preset grid: each tile names the wheel, its slices and one f",
+            "source": "browse"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-use"
+          },
+          {
+            "type": "prose",
+            "source": "alternatives"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one headline with the billing toggle in the same band",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "free card, quiet outline",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
               {
                 "type": "group",
                 "span": 5,
                 "children": [
                   {
-                    "type": "media",
-                    "variant": "carnival-wheel photo as the directory's banner arch"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one search field over the directory grid",
-                    "capability": "browse-wheels"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "preset tiles, each showing its entries as coloured slice swa",
-                    "source": "browse"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
+                    "type": "prose",
+                    "source": "what-to-write"
+                  },
                   {
                     "type": "prose",
-                    "source": "how-to-use"
+                    "source": "what-we-cannot-help-with",
+                    "emphasis": "quiet"
                   }
                 ]
               }
@@ -1247,49 +979,8 @@
             "type": "nav"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "emphasis": "lead",
-                "span": 7
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "dice-cup photo as a small arched figure"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-picks"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "self-audit"
-                  }
-                ]
-              }
-            ]
+            "type": "hero",
+            "emphasis": "lead"
           },
           {
             "type": "row",
@@ -1299,200 +990,212 @@
                 "span": 8,
                 "children": [
                   {
-                    "type": "faq",
-                    "source": "faq"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "actions",
-                    "variant": "closing link: Try it on the home wheel"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "one-line headline with the billing toggle beside it",
-                "emphasis": "lead",
-                "span": 12
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "two plan cards side by side, Free quieter than Plus, Plus he",
-                    "source": "plans"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "table",
-                    "source": "comparison"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "faq",
-                    "source": "faq"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
                     "type": "prose",
-                    "source": "trust"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "emphasis": "lead",
-                "span": 5
-              },
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "form",
-                    "variant": "name, email, topic select, message; status line under the fo",
-                    "capability": "contact-message",
-                    "children": [
-                      {
-                        "type": "input",
-                        "label": "Your name (optional)",
-                        "name": "name"
-                      },
-                      {
-                        "type": "input",
-                        "label": "Your email",
-                        "name": "email",
-                        "required": true
-                      },
-                      {
-                        "type": "select",
-                        "label": "What is it about?",
-                        "name": "topic",
-                        "required": true,
-                        "options": [
-                          "A question",
-                          "A result that looks wrong",
-                          "Billing (Plus)",
-                          "A privacy request"
-                        ]
-                      },
-                      {
-                        "type": "textarea",
-                        "label": "Your message",
-                        "name": "message",
-                        "required": true
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "row",
-                "children": [
-                  {
-                    "type": "group",
-                    "span": 6,
-                    "children": [
-                      {
-                        "type": "prose",
-                        "source": "what-to-write"
-                      }
-                    ]
+                    "source": "how-it-picks"
                   },
                   {
-                    "type": "group",
-                    "span": 6,
-                    "children": [
-                      {
-                        "type": "prose",
-                        "source": "cannot-help"
-                      }
-                    ]
+                    "type": "prose",
+                    "source": "on-your-device"
+                  },
+                  {
+                    "type": "dataGrid",
+                    "variant": "audit steps as numbered items",
+                    "source": "self-audit"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "coin-toss-intuition"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "decision-fatigue"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "physical-methods"
                   }
                 ]
               },
               {
-                "type": "footer"
+                "type": "group",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "statusStrip",
+                    "variant": "10,000-spin distribution readout drawn in code",
+                    "source": "self-audit"
+                  }
+                ]
               }
             ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/random-name-picker/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "stage preset for names",
+            "span": 12,
+            "capability": "wheel-spinner"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "source": "use-cases"
+          },
+          {
+            "type": "prose",
+            "source": "alternatives"
+          },
+          {
+            "type": "actions",
+            "variant": "closing back to the tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/random-number-wheel/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "stage preset for a number range",
+            "span": 12,
+            "capability": "number-wheel"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "source": "use-cases"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing back to the tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/random-team-generator/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "stage preset for teams",
+            "span": 12,
+            "capability": "team-generator"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "prose",
+            "source": "fairness"
+          },
+          {
+            "type": "cards",
+            "source": "use-cases"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing back to the tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/yes-no-wheel/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "stage preset to Yes / No",
+            "span": 12,
+            "capability": "wheel-spinner"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "source": "use-cases"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing back to the tool"
+          },
+          {
+            "type": "footer"
           }
         ]
       }
@@ -1505,105 +1208,60 @@
             "type": "nav"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "single-line h1 with one amber word, left-aligned on the gree",
-                "emphasis": "lead",
-                "span": 12
-              }
-            ]
+            "type": "hero",
+            "variant": "tool-first: one headline line and one sentence, nothing else",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "stage: one bounded card, wheel left, entries panel right, mo",
+            "span": 12,
+            "capability": "wheel-spinner",
+            "motion": "wheel breathes while idle, decelerates with ease-out, one co"
           },
           {
             "type": "row",
             "children": [
               {
                 "type": "group",
-                "variant": "tool stage: one bounded card, wheel canvas left, entries pan",
-                "span": 12,
+                "span": 7,
                 "children": [
                   {
-                    "type": "tool",
-                    "capability": "wheel-spinner",
-                    "motion": "wheel idles with a gentle 4s breathe; spin decelerates ease-"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "steps",
+                    "type": "prose",
                     "source": "how-it-works"
                   }
                 ]
               },
               {
                 "type": "group",
-                "span": 8,
+                "span": 5,
                 "children": [
                   {
-                    "type": "cards",
-                    "variant": "two wide photo cards of the moments the wheel settles: class",
-                    "source": "use-cases"
+                    "type": "tool",
+                    "variant": "compact finder: three selects and a results list",
+                    "capability": "tool-finder"
                   }
                 ]
               }
             ]
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "table",
-                    "variant": "free tool vs paid-competitor comparison, three columns",
-                    "source": "features"
-                  }
-                ]
-              }
-            ]
+            "type": "cards",
+            "variant": "photo-duo: two wide photographs with captions",
+            "source": "use-cases"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "faq",
-                    "source": "faq"
-                  }
-                ]
-              }
-            ]
+            "type": "dataGrid",
+            "variant": "preset strip: preset wheels and themes as named tiles with o",
+            "source": "features"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "actions",
-                    "variant": "closing band that scrolls back to the tool",
-                    "source": "start-spinning"
-                  }
-                ]
-              }
-            ]
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing: one solid amber button saying the tool's verb, link"
           },
           {
             "type": "footer"
@@ -1612,143 +1270,11 @@
       }
     }
   },
-  "capabilities": [
-    {
-      "id": "browse-wheels",
-      "title": "Find a preset wheel",
-      "summary": "search and filter the preset wheel directory on /wheels/",
-      "operation": "dataset-query",
-      "params": {
-        "source": "browse",
-        "pageSize": 25,
-        "searchColumns": [
-          "0"
-        ]
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "runs entirely in the browser",
-      "inputs": [
-        {
-          "id": "query",
-          "kind": "text",
-          "label": "Search wheels"
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "table",
-          "label": "Matching wheels"
-        }
-      ],
-      "states": {
-        "idle": "all presets listed",
-        "working": "Working…",
-        "success": "filtered list",
-        "error": "That did not work",
-        "empty": "no wheel matches — try 'numbers'"
-      },
-      "validation": [],
-      "limits": {
-        "notes": "client-side filter over the frozen directory"
-      },
-      "telemetry": [
-        "browse-wheels-run"
-      ]
-    },
-    {
-      "id": "contact-message",
-      "title": "Send a message",
-      "summary": "the /contact/ message form, routed by topic and confirmed on the page",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "count"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "your message and email go only to the site owner's inbox",
-      "inputs": [
-        {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name (optional)"
-        },
-        {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
-        },
-        {
-          "id": "topic",
-          "kind": "select",
-          "label": "What is it about?",
-          "required": true,
-          "options": [
-            {
-              "value": "question",
-              "label": "A question"
-            },
-            {
-              "value": "bug",
-              "label": "A result that looks wrong"
-            },
-            {
-              "value": "billing",
-              "label": "Billing (Plus)"
-            },
-            {
-              "value": "privacy",
-              "label": "A privacy request"
-            }
-          ]
-        },
-        {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true,
-          "multiline": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "Confirmation with the reply expectation"
-        }
-      ],
-      "states": {
-        "idle": "form ready",
-        "working": "sending…",
-        "success": "message sent — we reply within two working days",
-        "error": "check the highlighted fields",
-        "empty": "No result yet"
-      },
-      "validation": [
-        {
-          "id": "email-required",
-          "rule": "email present and valid",
-          "message": "Add your email so we can reply."
-        },
-        {
-          "id": "message-required",
-          "rule": "message at least 10 characters",
-          "message": "Tell us a little more."
-        }
-      ],
-      "limits": {},
-      "telemetry": [
-        "contact-message-run"
-      ]
-    }
-  ],
+  "capabilities": [],
   "toolSpecs": [
     {
       "id": "wheel-spinner",
-      "title": "Wheel spinner",
+      "title": "Spin the Wheel",
       "jtbd": "Render a pasted or typed list of names or options as slices of a spinning wheel, spin it on click, and show one uniformly random entry drawn with crypto.getRandomValues as the result.",
       "inputs": [
         {
@@ -1760,62 +1286,51 @@
           "multiline": true,
           "typical": {
             "kind": "text",
-            "profile": "3-40 class names or party options, one per line"
+            "profile": "a class roster of 8-35 names or 2-12 party options, pasted or typed"
           }
-        },
-        {
-          "id": "mode",
-          "kind": "select",
-          "label": "After a spin",
-          "options": [
-            {
-              "value": "normal",
-              "label": "Keep all entries"
-            },
-            {
-              "value": "remove-winner",
-              "label": "Remove the winner (elimination)"
-            },
-            {
-              "value": "count",
-              "label": "Count +1 (score mode)"
-            }
-          ]
         }
       ],
       "output": {
         "label": "Winner",
-        "description": "one entry shown as the largest text on screen, with Spin again / Remove winner / Count +1 beside it and a downloadable result log"
+        "description": "The drawn entry shown as the largest element on screen with Again / Remove winner / Count+1 actions and a running entries count."
       },
       "acceptance": [
         {
-          "id": "single-entry-deterministic",
+          "id": "spins-and-counts",
           "given": {
-            "entries": "Certainty",
-            "mode": "normal"
+            "entries": "Maya\nLeo\nPriya\nSam\nAisha\nDiego"
           },
-          "expect": [],
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
           "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 4000
-            },
             {
               "do": "assert-text",
-              "target": "[data-winner]",
-              "contains": "Certainty"
+              "target": "[data-entries-count]",
+              "contains": "6 entries"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 3200
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-result]",
+              "attr": "data-state",
+              "equals": "winner"
             }
           ]
         },
         {
-          "id": "result-log-download",
+          "id": "elimination",
           "given": {
-            "entries": "Alpha\nBeta",
-            "mode": "normal"
+            "entries": "Alpha\nBeta\nGamma"
           },
           "expect": [],
           "actions": [
@@ -1825,69 +1340,28 @@
             },
             {
               "do": "wait",
-              "ms": 4000
-            },
-            {
-              "do": "download",
-              "target": "Download result as text",
-              "minBytes": 5,
-              "type": "txt"
-            }
-          ]
-        },
-        {
-          "id": "elimination-removes",
-          "given": {
-            "entries": "Ada\nBo\nCy",
-            "mode": "remove-winner"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 4000
+              "ms": 3200
             },
             {
               "do": "click",
               "target": "Remove winner"
             },
             {
-              "do": "assert-count",
-              "target": "[data-entry-row]",
-              "min": 2,
-              "max": 2
+              "do": "assert-text",
+              "target": "[data-entries-count]",
+              "contains": "2 entries"
             }
           ]
         },
         {
-          "id": "min-above-max-guard",
+          "id": "empty-error",
           "given": {
-            "entries": "one"
+            "entries": ""
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "Maximum must be greater than minimum"
-            }
-          ],
-          "actions": [
-            {
-              "do": "type",
-              "target": "[data-min]",
-              "text": "10"
-            },
-            {
-              "do": "type",
-              "target": "[data-max]",
-              "text": "2"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
+              "value": "Add at least one entry"
             }
           ],
           "expectedState": "error"
@@ -1895,11 +1369,11 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "entries stay in the visitor's browser; the winner comes from crypto.getRandomValues"
+      "privacyNote": "The list stays on the visitor's device; the draw uses crypto.getRandomValues locally and nothing is uploaded."
     },
     {
       "id": "number-wheel",
-      "title": "Random number wheel",
+      "title": "Random Number Wheel",
       "jtbd": "Take a visitor-set minimum and maximum whole number, render the range as wheel slices, spin on click, and show one uniformly random integer in that range drawn with crypto.getRandomValues, with an optional remove-winner mode.",
       "inputs": [
         {
@@ -1913,119 +1387,239 @@
           "kind": "number",
           "label": "Maximum",
           "required": true
-        },
-        {
-          "id": "mode",
-          "kind": "select",
-          "label": "After a spin",
-          "options": [
-            {
-              "value": "normal",
-              "label": "Keep the range"
-            },
-            {
-              "value": "remove-winner",
-              "label": "Remove the winner number"
-            }
-          ]
         }
       ],
       "output": {
-        "label": "Random number",
-        "description": "one integer in the range shown as the largest text on screen with Spin again beside it"
+        "label": "Winning number",
+        "description": "One integer in the range shown as the largest element, with the range and slice count stated beside it."
       },
       "acceptance": [
         {
-          "id": "single-value-range",
+          "id": "range-5-8",
           "given": {
-            "min": "7",
-            "max": "7",
-            "mode": "normal"
+            "max": "8",
+            "min": "5"
           },
-          "expect": [],
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
           "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 4000
-            },
             {
               "do": "assert-text",
-              "target": "[data-winner]",
-              "contains": "7"
-            }
-          ]
-        },
-        {
-          "id": "range-reaches-winner-state",
-          "given": {
-            "min": "3",
-            "max": "5",
-            "mode": "normal"
-          },
-          "expect": [],
-          "actions": [
+              "target": "[data-range-label]",
+              "contains": "5–8"
+            },
             {
               "do": "click",
               "target": "@primary"
             },
             {
               "do": "wait",
-              "ms": 4200
+              "ms": 3200
             },
             {
               "do": "assert-attr",
-              "target": "[data-tool]",
+              "target": "[data-result]",
               "attr": "data-state",
               "equals": "winner"
             }
           ]
         },
         {
-          "id": "min-above-max-error",
+          "id": "max-below-min",
           "given": {
-            "min": "10",
-            "max": "2"
+            "max": "3",
+            "min": "10"
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "Maximum must be greater than minimum"
+              "value": "greater than"
             }
           ],
           "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The range never leaves the visitor's device."
+    },
+    {
+      "id": "team-generator",
+      "title": "Random Team Generator",
+      "jtbd": "Take a pasted list of names and a visitor-set number of teams, assign every name uniformly at random with crypto.getRandomValues, and show the balanced teams, with an optional remove-used-names mode.",
+      "inputs": [
+        {
+          "id": "names",
+          "kind": "text",
+          "label": "Names, one per line",
+          "placeholder": "Ava Ben Cara",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "a class or group of 6-40 names, one per line"
+          }
         },
         {
-          "id": "remove-winner-shrinks",
+          "id": "teams",
+          "kind": "number",
+          "label": "Number of teams",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Teams",
+        "description": "Team 1..N as columns or stacked lists, every name assigned exactly once, with a re-draw action."
+      },
+      "acceptance": [
+        {
+          "id": "six-names-two-teams",
           "given": {
-            "min": "1",
-            "max": "1",
-            "mode": "remove-winner"
+            "names": "Ava\nBen\nCara\nDan\nEli\nFay",
+            "teams": "2"
           },
-          "expect": [],
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Ava"
+            },
+            {
+              "kind": "contains",
+              "value": "Fay"
+            }
+          ],
           "actions": [
             {
               "do": "click",
               "target": "@primary"
             },
             {
-              "do": "wait",
-              "ms": 4000
+              "do": "assert-text",
+              "target": "[data-teams]",
+              "contains": "Team 1"
             },
             {
               "do": "assert-text",
-              "target": "[data-tool]",
-              "contains": "1"
+              "target": "[data-teams]",
+              "contains": "Team 2"
+            }
+          ]
+        },
+        {
+          "id": "teams-too-few",
+          "given": {
+            "names": "Ava\nBen",
+            "teams": "0"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "at least"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Names stay on the visitor's device."
+    },
+    {
+      "id": "tool-finder",
+      "title": "Find your wheel",
+      "jtbd": "Ask the visitor to tick the capabilities they need, filter this site's own competitor-comparison dataset — every row carrying its observation date and source — and show the spinning-wheel tools that meet every ticked requirement.",
+      "inputs": [
+        {
+          "id": "ads",
+          "kind": "select",
+          "label": "Ads while I spin",
+          "options": [
+            {
+              "value": "any",
+              "label": "No preference"
+            },
+            {
+              "value": "none",
+              "label": "No ads or pop-ups"
+            }
+          ]
+        },
+        {
+          "id": "share",
+          "kind": "select",
+          "label": "Sharing",
+          "options": [
+            {
+              "value": "any",
+              "label": "No preference"
+            },
+            {
+              "value": "link",
+              "label": "Share by link without an account"
+            }
+          ]
+        },
+        {
+          "id": "paid",
+          "kind": "select",
+          "label": "Pricing",
+          "options": [
+            {
+              "value": "any",
+              "label": "No preference"
+            },
+            {
+              "value": "free-core",
+              "label": "Core tool free"
+            },
+            {
+              "value": "paid-tiers",
+              "label": "Has paid tiers"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Matching tools",
+        "description": "A list of the spinning-wheel tools meeting every selected requirement, each row with its observation date and source link; a line explains when nothing matches."
+      },
+      "acceptance": [
+        {
+          "id": "no-ads-link",
+          "given": {
+            "ads": "none",
+            "share": "link"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Wheel of Names"
+            },
+            {
+              "kind": "contains",
+              "value": "2026-11-27"
+            }
+          ]
+        },
+        {
+          "id": "paid-tiers",
+          "given": {
+            "paid": "paid-tiers"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Picker Wheel"
             }
           ]
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "the range stays in the visitor's browser; the integer comes from crypto.getRandomValues"
+      "privacyNote": "The comparison dataset ships with the page; no query leaves the browser."
     }
   ],
   "runtimeRequirements": {
@@ -2033,7 +1627,9 @@
     "requiredCapabilityOperations": [],
     "toolPromises": [
       "Render a pasted or typed list of names or options as slices of a spinning wheel, spin it on click, and show one uniformly random entry drawn with crypto.getRandomValues as the result.",
-      "Take a visitor-set minimum and maximum whole number, render the range as wheel slices, spin on click, and show one uniformly random integer in that range drawn with crypto.getRandomValues, with an optional remove-winner mode."
+      "Take a visitor-set minimum and maximum whole number, render the range as wheel slices, spin on click, and show one uniformly random integer in that range drawn with crypto.getRandomValues, with an optional remove-winner mode.",
+      "Take a pasted list of names and a visitor-set number of teams, assign every name uniformly at random with crypto.getRandomValues, and show the balanced teams, with an optional remove-used-names mode.",
+      "Ask the visitor to tick the capabilities they need, filter this site's own competitor-comparison dataset — every row carrying its observation date and source — and show the spinning-wheel tools that meet every ticked requirement."
     ],
     "requiresAuth": true,
     "requiresBilling": true
@@ -2047,9 +1643,9 @@
   "assetPlan": [
     {
       "path": "/images/carnival-wheel.png",
-      "subject": "a fairground midway game booth with string lights and prizes at dusk",
+      "subject": "A fairground midway game booth with basketball hoops, plush prizes and string lights",
       "purpose": "",
-      "alt": "A fairground midway game booth with plush prizes and string lights at night",
+      "alt": "A fairground game booth at dusk with hanging plush prizes and string lights",
       "source": "https://images.pexels.com/photos/18403904/pexels-photo-18403904.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/colorful-wall-with-toys-in-amusement-park-18403904/",
       "license": "pexels-license",
@@ -2062,14 +1658,35 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "cut into a wide rounded arch beside the directory headline, slightly dimmed so the amber slice swatches below stay the loudest colour",
-      "caption": "Every preset wheel opens ready to spin — pick one and let it decide."
+      "treatment": "Cropped tall on the directory's right, its warm lamp glow echoing the amber accent; the deep green canopy tone carries into the page's ground.",
+      "shape": "tall rounded rectangle",
+      "caption": "The carnival wheel's home: a booth at dusk, lit by string lights."
+    },
+    {
+      "path": "/images/friends-laughing.png",
+      "subject": "Three friends laughing around a board game in a purple-lit living room",
+      "purpose": "",
+      "alt": "Three friends laugh together over a board game in a warmly lit room",
+      "source": "https://images.pexels.com/photos/8762347/pexels-photo-8762347.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/smiling-men-in-room-8762347/",
+      "license": "pexels-license",
+      "attribution": "Kevin Malik via Pexels",
+      "kind": "decorative",
+      "role": "atmospheric-background",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A wide tinted band under a scrim, used once at the use-cases close so the room's laughter reads as the outcome of a settled spin.",
+      "shape": "full-width band"
     },
     {
       "path": "/images/classroom-raised-hands.png",
-      "subject": "pupils raising hands in a classroom",
+      "subject": "Pupils at desks raising their hands while a teacher stands by the chalkboard",
       "purpose": "",
-      "alt": "Pupils sitting in a classroom raise their hands",
+      "alt": "Pupils raise their hands in a classroom as the teacher watches",
       "source": "https://images.pexels.com/photos/12716111/pexels-photo-12716111.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/photo-of-a-pupils-sitting-in-a-classroom-with-raised-hands-12716111/",
       "license": "pexels-license",
@@ -2082,14 +1699,15 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "one of two wide photo cards in the use-cases row, rounded corners, warm grade",
-      "caption": "The classroom pick: one spin, one name, and everyone sees it was fair."
+      "treatment": "Half of the use-cases photo pair, captioned to the fairness framing rather than the punitive pick.",
+      "shape": "rounded rectangle, 16:10",
+      "caption": "Classroom picks work when everyone can see the draw was fair."
     },
     {
       "path": "/images/game-night.png",
-      "subject": "friends playing a board game with pizza at a table",
+      "subject": "Two women playing Monopoly at a wooden table with pizza and wine",
       "purpose": "",
-      "alt": "Two women playing Monopoly with pizza and wine",
+      "alt": "Two women play Monopoly at a table with pizza and wine glasses",
       "source": "https://images.pexels.com/photos/4004432/pexels-photo-4004432.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/women-snacking-on-pizza-while-playing-monopoly-4004432/",
       "license": "pexels-license",
@@ -2102,11 +1720,13 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "second use-cases card, same crop radius and warm grade"
+      "treatment": "Second half of the use-cases pair, warm wood tones matching the amber accent.",
+      "shape": "rounded rectangle, 16:10",
+      "caption": "Game night: let the wheel settle whose turn, which team, what next."
     },
     {
-      "path": "/images/raffle-drum.png",
-      "subject": "a hand holding numbered raffle tickets",
+      "path": "/images/numbered-tickets.png",
+      "subject": "A hand holding two strips of numbered raffle tickets",
       "purpose": "",
       "alt": "A hand holds two strips of numbered raffle tickets",
       "source": "https://images.pexels.com/photos/27639885/pexels-photo-27639885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -2116,286 +1736,40 @@
       "kind": "decorative",
       "role": "section-media",
       "route": "/wheels/prize-draw/",
-      "sectionId": "entries-and-odds",
+      "sectionId": "old-ways",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "small arched figure beside the odds text, not a full-width band",
-      "caption": "Each entrant keeps exactly the same chance, every spin."
-    },
-    {
-      "path": "/images/team-lineup.png",
-      "subject": "youth football players lining up on turf",
-      "purpose": "",
-      "alt": "Youth football players line up along a turf field",
-      "source": "https://images.pexels.com/photos/15338953/pexels-photo-15338953.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/football-players-on-grass-15338953/",
-      "license": "pexels-license",
-      "attribution": "Tim Mossholder via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/random-team-generator/",
-      "sectionId": "fair-teams",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "tall rounded-arch media column beside the fair-teams text",
-      "caption": "Every pick is one spin — no captain chooses last on purpose."
-    },
-    {
-      "path": "/images/coin-hand.png",
-      "subject": "a hand flipping a coin",
-      "purpose": "",
-      "alt": "A hand about to flip a coin",
-      "source": "https://images.pexels.com/photos/8830874/pexels-photo-8830874.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-hand-flipping-a-coin-8830874/",
-      "license": "pexels-license",
-      "attribution": "cottonbro CG studio via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small warm-toned figure beside the how-it-works steps"
-    },
-    {
-      "path": "/images/dice-cup.png",
-      "subject": "a dice cup throwing dice",
-      "purpose": "",
-      "alt": "A dice cup throwing dice onto a table",
-      "source": "https://images.pexels.com/photos/7047512/pexels-photo-7047512.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/blue-and-white-dices-on-a-marble-surface-7047512/",
-      "license": "pexels-license",
-      "attribution": "Max Bonda via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/randomness/",
-      "sectionId": "self-audit",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside the self-audit steps"
-    },
-    {
-      "path": "/images/numbered-tickets.png",
-      "subject": "numbered draw tickets in a hand",
-      "purpose": "",
-      "alt": "Numbered raffle tickets held in a hand",
-      "source": "https://images.pexels.com/photos/27639885/pexels-photo-27639885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-holding-a-ticket-with-numbers-on-it-27639885/",
-      "license": "pexels-license",
-      "attribution": "Jonathan Cooper via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/random-number-wheel/",
-      "sectionId": "range-examples",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside the worked examples"
+      "treatment": "A documentary figure beside the old-ways prose, muted so the wheel stays the page's colour.",
+      "shape": "rounded rectangle",
+      "caption": "Ticket stubs settle nothing on their own — the draw is what counts."
     },
     {
       "path": "/images/teacher-board.png",
-      "subject": "a teacher at a classroom whiteboard",
+      "subject": "A smiling teacher beside a classroom board",
       "purpose": "",
-      "alt": "A teacher writes at a classroom whiteboard",
+      "alt": "A teacher smiles beside a classroom board",
       "source": "https://images.pexels.com/photos/8423062/pexels-photo-8423062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/smiling-woman-in-button-up-shirt-8423062/",
       "license": "pexels-license",
       "attribution": "Pavel Danilyuk via Pexels",
       "kind": "decorative",
       "role": "section-media",
-      "route": "/random-name-picker/",
+      "route": "/random-team-generator/",
       "sectionId": "use-cases",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "wide band figure under the use-cases text"
-    },
-    {
-      "path": "/images/planning-desk.png",
-      "subject": "a tidy desk with a notebook and pen",
-      "purpose": "",
-      "alt": "A notebook and pen on a tidy desk",
-      "source": "https://images.pexels.com/photos/6623901/pexels-photo-6623901.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/notebook-and-cereal-on-a-table-6623901/",
-      "license": "pexels-license",
-      "attribution": "cottonbro studio via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "trust",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small quiet figure beside the trust line"
-    },
-    {
-      "path": "/images/coffee-notes.png",
-      "subject": "a hand writing a note beside a coffee cup",
-      "purpose": "",
-      "alt": "A hand writes a note beside a coffee cup",
-      "source": "https://images.pexels.com/photos/204511/pexels-photo-204511.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/closeup-photo-of-blue-pen-tinted-spiral-notepad-placed-beside-pen-die-cast-car-and-coffee-cup-204511/",
-      "license": "pexels-license",
-      "attribution": "David Bares via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-write",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside what-to-write"
-    },
-    {
-      "path": "/images/signpost-choice.png",
-      "subject": "a signpost pointing two ways",
-      "purpose": "",
-      "alt": "A wooden signpost pointing in two directions",
-      "source": "https://images.pexels.com/photos/6833627/pexels-photo-6833627.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/two-way-traffic-sign-under-blue-sky-6833627/",
-      "license": "pexels-license",
-      "attribution": "Samuel Figueroa via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/wheels/yes-no/",
-      "sectionId": "when-to-let-the-wheel-decide",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside the when-to-decide text"
-    },
-    {
-      "path": "/images/number-blocks.png",
-      "subject": "wooden number blocks",
-      "purpose": "",
-      "alt": "Wooden toy number blocks on a table",
-      "source": "https://images.pexels.com/photos/7269670/pexels-photo-7269670.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/wooden-children-game-with-stacks-and-circles-7269670/",
-      "license": "pexels-license",
-      "attribution": "kaboompics via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/wheels/numbers-1-10/",
-      "sectionId": "what-people-use-it-for",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside the use cases"
-    },
-    {
-      "path": "/images/measuring-tape.png",
-      "subject": "a measuring tape extended showing numbers",
-      "purpose": "",
-      "alt": "A measuring tape extended across a surface",
-      "source": "https://images.pexels.com/photos/37588577/pexels-photo-37588577.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-of-flexible-measuring-tape-in-black-and-white-37588577/",
-      "license": "pexels-license",
-      "attribution": "أولو الألباب via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/wheels/custom-range/",
-      "sectionId": "example-ranges",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside the examples"
-    },
-    {
-      "path": "/images/dice-table.png",
-      "subject": "dice resting on a game table",
-      "purpose": "",
-      "alt": "Two dice rest on a wooden game table",
-      "source": "https://images.pexels.com/photos/7047512/pexels-photo-7047512.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/blue-and-white-dices-on-a-marble-surface-7047512/",
-      "license": "pexels-license",
-      "attribution": "Max Bonda via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/wheels/dice-1-6/",
-      "sectionId": "when-the-wheel-die-helps",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside the when-it-helps text"
-    },
-    {
-      "path": "/images/coin-toss.png",
-      "subject": "a coin mid-toss above a hand",
-      "purpose": "",
-      "alt": "A coin tossed in the air above a hand",
-      "source": "https://images.pexels.com/photos/8817669/pexels-photo-8817669.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-hand-tossing-a-coin-8817669/",
-      "license": "pexels-license",
-      "attribution": "cottonbro CG studio via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/wheels/coin-flip/",
-      "sectionId": "moments-a-flip-settles",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside the moments list"
-    },
-    {
-      "path": "/images/letter-tiles.png",
-      "subject": "letter tiles scattered on a table",
-      "purpose": "",
-      "alt": "Letter tiles on a table",
-      "source": "https://images.pexels.com/photos/33876976/pexels-photo-33876976.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/scrabble-tiles-spelling-school-on-wooden-background-33876976/",
-      "license": "pexels-license",
-      "attribution": "miniperde via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/wheels/letters/",
-      "sectionId": "games-and-groups",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside games and groups"
-    },
-    {
-      "path": "/images/friends-laughing.png",
-      "subject": "friends laughing together at a table",
-      "purpose": "",
-      "alt": "Friends laugh together around a table",
-      "source": "https://images.pexels.com/photos/8762347/pexels-photo-8762347.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/smiling-men-in-room-8762347/",
-      "license": "pexels-license",
-      "attribution": "Kevin Malik via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/wheels/truth-or-dare/",
-      "sectionId": "house-rules",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside house rules"
+      "treatment": "One figure beside the classroom grouping use case, cropped to a tall portrait.",
+      "shape": "tall rounded rectangle"
     },
     {
       "path": "/images/pizza-dinner.png",
-      "subject": "a pizza shared at a dinner table",
+      "subject": "Two pizzas on a wooden outdoor dinner table",
       "purpose": "",
-      "alt": "A pizza on a dinner table with plates",
+      "alt": "Two pizzas on white plates on an outdoor wooden table",
       "source": "https://images.pexels.com/photos/5903382/pexels-photo-5903382.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/pizza-and-kettle-on-wooden-table-5903382/",
       "license": "pexels-license",
@@ -2403,75 +1777,41 @@
       "kind": "decorative",
       "role": "section-media",
       "route": "/wheels/what-to-eat/",
-      "sectionId": "why-a-wheel",
+      "sectionId": "preset-meals",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "small figure beside why-a-wheel"
+      "treatment": "A warm appetites figure beside the preset meal list, kept small so the wheel stays primary.",
+      "shape": "rounded rectangle",
+      "caption": "Pizza is on the wheel — tonight it earns its slice."
     },
     {
-      "path": "/images/abacus.png",
-      "subject": "an abacus with beads",
+      "path": "/images/coin-toss.png",
+      "subject": "A rendered hand flicking a silver coin into the air",
       "purpose": "",
-      "alt": "An abacus with coloured beads",
-      "source": "https://images.pexels.com/photos/7188764/pexels-photo-7188764.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-abacus-7188764/",
+      "alt": "A hand flicks a silver coin into the air",
+      "source": "https://images.pexels.com/photos/8817669/pexels-photo-8817669.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-hand-tossing-a-coin-8817669/",
       "license": "pexels-license",
-      "attribution": "Eren Li via Pexels",
+      "attribution": "cottonbro CG studio via Pexels",
       "kind": "decorative",
       "role": "section-media",
-      "route": "/wheels/numbers-1-20/",
-      "sectionId": "when-to-use",
+      "route": "/wheels/coin-flip/",
+      "sectionId": "how-it-works",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "small figure beside when-to-use"
+      "treatment": "A small figure beside the how-it-works prose on the coin flip page.",
+      "shape": "rounded square",
+      "caption": "The coin had two sides; the wheel keeps the odds honest."
     },
     {
-      "path": "/images/week-calendar.png",
-      "subject": "a weekly calendar on a desk",
+      "path": "/images/entities/cmp-wheel-spinner.svg",
+      "subject": "Spin the Wheel wheel spinner",
       "purpose": "",
-      "alt": "A weekly calendar planner on a desk",
-      "source": "https://images.pexels.com/photos/5706225/pexels-photo-5706225.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/weekly-planner-next-to-a-black-pen-5706225/",
-      "license": "pexels-license",
-      "attribution": "kaboompics via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/wheels/weekdays/",
-      "sectionId": "what-it-settles",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside what-it-settles"
-    },
-    {
-      "path": "/images/cleaning-supplies.png",
-      "subject": "cleaning supplies in a household",
-      "purpose": "",
-      "alt": "Cleaning supplies and gloves on a table",
-      "source": "https://images.pexels.com/photos/4440564/pexels-photo-4440564.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/bottle-of-detergent-4440564/",
-      "license": "pexels-license",
-      "attribution": "Polina Tankilevitch via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/wheels/chores/",
-      "sectionId": "bigger-groups",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small figure beside bigger-groups"
-    },
-    {
-      "path": "/images/entities/rng-1-10.svg",
-      "subject": "1 to 10",
-      "purpose": "",
-      "alt": "1 to 10",
+      "alt": "Spin the Wheel wheel spinner",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -2480,67 +1820,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "rng-1-10",
+      "recordKey": "cmp-wheel-spinner",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/rng-1-20.svg",
-      "subject": "1 to 20",
-      "purpose": "",
-      "alt": "1 to 20",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "rng-1-20",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/rng-1-6.svg",
-      "subject": "1 to 6",
-      "purpose": "",
-      "alt": "1 to 6",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "rng-1-6",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/rng-1-100.svg",
-      "subject": "1 to 100",
-      "purpose": "",
-      "alt": "1 to 100",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "rng-1-100",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/drawing-from-a-hat.svg",
+      "path": "/images/entities/cmp-hat.svg",
       "subject": "Names in a hat",
       "purpose": "",
       "alt": "Names in a hat",
@@ -2552,13 +1838,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "drawing-from-a-hat",
+      "recordKey": "cmp-hat",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/flipping-a-coin.svg",
+      "path": "/images/entities/cmp-coin.svg",
       "subject": "Coin toss",
       "purpose": "",
       "alt": "Coin toss",
@@ -2570,13 +1856,13 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "flipping-a-coin",
+      "recordKey": "cmp-coin",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cardboard-prize-wheel.svg",
+      "path": "/images/entities/cmp-cardboard.svg",
       "subject": "Cardboard prize wheel",
       "purpose": "",
       "alt": "Cardboard prize wheel",
@@ -2588,13 +1874,283 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cardboard-prize-wheel",
+      "recordKey": "cmp-cardboard",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/asking-a-friend.svg",
+      "path": "/images/entities/wheel-yes-no.svg",
+      "subject": "Yes or No",
+      "purpose": "",
+      "alt": "Yes or No",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-yes-no",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-1-10.svg",
+      "subject": "Numbers 1–10",
+      "purpose": "",
+      "alt": "Numbers 1–10",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-1-10",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-1-20.svg",
+      "subject": "Numbers 1–20",
+      "purpose": "",
+      "alt": "Numbers 1–20",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-1-20",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-custom-range.svg",
+      "subject": "Custom range",
+      "purpose": "",
+      "alt": "Custom range",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-custom-range",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-dice.svg",
+      "subject": "Dice 1–6",
+      "purpose": "",
+      "alt": "Dice 1–6",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-dice",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-coin.svg",
+      "subject": "Coin flip",
+      "purpose": "",
+      "alt": "Coin flip",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-coin",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-letters.svg",
+      "subject": "Letters A–Z",
+      "purpose": "",
+      "alt": "Letters A–Z",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-letters",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-truth-dare.svg",
+      "subject": "Truth or Dare",
+      "purpose": "",
+      "alt": "Truth or Dare",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-truth-dare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-eat.svg",
+      "subject": "What to Eat",
+      "purpose": "",
+      "alt": "What to Eat",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-eat",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-weekdays.svg",
+      "subject": "Weekdays",
+      "purpose": "",
+      "alt": "Weekdays",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-weekdays",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-chores.svg",
+      "subject": "Chores",
+      "purpose": "",
+      "alt": "Chores",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-chores",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/wheel-prize.svg",
+      "subject": "Prize Draw",
+      "purpose": "",
+      "alt": "Prize Draw",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "wheel-prize",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hat.svg",
+      "subject": "Names in a hat",
+      "purpose": "",
+      "alt": "Names in a hat",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hat",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/coin.svg",
+      "subject": "Coin toss",
+      "purpose": "",
+      "alt": "Coin toss",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "coin",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cardboard.svg",
+      "subject": "Cardboard prize wheel",
+      "purpose": "",
+      "alt": "Cardboard prize wheel",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cardboard",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/friend.svg",
       "subject": "Asking a friend to pick",
       "purpose": "",
       "alt": "Asking a friend to pick",
@@ -2606,16 +2162,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "asking-a-friend",
+      "recordKey": "friend",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/whimwheel.svg",
-      "subject": "WhimWheel",
+      "path": "/images/entities/spinthewheel.svg",
+      "subject": "Spin the Wheel presets",
       "purpose": "",
-      "alt": "WhimWheel",
+      "alt": "Spin the Wheel presets",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -2624,7 +2180,7 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "whimwheel",
+      "recordKey": "spinthewheel",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
@@ -2828,10 +2384,10 @@
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/raffle-with-40-tickets.svg",
-      "subject": "Raffle with 40 tickets",
+      "path": "/images/entities/names-in-a-hat.svg",
+      "subject": "Names in a hat",
       "purpose": "",
-      "alt": "Raffle with 40 tickets",
+      "alt": "Names in a hat",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -2840,16 +2396,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Raffle with 40 tickets",
+      "recordKey": "names-in-a-hat",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/classroom-of-28-students.svg",
-      "subject": "Classroom of 28 students",
+      "path": "/images/entities/cardboard-prize-wheel.svg",
+      "subject": "Cardboard prize wheel",
       "purpose": "",
-      "alt": "Classroom of 28 students",
+      "alt": "Cardboard prize wheel",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -2858,16 +2414,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Classroom of 28 students",
+      "recordKey": "cardboard-prize-wheel",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/workout-rep-counts.svg",
-      "subject": "Workout rep counts",
+      "path": "/images/entities/asking-a-friend.svg",
+      "subject": "Asking a friend to pick",
       "purpose": "",
-      "alt": "Workout rep counts",
+      "alt": "Asking a friend to pick",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -2876,16 +2432,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Workout rep counts",
+      "recordKey": "asking-a-friend",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/countdown-to-a-decision.svg",
-      "subject": "Countdown to a decision",
+      "path": "/images/entities/spin-the-wheel-prize-draw.svg",
+      "subject": "Spin the Wheel prize draw wheel",
       "purpose": "",
-      "alt": "Countdown to a decision",
+      "alt": "Spin the Wheel prize draw wheel",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -2894,16 +2450,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Countdown to a decision",
+      "recordKey": "spin-the-wheel-prize-draw",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/pricing-where-row.svg",
-      "subject": "Where a spin runs",
+      "path": "/images/entities/drawing-from-a-hat.svg",
+      "subject": "Names in a hat",
       "purpose": "",
-      "alt": "Where a spin runs",
+      "alt": "Names in a hat",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -2912,16 +2468,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-where-row",
+      "recordKey": "drawing-from-a-hat",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/pricing-generations-row.svg",
-      "subject": "Monthly server generations",
+      "path": "/images/entities/flipping-a-coin.svg",
+      "subject": "Coin toss",
       "purpose": "",
-      "alt": "Monthly server generations",
+      "alt": "Coin toss",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -2930,16 +2486,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-generations-row",
+      "recordKey": "flipping-a-coin",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/pricing-signup-row.svg",
-      "subject": "Sign-up needed",
+      "path": "/images/entities/pricing-price.svg",
+      "subject": "What you pay",
       "purpose": "",
-      "alt": "Sign-up needed",
+      "alt": "What you pay",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -2948,16 +2504,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-signup-row",
+      "recordKey": "pricing-price",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/pricing-price-row.svg",
-      "subject": "Price",
+      "path": "/images/entities/pricing-generations.svg",
+      "subject": "Generations a month",
       "purpose": "",
-      "alt": "Price",
+      "alt": "Generations a month",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -2966,20 +2522,56 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-price-row",
+      "recordKey": "pricing-generations",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-lane.svg",
+      "subject": "Where the work runs",
+      "purpose": "",
+      "alt": "Where the work runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-lane",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-signup.svg",
+      "subject": "Sign-up",
+      "purpose": "",
+      "alt": "Sign-up",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-signup",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#0F2B23;--surface:#17402F;--surface-raised:#1D4A38;--text:#F6F1E4;--text-quiet:#C8C2AE;--accent:#FFC24B;--accent-ink:#14231C;--secondary:#E8896B;--edge:#7FA091;--edge-hover:#A6C2B4;--radius:16px;--radius-small:10px;--container:1180px;--font-display:'Fredoka','Trebuchet MS',sans-serif;--font-body:'Atkinson Hyperlegible',system-ui,sans-serif}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}\nh1,h2,h3,.lead{text-wrap:balance;font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em}\np,li,figcaption{text-wrap:pretty}\na{color:var(--accent)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n \n \n \n \n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "recipeCss": ".btn-primary{background:#FFC24B;color:#14231C;border:none;border-radius:10px;min-height:48px;padding:10px 26px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;cursor:pointer}   .btn-primary:hover{background:#FFD56E}   .btn-primary:active{background:#EAB335}   .btn-primary[aria-disabled=true]{background:#3A5144;color:#8FA296;cursor:not-allowed}   .btn-secondary{background:transparent;color:#FFC24B;border:2px solid #FFC24B;border-radius:10px;min-height:44px;padding:8px 18px;cursor:pointer} .btn-secondary:hover{border-color:#FFD56E;color:#FFD56E} .btn-secondary:active{border-color:#EAB335;color:#EAB335}   .quiet-link{color:#FFC24B;text-decoration:underline;display:inline-block;min-height:24px;padding:2px 0} .quiet-link:hover{color:#FFD56E}   textarea,input[type=text],input[type=number],input[type=email],input[type=search]{background:#1D4A38;color:#F6F1E4;border:2px solid #3C6450;border-radius:10px;font:inherit;min-height:44px;padding:8px 12px} textarea:hover,input:hover{border-color:#5A826C} textarea:focus-visible,input:focus-visible{border-color:#FFC24B;outline:none}   select{appearance:none;background:#1D4A38;color:#F6F1E4;border:2px solid #3C6450;border-radius:10px;font:inherit;min-height:44px;padding:8px 36px 8px 12px} select:hover{border-color:#5A826C} select:focus-visible{border-color:#FFC24B;outline:none}   button:disabled,select:disabled,textarea:disabled,input:disabled{opacity:.55;cursor:not-allowed}   input[type=range]{appearance:none;width:100%;height:6px;border-radius:3px;background:#3C6450} input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:#FFC24B} input[type=range]::-moz-range-thumb{width:22px;height:22px;border:none;border-radius:50%;background:#FFC24B}   .upload-area{border:2px solid #3C6450;border-radius:10px;background:#1D4A38;padding:18px;text-align:center} .upload-area:hover,.upload-area.dragover{border-color:#FFC24B}   input[type=checkbox],input[type=radio]{accent-color:#FFC24B;width:18px;height:18px}   :focus-visible{outline:3px solid #FFC24B;outline-offset:2px}   :root{--background:#0F2B23;--surface:#17402F;--surface-raised:#1D4A38;--text:#F6F1E4;--text-quiet:#C8C2AE;--accent:#FFC24B;--accent-ink:#14231C;--accent-hover:#FFD56E;--accent-press:#EAB335;--secondary:#E8896B;--edge:#3C6450;--radius:18px;--radius-small:10px} html{background:var(--background);color:var(--text);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:17px;line-height:1.6} body{margin:0} h1,h2,h3,.lead{text-wrap:balance;font-family:'Fredoka','Trebuchet MS',sans-serif;font-weight:600;letter-spacing:-0.01em} p,li,figcaption{text-wrap:pretty} @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "browse-wheels",
-      "contact-message",
       "wheel-spinner",
-      "number-wheel"
+      "number-wheel",
+      "team-generator",
+      "tool-finder"
     ],
     "authE2E": true,
     "billingE2E": false,
@@ -2996,6 +2588,10 @@
       "title": "Tools",
       "links": [
         {
+          "label": "Yes or No Wheel",
+          "href": "/yes-no-wheel/"
+        },
+        {
           "label": "Random Number Wheel",
           "href": "/random-number-wheel/"
         },
@@ -3006,19 +2602,11 @@
         {
           "label": "Random Team Generator",
           "href": "/random-team-generator/"
-        },
-        {
-          "label": "All Wheels",
-          "href": "/wheels/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
         }
       ]
     },
     {
-      "title": "Preset wheels",
+      "title": "Preset Wheels",
       "links": [
         {
           "label": "Yes or No",
@@ -3027,6 +2615,10 @@
         {
           "label": "Numbers 1–10",
           "href": "/wheels/numbers-1-10/"
+        },
+        {
+          "label": "Numbers 1–20",
+          "href": "/wheels/numbers-1-20/"
         },
         {
           "label": "Custom Range",
@@ -3041,16 +2633,12 @@
           "href": "/wheels/coin-flip/"
         },
         {
-          "label": "Letters A–Z",
+          "label": "Letters",
           "href": "/wheels/letters/"
         },
         {
           "label": "Truth or Dare",
           "href": "/wheels/truth-or-dare/"
-        },
-        {
-          "label": "What to Eat",
-          "href": "/wheels/what-to-eat/"
         }
       ]
     },
@@ -3058,13 +2646,22 @@
       "title": "Trust",
       "links": [
         {
-          "label": "Fairness",
+          "label": "How the pick is made",
           "href": "/randomness/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
         },
         {
           "label": "Contact",
           "href": "/contact/"
-        },
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
         {
           "label": "Privacy",
           "href": "/privacy/"
@@ -3076,8 +2673,7 @@
       ]
     }
   ],
-  "footerNote": "Spin the Wheel is an independent site run by its owner and is not affiliated with Wheel of Names, Picker Wheel or any other wheel site. Results are fair random draws for games and classroom use — not certified raffles or gambling.",
-  "contactEmail": "hello@spinthewheel.date",
+  "footerNote": "Spin the Wheel is an independent site run by its owner and is not affiliated with Wheel of Names, Picker Wheel or any other wheel site. Results are fair random draws for games and classroom use — not certified raffles or gambling advice.",
   "analyticsTags": {
     "ga4": "G-ZKYFQW6N7Y",
     "clarity": "zpdaufvc11",

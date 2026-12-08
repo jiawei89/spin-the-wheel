@@ -1,0 +1,44 @@
+{
+  "collection": "wheel-finder",
+  "observedAt": "2026-12-08",
+  "recordCount": 4,
+  "records": [
+    {
+      "name": "Wheel of Names",
+      "url": "https://wheelofnames.com/",
+      "ads": "none",
+      "share": "link",
+      "paid": "free-core",
+      "notes": "Saves wheels to the cloud and generates share links without an account.",
+      "observedAt": "2026-11-27",
+      "sourceUrl": "https://wheelofnames.com/"
+    },
+    {
+      "name": "Picker Wheel",
+      "url": "https://pickerwheel.com/",
+      "ads": "ads",
+      "paid": "paid-tiers",
+      "notes": "Offers several pick modes (normal, elimination, accumulation) and paid tiers.",
+      "observedAt": "2026-11-27",
+      "sourceUrl": "https://pickerwheel.com/"
+    },
+    {
+      "name": "Spinawheel",
+      "url": "https://spinawheel.net/",
+      "share": "link",
+      "notes": "Advertises flexible option counts, weighted probability and share-by-link results.",
+      "observedAt": "2026-11-27",
+      "sourceUrl": "https://spinawheel.net/"
+    },
+    {
+      "name": "Spin the Wheel (this site)",
+      "url": "/",
+      "ads": "none",
+      "share": "link",
+      "paid": "paid-tiers",
+      "notes": "Crypto-random spins in your browser; the Plus plan saves wheels to the cloud with share links.",
+      "observedAt": "2026-12-08",
+      "sourceUrl": "/"
+    }
+  ]
+}

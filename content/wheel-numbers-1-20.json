@@ -1,103 +1,144 @@
 {
-  "title": "Number Wheel 1–20 – Spin for a Random Number | Spin the Wheel",
-  "description": "Spin the 1–20 number wheel for one random number between 1 and 20. Equal odds, drawn on your device, free and no sign-up.",
-  "h1": "Number wheel 1–20: spin for a random number",
-  "heroText": "This number wheel 1–20 draws one random number between 1 and 20 in a single spin. The twenty values sit on twenty equal slices, the draw happens on your own device, and it is free with no sign-up.",
+  "title": "Spin the Wheel – Number Wheel 1–20, Free Preset Spinner",
+  "description": "A free number wheel set to 1–20. Spin for a uniform random number between 1 and 20, optionally remove each winner, no sign-up.",
+  "h1": "Number Wheel 1–20",
+  "heroText": "This number wheel 1–20 preset shows twenty equal slices, one for each whole number from 1 to 20. Click and it lands on one of them, each with exactly the same chance, drawn right on your device. It is free, needs no account, and an optional remove-winner mode keeps no number from coming up twice.",
   "ctas": [
     {
-      "label": "Spin for a number now",
-      "href": "/wheels/numbers-1-20/",
+      "label": "Spin for a number",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Set a custom range",
+      "label": "Set your own range",
       "href": "/wheels/custom-range/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "One tap, one number between 1 and 20.",
-      "steps": [
-        {
-          "title": "Spin",
-          "body": "Click the wheel. It turns, slows and stops with the pointer on one of the twenty numbers."
-        },
-        {
-          "title": "Read the number",
-          "body": "The number under the pointer is the result, shown large so a class or a stream can see it."
-        },
-        {
-          "title": "Spin again",
-          "body": "Every spin starts fresh: previous results do not change the odds of the next one."
-        }
-      ]
+      "id": "how-drawn",
+      "title": "Twenty equal slices",
+      "body": "Each number owns one slice, and the result is one uniformly random number between 1 and 20, computed on your device. With the remove-winner mode on, the number that lands is taken out and the next spin works over the numbers left."
     },
     {
-      "id": "fairness",
-      "title": "How the draw stays fair",
-      "body": "Each spin draws one integer between 1 and 20 using crypto.getRandomValues, the same cryptographic function browsers reserve for security work, not a shortcut that can lean toward favourite numbers. Each of the twenty numbers therefore has exactly a 1-in-20 chance on every spin."
-    },
-    {
-      "id": "when-to-use",
-      "title": "What people use it for",
-      "body": "Twenty options cover the everyday draws: a student number in a class of twenty, a square on a 1–20 game board, a day of the month, a pick from twenty tagged prizes.",
+      "id": "ways-to-use",
+      "title": "Where a 1–20 pick comes in",
+      "body": "Twenty is the range people keep reaching for, because it fits a class, a prize table or a workout without editing anything.",
       "items": [
         {
-          "title": "Classrooms",
-          "body": "Call a student number without favourites; hands go up and the wheel answers."
+          "title": "Classroom draws",
+          "body": "Number the seats or the roll call from 1 to 20 and let the wheel pick who answers, presents or goes first."
         },
         {
-          "title": "Games night",
-          "body": "Any board or card rule that says pick a number 1 to 20."
+          "title": "Workouts and drills",
+          "body": "Assign an exercise to each number and spin for reps, stations or the order of a circuit."
+        },
+        {
+          "title": "Board games",
+          "body": "Use it as a twenty-sided substitute when the die is lost under the sofa."
         },
         {
           "title": "Small raffles",
-          "body": "Number the tickets and let the wheel draw the winning number."
+          "body": "Hand out ticket numbers 1 to 20 and draw the winning ticket on screen."
         }
       ]
     },
     {
-      "id": "other-ranges",
+      "id": "worked-example",
+      "title": "Drawing three prizes in order",
+      "body": "A worked example with the remove-winner mode on:",
+      "steps": [
+        {
+          "title": "Spin once",
+          "body": "The wheel lands on 14, so ticket 14 takes the first prize."
+        },
+        {
+          "title": "Spin again",
+          "body": "14 is already removed, so the second spin picks among the nineteen numbers left. It lands on 7."
+        },
+        {
+          "title": "Spin a third time",
+          "body": "18 comes up for the last prize, and every ticket had the same chance at each step."
+        }
+      ]
+    },
+    {
+      "id": "beyond-20",
       "title": "Need a different range?",
-      "body": "The 1–10 wheel suits the smallest draws and dice-style turns. For anything else, the custom range wheel takes the lowest and highest number you name and draws one integer between them."
+      "body": "Twenty is a preset, not a limit. The custom range wheel takes any minimum and maximum you set, and the full number wheel handles bigger jobs. The maths behind the draw is explained on our fairness page."
     }
   ],
   "faq": [
     {
-      "question": "How is this different from the 1–10 wheel?",
-      "answer": "Only the range. The 1–10 wheel draws ten numbers, this one twenty, so it fits bigger classes, bigger boards and more tickets. Both draw each number with equal chance."
+      "question": "Will the same number come up twice?",
+      "answer": "Not if you switch on the remove-winner mode: each number that lands is taken out before the next spin, so it works well for drawing several winners in order. With the mode off, every spin is independent and repeats are possible, which suits games that need them."
     },
     {
-      "question": "Can I draw from 1 to 100?",
-      "answer": "Yes, on the custom range wheel. Type 1 as the lowest and 100 as the highest value and it draws one integer in that range, the same way this page draws 1 to 20."
+      "question": "Can it pick between 1 and 100, or any other range?",
+      "answer": "Yes. The custom range wheel takes any minimum and maximum whole numbers you set, and the wheel redraws its slices to cover exactly that range."
     },
     {
-      "question": "Can the drawn number be removed for the next spin?",
-      "answer": "Yes. The custom range wheel has an optional remove-winner mode, so a number that has been drawn is left out of the next spin. Useful when every number must be used exactly once."
+      "question": "How is the number actually chosen?",
+      "answer": "One uniformly random number in the range is drawn on your device, using the browser's cryptographic random source. Nothing about your spin is sent anywhere, and the details sit on our fairness page."
     },
     {
-      "question": "Is one number more likely than another?",
-      "answer": "No. The draw is made with a cryptographic random function in your browser, so all twenty numbers carry the same 1-in-20 chance on every spin."
+      "question": "Do I need an account to use it?",
+      "answer": "No. The wheel runs in your browser, free, with nothing to install and nothing to sign."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Number Wheel 1–20",
-    "applicationCategory": "UtilityApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Spin the Wheel",
-      "url": "https://spinthewheel.date/"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Number Wheel 1–20",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any web browser",
+        "description": "A free preset number wheel set to the whole numbers from 1 to 20, with an optional remove-winner mode; the result is drawn uniformly at random on the visitor's device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will the same number come up twice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not if you switch on the remove-winner mode: each number that lands is taken out before the next spin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it pick between 1 and 100, or any other range?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The custom range wheel takes any minimum and maximum whole numbers you set."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the number actually chosen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One uniformly random number in the range is drawn on your device, using the browser's cryptographic random source."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The wheel runs in your browser, free, with nothing to install and nothing to sign."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

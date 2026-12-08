@@ -26,6 +26,7 @@ import WheelsTruthOrDarePage from "./WheelsTruthOrDarePage";
 import WheelsWeekdaysPage from "./WheelsWeekdaysPage";
 import WheelsWhatToEatPage from "./WheelsWhatToEatPage";
 import WheelsYesNoPage from "./WheelsYesNoPage";
+import YesNoWheelPage from "./YesNoWheelPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -60,5 +61,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/wheels/weekdays/": WheelsWeekdaysPage,
   "/wheels/what-to-eat/": WheelsWhatToEatPage,
   "/wheels/yes-no/": WheelsYesNoPage,
+  "/yes-no-wheel/": YesNoWheelPage,
 };
 

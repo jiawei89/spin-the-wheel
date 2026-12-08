@@ -1,95 +1,85 @@
 {
-  "title": "Random Team Generator – Split Any List into Fair Teams",
-  "description": "Split a class, gym group or game night roster into fair teams with Spin the Wheel: paste your list into a custom wheel and spin for every pick. Free, no sign-up.",
-  "h1": "Random team generator",
-  "heroText": "Paste your roster, turn it into a custom wheel, and spin for every pick until the teams are set. Each spin draws one name with cryptographically secure randomness on your own device, so no captain accuses the wheel of playing favourites. Free, no sign-up, nothing uploaded.",
+  "title": "Random Team Generator – Free Group Maker",
+  "description": "Paste a list, set the number of teams, and this free random team generator assigns balanced groups with cryptographic randomness on your own device. No sign-up.",
+  "h1": "Random Team Generator",
+  "heroText": "Paste your list, choose how many teams you need, and get balanced groups in one click. This random team generator draws every assignment with a cryptographic random number generator on your own device, so no list is uploaded and no sign-up is needed. Free to use, right in your browser.",
   "ctas": [
     {
-      "label": "Build your team wheel",
-      "href": "/random-name-picker/",
+      "label": "Generate my teams",
+      "href": "/random-team-generator/",
       "primary": true
-    },
-    {
-      "label": "How the wheel stays fair",
-      "href": "/randomness/",
-      "primary": false
     }
   ],
   "sections": [
     {
+      "body": "Three inputs, one click, no setup. The whole job runs in your browser.",
       "id": "how-it-works",
-      "title": "Split any list in a few spins",
-      "body": "The tool behind this page is the site's wheel, already set up for team picking. Here is the whole method.",
       "steps": [
         {
-          "title": "Paste your roster",
-          "body": "Type or paste every name into the list. Each name becomes one equal slice of a custom wheel."
+          "body": "Type or paste your list into the box, one name per line. Students, colleagues, dishes, game characters: any list works, and the order you paste it in does not affect the result.",
+          "title": "Paste your names:"
         },
         {
-          "title": "Decide how you draft",
-          "body": "Pick team captains first with a spin each, or spin once per pick in a snake draft so teams stay balanced in size and strength."
+          "body": "Enter how many groups you want. A list of 23 names split into 4 teams comes back as groups of 6, 6, 6 and 5, as even as the count allows.",
+          "title": "Set the number of teams:"
         },
         {
-          "title": "Spin and record each pick",
-          "body": "Every spin names one person with an equal chance, drawn with crypto-grade randomness. Cross the name off your list and spin again."
+          "body": "One click assigns every name uniformly at random and shows the balanced teams immediately, each group listed under its own heading.",
+          "title": "Generate the teams:"
         },
         {
-          "title": "Spin for what the teams do next",
-          "body": "Assign a court, a warm-up drill or who goes first with the same wheel, or open a preset like the [truth or dare wheel](/wheels/truth-or-dare/) when the game moves on."
+          "body": "Not happy with the split, or running a second round? The Redraw button reshuffles the whole list from scratch, so every new draw is completely independent of the last one.",
+          "title": "Redraw for a fresh draw:"
         }
-      ]
+      ],
+      "title": "How it works"
     },
     {
-      "id": "fair-teams",
-      "title": "Why the teams come out fair",
-      "body": "A drawn name has exactly the same chance as every other name on the wheel: the result comes from a cryptographically secure random generator, the same class of randomness used to deal shuffled cards online, not from a shortcut formula. The [fairness page](/randomness/) shows what that means and how to check it. Compared with a teacher pointing at a line of pupils or a captain picking friends, the wheel gives the unpopular kid the same shot as the fast one.",
-      "image": {
-        "src": "/images/classroom-raised-hands.png",
-        "alt": "Pupils in a classroom raising their hands",
-        "credit": "BOOM 💥 Photography via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/photo-of-a-pupils-sitting-in-a-classroom-with-raised-hands-12716111/"
-      }
+      "body": "The tool draws each assignment with crypto.getRandomValues, the random source browsers reserve for security-sensitive work, and the draw runs entirely on your device. No names are uploaded, no account is kept, and nothing about who was picked is recorded anywhere but your screen.",
+      "id": "fairness",
+      "title": "Why the split is fair"
     },
     {
-      "id": "where-it-fits",
-      "title": "Where people use it",
-      "body": "[The random name picker](/random-name-picker/) is the same wheel with the list front and centre; this page just shows the team method. [The custom range wheel](/wheels/custom-range/) settles the numbers nobody agrees on, like how long each round lasts.",
+      "body": "Any time a list needs to become fair groups, this saves the counting and the arguments.",
+      "id": "use-cases",
       "items": [
         {
-          "title": "Classrooms",
-          "body": "Split 28 pupils into six project groups in under two minutes, and spin again when a group swaps a member."
+          "body": "Split a class into project teams without the same strong students always landing together. For picking one student at a time, the random name picker is the lighter tool.",
+          "title": "Classroom groups:"
         },
         {
-          "title": "Gym and sports sessions",
-          "body": "Balance teams across a season by drafting pick by pick instead of letting the strongest two captains load one side."
+          "body": "Draw tournament brackets and dinner-party squads in seconds. Once the teams are set, the truth or dare wheel keeps the evening moving.",
+          "title": "Game nights and parties:"
         },
         {
-          "title": "Game nights",
-          "body": "Draft teams for charades or a quiz, then let the wheel decide which team answers first."
+          "body": "Deal standup pairs, sprint squads and on-call shifts without anyone claiming the shuffle was rigged. The draw is the same every time: uniform, on your machine.",
+          "title": "Work rotation:"
         }
-      ]
+      ],
+      "title": "What people split with it"
+    },
+    {
+      "body": "Answers to what visitors ask before and after they split a list.",
+      "id": "faq",
+      "title": "Team generator questions"
     }
   ],
   "faq": [
     {
-      "question": "How many teams can I split a list into?",
-      "answer": "As many as you need. Spin for one captain per team, or run a snake draft where the wheel names one player per pick until every roster is full. The wheel itself does not limit the count."
+      "answer": "No. The free generator runs on your own device, and there is no sign-up. Paste a class of thirty or a club of two hundred; the tool splits whatever fits on your screen.",
+      "question": "Is there a limit on how many names or teams I can use?"
     },
     {
-      "question": "Does every name really have an equal chance?",
-      "answer": "Yes. Each name is one slice of the wheel and the result is drawn with cryptographically secure randomness, so no name is more likely than another. The fairness page explains it in detail."
+      "answer": "Yes, but a different tool on this site does it better. The random name picker draws a single entry, and if you want the whole list shown as a custom wheel of slices you can spin in front of a room, build one from your paste on the home page.",
+      "question": "Can I draw one winner instead of teams?"
     },
     {
-      "question": "Can I remove a name after it is picked?",
-      "answer": "Cross it off your pasted list and spin again. The wheel redraws from the names still on it, so a picked player cannot be drawn twice while you draft."
+      "answer": "Nothing to the team split itself: assigning your pasted list stays free on your device. Plus, at $5 a month, buys 50 cloud generations a month for people who want the site's server to run jobs instead. The pricing page has the details.",
+      "question": "What does the paid plan add here?"
     },
     {
-      "question": "Is this better than drawing names from a hat?",
-      "answer": "A hat is fair if every folded paper is identical and shaken well, but it is slow to prepare and only the person drawing sees the result. The wheel is instant, visible to the whole group, and cannot be squeezed."
-    },
-    {
-      "question": "Do I need an account?",
-      "answer": "No. The team method runs on the free browser wheel on your own device, with no sign-up and no spin limit."
+      "answer": "No. Every assignment is drawn uniformly at random from the whole list, so the first name is exactly as likely to land in team 1 as the last one. Redrawing the same list is a safe way to get a fresh draw.",
+      "question": "Does the order I paste names in matter?"
     }
   ],
   "schema": {
@@ -97,18 +87,15 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Spin the Wheel – random team generator",
-        "applicationCategory": "UtilityApplication",
-        "operatingSystem": "Web browser",
-        "description": "Split any list into fair teams by pasting the roster into a custom wheel and spinning for each pick. Free, runs in the browser.",
+        "name": "Spin the Wheel Random Team Generator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://spinthewheel.date/random-team-generator/",
+        "description": "Free random team generator: paste a list, set the number of teams, and get balanced groups drawn with cryptographic randomness in your browser.",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Spin the Wheel"
         }
       },
       {
@@ -116,18 +103,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does every name really have an equal chance?",
+            "name": "Is there a limit on how many names or teams I can use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Each name is one slice of the wheel and the result is drawn with cryptographically secure randomness."
+              "text": "No. The free generator runs on your own device, and there is no sign-up."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account?",
+            "name": "Does the order I paste names in matter?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The team method runs on the free browser wheel on your own device, with no sign-up and no spin limit."
+              "text": "No. Every assignment is drawn uniformly at random from the whole list."
             }
           }
         ]

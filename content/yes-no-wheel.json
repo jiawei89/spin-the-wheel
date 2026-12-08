@@ -1,0 +1,109 @@
+{
+  "title": "Yes or No Wheel – Spin to Decide | Spin the Wheel",
+  "description": "A yes or no wheel already set up for you. Click Spin and get a fair 50/50 answer in seconds, right in your browser. Free, no sign-up.",
+  "h1": "Yes or No Wheel",
+  "heroText": "Stuck between two options? This yes or no wheel is already set up: two equal slices, Yes and No, nothing to configure. Click Spin and the answer lands in seconds, drawn by a cryptographic random number generator on your own device — nothing is uploaded, and no sign-in is needed.",
+  "ctas": [
+    {
+      "label": "Spin now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse preset wheels",
+      "href": "/wheels/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "The wheel arrives ready. There is no list to paste and no option to tick before your first spin.",
+      "steps": [
+        {
+          "title": "Open the page",
+          "body": "Yes and No sit on the wheel as two slices of exactly the same size. Nothing to type, nothing to import."
+        },
+        {
+          "title": "Click Spin",
+          "body": "The wheel accelerates, slows, and stops on one slice. Every spin takes a couple of seconds, so you can settle several questions in a minute."
+        },
+        {
+          "title": "Read the answer",
+          "body": "The slice under the pointer is the answer. Spin again for another draw: each result is drawn with crypto.getRandomValues, the same cryptographic random source browsers use for security keys, so every spin is an independent 50/50 draw made on your device."
+        }
+      ],
+      "image": {
+        "src": "/images/coin-toss.png",
+        "alt": "A hand tossing a coin, the classic two-outcome decision",
+        "credit": "cottonbro CG studio via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-hand-tossing-a-coin-8817669/"
+      }
+    },
+    {
+      "id": "use-cases",
+      "title": "When to spin instead of deciding",
+      "body": "A yes or no wheel is not for questions with an obvious answer. It is for the ties: two options you rate the same, where the real cost is the time you spend going back and forth.",
+      "items": [
+        {
+          "title": "Ordering dinner",
+          "body": "Cook or order in? Give the tie to the wheel and start eating sooner. For questions with more than two options, the [what-to-eat preset](/wheels/what-to-eat/) covers it."
+        },
+        {
+          "title": "Group chat debates",
+          "body": "Movie A or movie B, Friday or Saturday? Post a screenshot of the result and the argument is over, fairly. Curious how the draw stays even? The [fairness page](/randomness/) explains the random source."
+        },
+        {
+          "title": "Quick calls in meetings",
+          "body": "Kick off with option one or option two? Spin on a shared screen instead of a five-minute discussion nobody needed."
+        },
+        {
+          "title": "Classroom warm-ups",
+          "body": "Teachers use it for instant polls: will we do the quiz today? A fullscreen mode is worth looking for when you present on a projector, so the whole room sees the spin."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Yes or no wheel questions",
+      "body": "Short answers to what people ask before they spin."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How random is the result, really?",
+      "answer": "Each spin is decided by crypto.getRandomValues, a cryptographic random number generator built into your browser — the same source that generates security keys. Every spin is independent and the two slices are exactly equal, so the result is a true 50/50 draw, made on your device rather than on a server."
+    },
+    {
+      "question": "Can I use it for more than two options?",
+      "answer": "Yes, but not on this page. This wheel is preset to Yes and No only. For a list of names or choices, use the [random name picker](/random-name-picker/), and for number ranges there is a [number wheel](/random-number-wheel/). Both work the same way: paste your entries, spin, get one fair result."
+    },
+    {
+      "question": "Will it work on my phone or on a projector?",
+      "answer": "The wheel runs in any modern browser, on a phone, tablet, laptop or the classroom computer, with nothing to install. If you are spinning for a room, present the page on a shared screen and let one person tap Spin; the whole group watches the same result land."
+    },
+    {
+      "question": "Is it free, and is anything collected?",
+      "answer": "Free, with no sign-up: the spin happens on your own device, so there is nothing to create an account for. Your question never leaves your screen — the site has no way to know what you were deciding between, and no result is stored anywhere."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Spin the Wheel – Yes or No Wheel",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "url": "https://spinthewheel.date/yes-no-wheel/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "A preset yes or no wheel that draws a fair 50/50 answer in your browser with a cryptographic random number generator.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Spin the Wheel"
+    }
+  }
+}

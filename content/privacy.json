@@ -1,44 +1,54 @@
 {
   "title": "Privacy Policy – Spin the Wheel",
-  "description": "What Spin the Wheel collects: nothing from free on-device spins; your contact messages and, if you buy Plus, the billing details Stripe handles.",
-  "h1": "Privacy policy",
-  "heroText": "This site is run by its owner. The short version: free spins never leave your device, and we only keep what you deliberately send us.",
-  "ctas": [],
+  "description": "How Spin the Wheel handles your data: free spins stay on your device, cloud generations send only your input to our server, and payment details go to Stripe.",
+  "h1": "Privacy Policy",
+  "heroText": "Spin the Wheel is built to hold as little of your data as a working site can. Free use of the wheels runs entirely on your device and sends nothing anywhere. What the site does hold, and how to have it removed, is set out below.",
+  "ctas": [
+    {
+      "label": "Use the free wheel",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "free-spins",
-      "title": "Free spins",
-      "body": "The wheel runs in your browser. The names, numbers and ranges you enter stay on your device and are never uploaded to us. We do not see them and cannot recover them."
-    },
-    {
-      "id": "cloud-generations",
-      "title": "Plus generations",
-      "body": "A Plus generation runs on the site's server, so the input for that spin is sent to the server to produce the result. We keep only what is needed to deliver it and count it against the plan's monthly allowance."
-    },
-    {
-      "id": "messages-and-payments",
-      "title": "Messages and payments",
-      "body": "The contact form stores your message so the owner can answer it. Purchases are processed by Creem; we never receive your card details, only the billing status of your plan. To have a message or purchase record deleted, write through the contact form."
-    },
-    {
-      "id": "changes",
-      "title": "Changes",
-      "body": "If this policy changes, the new version appears on this page with its date. Questions go through the [contact form](/contact/), and the [terms of use](/terms/) cover the site's rules of use."
+      "id": "what-we-hold",
+      "title": "What the site holds",
+      "body": "Three things can reach our server at all. Each is listed with what it contains.",
+      "items": [
+        {
+          "title": "Free spins: nothing",
+          "body": "Spins, name picks and team splits on the free tool are computed in your browser. Your list never leaves your device."
+        },
+        {
+          "title": "Cloud generations: your input",
+          "body": "A paid generation sends the input for that one job to our server, runs it, and returns the result."
+        },
+        {
+          "title": "Contact messages",
+          "body": "A message through the contact form is kept so the owner can read and answer it."
+        }
+      ]
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as how long a spin took and how many entries it chose among) so we can see which tools are used. The contents of your list, your names and your numbers never leave your browser: a spin is drawn with crypto.getRandomValues on your own device, and the team generator shuffles your roster there too. Nothing you paste is written to a server, shared with a third party or used to train anything."
+    },
+    {
+      "id": "payments-and-removal",
+      "title": "Payments and removal",
+      "body": "Payments for the Plus plan are processed by Stripe; the site never sees your card details. To have a contact message or account deleted, write through the contact form and we will confirm once it is gone."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy – Spin the Wheel",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "url": "https://spinthewheel.date/privacy/",
     "publisher": {
       "@type": "Organization",
-      "name": "Spin the Wheel",
-      "url": "https://spinthewheel.date/"
+      "name": "Spin the Wheel"
     }
   }
 }

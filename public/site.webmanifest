@@ -1,7 +1,7 @@
 {
   "name": "Spin the Wheel",
   "short_name": "Spin the Wheel",
-  "description": "Spin the wheel to pick a name, number or option in seconds. Free, no sign-up, no quotas — your wheels stay on your device and share with a link.",
+  "description": "Free wheel spinner that runs in your browser. Paste your list, spin, and get a fair random winner in seconds — no sign-up, no ads, no quotas.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#0f2b23",

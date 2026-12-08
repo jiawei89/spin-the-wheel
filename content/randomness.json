@@ -1,8 +1,8 @@
 {
-  "title": "Is the Wheel Random? How Spin the Wheel Stays Fair",
-  "description": "Yes. Spin the Wheel draws every result with a cryptographic random number generator inside your own browser. See exactly how it works, and test it yourself with 100 spins.",
-  "h1": "Is the wheel random? Fairness, explained",
-  "heroText": "Yes — the wheel is random. Every result is drawn with your browser's cryptographic random number generator, on your own device, before the wheel has finished slowing down. Nothing about your list, your number range or your result is sent anywhere. This page shows how the draw works and how to prove it to yourself with a simple 100-spin test, and points you to the tool when you are ready to spin: the [random number wheel](/random-number-wheel/) for ranges, the [random name picker](/random-name-picker/) for lists of names, or the [homepage](/) to pick a preset.",
+  "title": "Is the Wheel Random? How Spin the Wheel Picks Winners",
+  "description": "Spin the Wheel draws every winner with a cryptographic random function that runs on your own device. See exactly how the pick is made, and how to audit it yourself.",
+  "h1": "Is the wheel random? A fairness check",
+  "heroText": "Yes. Every spin on Spin the Wheel picks its winner with your browser's cryptographic random function, the same class of generator used to create encryption keys, and it runs entirely on your own device. Each entry you enter has exactly the same chance of being picked, nothing you type is sent anywhere, and the page below shows you how to prove both claims to yourself in about five minutes.",
   "ctas": [
     {
       "label": "Spin the wheel now",
@@ -13,214 +13,193 @@
   "sections": [
     {
       "id": "how-it-picks",
-      "title": "How the wheel picks",
-      "body": "The result is decided in one step, and that step never leaves your device. Your browser has a built-in source of random numbers built for cryptography, and the wheel asks it for a single number each spin.",
+      "title": "How a spin is picked",
+      "body": "Under the animation, a spin is one draw from a uniform random source. Here is what happens between your click and the winner on screen.",
       "items": [
         {
-          "title": "It works offline",
-          "body": "Because the draw happens in your browser, the wheel keeps working if your connection drops mid-session."
+          "title": "One call, one winner",
+          "body": "When you press spin, the page asks the browser for one cryptographically strong random number using crypto.getRandomValues(), a browser function built for creating encryption keys [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues). That number is mapped onto your entries, and the entry it lands on is the winner."
         },
         {
-          "title": "No account, no count",
-          "body": "There is no sign-in and no spin limit on the free wheel. Open the page, set your entries, and spin."
+          "title": "Equal slices, equal odds",
+          "body": "With 8 names on the wheel, every name has a 1-in-8 chance on every spin. With a 40-entry giveaway wheel, every entry has 1-in-40. The wheel does not remember past winners unless you turn on remove-winner mode, so each spin starts fresh."
         },
         {
-          "title": "Where your data goes",
-          "body": "Nowhere. Names and number ranges typed into the free tool stay on your device; they are never uploaded to a server."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Your entries become slices",
-          "body": "Each entry on your list gets one slice of the wheel, and every slice covers the same share of the circle. Ten entries mean ten equal slices; a range of 1 to 50 means fifty of them. Nothing is weighted, and nothing depends on how long an entry's name is."
+          "title": "Numbers work the same way",
+          "body": "The random number wheel maps the same cryptographic draw onto the range you set. A spin between 1 and 100 gives each whole number in that range the same 1-in-100 chance, with no bias toward the middle or the edges."
         },
         {
-          "title": "The browser draws a number",
-          "body": "On each spin the page calls crypto.getRandomValues, the random source browsers provide for cryptographic use. It is seeded with entropy from your operating system and is suitable for cryptographic purposes, which is far stronger than the everyday random functions most simple tools use. The details are documented in the [MDN Web Cryptography reference](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)."
-        },
-        {
-          "title": "The number points at one slice",
-          "body": "The drawn number is mapped onto the slices, and the slice it lands in is your result. Because the number is uniform and the slices are equal, every entry has exactly the same chance: one divided by the number of entries. The animation you watch is only a picture of a decision that was already made."
-        },
-        {
-          "title": "Remove-winner repeats the draw on what is left",
-          "body": "If remove-winner mode is on, the winning slice is taken off the wheel and the next spin draws from the entries that remain. The odds stay fair within each spin: with eight entries left, each one has a one-in-eight chance."
-        }
-      ]
-    },
-    {
-      "id": "self-audit",
-      "title": "Audit it yourself",
-      "body": "You do not have to take a description on trust. A fair wheel leaves a fingerprint you can check: over many spins, every entry comes up about equally often. Here is a test you can run in a few minutes with any list of eight entries.",
-      "items": [
-        {
-          "title": "Read small swings correctly",
-          "body": "With 100 spins, counts of 10 and 15 for the same entry are both ordinary. Fair randomness is lumpy in small samples; only a persistent pattern across hundreds of spins would point at bias."
-        },
-        {
-          "title": "Watch what removal does",
-          "body": "Remove-winner mode is still fair, but the odds change as entries leave: a giveaway wheel that starts with 20 names gives each name 1 in 20 on the first spin and 1 in 2 when two are left. That is the mode doing its job, not bias."
-        },
-        {
-          "title": "Compare against a streak",
-          "body": "If the same entry comes up three times in a row, spin another hundred and keep counting. The counts, not the streaks, are the evidence."
-        },
-        {
-          "title": "Same test, any preset",
-          "body": "The number wheel presets on the [all wheels](/wheels/) page use the same draw, so a frequency test works on them too — the yes or no wheel should settle near 50 heads and 50 tails over 100 spins."
+          "title": "No server in the free path",
+          "body": "The draw is computed on your device. Your list never leaves the page, so there is no server log, no stored entry and no way for anyone to nudge the result after the fact."
         }
       ],
       "table": {
-        "caption": "What fair counts look like: an example of the same 8-entry wheel spun 100 times, observed counts against the expected 12.5 per entry (example data, not a live tally)",
+        "caption": "Fairness of common ways to pick a winner, as assessed by SpinAwheel, read 27 Nov 2026",
         "columns": [
-          "Entry",
-          "Expected in 100 spins",
-          "Observed"
+          "Method",
+          "Fair?",
+          "Works for large lists",
+          "Verdict"
         ],
         "rows": [
           {
             "cells": [
-              "A",
-              "12.5",
-              "14"
-            ]
+              "Names in a hat",
+              "Fair if papers are identical and well shaken",
+              "Slow to prepare",
+              "Lovely for small parties"
+            ],
+            "status": "working",
+            "recordKey": "drawing-from-a-hat",
+            "evidenceRefs": [
+              "ev_060"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinawheel.net/"
           },
           {
             "cells": [
-              "B",
-              "12.5",
-              "11"
-            ]
+              "Coin toss",
+              "Close to 50/50",
+              "Two outcomes only",
+              "Great, if you only have two options"
+            ],
+            "status": "working",
+            "recordKey": "flipping-a-coin",
+            "evidenceRefs": [
+              "ev_060"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinawheel.net/"
           },
           {
             "cells": [
-              "C",
-              "12.5",
-              "13"
-            ]
+              "Cardboard prize wheel",
+              "Rarely; pegs and wear add bias",
+              "Usually 8 to 24 slices max",
+              "Fun, not trustworthy"
+            ],
+            "status": "working",
+            "recordKey": "cardboard-prize-wheel",
+            "evidenceRefs": [
+              "ev_060"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinawheel.net/"
           },
           {
             "cells": [
-              "D",
-              "12.5",
-              "12"
-            ]
-          },
-          {
-            "cells": [
-              "E",
-              "12.5",
-              "10"
-            ]
-          },
-          {
-            "cells": [
-              "F",
-              "12.5",
-              "15"
-            ]
-          },
-          {
-            "cells": [
-              "G",
-              "12.5",
-              "12"
-            ]
-          },
-          {
-            "cells": [
-              "H",
-              "12.5",
-              "13"
-            ]
+              "Asking a friend to pick",
+              "No",
+              "Yes",
+              "Starts arguments"
+            ],
+            "status": "working",
+            "recordKey": "asking-a-friend",
+            "evidenceRefs": [
+              "ev_060"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinawheel.net/"
           }
         ],
         "lastCheckedAt": "2026-11-27"
       }
     },
     {
+      "id": "on-your-device",
+      "title": "Where the draw runs",
+      "body": "The free wheel runs in your browser, on your phone or computer, and the list you paste stays on that device. Closing the tab erases it; nothing is uploaded, stored or shared."
+    },
+    {
+      "id": "coin-toss-intuition",
+      "title": "Why a fair pick can still feel wrong",
+      "body": "People have flipped coins to settle choices for centuries, and psychology research on the coin-toss intuition keeps finding the same pattern: many people decide what they want while the coin is in the air, then feel let down when it lands the other way. The wheel works on the same instinct from the other side. Because you watch the slice slow down, tick past your favoured option and settle, the outcome arrives with a moment of theatre that a snap decision or a friend's verdict never has. That visible process is also why groups accept it: everyone saw the same draw at the same time, so there is nothing to argue about afterwards."
+    },
+    {
+      "id": "decision-fatigue",
+      "title": "Handing the choice over",
+      "body": "Picking between four restaurants, twenty prize entries or a whole week of chores costs more mental energy than the choice itself deserves, and researchers who study decision fatigue describe how each small choice drains the same limited pool you need for the decisions that matter. A fair wheel is a way to spend zero. You define the options once, outsource the pick to a mechanism nobody controls, and move on. This is also the honest answer to a subtler question: a wheel does not find the best option. It removes the pretending that one more minute of deliberation would."
+    },
+    {
+      "id": "physical-methods",
+      "title": "Compared with physical draws",
+      "body": "A wheel spinner is the digital version of draws people already trust, and it inherits most of their strengths while dropping their weak points.",
+      "image": {
+        "src": "/images/carnival-wheel.png",
+        "alt": "A colourful wall of prize wheels at an amusement park",
+        "credit": "Elina Volkova via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/colorful-wall-with-toys-in-amusement-park-18403904/"
+      }
+    },
+    {
+      "id": "self-audit",
+      "title": "Audit it yourself in five minutes",
+      "body": "You do not have to take the mechanism on faith. Any wheel on this site can be checked with a tally sheet and a few minutes of spinning.",
+      "steps": [
+        {
+          "title": "Load a small, known set",
+          "body": "Open the wheel with exactly 4 entries, for example A, B, C and D. If the pick is uniform, about 25 of every 100 spins should land on each letter."
+        },
+        {
+          "title": "Spin 100 times and tally",
+          "body": "Spin and record the winner each time. Expect each entry roughly 20 to 30 times. Uniform randomness produces streaks, so one letter landing 4 times in a row is normal, not a fault."
+        },
+        {
+          "title": "Judge the spread, not single spins",
+          "body": "The claim to check is the long-run spread, never an individual result. If every entry lands in the 20-30 band over 100 spins, the wheel is behaving as a fair picker should."
+        },
+        {
+          "title": "Repeat with a different page",
+          "body": "Run the same 100-spin tally on the random number wheel with a range of 1 to 4, or on the [random name picker](/random-name-picker/) with four names. Same mechanism, different surface: the spread should look the same."
+        }
+      ]
+    },
+    {
       "id": "faq",
       "title": "Fairness questions",
-      "body": "Questions this page's own test does not already answer."
+      "body": "Short answers to what visitors most often ask about how the pick is made."
     }
   ],
   "faq": [
     {
-      "question": "Is the wheel random, or can it be rigged?",
-      "answer": "It cannot be rigged by the site or by another person in the room. The result is drawn by your browser's cryptographic random number generator before the animation plays, on your device, with no server involved. Nobody can see or steer the number in advance, and there is no setting that weights one entry over another. For independent proof, run the 100-spin frequency test described above and check that the counts stay close to even."
+      "question": "Is the wheel random, or can the result be rigged?",
+      "answer": "The winner comes from your browser's cryptographic random function, not from a script that chooses a favourite. Because the draw runs on your device and your list never leaves the page, there is no server that could alter it, and the self-audit steps above let anyone verify the spread over a hundred spins. If a result ever looked wrong to you, [write to us](/contact/) with the entries you used and the winners you saw."
     },
     {
-      "question": "Do bigger slices have a better chance of winning?",
-      "answer": "No. Slices are drawn equal whatever the list looks like, and the winning number is mapped evenly across them, so an entry with a long name has exactly the same chance as a single letter. The picture on screen is a display of the draw, not the draw itself — the decision is a number, not the angle the wheel happens to stop at."
+      "question": "Can I use this as a giveaway wheel for a real prize draw?",
+      "answer": "Yes. Paste your entrants, spin once, and every entry has an equal chance. For a draw people will trust, do it live or on a shared screen so everyone sees the same spin, and note the winner and the number of entries. If you draw several prizes, turn on remove-winner mode so one person cannot take two. A [prize draw wheel](/wheels/prize-draw/) is already set up for exactly this."
     },
     {
-      "question": "Why does the same entry come up twice in a row?",
-      "answer": "Because each spin is independent, repeats are expected. With ten entries, the chance of any particular entry winning is 1 in 10 on every spin, so a repeat somewhere in a short session is more likely than not. Over a long run the counts even out; a streak on its own says nothing about fairness."
+      "question": "Does the random number wheel favour any values in my range?",
+      "answer": "No. It maps one cryptographic draw onto the whole-number range you set, so a spin between 1 and 10 gives 1, 5 and 10 the same 1-in-10 chance. Edge values are exactly as likely as the middle ones. Try it with a [random number wheel](/random-number-wheel/) spin range of 1 to 4 and a hundred spins if you want to see the even spread yourself."
     },
     {
-      "question": "Is this the same method other wheel sites use?",
-      "answer": "Many wheel sites do not publish how their draw works. This page names its method exactly: crypto.getRandomValues, an equal slice per entry, and the whole draw on your device. That combination is checkable — you can watch network activity while you spin and confirm nothing is sent, and you can run the frequency test to confirm the distribution. A site that claims fairness without stating a method is asking for more trust than this one does."
+      "question": "Why did the same entry win three times in a row?",
+      "answer": "That is what independence looks like. Each spin forgets the last one, so with eight entries a three-time repeat has roughly a 1-in-64 chance on any given starting spin, and over a long session repeats are expected. If you need each option picked once before any repeats, that is a different job: use remove-winner mode, or the [random team generator](/random-team-generator/) when every name must be placed exactly once."
     },
     {
-      "question": "Does the remove-winner mode keep the draw fair?",
-      "answer": "Yes, within each spin. Removing a winner leaves the remaining entries with equal chances among themselves: five names left means each has a 1-in-5 chance on the next spin. The mode changes who is in the draw, not how the draw picks. Turn it on for giveaways, turn it off when every spin should start from the full list."
+      "question": "Do I need an account to spin, and are there limits?",
+      "answer": "No account is needed, and the free wheel has no spin count: it runs on your own device, so you can spin a hundred times during an audit or run a classroom session all afternoon. What costs the site something is the optional paid cloud service, which exists for heavier jobs, and it is sold on the [pricing page](/pricing/). The wheel you see on the [homepage](/) works the moment the page loads."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Is the wheel random? Fairness, explained",
-        "description": "How Spin the Wheel draws results with a cryptographic random number generator in the browser, and a 100-spin test you can run to check fairness yourself.",
-        "author": {
-          "@type": "Organization",
-          "name": "Spin the Wheel"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Spin the Wheel",
-          "url": "https://spinthewheel.date/"
-        },
-        "mainEntityOfPage": "https://spinthewheel.date/randomness/"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is the wheel random, or can it be rigged?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It cannot be rigged by the site or by another person in the room. The result is drawn by your browser's cryptographic random number generator before the animation plays, on your device, with no server involved."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do bigger slices have a better chance of winning?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Slices are drawn equal whatever the list looks like, and the winning number is mapped evenly across them."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why does the same entry come up twice in a row?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Each spin is independent, so repeats are expected. Over a long run the counts even out; a streak on its own says nothing about fairness."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the remove-winner mode keep the draw fair?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, within each spin. Removing a winner leaves the remaining entries with equal chances among themselves."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "Article",
+    "headline": "Is the wheel random? A fairness check",
+    "description": "How Spin the Wheel picks winners with a cryptographic random function on your own device, and how to audit the spread yourself.",
+    "author": {
+      "@type": "Organization",
+      "name": "Spin the Wheel",
+      "url": "https://spinthewheel.date/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Spin the Wheel",
+      "url": "https://spinthewheel.date/"
+    },
+    "mainEntityOfPage": "https://spinthewheel.date/randomness/",
+    "about": "Randomness and fairness of wheel-based random pickers",
+    "url": "https://spinthewheel.date/randomness/"
   }
 }

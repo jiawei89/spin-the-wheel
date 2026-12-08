@@ -4,9 +4,11 @@ import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import content from "@/content/pricing.json";
 
-function planIdFor(title: string): string {
+type PlanKind = "free" | "plus" | "plus-annual";
+
+function planKindFor(title: string): PlanKind {
   const t = title.toLowerCase();
-  return /year|annual|yr/.test(t) ? "plus-annual" : "plus";
+  return /year|annual|yr/.test(t) ? "plus-annual" : /free/.test(t) ? "free" : "plus";
 }
 
 /**
@@ -26,12 +28,12 @@ export function PricingPage() {
       .find((node) => node["@type"] === "FAQPage")
       ?.mainEntity?.map((q) => ({ question: q.name, answer: q.acceptedAnswer.text })) ?? [];
   const primaryCta = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
-  const primaryPlan = planIdFor(primaryCta?.label ?? "");
 
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
+        <div className="wrap">
         <header className="hero">
           <h1>{content.h1}</h1>
           <p className="lead">{richCopy(content.heroText)}</p>
@@ -43,19 +45,23 @@ export function PricingPage() {
             {plans.body && <p className="notes-lede">{richCopy(plans.body)}</p>}
             <ul className="plans">
               {planItems.map((item) => {
-                const plan = planIdFor(item.title);
+                const kind = planKindFor(item.title);
                 return (
-                  <li className={`plan-card${plan === "plus" ? " plan-card-lead" : ""}`} key={item.title}>
+                  <li className={`plan-card${kind !== "free" ? " plan-card-paid" : ""}`} key={item.title}>
                     <strong>{richCopy(item.title)}</strong>
                     <p>{richCopy(item.body)}</p>
-                    <a
-                      className="btn btn-primary"
-                      href={`/api/pay/checkout?plan=${plan}`}
-                      data-shipsite-checkout
-                      data-product={plan}
-                    >
-                      {plan === primaryPlan && primaryCta ? primaryCta.label : "Get Plus"}
-                    </a>
+                    {kind === "free" ? (
+                      <a className="btn btn-secondary" href={primaryCta?.href ?? "/"}>{primaryCta?.label ?? "Start with the free wheel"}</a>
+                    ) : (
+                      <a
+                        className="btn btn-primary"
+                        href={`/api/pay/checkout?plan=${kind}`}
+                        data-shipsite-checkout
+                        data-product={kind}
+                      >
+                        {kind === "plus" && primaryCta ? "Get Plus" : "Get Plus yearly"}
+                      </a>
+                    )}
                   </li>
                 );
               })}
@@ -84,6 +90,7 @@ export function PricingPage() {
             </dl>
           </section>
         )}
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

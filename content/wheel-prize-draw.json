@@ -1,12 +1,12 @@
 {
-  "title": "Prize Draw Wheel – Spin to Pick a Winner | Spin the Wheel",
-  "description": "Spin the prize draw wheel to pick a winner from your entrant list, with an optional remove-winner mode for multiple prizes. Free, no sign-up.",
-  "h1": "Prize draw wheel: spin to pick a winner",
-  "heroText": "The prize draw wheel picks your winner in one public spin. Paste the entrant list, spin, and one name is drawn with an equal chance on your own device. Free, no sign-up, and nothing is uploaded.",
+  "title": "Spin the Wheel – Prize Draw Wheel: Free Raffle Spinner",
+  "description": "Paste your entrants and spin a free prize draw wheel. Every entry gets the same chance, the draw runs in your browser, no sign-up.",
+  "h1": "Prize Draw Wheel",
+  "heroText": "The prize draw wheel takes your entrants as a plain list: one name or ticket number per line, then a click picks the winner with every entry carrying exactly the same chance. The draw happens on your own device in your browser, it is free, and nothing about your list is sent anywhere.",
   "ctas": [
     {
-      "label": "Spin for a winner now",
-      "href": "/wheels/prize-draw/",
+      "label": "Spin for a winner",
+      "href": "/",
       "primary": true
     },
     {
@@ -18,96 +18,168 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "From entrant list to winner in three steps.",
-      "steps": [
-        {
-          "title": "Paste the entrants",
-          "body": "One name per line; each line becomes one equal slice on the wheel."
-        },
-        {
-          "title": "Spin live",
-          "body": "Click to spin in front of the room or the stream, so the audience sees the draw happen rather than trusting a claim about it."
-        },
-        {
-          "title": "Remove and repeat",
-          "body": "Turn on remove-winner mode and each drawn name leaves the wheel, so the second and third prizes go to new winners."
-        }
-      ],
-      "image": {
-        "src": "/images/raffle-drum.png",
-        "alt": "A hand holding a numbered raffle ticket beside a drum of tickets",
-        "credit": "Jonathan Cooper via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-ticket-with-numbers-on-it-27639885/"
+      "title": "From list to winner in three moves",
+      "body": "No setup, no accounts for entrants, no software: the whole draw is a list and a click."
+    },
+    {
+      "id": "old-ways",
+      "title": "Next to the old ways",
+      "body": "Prize draws predate computers, and each method carries its own catch. Here is how the wheel compares, and where each one still earns its keep.",
+      "table": {
+        "caption": "Prize draw methods compared",
+        "columns": [
+          "Method",
+          "Fair draw",
+          "Everyone sees it",
+          "Best for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Names in a hat",
+              "Yes, if the papers are identical and well shaken",
+              "No, only the person drawing sees inside",
+              "Small parties where the ritual is the fun"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "names-in-a-hat",
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinawheel.net/"
+          },
+          {
+            "cells": [
+              "Cardboard prize wheel",
+              "Rarely; pegs and wear add bias over time",
+              "Yes, very",
+              "Fetes and events, for show more than fairness"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cardboard-prize-wheel",
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinawheel.net/"
+          },
+          {
+            "cells": [
+              "Asking a friend to pick",
+              "No",
+              "Yes",
+              "Nothing; it is where arguments start"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "asking-a-friend",
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://spinawheel.net/"
+          },
+          {
+            "cells": [
+              "Spin the Wheel prize draw wheel",
+              "Yes, a uniform random draw on every spin",
+              "Yes, live on screen",
+              "Giveaways, raffles and stream draws"
+            ],
+            "status": "working",
+            "recordKey": "spin-the-wheel-prize-draw",
+            "observedAt": "2026-11-27"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
       }
     },
     {
-      "id": "why-a-wheel",
-      "title": "Why draw the winner on a wheel",
-      "body": "A drawn winner needs to look fair to the people who entered, not just be fair. The wheel shows every entrant as a slice, spins where everyone can see, and gives each name the same chance, which is what a folded-paper drum approximates and a silent script hides.",
-      "items": [
+      "id": "running-a-giveaway",
+      "title": "Running a giveaway on it",
+      "body": "The wheel doubles as a giveaway wheel for channel and community prizes. A draw that entrants trust is mostly procedure:",
+      "steps": [
         {
-          "title": "Every entrant sees the odds",
-          "body": "One line, one slice: entrants can count the slices themselves."
+          "title": "Freeze the list first",
+          "body": "Collect entrants as one line per person or ticket number, close the list, and say it is closed before the first spin."
         },
         {
-          "title": "The spin is the audit",
-          "body": "No hidden step between the list and the winner."
+          "title": "Spin in the open",
+          "body": "Draw on a shared screen or stream, so the winning line lands while everyone watches."
         },
         {
-          "title": "Multiple prizes, no re-draws",
-          "body": "Remove-winner mode keeps later prizes away from earlier winners automatically."
+          "title": "Record, then redraw",
+          "body": "Note the winner, delete their line, and spin again for the next prize. Each remaining entry keeps its even chance at every round."
         }
       ]
     },
     {
-      "id": "entries-and-odds",
-      "title": "Extra entries and odds",
-      "body": "If one entrant holds three tickets, list that name three times and it carries three slices, three times the chance of a single-ticket entrant. State the rule before the draw so entrants know how the odds were set."
-    },
-    {
-      "id": "when-to-use-something-else",
-      "title": "When a different tool fits better",
-      "body": "For large giveaways with thousands of comments, the giveaway winner picker handles long lists faster than a readable wheel. For splitting entrants into winning groups, the random team generator divides the list in one step."
+      "id": "big-lists",
+      "title": "Hundreds of entrants",
+      "body": "A big raffle still works the same way, but if you also need winners grouped or split across prize tiers, the random name picker and the ready-made wheels hub cover the neighbouring jobs."
     }
   ],
   "faq": [
     {
-      "question": "Is the winner chosen fairly?",
-      "answer": "Yes. The spin draws one name with the same chance as every other name on the wheel, using a cryptographic random function in your browser at the moment of the draw."
+      "question": "What exactly should I paste in?",
+      "answer": "One entry per line: a name, a ticket number or a ticket number with a name. Empty lines are ignored, and each line you keep is one equal slice in the draw."
     },
     {
-      "question": "Can someone have a better chance of winning?",
-      "answer": "Only by holding more entries. List a name once per ticket and each entry gets its own slice; a name listed three times is three times as likely as a single-entry name."
+      "question": "Can I draw several prizes from one list?",
+      "answer": "Yes. After each winner, delete their line and spin again for the next prize. That keeps every remaining entrant's chance level across all the rounds instead of letting early winners re-enter."
     },
     {
-      "question": "Can I draw several winners?",
-      "answer": "Yes. Enable remove-winner mode and spin again after each prize; each drawn name is removed, so no one wins twice before everyone has won once."
+      "question": "Can entrants watch the draw happen?",
+      "answer": "Yes. Show your screen on a call or stream and spin live, so the result lands in front of everyone at once and nobody has to take a screenshot's word for it."
     },
     {
-      "question": "Will entrants' names be stored anywhere?",
-      "answer": "No. The list stays on your device and the draw is computed locally, so entrants' names are never uploaded or kept."
-    },
-    {
-      "question": "What if two entrants share a name?",
-      "answer": "They are drawn as separate slices, exactly as separate tickets would be. If that could confuse the room, add an initial or ticket number to one of the lines."
+      "question": "Can I check the draw afterwards?",
+      "answer": "The method, including how the winning entry is chosen and why every line carries the same chance, is written out on our fairness page, so you can point entrants at it instead of explaining the maths yourself."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Prize Draw Wheel",
-    "applicationCategory": "UtilityApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Spin the Wheel",
-      "url": "https://spinthewheel.date/"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Prize Draw Wheel",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any web browser",
+        "description": "A free prize draw and raffle wheel: paste entrants one per line and spin for a winner drawn uniformly at random in the visitor's browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What exactly should I paste in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One entry per line: a name, a ticket number or a ticket number with a name. Each line you keep is one equal slice in the draw."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I draw several prizes from one list?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. After each winner, delete their line and spin again for the next prize."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can entrants watch the draw happen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Show your screen on a call or stream and spin live, so the result lands in front of everyone at once."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I check the draw afterwards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The method is written out on our fairness page, so you can point entrants at it instead of explaining the maths yourself."
+            }
+          }
+        ]
+      }
+    ]
   }
 }
