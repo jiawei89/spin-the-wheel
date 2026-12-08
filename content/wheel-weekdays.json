@@ -1,103 +1,139 @@
 {
-  "title": "Weekday Wheel – Spin to Pick a Day | Spin the Wheel",
-  "description": "Let the weekday wheel pick the day: seven slices from Monday to Sunday, equal odds, free, no sign-up, runs on your device.",
-  "h1": "Weekday wheel: spin to pick a day",
-  "heroText": "The weekday wheel picks a day of the week for you in one spin. Seven slices, Monday through Sunday, an equal 1-in-7 chance each, drawn on your own device, free and without a sign-up.",
+  "title": "Spin the Wheel – Weekday Wheel: Free Day Picker",
+  "description": "A free weekday wheel with seven slices, Monday to Sunday. Spin once and let it pick the day, right in your browser, no sign-up.",
+  "h1": "Weekday Wheel",
+  "heroText": "The weekday wheel holds seven equal slices, Monday through Sunday, so picking a day stops being a group negotiation. One click lands on a day, every day with the same chance, drawn on your own device. It is free, runs in your browser and needs no account.",
   "ctas": [
     {
-      "label": "Spin for a day now",
-      "href": "/wheels/weekdays/",
+      "label": "Spin for a day",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Browse all preset wheels",
-      "href": "/wheels/",
+      "label": "Try the yes or no wheel",
+      "href": "/yes-no-wheel/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Open, spin, read the day.",
-      "steps": [
-        {
-          "title": "Spin",
-          "body": "Click the wheel and it turns through the seven days, slowing to a stop."
-        },
-        {
-          "title": "Read the day",
-          "body": "The day under the pointer is the pick: the meeting slot, the date night or the day the bin goes out."
-        },
-        {
-          "title": "Keep or redraw",
-          "body": "If the schedule truly rules a day out, spin again rather than arguing; a redraw is still faster than a debate."
-        }
-      ]
-    },
-    {
-      "id": "what-it-settles",
-      "title": "What the wheel settles",
-      "body": "Weeks have seven equal candidates and no natural favourite, which is exactly why choosing one by hand drags on. The wheel gives every day the same 1-in-7 chance and ends the discussion.",
+      "id": "what-it-decides",
+      "title": "What a picked day settles",
+      "body": "A date is the kind of choice groups argue about longest, because every option costs someone something. The wheel ends the loop in one spin.",
       "items": [
         {
-          "title": "Meeting slots",
-          "body": "Let the wheel place the recurring call instead of the loudest calendar."
+          "title": "Chore and errand day",
+          "body": "Let the wheel fix which day the big clean or the supermarket run happens, so it actually happens."
+        },
+        {
+          "title": "Meeting slot",
+          "body": "Paste only the days that work for everyone, spin, and book the one that lands."
         },
         {
           "title": "Date night",
-          "body": "Couples fix the day in one spin and spend the saved discussion on the plan itself."
+          "body": "Couples use it to pick which evening this week belongs to them, instead of a thread that dies on Tuesday."
         },
         {
-          "title": "Household rotas",
-          "body": "Bin day, car day, cleaning day: spin once and the week is assigned."
+          "title": "Posting day",
+          "body": "Creators and small teams spin for the day a newsletter, video or drop goes out."
         }
       ]
     },
     {
-      "id": "fair-results",
-      "title": "Fair and local",
-      "body": "The draw runs on your device the moment you spin; nothing is uploaded and no account is needed. Each day carries the same chance on every spin."
+      "id": "worked-example",
+      "title": "Picking the team lunch day",
+      "body": "A worked example for a team of five spread over two offices:",
+      "steps": [
+        {
+          "title": "List the real candidates",
+          "body": "Delete the days that cannot work, leaving Monday, Wednesday and Friday in the box."
+        },
+        {
+          "title": "Spin on the call",
+          "body": "Share the screen, spin once, and Friday comes up while everyone watches."
+        },
+        {
+          "title": "Book it",
+          "body": "The day is chosen fairly, nobody lobbied for it, and the calendar invite goes out before the call ends."
+        }
+      ]
     },
     {
-      "id": "related-picks",
-      "title": "Related picks",
-      "body": "For the meal on the day you picked, the dinner wheel chooses the food. For the person tied to a chore on that day, the chore wheel spins the names."
+      "id": "related-wheels",
+      "title": "Wheels that pair with it",
+      "body": "Days settle when, and these settle what and whether: the what to eat wheel picks the menu for the day that lands, and the yes or no wheel answers a plain two-way question. Why every day has the same chance is on our fairness page."
     }
   ],
   "faq": [
     {
-      "question": "Does the wheel skip days that already came up?",
-      "answer": "No. Every spin treats all seven days as candidates, so the same day can win twice. That is the behaviour you want for a weekly slot that may legitimately repeat."
+      "question": "Can I remove days that do not work?",
+      "answer": "Yes. Delete any slice's day from the list before you spin, and the wheel draws only from the days left. A three-day week and a full seven-day week both work the same way."
     },
     {
-      "question": "Is Monday really as likely as Saturday?",
-      "answer": "Yes. Each day sits on one slice and every spin draws one of the seven with the same 1-in-7 chance, computed on your device."
+      "question": "Does every day have the same chance?",
+      "answer": "Yes. The result is drawn uniformly at random from the list as it stands, so with seven days loaded each has one chance in seven, and with three loaded, one in three."
     },
     {
-      "question": "Can I use it to build a rota for several weeks?",
-      "answer": "Spin once per week and note the result. For a fixed pattern you already know, write it down; the wheel is for when no one wants to own the choice."
+      "question": "Can it pick more than weekdays?",
+      "answer": "Yes. The list takes any options you type or paste: month ends, shift dates, or anything else a group needs to settle with one fair pick."
     },
     {
-      "question": "What if I only want a weekday, never the weekend?",
-      "answer": "This preset keeps all seven days so any spin is valid. For a five-day-only pick, the main picker wheel takes a Monday-to-Friday list and gives each day an equal slice."
+      "question": "Is there anything to install or pay?",
+      "answer": "No. The weekday wheel runs free in your browser on your own device, with no account."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Weekday Wheel",
-    "applicationCategory": "UtilityApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Spin the Wheel",
-      "url": "https://spinthewheel.date/"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Weekday Wheel",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any web browser",
+        "description": "A free preset wheel with seven slices, Monday to Sunday; the pick is drawn uniformly at random in the visitor's browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I remove days that do not work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Delete any slice's day from the list before you spin, and the wheel draws only from the days left."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does every day have the same chance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The result is drawn uniformly at random from the list as it stands."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it pick more than weekdays?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The list takes any options you type or paste: month ends, shift dates, or anything else a group needs to settle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there anything to install or pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The weekday wheel runs free in your browser on your own device, with no account."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

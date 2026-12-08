@@ -1,85 +1,76 @@
 {
-  "title": "Letter Wheel A–Z – Spin for a Random Letter | Spin the Wheel",
-  "description": "Spin the alphabet for one random letter from A to Z. Twenty-six equal slices, one fair result in your browser. Free, no sign-up, nothing uploaded.",
-  "h1": "Letter wheel A–Z",
-  "heroText": "This letter wheel spins the alphabet for you: 26 slices from A to Z, one click, one random letter drawn on your device with a cryptographically secure random generator. Free, no sign-up, nothing uploaded.",
+  "title": "Letter Wheel A–Z – Free Random Letter Picker | Spin the Wheel",
+  "description": "Pick a random letter from A to Z: 26 slices, one click, one even cryptographic draw in your browser. Free, no sign-up, nothing uploaded.",
+  "h1": "Letter Wheel A–Z",
+  "heroText": "Need a random letter for a spelling game, a phonics drill or the first player's initial? This preset wheel carries all 26 letters A to Z as slices, and one click draws one of them with an even cryptographic chance on your device. Free, no sign-up, nothing uploaded.",
   "ctas": [
     {
-      "label": "Spin now",
+      "label": "Spin for a letter",
       "href": "/wheels/letters/",
       "primary": true
+    },
+    {
+      "label": "Pick random names instead",
+      "href": "/random-name-picker/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "The whole alphabet, preset and ready.",
+      "body": "The whole alphabet is already on the wheel.",
       "steps": [
         {
-          "title": "Open the wheel",
-          "body": "Twenty-six equal slices, one for each letter from A to Z."
+          "title": "Open the page",
+          "body": "The 26 letters A to Z sit on the wheel as evenly sized slices, in alphabet order."
         },
         {
-          "title": "Spin",
-          "body": "One click turns the wheel and it stops on a single letter."
+          "title": "Click to spin",
+          "body": "One click draws one letter with crypto.getRandomValues, so each letter has exactly a one-in-26 chance."
         },
         {
           "title": "Use the letter",
-          "body": "Read it out for the round, then spin again for the next one."
+          "body": "Find a country starting with S, spell a word beginning with M, or award the point to everyone whose name starts with the drawn letter. Spin again for the next round."
         }
       ]
     },
     {
-      "id": "games-and-groups",
-      "title": "Games and groups",
-      "body": "A random letter is a game key, a sorting key and a teaching tool at once.",
+      "id": "letters-at-work",
+      "title": "Where a random letter earns its keep",
+      "body": "Letters unlock games that a number cannot, because most words and names have a first letter.",
       "items": [
         {
           "title": "Word games",
-          "body": "Scattergories-style rounds, spelling bees, name a country starting with the letter. One spin sets the round."
+          "body": "Categories, scattergories, name a city: the drawn letter sets the round, and the group races to fill it."
         },
         {
-          "title": "Grouping people by letter",
-          "body": "Hand out letters, spin, and everyone holding the letter that comes up forms a team. It mixes people better than counting off in rows."
+          "title": "Phonics and spelling drills",
+          "body": "Ask the class for the sound, a word and a sentence that begin with the letter the wheel shows."
         },
         {
-          "title": "Random picks in class",
-          "body": "Letter of the day, show-and-tell order, which table clears up first."
+          "title": "Party ice-breakers",
+          "body": "Everyone shares a fact about themselves that starts with the drawn letter. The wheel keeps the prompts coming."
         }
       ]
-    },
-    {
-      "id": "fair-and-simple",
-      "title": "Fair, and honest about what it is not",
-      "body": "Each letter has a one-in-26 chance: the draw uses crypto.getRandomValues, the browser's cryptographically secure random generator documented by [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues), so no letter is favoured and the animation cannot change the result. If the job is really about people rather than letters, the [random team generator](/random-team-generator/) splits a typed list of names into balanced teams directly."
-    },
-    {
-      "id": "spin-now",
-      "title": "Need a letter?",
-      "body": "The alphabet wheel above is ready: one click, one letter from A to Z."
     }
   ],
   "faq": [
     {
-      "question": "Does the wheel use all 26 letters?",
-      "answer": "Yes, A through Z, each with an equal one-in-26 chance on every spin."
+      "question": "Are all 26 letters equally likely?",
+      "answer": "Yes. Each spin draws its letter with crypto.getRandomValues on your device, so every letter from A to Z has exactly one chance in 26."
     },
     {
-      "question": "Can I spin for vowels only?",
-      "answer": "Not on this preset; the letters are fixed A to Z. For a custom set, type just the letters you want — for example the five vowels — as a list on the [random name picker](/random-name-picker/) and spin that."
+      "question": "Can I use just vowels, or fewer letters?",
+      "answer": "Not on this preset, which is fixed to the full alphabet. To spin a custom set of letters, open the homepage builder and paste the letters you want as a list."
     },
     {
-      "question": "Is it random, or do some letters come up more?",
-      "answer": "It is random. The draw uses a cryptographically secure generator, and each slice covers the same share of the wheel, so no letter is favoured."
+      "question": "Is a letter wheel good for picking people?",
+      "answer": "It works when people are known by initials, but the fairer tool is the random name picker, which draws whole names from your list with the same even chance."
     },
     {
-      "question": "Does the draw use the internet?",
-      "answer": "No. The result is made on your device, so a spin involves no round trip to any server."
-    },
-    {
-      "question": "Is there a limit on spins?",
-      "answer": "No. The wheel runs in your browser, so spin as often as the game needs."
+      "question": "Does the wheel keep a record of letters drawn?",
+      "answer": "No. Each spin is drawn fresh on your device and nothing is stored, so the same letter can come up twice, exactly like drawing tiles from a full bag each time."
     }
   ],
   "schema": {
@@ -88,53 +79,27 @@
       {
         "@type": "SoftwareApplication",
         "name": "Letter Wheel A–Z",
-        "url": "https://spinthewheel.date/wheels/letters/",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any modern browser",
-        "isAccessibleForFree": true,
-        "description": "A 26-slice wheel that returns one random letter from A to Z per spin, in the browser."
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Spin the Wheel"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does the wheel use all 26 letters?",
+            "name": "Are all 26 letters equally likely?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, A through Z with equal chances."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I spin for vowels only?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Type the letters you want as a list on the random name picker and spin that."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is it random, or do some letters come up more?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Random, with a cryptographically secure draw and equal slices."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the draw use the internet?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, the result is made on your device."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is there a limit on spins?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, spin as often as you need."
+              "text": "Yes. Each spin draws its letter with crypto.getRandomValues on your device, so every letter has one chance in 26."
             }
           }
         ]

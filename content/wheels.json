@@ -1,122 +1,210 @@
 {
-  "title": "Wheel Templates – All Preset Wheels | Spin the Wheel",
-  "description": "Browse every preset wheel on Spin the Wheel: yes or no, dice, numbers, letters, chores and more. Free in your browser, no sign-up, nothing uploaded.",
-  "h1": "All wheels: pick a preset and spin",
-  "heroText": "Every wheel this site runs, in one place. Each page is a wheel template that loads with its entries already in place: click the wheel, it spins, and one entry is drawn at random on your own device. Nothing to install, no account, and your list never leaves your browser.",
+  "title": "Wheel Templates – Ready-Made Wheels | Spin the Wheel",
+  "description": "Free wheel templates you can spin right away: yes or no, numbers, dice, coin flip, letters, truth or dare, chores and more. Open one and spin.",
+  "h1": "Preset Wheels – Ready-Made Wheel Templates",
+  "heroText": "Every wheel here is already filled in. Pick the decision you are facing — a yes or no wheel for a quick call, numbers for a draw, truth or dare for the party — open it, and spin. No building, no pasting, no account.",
   "ctas": [
     {
       "label": "Spin the yes or no wheel",
       "href": "/wheels/yes-no/",
       "primary": true
+    },
+    {
+      "label": "Build a custom wheel",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-to-use",
-      "title": "How any wheel works",
-      "body": "Every preset here runs on the same engine, so learning one teaches you all twelve. The whole thing happens on your device: your list is never uploaded, and the winner is drawn with your browser's own cryptographically secure random number generator.",
+      "title": "How to use a preset wheel",
+      "body": "A preset wheel is the site's own wheel spinner with the entries already set, so you skip setup entirely.",
       "steps": [
         {
-          "title": "Pick a wheel",
-          "body": "Choose the preset that matches your decision below. Each one arrives with sensible entries already loaded, so you can spin it the moment the page opens."
-        },
-        {
-          "title": "Edit the entries if you like",
-          "body": "Every wheel accepts a pasted or typed list, so you can replace the preset with your own options. The wheel redraws its slices to match, keeping each entry the same width."
+          "title": "Open the wheel that matches your decision",
+          "body": "The table below lists every template. Each one opens with its slices in place, ready to spin on any phone, tablet or computer."
         },
         {
           "title": "Spin and read the result",
-          "body": "One click spins the wheel. It slows, stops on one slice, and the result is shown on screen. Spin again as often as you need; a fresh, uniformly random draw decides every turn."
+          "body": "One click stops the wheel on one entry, drawn uniformly at random with the browser's cryptographic random source. Spin as often as you like."
+        },
+        {
+          "title": "Swap to a custom wheel when your entries differ",
+          "body": "If your options are your own, paste them into the main wheel. For numbers of your own choosing, the [random number wheel](/random-number-wheel/) takes any range you set, and the [custom range wheel](/wheels/custom-range/) is the preset version of the same job. For names, use the [random name picker](/random-name-picker/)."
         }
       ]
     },
     {
       "id": "browse",
-      "title": "Browse the wheels",
-      "body": "Find the one preset that matches the decision in front of you, open it, and spin. If none fits, the [random name picker](/random-name-picker/) takes any list you paste, and the [custom number wheel](/wheels/custom-range/) draws from any range you set.",
-      "items": [
-        {
-          "title": "Yes or No",
-          "body": "The [yes or no wheel](/wheels/yes-no/) settles a two-way call in one spin."
-        },
-        {
-          "title": "Numbers 1–10",
-          "body": "A quick draw of a small number, for games and small stakes. [Open it](/wheels/numbers-1-10/)."
-        },
-        {
-          "title": "Numbers 1–20",
-          "body": "The same draw with twice the range. [Open it](/wheels/numbers-1-20/)."
-        },
-        {
-          "title": "Custom range",
-          "body": "Set your own minimum and maximum and spin for any integer in between. [Open it](/wheels/custom-range/)."
-        },
-        {
-          "title": "Dice 1–6",
-          "body": "A die that cannot roll off the table. [Open it](/wheels/dice-1-6/)."
-        },
-        {
-          "title": "Coin flip",
-          "body": "Heads or tails with a visible, fair draw. [Open it](/wheels/coin-flip/)."
-        },
-        {
-          "title": "Letters",
-          "body": "Spin for one letter of the alphabet, for games and initials. [Open it](/wheels/letters/)."
-        },
-        {
-          "title": "Truth or Dare",
-          "body": "Pick a turn's challenge for the group. [Open it](/wheels/truth-or-dare/)."
-        },
-        {
-          "title": "What to Eat",
-          "body": "Settle dinner when the table cannot. [Open it](/wheels/what-to-eat/)."
-        },
-        {
-          "title": "Weekdays",
-          "body": "Draw a day of the week for schedules and timers. [Open it](/wheels/weekdays/)."
-        },
-        {
-          "title": "Chores",
-          "body": "Decide who does what, fairly and out loud. [Open it](/wheels/chores/)."
-        },
-        {
-          "title": "Prize Draw",
-          "body": "Draw a winner from a list of names, the same way a [giveaway winner picker](/wheels/prize-draw/) works for stream giveaways."
-        }
-      ],
+      "title": "Browse the collection",
+      "body": "Twelve templates, each one page, each ready to spin. Where a template needs nothing from you, it opens straight on the wheel.",
       "table": {
-        "caption": "Ways people pick at random, and how each one holds up",
+        "caption": "Ready-made wheels on Spin the Wheel",
+        "columns": [
+          "Wheel",
+          "Entries",
+          "Best for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Yes or No",
+              "2",
+              "Any binary call: go or stay, do it or skip it"
+            ],
+            "status": "working",
+            "recordKey": "wheel-yes-no",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Numbers 1–10",
+              "10",
+              "Quick draws with young kids and small groups"
+            ],
+            "status": "working",
+            "recordKey": "wheel-1-10",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Numbers 1–20",
+              "20",
+              "Bigger classes and longer shortlists"
+            ],
+            "status": "working",
+            "recordKey": "wheel-1-20",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Custom range",
+              "Your own range",
+              "Any minimum and maximum you set yourself"
+            ],
+            "status": "working",
+            "recordKey": "wheel-custom-range",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Dice 1–6",
+              "6",
+              "Board games when the dice are lost"
+            ],
+            "status": "working",
+            "recordKey": "wheel-dice",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Coin flip",
+              "2",
+              "Heads or tails without a coin"
+            ],
+            "status": "working",
+            "recordKey": "wheel-coin",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Letters A–Z",
+              "26",
+              "Spelling games, phonics, picking a letter"
+            ],
+            "status": "working",
+            "recordKey": "wheel-letters",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Truth or Dare",
+              "Classic party prompts",
+              "Sleepovers and parties"
+            ],
+            "status": "working",
+            "recordKey": "wheel-truth-dare",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "What to Eat",
+              "Common food choices",
+              "Settling the dinner debate"
+            ],
+            "status": "working",
+            "recordKey": "wheel-eat",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Weekdays",
+              "7",
+              "Picking the day for an event or a chore rota"
+            ],
+            "status": "working",
+            "recordKey": "wheel-weekdays",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Chores",
+              "Common household jobs",
+              "Sharing the cleaning fairly"
+            ],
+            "status": "working",
+            "recordKey": "wheel-chores",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Prize Draw",
+              "Raffle-ready",
+              "Giveaways and raffles on a call"
+            ],
+            "status": "working",
+            "recordKey": "wheel-prize",
+            "observedAt": "2026-11-27"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "alternatives",
+      "title": "Compared with the old ways",
+      "body": "People have always had ways to leave a choice to chance. Here is how a preset wheel on this site lines up against them, honestly.",
+      "table": {
+        "caption": "A preset wheel against the usual methods",
         "columns": [
           "Method",
-          "Fair",
-          "Works for 30 options",
-          "Visible to a group",
-          "Verdict"
+          "Fair?",
+          "Handles many options?",
+          "Group can see it?"
         ],
         "rows": [
           {
             "cells": [
               "Names in a hat",
-              "Fair if papers are identical and shaken",
-              "Yes, but slow to prepare",
-              "Only the person drawing sees it",
-              "Lovely for small parties"
+              "Fair if papers are identical and well shaken",
+              "Limited by paper and hat size",
+              "Only the person drawing sees it"
             ],
-            "status": "unconfirmed",
-            "recordKey": "drawing-from-a-hat",
+            "status": "working",
+            "recordKey": "hat",
             "observedAt": "2026-11-27",
-            "sourceUrl": "https://whimwheel.com/"
+            "sourceUrl": "https://spinawheel.net/"
           },
           {
             "cells": [
               "Coin toss",
               "Close to 50/50",
-              "No, two outcomes only",
-              "Yes",
-              "Great if you only have two options"
+              "Two outcomes only",
+              "Yes"
             ],
-            "status": "unconfirmed",
-            "recordKey": "flipping-a-coin",
+            "status": "working",
+            "recordKey": "coin",
             "observedAt": "2026-11-27",
             "sourceUrl": "https://spinawheel.net/"
           },
@@ -124,12 +212,11 @@
             "cells": [
               "Cardboard prize wheel",
               "Rarely; pegs and wear add bias",
-              "Usually 8 to 24 slices max",
-              "Very",
-              "Fun, not trustworthy"
+              "Usually 8 to 24 slices",
+              "Very"
             ],
-            "status": "unconfirmed",
-            "recordKey": "cardboard-prize-wheel",
+            "status": "working",
+            "recordKey": "cardboard",
             "observedAt": "2026-11-27",
             "sourceUrl": "https://spinawheel.net/"
           },
@@ -138,26 +225,23 @@
               "Asking a friend to pick",
               "No",
               "Yes",
-              "Yes",
-              "Starts arguments"
+              "Yes, but it starts arguments"
             ],
-            "status": "unconfirmed",
-            "recordKey": "asking-a-friend",
+            "status": "working",
+            "recordKey": "friend",
             "observedAt": "2026-11-27",
-            "sourceUrl": "https://whimwheel.com/"
+            "sourceUrl": "https://spinawheel.net/"
           },
           {
             "cells": [
-              "WhimWheel",
-              "Yes, each entry exactly 1/n",
-              "Yes",
-              "Yes, with full screen",
-              "What we reach for now"
+              "Spin the Wheel presets",
+              "Yes, uniform draw from a cryptographic random source",
+              "Any number of entries on the custom wheel",
+              "Yes, shown on screen"
             ],
-            "status": "unconfirmed",
-            "recordKey": "whimwheel",
-            "observedAt": "2026-11-27",
-            "sourceUrl": "https://whimwheel.com/"
+            "status": "working",
+            "recordKey": "spinthewheel",
+            "observedAt": "2026-11-27"
           }
         ],
         "lastCheckedAt": "2026-11-27"
@@ -165,7 +249,7 @@
     },
     {
       "id": "preset-wheels-directory",
-      "title": "All Wheels",
+      "title": "Preset Wheels",
       "body": "",
       "table": {
         "columns": [
@@ -179,7 +263,7 @@
           {
             "cells": [
               "Number of Options",
-              "✓ Any number of entries",
+              "✓ Unlimited",
               "Limited by paper/hat size",
               "✗ Only 2 choices",
               ""
@@ -348,27 +432,63 @@
   ],
   "faq": [
     {
-      "question": "Can I put my own list on any of these wheels?",
-      "answer": "Yes. Every preset accepts a pasted or typed list, so you can swap its entries for your own options. The wheel redraws to match, and each entry keeps an equal share of the wheel."
+      "question": "What is the difference between a preset wheel and building my own?",
+      "answer": "A preset wheel opens with its entries already chosen: the dice wheel carries 1 to 6, the letter wheel carries A to Z, and so on. Building your own on the homepage means typing or pasting your own entries instead. If your decision is one the presets cover, the preset is faster; if your entries are unique to you, build the wheel."
     },
     {
-      "question": "Where is the result actually decided?",
-      "answer": "On your device. The spin and the draw both run in your browser, nothing is uploaded, and the winning entry comes from a cryptographically secure random number generator. Our fairness page explains what that means in practice."
+      "question": "Can I put my own names or options on one of these wheels?",
+      "answer": "Yes. The presets are starting points, not limits. Paste your own list into the [random name picker](/random-name-picker/) for names, or set any minimum and maximum on the [custom range wheel](/wheels/custom-range/). The spinning result comes from the same fair random source on every wheel on the site."
     },
     {
-      "question": "Is there a wheel for picking students in class?",
-      "answer": "Yes. The classroom random name picker page covers calling on students fairly, and any name list you paste works on the name picker too, with the whole class watching the draw on screen."
+      "question": "Do I need to sign up or pay to spin these wheels?",
+      "answer": "No. Every wheel template is free and runs on your own device, with no account and nothing uploaded. There is a paid plan for cloud generation, but nothing on this page needs it. If you want to know how the draws stay fair, see [how the wheel picks winners](/randomness/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "All wheels: pick a preset and spin",
-    "description": "Browse every preset wheel on Spin the Wheel: yes or no, dice, numbers, letters, chores and more. Free in your browser, no sign-up, nothing uploaded.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Spin the Wheel",
-      "url": "https://spinthewheel.date/"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Preset Wheels – Ready-Made Wheel Templates",
+        "url": "https://spinthewheel.date/wheels/",
+        "author": {
+          "@type": "Organization",
+          "name": "Spin the Wheel"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Spin the Wheel"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between a preset wheel and building my own?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A preset wheel opens with its entries already chosen; building your own means typing or pasting your own entries on the homepage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I put my own names or options on one of these wheels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste your own list into the random name picker or set a custom number range; every wheel uses the same fair random source."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to sign up or pay to spin these wheels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every wheel template is free and runs on your own device, with no account and nothing uploaded."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

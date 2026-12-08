@@ -1,85 +1,81 @@
 {
-  "title": "Number Wheel 1–10 – Spin for a Random Number | Spin the Wheel",
-  "description": "Spin for a random number between 1 and 10. Ten equal slices, one fair result drawn on your device. Free, no sign-up, and nothing is uploaded.",
-  "h1": "Number wheel 1–10",
-  "heroText": "The number wheel 1–10 gives you one random number between 1 and 10 in a single spin. Ten equal slices, one click, and the result is drawn on your device with a cryptographically secure random generator. Nothing to install, no sign-up, nothing uploaded.",
+  "title": "Number Wheel 1–10 – Free Preset Spinner | Spin the Wheel",
+  "description": "Spin a number wheel with the digits 1 to 10 already set. One click, one uniform draw made on your device. Free, no sign-up, nothing uploaded.",
+  "h1": "Number Wheel 1–10",
+  "heroText": "Pick a number from one to ten without counting in your head. This preset wheel carries the ten digits as slices, and one click draws one of them with an even, cryptographic chance. It is free, needs no sign-up, and the draw happens on your device, so nothing is uploaded.",
   "ctas": [
     {
-      "label": "Spin now",
+      "label": "Spin for a number 1–10",
       "href": "/wheels/numbers-1-10/",
       "primary": true
+    },
+    {
+      "label": "Set your own range instead",
+      "href": "/wheels/custom-range/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "The preset is fixed, so the wheel is ready the moment the page opens.",
+      "body": "The wheel is ready before you touch it.",
       "steps": [
         {
-          "title": "Check the slices",
-          "body": "The wheel shows ten equal slices, numbered 1 through 10."
+          "title": "Open the page",
+          "body": "The slices show 1 through 10, evenly sized, in the order they appear on a clock face."
         },
         {
-          "title": "Spin",
-          "body": "One click on the wheel or the spin button, and it turns until it stops on a single number."
+          "title": "Click to spin",
+          "body": "The draw uses crypto.getRandomValues, so every digit has exactly the same one-in-ten chance."
         },
         {
-          "title": "Read and repeat",
-          "body": "Every spin is independent, so the same number can come up again. Spin as often as you need."
+          "title": "Use the number",
+          "body": "Call on student 7, count out seven jumping jacks, or award the seventh prize. Spin again for the next pick."
         }
       ]
     },
     {
-      "id": "what-people-use-it-for",
-      "title": "What people use it for",
-      "body": "Ten options is enough for most everyday draws, from classroom picks to playground rules.",
+      "id": "classroom-uses",
+      "title": "Where a 1–10 wheel earns its keep",
+      "body": "Ten is the range most small games and classrooms already work in.",
       "items": [
         {
-          "title": "Classroom picks",
-          "body": "Number the seats or the worksheets 1 to 10 and spin instead of choosing hands, so the choice never falls on whoever sits nearest."
+          "title": "Cold calls",
+          "body": "Number your students or your question cards 1 to 10 and let the wheel choose who answers."
         },
         {
-          "title": "Quick stakes in games",
-          "body": "Higher or lower, closest guess wins, odd or even. A number from 1 to 10 covers most playground rules."
+          "title": "Exercise games",
+          "body": "Ten reps, ten seconds, ten jumps: the wheel sets the count and the group does the work."
         },
         {
-          "title": "Chores and turns",
-          "body": "Number ten tasks, spin, and the number decides who takes which one."
+          "title": "Small prize draws",
+          "body": "Ten tickets in a jar is a classic raffle size; the wheel draws the winning number with the same even chance."
         }
       ]
     },
     {
-      "id": "why-it-is-fair",
-      "title": "Why it is fair",
-      "body": "Each of the ten slices covers exactly one tenth of the wheel, and the result is drawn with crypto.getRandomValues, the browser's cryptographically secure random generator documented by [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues). The animation is only the display; the number is fixed before the wheel stops. Need a different range? The [random number wheel](/random-number-wheel/) takes any minimum and maximum you set."
-    },
-    {
-      "id": "spin-now",
-      "title": "Need a number between 1 and 10?",
-      "body": "The wheel above is ready: one click, one number from 1 to 10."
+      "id": "bigger-ranges",
+      "title": "Need more than ten?",
+      "body": "The same wheel exists in larger presets and in a version where you set the range yourself. For twenty numbers, open the [1–20 preset wheel](/wheels/numbers-1-20/); for any span, the [custom range wheel](/wheels/custom-range/) takes your own minimum and maximum."
     }
   ],
   "faq": [
     {
-      "question": "Can I change the range?",
-      "answer": "Not on this preset, which is fixed at 1 to 10. Set your own minimum and maximum on the [custom range wheel](/wheels/custom-range/), or use the ready-made [number wheel 1–20](/wheels/numbers-1-20/)."
-    },
-    {
       "question": "Are all ten numbers equally likely?",
-      "answer": "Yes. Every slice covers the same share of the wheel, and the draw uses a cryptographically secure generator, so each spin has the same ten chances."
+      "answer": "Yes. The result is drawn with crypto.getRandomValues on your device, giving each digit exactly one chance in ten. The fairness page documents the method."
     },
     {
-      "question": "Can the same number come up twice?",
-      "answer": "Yes, every spin is independent. For draws where each number should come up exactly once, switch on remove-winner mode on the custom range page and each drawn number leaves the wheel."
+      "question": "Can I spin 1 to 100?",
+      "answer": "Not on this preset, which stops at 10. Use the custom range wheel, where you type any minimum and maximum and the wheel renders that range."
     },
     {
-      "question": "Does it include 0?",
-      "answer": "No, the wheel runs from 1 to 10 exactly. A range that starts somewhere else is a job for the custom range wheel, where you set both ends."
+      "question": "Do I have to enter the numbers first?",
+      "answer": "No. The digits 1 to 10 are built in. You open the page and spin; there is no list to paste."
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes. The draw happens on your own device, so spins cost nothing and there is no sign-up."
+      "question": "Is anything saved about my spins?",
+      "answer": "No. The wheel runs on your device and keeps no history, and no account is needed. Each spin is drawn fresh."
     }
   ],
   "schema": {
@@ -88,53 +84,27 @@
       {
         "@type": "SoftwareApplication",
         "name": "Number Wheel 1–10",
-        "url": "https://spinthewheel.date/wheels/numbers-1-10/",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any modern browser",
-        "isAccessibleForFree": true,
-        "description": "A preset wheel of ten equal slices that returns one random number from 1 to 10 per spin, in the browser."
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Spin the Wheel"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I change the range?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "This preset is fixed at 1 to 10; set any range on the custom range wheel."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "Are all ten numbers equally likely?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, every slice is equal and the draw is cryptographically secure."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can the same number come up twice?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, spins are independent; remove-winner mode on the custom range page prevents repeats."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it include 0?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, the wheel runs from 1 to 10 exactly."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is it free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, the draw runs on your own device with no sign-up."
+              "text": "Yes. The result is drawn with crypto.getRandomValues on your device, giving each digit exactly one chance in ten."
             }
           }
         ]

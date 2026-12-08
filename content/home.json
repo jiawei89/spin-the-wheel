@@ -1,129 +1,218 @@
 {
-  "title": "Spin the Wheel – Free Random Picker Wheel",
-  "description": "Spin the wheel to pick a name, a number or a decision. A free wheel spinner that runs in your browser: no sign-up, no counting, results in seconds.",
-  "h1": "Spin the wheel: the free random picker",
-  "heroText": "Paste your options, click once, and the wheel gives a winner the whole room can see — free, right in your browser, nothing uploaded.",
+  "title": "Spin the Wheel – Free Wheel Spinner & Random Picker",
+  "description": "Spin the wheel to pick a name, number or option in seconds. Free, no sign-up: paste your list, spin once and get a fair, visible result everyone can trust.",
+  "h1": "Spin the Wheel",
+  "heroText": "Paste your list, spin the wheel, and get one fair result everyone in the room can see. It's free with no sign-up, and every pick is drawn right in your browser with a cryptographic random function — no account, no daily count, nothing to install.",
   "ctas": [
     {
-      "label": "Spin the wheel",
-      "href": "/",
+      "label": "Pick a name now",
+      "href": "/random-name-picker/",
       "primary": true
     },
     {
-      "label": "Browse ready-made wheels",
-      "href": "/wheels/",
+      "label": "Try the yes or no wheel",
+      "href": "/yes-no-wheel/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the wheel works",
-      "body": "Three steps, and none of them involves an account.",
+      "title": "How it works",
+      "body": "Three steps, start to finish. Most people get their first result in under a minute.",
       "steps": [
         {
-          "title": "Enter your options",
-          "body": "Type or paste a list of names or choices, one per line — or switch to the Number range tab and set a minimum and maximum instead."
+          "title": "1. Paste your entries",
+          "body": "Type or paste a list of names, options or choices — one per line. Each entry becomes a slice of the wheel spinner, so the whole group can see every option at once."
         },
         {
-          "title": "Shape the wheel",
-          "body": "Each line becomes its own slice of the wheel, so a class of 30 or a dinner list of 4 works the same way. Give the wheel a title if the room should see what is being drawn for."
+          "title": "2. Spin",
+          "body": "Click the wheel to spin it. The result is one entry drawn uniformly at random using crypto.getRandomValues, the browser's own cryptographic random function — the same source of randomness your browser uses to keep connections secure."
         },
         {
-          "title": "Click to spin",
-          "body": "The big Spin button starts the spin. The wheel runs entirely in your browser, so it starts instantly and keeps working when the room's Wi-Fi is struggling. Nothing is uploaded anywhere."
-        },
-        {
-          "title": "Read the result",
-          "body": "The winner lands on the pointer and shows in a clear result line: the entry, how many entries were on the wheel, and how many spins you have made. From there you can spin again, count the win, or remove the winner and spin the rest of the list."
+          "title": "3. Read the result",
+          "body": "The winner lands front and centre where everyone can see it. Spinning again draws a fresh entry, and the number wheel has an optional remove-winner mode so a number that has already come up cannot win twice."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/classroom-raised-hands.png",
+        "alt": "Pupils in a classroom raising their hands, waiting for the wheel to pick the next one",
+        "credit": "BOOM 💥 Photography via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/photo-of-a-pupils-sitting-in-a-classroom-with-raised-hands-12716111/"
+      }
     },
     {
       "id": "use-cases",
-      "title": "What people spin for",
-      "body": "One wheel covers the small decisions a group argues about.",
+      "title": "What people use it for",
+      "body": "The same wheel covers a classroom, a raffle and a Tuesday-night argument about dinner. Pick your situation and start from the tool built for it.",
       "items": [
         {
           "title": "Classroom picks",
-          "body": "Paste your class list, switch on Remove each winner, and nobody answers twice before everyone has had a turn."
+          "body": "Teachers call on students without favourites or repetition: paste the class list, spin, and the answer reads itself off the board."
         },
         {
-          "title": "Giveaway winners",
-          "body": "Spin on screen so entrants watch the draw happen live, then share the result with a screenshot."
+          "title": "Raffles and giveaways",
+          "body": "Paste entrants into the wheel for a prize draw the whole room watches. For a ready-to-spin raffle, use the [prize draw wheel](/wheels/prize-draw/)."
         },
         {
           "title": "Daily decisions",
-          "body": "What to eat, who goes first, which film tonight — the preset wheels below settle them in one spin."
+          "body": "When two options will not settle it, the [yes or no wheel](/yes-no-wheel/) gives a fast, fair verdict; the [what to eat wheel](/wheels/what-to-eat/) settles lunch."
         },
         {
-          "title": "Teams and numbers",
-          "body": "Pick captains one spin at a time, or use the number wheel with a range for anything that needs a fair number."
+          "title": "Groups and teams",
+          "body": "Split a list into balanced teams in one go with the [random team generator](/random-team-generator/) instead of counting off by hand."
+        },
+        {
+          "title": "Party games",
+          "body": "Keep a game night moving with the [truth or dare wheel](/wheels/truth-or-dare/) or browse every ready-made wheel below."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/game-night.png",
+        "alt": "Friends around a table playing a board game on a night in",
+        "credit": "cottonbro studio via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/women-snacking-on-pizza-while-playing-monopoly-4004432/"
+      }
     },
     {
       "id": "features",
-      "title": "Why this wheel spinner",
-      "body": "The things that matter when a whole room is watching.",
+      "title": "Why spin it here",
+      "body": "The free wheel runs entirely on your device and does the whole job. Nothing sits behind a sign-up, and your list never leaves your browser.",
       "items": [
         {
-          "title": "Free where others charge",
-          "body": "Every wheel on the site spins free, with no account, no sign-in and no watermark. The optional Plus plan only adds cloud-saved wheels and collected results."
+          "title": "Free, no sign-up",
+          "body": "Spin as often as you like with no account and no daily count. Paid plans exist only for cloud generations, which are sold separately on the [pricing page](/pricing/)."
         },
         {
-          "title": "Fair by construction",
-          "body": "Each spin draws one entry with your browser's cryptographic random generator. The animation is what you watch; the draw already happened before the wheel slows down."
+          "title": "Ready-made wheels",
+          "body": "Skip the setup with [wheel templates](/wheels/) for coin flips, dice, letters, chores and more — each one loads pre-filled and spins immediately."
         },
         {
-          "title": "Equal slices, not weighted entries",
-          "body": "Every option you paste becomes an exactly equal slice. Two names on the wheel? 50/50, every spin, with no hidden weighting."
+          "title": "Your list stays with you",
+          "body": "The free result is drawn on your own device, so the names you paste are never uploaded anywhere."
         },
         {
-          "title": "Ready-made wheel templates",
-          "body": "Yes or no, dice, coin flip, 1–10, letters and more open pre-filled from the Wheel templates library, so the common decisions need no typing at all."
+          "title": "Fair by design",
+          "body": "Every slice is the same size and every entry has exactly the same chance — see [how picks are made](/randomness/)."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Wheel spinner vs. the ways people pick now",
+        "columns": [
+          "Way to pick",
+          "Fair result",
+          "Handles many options",
+          "Setup"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Spin the Wheel wheel spinner",
+              "Yes, cryptographic draw",
+              "No stated cap on entries",
+              "Paste a list, seconds"
+            ],
+            "status": "working",
+            "recordKey": "cmp-wheel-spinner",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Names in a hat",
+              "Only if papers are identical",
+              "Slow to prepare",
+              "Write and fold every entry"
+            ],
+            "status": "working",
+            "recordKey": "cmp-hat",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Coin toss",
+              "Close to 50/50",
+              "Two outcomes only",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "cmp-coin",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Cardboard prize wheel",
+              "Pegs and wear add bias",
+              "Usually 8–24 slices",
+              "Physical build"
+            ],
+            "status": "working",
+            "recordKey": "cmp-cardboard",
+            "observedAt": "2026-11-27"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      }
     },
     {
       "id": "faq",
-      "title": "Spin the wheel FAQ",
-      "body": "Short answers to what people ask before their first spin."
-    },
-    {
-      "id": "start-spinning",
-      "title": "Ready when you are",
-      "body": "Paste your list above, press Spin, and let the wheel decide. When a common question needs no setup at all, open one of the preset wheels — yes or no, dice, 1–10 — and spin straight away.",
-      "items": []
+      "title": "Frequently asked questions",
+      "body": "Quick answers to what visitors ask before their first spin."
     }
   ],
-  "hero": {
-    "src": "/images/carnival-wheel.png",
-    "alt": "A colorful carnival wheel of prizes at an amusement park",
-    "caption": "A prize wheel decides in one spin.",
-    "credit": "Elina Volkova via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/colorful-wall-with-toys-in-amusement-park-18403904/"
-  },
   "faq": [
     {
       "question": "Is the wheel really random?",
-      "answer": "Yes. Each spin draws one entry with your browser's cryptographic random number generator, then plays the spin animation towards it. Every slice has exactly the same chance on every spin."
+      "answer": "Yes. Each spin draws its winner with crypto.getRandomValues, the cryptographic random function built into modern browsers, so no spin can be predicted or nudged. We also publish a plain-language walkthrough of the draw and its limits on our fairness page."
     },
     {
-      "question": "How many entries can the wheel take?",
-      "answer": "You can paste hundreds of lines. The wheel draws the slices to fit; with very long lists the slices get thin, so for readability the wheel is happiest with up to about 50 entries on screen."
+      "question": "Can I weight some entries so they win more often?",
+      "answer": "No. Every slice on this wheel spinner is the same size and every entry has exactly the same chance of winning. If you need an entry to appear more often, the simple workaround is to paste it more than once — each copy carries its own equal slice."
     },
     {
-      "question": "Do I need an account?",
-      "answer": "No. Spinning, removing winners and counting wins all work free in the browser with no sign-in. An optional Plus plan adds cloud-saved wheels and collected results."
+      "question": "Is Spin the Wheel free to use?",
+      "answer": "Yes. The wheel on this page is free, needs no account and has no daily limit, because it runs on your own device. The only paid product is Plus, a subscription for cloud generations; its details are on the pricing page."
     },
     {
-      "question": "Can I stop the same person winning twice?",
-      "answer": "Yes. Turn on Remove each winner before you spin: after each result, that entry comes off the wheel so the next spin draws only from the names still on it."
+      "question": "Do I need to install anything?",
+      "answer": "No. The wheel runs in the browser you already have, on a laptop, a Chromebook or a phone, and nothing is downloaded or installed. Open the page, paste your list and spin."
     },
     {
-      "question": "Does it work on a phone or a projector?",
-      "answer": "Yes. The wheel is built to fill the first screen on phones and scales up cleanly on a projector or whiteboard-connected laptop."
+      "question": "Where are the ready-made wheels?",
+      "answer": "On the preset wheels page. It holds wheel templates like a coin flip, a dice roll, letters A–Z, weekday pickers and a chores wheel, all pre-filled so you can spin without typing a list."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://spinthewheel.date/#website",
+        "url": "https://spinthewheel.date/",
+        "name": "Spin the Wheel"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://spinthewheel.date/#organization",
+        "name": "Spin the Wheel",
+        "url": "https://spinthewheel.date/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://spinthewheel.date/#app",
+        "name": "Spin the Wheel",
+        "url": "https://spinthewheel.date/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (browser)",
+        "description": "Free wheel spinner that draws a fair random pick from any pasted list in the browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://spinthewheel.date/#organization"
+        }
+      }
+    ]
+  }
 }

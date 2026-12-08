@@ -1,89 +1,86 @@
 {
-  "title": "Spin the Wheel Plus pricing – plans for more spins",
-  "description": "Spin the Wheel is free on your device. Plus adds 50 server-run generations a month at $5/month or $48/year. First month $2.99 for new customers.",
-  "h1": "Spin the Wheel pricing",
-  "heroText": "Spin the Wheel is free to use right here in your browser: no sign-up, no count, nothing sent anywhere. Plus is for the times you need spins that run on our server, such as a giveaway draw your whole audience watches. The cards below show exactly what each plan costs and what it includes.",
+  "title": "Pricing – Spin the Wheel Plus",
+  "description": "Spin the Wheel pricing: the free tool runs on your device with no limits. Plus adds 50 cloud generations a month at $5/month, or $48 billed yearly.",
+  "h1": "Spin the Wheel Plus pricing",
+  "heroText": "Every spin, name draw and team split on Spin the Wheel is free and runs on your own device, with no sign-up and no cap. The paid plan exists for one thing only: cloud generations, for when you need the site's server to do the work.",
   "ctas": [
     {
-      "label": "Get Plus",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "creem"
+      "label": "Start with the free wheel",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Two plans, one tool",
-      "body": "Most visitors never need to pay: every wheel on the site, from the [random name picker](/random-name-picker/) to a [custom wheel](/wheels/custom-range/) you build yourself, runs on your own device for free.",
+      "title": "The plans",
+      "body": "Pick the card that matches how much cloud work you need. The free tool needs neither a card nor an account.",
       "items": [
         {
-          "title": "Plus – for spins your whole room watches",
-          "body": "~~$5/month~~ $2.99 for your first month, then $5/month. 50 server-run generations a month. New customers only; the intro price ends Dec 18, 2026."
+          "title": "Free",
+          "body": "For teachers, hosts and teams who pick on one device. Every wheel, name picker and team generator feature, with no stated cap on use, nothing to install, no account and no count."
         },
         {
-          "title": "Plus yearly – $4 a month",
-          "body": "The same 50 generations a month for $4 a month equivalent, billed $48 once a year. That saves 20% against paying monthly."
+          "title": "Plus, monthly",
+          "body": "For heavy users who want the site's server to run generations for them. Intro price $2.99 for your first month, new customers only, then $5/month. Offer ends Dec 18, 2026. Includes 50 generations a month."
+        },
+        {
+          "title": "Plus, yearly",
+          "body": "Same 50 generations a month at the year's rate: the best value if you will keep using it. $4 a month, save 20%, billed $48 yearly."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "One sentence per row: this is the whole difference.",
+      "title": "How the plans differ",
+      "body": "The free tool and Plus do the same picking work; the table shows what actually changes when you pay.",
       "table": {
-        "caption": "Free vs Plus",
+        "caption": "Free versus Plus",
         "columns": [
-          "What differs",
           "Free",
-          "Plus"
+          "Plus monthly",
+          "Plus yearly"
         ],
         "rows": [
           {
             "cells": [
-              "Where a spin runs",
-              "On your own device",
-              "On the site's server"
+              "What you pay",
+              "$0",
+              "$2.99 first month, then $5/month"
             ],
             "status": "working",
-            "recordKey": "pricing-where-row",
-            "observedAt": "2026-11-27",
-            "sourceUrl": "https://spinthewheel.date/pricing/"
+            "recordKey": "pricing-price",
+            "observedAt": "2026-11-27"
           },
           {
             "cells": [
-              "Monthly server generations",
-              "0",
+              "Generations a month",
+              "Not included (the tool runs on your device)",
               "50"
             ],
             "status": "working",
-            "recordKey": "pricing-generations-row",
-            "observedAt": "2026-11-27",
-            "sourceUrl": "https://spinthewheel.date/pricing/"
+            "recordKey": "pricing-generations",
+            "observedAt": "2026-11-27"
           },
           {
             "cells": [
-              "Sign-up needed",
+              "Where the work runs",
+              "Your own device",
+              "Spin the Wheel's server"
+            ],
+            "status": "working",
+            "recordKey": "pricing-lane",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Sign-up",
               "None",
-              "Comes with the purchase"
+              "Comes with buying"
             ],
             "status": "working",
-            "recordKey": "pricing-signup-row",
-            "observedAt": "2026-11-27",
-            "sourceUrl": "https://spinthewheel.date/pricing/"
-          },
-          {
-            "cells": [
-              "Price",
-              "$0",
-              "$5/month or $48/year"
-            ],
-            "status": "working",
-            "recordKey": "pricing-price-row",
-            "observedAt": "2026-11-27",
-            "sourceUrl": "https://spinthewheel.date/pricing/"
+            "recordKey": "pricing-signup",
+            "observedAt": "2026-11-27"
           }
         ],
         "lastCheckedAt": "2026-11-27"
@@ -92,12 +89,29 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Wheel of Names runs its picker in the [browser](https://wheelofnames.com/), and [Picker Wheel's plans](https://pickerwheel.com/plan/) charge monthly for similar extras, as of 27 Nov 2026. We keep the free tool fully usable without an account, and sell only the server-run generations."
+      "body": "What the cards and table above do not already answer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What counts as a generation?",
+      "answer": "A generation is one job the site's server runs for you, rather than one the tool completes on your own device at no cost. Plus includes 50 of them each month. Everything you can do on the free wheel — spins, name picks, team splits, the preset wheels — stays free with no stated cap either way."
     },
     {
-      "id": "trust",
-      "title": "Secure checkout",
-      "body": "Payments run through Creem. You can cancel anytime in the billing portal — the Manage subscription link under the plans, or in your account menu after sign-in."
+      "question": "Can I cancel Plus?",
+      "answer": "Yes, any time. Cancelling stops the next charge, and your plan keeps running to the end of the period you already paid for. There is no minimum term and no fee to leave."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "If a charge looks wrong or the plan did not do what you needed, write to us through the form on the contact page with the email you paid from and what happened, and we will sort it out with you directly."
+    },
+    {
+      "question": "Do unused generations roll over?",
+      "answer": "Each month's allowance is 50 generations for that month. The count starts fresh when the next billing period begins, so a quiet month does not cost you more than the plan price."
+    },
+    {
+      "question": "What happens when I run out of generations?",
+      "answer": "The tool tells you plainly that this month's allowance is used. You can wait for the next billing period, move to the yearly plan at a lower rate per generation, or keep using the free path on your own device, which never counts against the allowance."
     }
   ],
   "schema": {
@@ -106,25 +120,26 @@
       {
         "@type": "Product",
         "name": "Spin the Wheel Plus",
-        "description": "50 server-run wheel generations a month. $5/month or $48/year; $2.99 first month for new customers until Dec 18, 2026.",
+        "description": "Paid plan for the Spin the Wheel random picker: 50 cloud generations a month.",
         "brand": {
           "@type": "Brand",
           "name": "Spin the Wheel"
         },
+        "url": "https://spinthewheel.date/pricing/",
         "offers": [
           {
             "@type": "Offer",
             "name": "Plus monthly",
             "price": "5.00",
             "priceCurrency": "USD",
-            "description": "50 generations a month"
+            "url": "https://spinthewheel.date/pricing/"
           },
           {
             "@type": "Offer",
             "name": "Plus yearly",
             "price": "48.00",
             "priceCurrency": "USD",
-            "description": "50 generations a month, billed yearly"
+            "url": "https://spinthewheel.date/pricing/"
           }
         ]
       },
@@ -136,23 +151,15 @@
             "name": "What counts as a generation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only a spin that runs on our server counts against the 50 a month. Every spin of the free browser wheel stays free and is never counted."
+              "text": "A generation is one job the site's server runs for you, rather than one the tool completes on your own device at no cost. Plus includes 50 of them each month."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I cancel Plus anytime?",
+            "name": "Can I cancel Plus?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Open the billing portal with the Manage subscription link on the pricing page, or from your account menu after sign-in. Your plan stays active until the end of the period you paid for, then it does not renew."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do refunds work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "If you have not used any generations in the current billing period, contact us within 14 days of the charge for a full refund."
+              "text": "Yes, any time. Cancelling stops the next charge, and your plan keeps running to the end of the period you already paid for."
             }
           }
         ]
