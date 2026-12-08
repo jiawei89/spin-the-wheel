@@ -138,7 +138,7 @@ export const WHEEL_STRINGS: WheelStringsType = {
   spinCount: "Spins completed here: {n}",
   errorMaxMin: "Maximum must be greater than minimum",
   errorEmpty: "Add at least one entry to spin",
-  fairLine: "Every spin is a fresh random event — the same winner twice is normal. Nothing leaves your device.",
+  fairLine: "Fresh crypto-random draw every spin — nothing leaves your device.",
   namesTab: "Names / options",
   rangeTab: "Number range",
   ariaWheel: "Wheel spinner",

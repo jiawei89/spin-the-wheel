@@ -2,7 +2,7 @@
   "title": "Custom Number Range Wheel – Set Your Own Range | Spin the Wheel",
   "description": "Set any minimum and maximum whole number and spin a wheel built for that range, with an optional remove-winner mode. Free, on your device.",
   "h1": "Custom Number Range Wheel",
-  "heroText": "Type the smallest and largest whole number you need, and the wheel renders that exact range as slices. One click draws one number with an even, cryptographic chance, and an optional remove-winner mode takes each drawn number out of the next spin. Free, no sign-up, and the draw happens on your device.",
+  "heroText": "Type any range, click spin, and one number comes up with an even chance — free, on your own device, no sign-up.",
   "ctas": [
     {
       "label": "Spin my own range",

@@ -38,7 +38,9 @@ export function wantsHtml(request) {
 export function accountGate(request, url) {
   if (wantsHtml(request)) {
     const start = new URL("/api/auth/google/start", url.origin);
-    start.searchParams.set("return", url.pathname + url.search);
+    // The parameter the sign-in link itself uses (components/AccountArea.tsx);
+    // handleStart reads "returnTo" first and falls back to the older "return".
+    start.searchParams.set("returnTo", url.pathname + url.search);
     return new Response(null, {
       status: 302,
       headers: { Location: start.toString(), "Cache-Control": "no-store" },
@@ -68,7 +70,7 @@ const SCHEMA_DDL = [
   `CREATE TABLE IF NOT EXISTS shipsite_rate (
   key TEXT PRIMARY KEY, window_start TEXT NOT NULL, count INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS accounts (
-  id TEXT PRIMARY KEY, email TEXT UNIQUE, name TEXT, google_sub TEXT UNIQUE,
+  id TEXT PRIMARY KEY, email TEXT UNIQUE, name TEXT, picture TEXT, google_sub TEXT UNIQUE,
   creem_customer_id TEXT, created_at TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS sessions (
   id TEXT PRIMARY KEY, account_id TEXT NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL)`,
@@ -100,6 +102,15 @@ let schemaReady = false;
 export async function ensureSchema(db) {
   if (!db || schemaReady) return;
   await db.batch(SCHEMA_DDL.map((sql) => db.prepare(sql)));
+  // A database that predates the picture column (migrations/0002) keeps its
+  // old CREATE TABLE shape: add the column in place. The duplicate-column
+  // error is the idempotency signal here, not a failure.
+  try {
+    await db.prepare("ALTER TABLE accounts ADD COLUMN picture TEXT").run();
+  } catch (err) {
+    const message = String((err && err.message) || err).toLowerCase();
+    if (!message.includes("duplicate column")) throw err;
+  }
   schemaReady = true;
 }
 
@@ -139,6 +150,19 @@ export function clearedSessionCookie() {
   return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 }
 
+// A non-HttpOnly marker the header reads to decide whether to ask
+// /api/auth/me who is signed in: the session cookie itself is HttpOnly, so
+// without this hint the page never knows there is a session to check and the
+// header would stay on "Sign in" until a manual reload of another page. The
+// value carries no secret (a marker, not the session id).
+const HINT_COOKIE = "shipsite_session_hint";
+export function sessionHintCookie() {
+  return `${HINT_COOKIE}=1; Path=/; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 24 * 60 * 60}`;
+}
+export function clearedSessionHintCookie() {
+  return `${HINT_COOKIE}=; Path=/; Secure; SameSite=Lax; Max-Age=0`;
+}
+
 export function readCookie(request, name) {
   const header = request.headers.get("cookie") || "";
   for (const part of header.split(";")) {
@@ -153,7 +177,7 @@ export async function currentAccount(env, request) {
   const sid = readCookie(request, SESSION_COOKIE);
   if (!sid) return null;
   const { results } = await env.DB.prepare(
-    `SELECT a.id, a.email, a.name, a.creem_customer_id
+    `SELECT a.id, a.email, a.name, a.picture, a.creem_customer_id
      FROM sessions s JOIN accounts a ON a.id = s.account_id
      WHERE s.id = ? AND s.expires_at > ?`
   )

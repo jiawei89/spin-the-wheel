@@ -136,6 +136,13 @@ export function WheelTool({
   const [status, setStatus] = useState("");
   const rotationRef = useRef(0);
   const rafRef = useRef(0);
+  // The spin guard is a ref on purpose: state updates are async, so a second
+  // press in the same tick would pass a state-only guard and start a rival
+  // rAF loop that fights the first one — the stuttered, jumping spin.
+  const spinningRef = useRef(false);
+  // The spinning group is painted imperatively, one frame at a time; React
+  // state is synced only when the spin lands.
+  const spinGRef = useRef<SVGGElement | null>(null);
 
   // Restore a shared link's state once on mount.
   useEffect(() => {
@@ -184,7 +191,7 @@ export function WheelTool({
   const ready = live.length >= 1 && state !== "spinning" && !error;
 
   const spin = useCallback(() => {
-    if (state === "spinning") return;
+    if (spinningRef.current || state === "spinning") return;
     let list = live;
     if (live.length === 0) {
       if (mode === "entries" && entriesRaw.trim() === "") {
@@ -206,6 +213,10 @@ export function WheelTool({
       }
     }
     const spinSegments = buildSegments(list.map((label) => ({ label, weight: 1 })), WHEEL_PALETTE);
+    // Synchronous guard, set before any async state update lands: two presses
+    // in the same frame would otherwise start two rAF loops fighting over the
+    // same rotation, the visible "abnormal spin".
+    spinningRef.current = true;
     setState("spinning");
     setWinner(null);
     setStatus("");
@@ -218,12 +229,16 @@ export function WheelTool({
       const t = Math.min(1, (now - start) / SPIN_MS);
       const value = from + (target - from) * easeOutCubic(t);
       rotationRef.current = value;
-      setRotation(value);
+      // Paint imperatively: a per-frame setState re-rendered the whole tool
+      // 60x/s and janked the spin on slower devices.
+      spinGRef.current?.setAttribute("transform", `rotate(${value} 200 200)`);
       if (t < 1) {
         rafRef.current = requestAnimationFrame(step);
       } else {
         rotationRef.current = target % 360;
         setRotation(target % 360);
+        spinGRef.current?.setAttribute("transform", `rotate(${target % 360} 200 200)`);
+        spinningRef.current = false;
         const chosen = list[idx] ?? list[0];
         setWinner(chosen);
         setState("winner");
@@ -258,7 +273,10 @@ export function WheelTool({
     } catch {
       /* storage unavailable */
     }
-    return () => cancelAnimationFrame(rafRef.current);
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      spinningRef.current = false;
+    };
   }, []);
 
   const removeWinner = () => {
@@ -398,7 +416,7 @@ export function WheelTool({
               }
             }}
           >
-            <g className="wheelspin" transform={`rotate(${rotation} 200 200)`}>
+            <g className="wheelspin" ref={spinGRef} transform={`rotate(${rotation} 200 200)`}>
               {segments.map((seg) => {
                 const lab = labelFor(seg);
                 return (
@@ -536,7 +554,7 @@ export function WheelTool({
                 </select>
               </div>
               <p className="fairline" data-shipsite-example-credit>
-                Example lists are public-domain lists (CC0) built into the wheel by Spin the Wheel — no sign-up, nothing uploaded.
+                Example lists are public domain (CC0).
               </p>
             </>
           ) : null}
@@ -567,7 +585,7 @@ export function WheelTool({
               data-tool-primary
               aria-disabled={state === "spinning" ? "true" : undefined}
               onClick={() => {
-                if (state === "spinning") return;
+                if (spinningRef.current || state === "spinning") return;
                 spin();
               }}
             >

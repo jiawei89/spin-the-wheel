@@ -410,7 +410,17 @@ async function handleWebhook(request, env) {
 // base, production's live base), never by which keys happen to exist.
 export function handleStatus(env) {
   const base = typeof env.PAYMENT_API_BASE === "string" ? env.PAYMENT_API_BASE : "";
-  return json({ keysBound: Boolean(env.PAYMENT_API_KEY), mode: base.includes("test-api") ? "test" : "live" });
+  const products = {};
+  for (const [tier, spec] of Object.entries(TIERS)) {
+    const id = env[spec.productVar];
+    if (id) products[tier] = id;
+  }
+  return json({
+    keysBound: Boolean(env.PAYMENT_API_KEY),
+    mode: base.includes("test-api") ? "test" : "live",
+    project: env.SHIPSITE_PROJECT_ID || null,
+    products,
+  });
 }
 
 export async function handlePay(request, env, url, path) {
