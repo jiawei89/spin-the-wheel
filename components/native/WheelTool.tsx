@@ -554,7 +554,7 @@ export function WheelTool({
                 </select>
               </div>
               <p className="fairline" data-shipsite-example-credit>
-                Example lists are public-domain lists (CC0) built into the wheel by Spin the Wheel — no sign-up, nothing uploaded.
+                Example lists are public domain (CC0).
               </p>
             </>
           ) : null}
