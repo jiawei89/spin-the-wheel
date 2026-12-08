@@ -230,7 +230,7 @@ header nav{gap:14px}
 .setting input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .dialogkeys{display:flex;gap:12px;justify-content:flex-end}
 @media (max-width:760px){
-  header{flex-wrap:wrap}
+  .site-header .wrap{flex-wrap:wrap}
   header nav{display:none}
   .header-actions{margin-left:auto}
   .menu-btn{display:block}
