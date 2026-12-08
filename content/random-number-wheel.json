@@ -2,7 +2,7 @@
   "title": "Random Number Wheel – Spin to Pick a Number in Any Range",
   "description": "Spin a random number wheel in any range you set. Enter a min and a max, spin, and get a fair number drawn on your own device. Free, no sign-up.",
   "h1": "Random number wheel: spin for any number you set",
-  "heroText": "Set a minimum and a maximum, spin the wheel, and one whole number in that range comes up. The draw happens on your own device, it is free, and there is nothing to sign up for. Every number in the range has exactly the same chance, so it works as a classroom number picker, a raffle draw, or the fairest way to settle who goes first.",
+  "heroText": "Set a minimum and a maximum, spin, and one number in that range comes up — every number the same chance, drawn on your own device.",
   "ctas": [
     {
       "label": "Pick my number",
@@ -61,7 +61,7 @@
     {
       "id": "range-examples",
       "title": "Ranges people set most",
-      "body": "The wheel handles any whole-number range you type. These presets open with the range already set, starting with the [custom number wheel](/wheels/custom-range/).",
+      "body": "The wheel handles any whole-number range you type.",
       "table": {
         "caption": "Common number ranges and where they are used",
         "columns": [
@@ -112,7 +112,21 @@
     {
       "id": "fairness",
       "title": "Why the draw is fair",
-      "body": "Two things decide a spin: the draw and the animation. They are deliberately kept apart. When you press Spin, the page asks your browser's cryptographic random number generator — the same source browsers use for security keys — for one whole number in your range. Only then does the wheel animate, easing to rest with that number on the pointer. The wheel cannot slow down on a favourite slice, and there is no server involved that could weigh one number over another: the whole draw happens on your own device. Every number in the range occupies an exactly equal slice, so a 1–10 wheel gives each number one chance in ten on every spin, spin after spin. That is why a long run of spins settles towards an even spread rather than towards any slice the wheel happens to favour — and there is no such slice."
+      "body": "Two things decide a spin: the draw and the animation. They are deliberately kept apart.",
+      "items": [
+        {
+          "title": "The draw happens first",
+          "body": "When you press Spin, the page asks your browser's cryptographic random number generator — the same source browsers use for security keys — for one whole number in your range."
+        },
+        {
+          "title": "Then the animation plays",
+          "body": "The wheel eases to rest with that number on the pointer. It cannot slow down on a favourite slice, and there is no server involved that could weigh one number over another: the whole draw happens on your own device."
+        },
+        {
+          "title": "Every slice is equal",
+          "body": "Every number in the range occupies an exactly equal slice, so a 1–10 wheel gives each number one chance in ten on every spin, spin after spin. That is why a long run of spins settles towards an even spread rather than towards any slice the wheel happens to favour — and there is no such slice."
+        }
+      ]
     },
     {
       "id": "faq",

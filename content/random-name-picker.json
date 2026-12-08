@@ -2,7 +2,7 @@
   "title": "Random Name Picker – Spin to Pick Names Fairly",
   "description": "Paste your list of names, spin the wheel, and a random name picker draws one fairly on your own device. Free, no sign-up, nothing uploaded.",
   "h1": "Random name picker: draw one name, fairly",
-  "heroText": "Paste the names, spin, and one name comes up. Every name on the wheel has exactly the same chance, the draw runs on your own device, and the list is never uploaded anywhere. It is free with nothing to sign up for, which is why teachers, giveaway hosts and game nights use it instead of drawing folded papers from a hat.",
+  "heroText": "Paste the names, spin, and one name comes up — every name the same chance, drawn on your own device, with the list never uploaded.",
   "ctas": [
     {
       "label": "Pick a name now",
@@ -61,7 +61,25 @@
     {
       "id": "fairness",
       "title": "Why it is fairer than folded papers",
-      "body": "Folded papers can be felt through the paper, picked from the top, and quietly dropped back in. This wheel cannot. The draw itself uses your browser's cryptographic random number generator — the browser's strongest randomness, the same source it uses for security keys — and it picks one name before the animation plays a single frame. The spin you watch is a replay of a result that is already fixed, easing to rest with the winner on the pointer, so the animation has no way to steer the outcome. Every name occupies an exactly equal slice: twenty names means each has one chance in twenty on every spin, and no name sits on a bigger slice. Because the whole draw happens on your device, there is no server keeping score of who has won before. With Remove each winner on, a picked name is taken off the wheel before the next spin, so nobody is drawn twice unless you want them to be."
+      "body": "Folded papers can be felt through the paper, picked from the top, and quietly dropped back in. This wheel cannot.",
+      "items": [
+        {
+          "title": "The draw is the browser's strongest randomness",
+          "body": "The pick uses your browser's cryptographic random number generator — the same source it uses for security keys — and it chooses one name before the animation plays a single frame."
+        },
+        {
+          "title": "The spin you watch is a replay",
+          "body": "The result is already fixed, easing to rest with the winner on the pointer, so the animation has no way to steer the outcome."
+        },
+        {
+          "title": "Every name occupies an exactly equal slice",
+          "body": "Twenty names means each has one chance in twenty on every spin, and no name sits on a bigger slice. Because the whole draw happens on your device, there is no server keeping score of who has won before."
+        },
+        {
+          "title": "Remove each winner stops repeats",
+          "body": "With Remove each winner on, a picked name is taken off the wheel before the next spin, so nobody is drawn twice unless you want them to be."
+        }
+      ]
     },
     {
       "id": "faq",

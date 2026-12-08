@@ -20,6 +20,7 @@ export default function RandomNamePickerPage() {
     <>
       <SiteHeader config={config} />
       <main id="main">
+        <div className="wrap">
         <section className="hero narrow">
           <h1>{content.h1}</h1>
           <p className="lead">{richCopy(content.heroText)}</p>
@@ -52,6 +53,12 @@ export default function RandomNamePickerPage() {
           <section className="band" aria-labelledby="rnp-use">
             <h2 id="rnp-use">{richCopy(useCases.title)}</h2>
             <p className="band-lede">{richCopy(useCases.body)}</p>
+            <div className="photocards">
+              <figure>
+                <img src="/images/raffle-drum.png" alt="A raffle drum full of numbered tickets" loading="lazy" />
+                <figcaption>Giveaway draws: run the pick on screen so entrants watch the wheel choose.</figcaption>
+              </figure>
+            </div>
             <ul className="itemgrid">
               {(useCases.items ?? []).map((item: Item) => (
                 <li key={item.title}>
@@ -67,6 +74,14 @@ export default function RandomNamePickerPage() {
           <section className="notes" aria-labelledby="rnp-fair">
             <h2 id="rnp-fair">{richCopy(fairness.title)}</h2>
             <p className="notes-lede">{richCopy(fairness.body)}</p>
+            <ul className="itemgrid">
+              {((fairness.items ?? []) as Item[]).map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <p>{richCopy(item.body)}</p>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 
@@ -74,6 +89,16 @@ export default function RandomNamePickerPage() {
           <section className="faq" aria-labelledby="rnp-faq">
             <h2 id="rnp-faq">{richCopy(faq.title)}</h2>
             <p className="notes-lede">{richCopy(faq.body)}</p>
+            <ol className="faqlist">
+              {(content.faq ?? []).map((item) => (
+                <li key={item.question}>
+                  <details>
+                    <summary>{item.question}</summary>
+                    <p>{richCopy(item.answer)}</p>
+                  </details>
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 
@@ -86,6 +111,7 @@ export default function RandomNamePickerPage() {
             </a>
           </section>
         )}
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

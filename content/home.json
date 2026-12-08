@@ -2,7 +2,7 @@
   "title": "Spin the Wheel – Free Random Picker Wheel",
   "description": "Spin the wheel to pick a name, a number or a decision. A free wheel spinner that runs in your browser: no sign-up, no counting, results in seconds.",
   "h1": "Spin the wheel: the free random picker",
-  "heroText": "Paste your options, click once, and the wheel gives you a winner everyone in the room can see. It is a free wheel spinner that runs right here in your browser: no sign-up, nothing uploaded, and every slice gets the same chance.",
+  "heroText": "Paste your options, click once, and the wheel gives a winner the whole room can see — free, right in your browser, nothing uploaded.",
   "ctas": [
     {
       "label": "Spin the wheel",
@@ -23,7 +23,11 @@
       "steps": [
         {
           "title": "Enter your options",
-          "body": "Type or paste a list of names or choices, one per line — or switch to the Number range tab and set a minimum and maximum instead. Each line becomes its own slice of the wheel, so a class of 30 or a dinner list of 4 works the same way. Give the wheel a title if the room should see what is being drawn for."
+          "body": "Type or paste a list of names or choices, one per line — or switch to the Number range tab and set a minimum and maximum instead."
+        },
+        {
+          "title": "Shape the wheel",
+          "body": "Each line becomes its own slice of the wheel, so a class of 30 or a dinner list of 4 works the same way. Give the wheel a title if the room should see what is being drawn for."
         },
         {
           "title": "Click to spin",

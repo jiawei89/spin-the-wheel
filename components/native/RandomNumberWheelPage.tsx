@@ -22,6 +22,7 @@ export default function RandomNumberWheelPage() {
     <>
       <SiteHeader config={config} />
       <main id="main">
+        <div className="wrap">
         <section className="hero narrow">
           <h1>{content.h1}</h1>
           <p className="lead">{richCopy(content.heroText)}</p>
@@ -81,6 +82,12 @@ export default function RandomNumberWheelPage() {
           <section className="notes" aria-labelledby="rnw-use">
             <h2 id="rnw-use">{richCopy(useCases.title)}</h2>
             <p className="notes-lede">{richCopy(useCases.body)}</p>
+            <div className="photocards">
+              <figure>
+                <img src="/images/classroom-raised-hands.png" alt="Students raising their hands in a classroom" loading="lazy" />
+                <figcaption>Classroom picks: students call out a range, the wheel answers.</figcaption>
+              </figure>
+            </div>
             <ul className="itemgrid">
               {(useCases.items ?? []).map((item: Item) => (
                 <li key={item.title}>
@@ -96,6 +103,14 @@ export default function RandomNumberWheelPage() {
           <section className="notes" aria-labelledby="rnw-fair">
             <h2 id="rnw-fair">{richCopy(fairness.title)}</h2>
             <p className="notes-lede">{richCopy(fairness.body)}</p>
+            <ul className="itemgrid">
+              {((fairness.items ?? []) as Item[]).map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <p>{richCopy(item.body)}</p>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 
@@ -103,6 +118,16 @@ export default function RandomNumberWheelPage() {
           <section className="faq" aria-labelledby="rnw-faq">
             <h2 id="rnw-faq">{richCopy(faq.title)}</h2>
             <p className="notes-lede">{richCopy(faq.body)}</p>
+            <ol className="faqlist">
+              {(content.faq ?? []).map((item) => (
+                <li key={item.question}>
+                  <details>
+                    <summary>{item.question}</summary>
+                    <p>{richCopy(item.answer)}</p>
+                  </details>
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 
@@ -111,10 +136,11 @@ export default function RandomNumberWheelPage() {
             <h2 id="rnw-close">{richCopy(closing.title)}</h2>
             <p>{richCopy(closing.body)}</p>
             <a className="btn-primary closingbtn" href="#tool">
-              Pick my number
+              Spin the wheel
             </a>
           </section>
         )}
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

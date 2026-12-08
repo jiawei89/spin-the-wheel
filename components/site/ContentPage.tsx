@@ -72,6 +72,7 @@ export function ContentPageBody({
     <>
       <SiteHeader config={siteCfg} />
       <main id="main">
+        <div className="wrap">
         <section className="hero narrow">
           <h1>{content.h1}</h1>
           {content.heroText && <p className="lead">{richCopy(content.heroText)}</p>}
@@ -143,6 +144,7 @@ export function ContentPageBody({
             {closing}
           </section>
         )}
+        </div>
       </main>
       <SiteFooter config={siteCfg} />
     </>

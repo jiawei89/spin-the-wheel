@@ -30,6 +30,7 @@ export default function HomePage() {
     <>
       <SiteHeader config={config} />
       <main id="main">
+        <div className="wrap">
         <section className="hero">
           <h1>{content.h1}</h1>
           <p className="lead">{richCopy(content.heroText)}</p>
@@ -110,6 +111,16 @@ export default function HomePage() {
           <section className="faq" aria-labelledby="faq-h">
             <h2 id="faq-h">{richCopy(faq.title)}</h2>
             <p className="notes-lede">{richCopy(faq.body)}</p>
+            <ol className="faqlist">
+              {(content.faq ?? []).map((item) => (
+                <li key={item.question}>
+                  <details>
+                    <summary>{item.question}</summary>
+                    <p>{richCopy(item.answer)}</p>
+                  </details>
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 
@@ -122,6 +133,7 @@ export default function HomePage() {
             </a>
           </section>
         )}
+        </div>
       </main>
       <SiteFooter config={config} />
     </>
