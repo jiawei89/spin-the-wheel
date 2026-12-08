@@ -2,7 +2,7 @@
   "title": "Contact Spin the Wheel",
   "description": "Write to Spin the Wheel through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
   "h1": "Contact Spin the Wheel",
-  "heroText": "Use the message form on this page. It goes straight to the site's owner, who reads every message.",
+  "heroText": "Use the message form on this page. It goes straight to the site's owner, who reads every message. You can also write to [hello@spinthewheel.date](mailto:hello@spinthewheel.date).",
   "ctas": [
     {
       "label": "Write to us",

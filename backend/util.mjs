@@ -46,8 +46,8 @@ export function accountGate(request, url) {
   }
   return json(
     {
-      error: "auth_not_configured",
-      message: "Sign in is not set up for this site yet, so cloud saves are unavailable. The wheel itself works offline without an account.",
+      error: "sign_in_required",
+      message: "Sign in with Google to continue — you will come straight back to this page afterwards.",
     },
     401
   );

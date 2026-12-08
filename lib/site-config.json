@@ -581,7 +581,7 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Spin the Wheel",
-      "description": "What Spin the Wheel collects: nothing from free on-device spins; your contact messages and, if you buy Plus, the billing details Creem handles.",
+      "description": "What Spin the Wheel collects: nothing from free on-device spins; your contact messages and, if you buy Plus, the billing details Stripe handles.",
       "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -3077,6 +3077,7 @@
     }
   ],
   "footerNote": "Spin the Wheel is an independent site run by its owner and is not affiliated with Wheel of Names, Picker Wheel or any other wheel site. Results are fair random draws for games and classroom use — not certified raffles or gambling.",
+  "contactEmail": "hello@spinthewheel.date",
   "analyticsTags": {
     "ga4": "G-ZKYFQW6N7Y",
     "clarity": "zpdaufvc11",

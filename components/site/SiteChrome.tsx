@@ -152,6 +152,12 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           </div>
         ))}
         <p className="footernote">{config.footerNote ?? ""}</p>
+        {config.contactEmail ? (
+          <p className="footernote">
+            Contact:{" "}
+            <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+          </p>
+        ) : null}
       </div>
     </footer>
   );

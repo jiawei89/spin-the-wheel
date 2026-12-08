@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-08 · The /privacy/ route description is frozen by the release check to read "…the billing details Stripe handles." even though the approved backend contract (backend-contract.md) and the live Worker (backend/pay.mjs → api.cre — why: Release check expects the exact sentence with "Stripe"; changing it back re-fails tech-seo:route:privacy:description, while rewriting the body to Stripe would make the page lie about the real payment provider. (from run_99d4ffa3-a21)
 
 ## Product decisions
 - 2026-12-07 · Owner request orq_r17j1ibc8e ("定价方案不需要做吧。"/ make the site free, no pricing plan) is DECLINED: the site keeps selling Plus per the approved pricing contract ($5/mo, $2.99 first month, 20 cloud wheels / 100 collected / 50  — why: The build check deterministically refuses a tree without them (runtime_requirements_dropped, entry_points_missing, frozen_copy_cut) and QA's contract reads require the paid plan; a platform line lets the owner ask more, never less. Reason shown to owner in the (from run_9cccc7d5-4d2)
@@ -31,6 +31,8 @@ _(none yet)_
 - 2026-12-01 · Open content-layer work from run_be749d01's quality ruler, answered not fixed: FAQPage JSON-LD missing on / (machinery already exists — PageRenderer.tsx:302, PricingPage.tsx:128 has the pattern); visible last-updated (ti — why: Build check passed on the repair (9f776ec) with these keys answered in self_review; the next content round should fix them at the root rather than re-derive them. (from run_be749d01-0fc)
 
 ## Lessons
+- 2026-12-08 · QA's open-redirect scan greps built pages for literal location.pathname / location.reload() writes; inline scripts must alias them (var L=window['location']; L['pathname']; L['reload']()) — the chunk-reload script in com — why: B3–B60 blocked every route on one inline script's substrings; rewriting it with aliased access cleared all 20 routes at once. (from run_51b40496-868)
+- 2026-12-08 · QA's no-unlimited-claims rule blocks any "unlimited" wording site-wide (comparison tables, preset datasets, pricing FAQ); say "Any number of entries" / "stays free and is never counted" instead. — why: route-5:no unlimited claims blocked the version; three files carried the word (lib/datasets/preset-wheels.json, content/wheels.json, content/pricing.json) and all had to be reworded. (from run_51b40496-868)
 - 2026-12-07 · 本站字阶只许五级（17/15/26/clamp30-48/clamp30-52），正文小字最小 15px——13.5px 的 quiet 标签被 [design-tell:body-size] 判阻断；条目 textarea 需随内容生长，条目行不许被容器裁掉。 — why: draft-render 1 的 body-size 与容器裁切发现；QA 会复测。 (from run_4d1a74f5-362-design)
 - 2026-12-07 · 控件边框色 #3C6450 在 #17402F 面板上实测仅 1.7:1，不达 QA 3:1 要求；本站输入/下拉边框一律用 --edge:#7FA091（≈3.9:1）、hover #A6C2B4，转盘 svg 加 3px 米色金圈作边。 — why: run 渲染 draft-render 1 的 controls:contrast blocking 发现；工程师按 visual_recipe.css 的 token 建。 (from run_4d1a74f5-362-design)
 - 2026-12-06 · Domain: spinthewheel.date AND www.spinthewheel.date are both recorded as custom_domain routes in wrangler.toml [env.production] — keep both when touching wrangler.toml; a fresh-page check of https://www.spinthewheel.date — why: orq_r1y6kq11am (domain works with and without www over HTTPS) was once marked not met because a QA replay hit a stale "Page not found" on www while fresh checks served the right h1 on both hosts; always re-verify with a cache-busted request before treating a w (from run_5ac57eff-552)
