@@ -12,74 +12,74 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
       "body": "Three inputs, one click, no setup. The whole job runs in your browser.",
+      "id": "how-it-works",
       "steps": [
         {
-          "title": "Paste your names",
-          "body": "Type or paste your list into the box, one name per line. Students, colleagues, dishes, game characters: any list works, and the order you paste it in does not affect the result."
+          "body": "Type or paste your list into the box, one name per line. Students, colleagues, dishes, game characters: any list works, and the order you paste it in does not affect the result.",
+          "title": "Paste your names:"
         },
         {
-          "title": "Set the number of teams",
-          "body": "Enter how many groups you want. A list of 23 names split into 4 teams comes back as groups of 6, 6, 6 and 5, as even as the count allows."
+          "body": "Enter how many groups you want. A list of 23 names split into 4 teams comes back as groups of 6, 6, 6 and 5, as even as the count allows.",
+          "title": "Set the number of teams:"
         },
         {
-          "title": "Generate the teams",
-          "body": "One click assigns every name uniformly at random and shows the balanced teams immediately. Spin again for a completely fresh draw."
+          "body": "One click assigns every name uniformly at random and shows the balanced teams immediately, each group listed under its own heading.",
+          "title": "Generate the teams:"
         },
         {
-          "title": "Remove used names, if you want",
-          "body": "Turn on the remove-used mode to take each drawn name out of the pool. That keeps a second round from picking anyone twice, which matters for knockout tournaments and turn order."
+          "body": "Not happy with the split, or running a second round? The Redraw button reshuffles the whole list from scratch, so every new draw is completely independent of the last one.",
+          "title": "Redraw for a fresh draw:"
         }
-      ]
+      ],
+      "title": "How it works"
     },
     {
+      "body": "The tool draws each assignment with crypto.getRandomValues, the random source browsers reserve for security-sensitive work, and the draw runs entirely on your device. No names are uploaded, no account is kept, and nothing about who was picked is recorded anywhere but your screen.",
       "id": "fairness",
-      "title": "Why the split is fair",
-      "body": "The tool draws each assignment with crypto.getRandomValues, the random source browsers reserve for security-sensitive work, and the draw runs entirely on your device. No names are uploaded, no account is kept, and nothing about who was picked is recorded anywhere but your screen."
+      "title": "Why the split is fair"
     },
     {
-      "id": "use-cases",
-      "title": "What people split with it",
       "body": "Any time a list needs to become fair groups, this saves the counting and the arguments.",
+      "id": "use-cases",
       "items": [
         {
-          "title": "Classroom groups",
-          "body": "Split a class into project teams without the same strong students always landing together. For picking one student at a time, the random name picker is the lighter tool."
+          "body": "Split a class into project teams without the same strong students always landing together. For picking one student at a time, the random name picker is the lighter tool.",
+          "title": "Classroom groups:"
         },
         {
-          "title": "Game nights and parties",
-          "body": "Draw tournament brackets and dinner-party squads in seconds. Once the teams are set, the truth or dare wheel keeps the evening moving."
+          "body": "Draw tournament brackets and dinner-party squads in seconds. Once the teams are set, the truth or dare wheel keeps the evening moving.",
+          "title": "Game nights and parties:"
         },
         {
-          "title": "Work rotation",
-          "body": "Deal standup pairs, sprint squads and on-call shifts without anyone claiming the shuffle was rigged. The draw is the same every time: uniform, on your machine."
+          "body": "Deal standup pairs, sprint squads and on-call shifts without anyone claiming the shuffle was rigged. The draw is the same every time: uniform, on your machine.",
+          "title": "Work rotation:"
         }
-      ]
+      ],
+      "title": "What people split with it"
     },
     {
+      "body": "Answers to what visitors ask before and after they split a list.",
       "id": "faq",
-      "title": "Team generator questions",
-      "body": "Answers to what visitors ask before and after they split a list."
+      "title": "Team generator questions"
     }
   ],
   "faq": [
     {
-      "question": "Is there a limit on how many names or teams I can use?",
-      "answer": "No. The free generator runs on your own device, so there is no sign-up, no daily count and no cap on list length or team count. Paste a class of thirty or a club of two hundred; the tool splits whatever fits on your screen."
+      "answer": "No. The free generator runs on your own device, so there is no sign-up, no daily count and no cap on list length or team count. Paste a class of thirty or a club of two hundred; the tool splits whatever fits on your screen.",
+      "question": "Is there a limit on how many names or teams I can use?"
     },
     {
-      "question": "Can I draw one winner instead of teams?",
-      "answer": "Yes, but a different tool on this site does it better. The random name picker draws a single entry, and if you want the whole list shown as a custom wheel of slices you can spin in front of a room, build one from your paste on the home page."
+      "answer": "Yes, but a different tool on this site does it better. The random name picker draws a single entry, and if you want the whole list shown as a custom wheel of slices you can spin in front of a room, build one from your paste on the home page.",
+      "question": "Can I draw one winner instead of teams?"
     },
     {
-      "question": "What does the paid plan add here?",
-      "answer": "Nothing to the team split itself: assigning your pasted list stays free on your device. Plus, at $5 a month, buys 50 cloud generations a month for people who want the site's server to run jobs instead. The pricing page has the details."
+      "answer": "Nothing to the team split itself: assigning your pasted list stays free on your device. Plus, at $5 a month, buys 50 cloud generations a month for people who want the site's server to run jobs instead. The pricing page has the details.",
+      "question": "What does the paid plan add here?"
     },
     {
-      "question": "Does the order I paste names in matter?",
-      "answer": "No. Every assignment is drawn uniformly at random from the whole list, so the first name is exactly as likely to land in team 1 as the last one. Re-pasting the same list in a different order is a safe way to get a fresh draw."
+      "answer": "No. Every assignment is drawn uniformly at random from the whole list, so the first name is exactly as likely to land in team 1 as the last one. Redrawing the same list is a safe way to get a fresh draw.",
+      "question": "Does the order I paste names in matter?"
     }
   ],
   "schema": {
