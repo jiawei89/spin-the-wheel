@@ -60,6 +60,12 @@ export function PricingPage() {
                 );
               })}
             </ul>
+            <p className="plan-manage">
+              Already have Plus?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal>
+                Manage or cancel your subscription
+              </a>
+            </p>
           </section>
         )}
 

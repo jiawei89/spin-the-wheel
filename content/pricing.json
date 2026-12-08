@@ -10,7 +10,7 @@
       "primary": true,
       "action": "checkout",
       "product": "plus",
-      "provider": "stripe"
+      "provider": "creem"
     }
   ],
   "sections": [
@@ -97,7 +97,7 @@
     {
       "id": "trust",
       "title": "Secure checkout",
-      "body": "Payments run through Stripe. Cancel anytime."
+      "body": "Payments run through Creem. You can cancel anytime in the billing portal — the Manage subscription link under the plans, or in your account menu after sign-in."
     }
   ],
   "schema": {
@@ -136,7 +136,7 @@
             "name": "What counts as a generation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only a spin that runs on our server counts against the 50 a month. Every spin of the free browser wheel is unlimited and never counted."
+              "text": "Only a spin that runs on our server counts against the 50 a month. Every spin of the free browser wheel stays free and is never counted."
             }
           },
           {
@@ -144,7 +144,7 @@
             "name": "Can I cancel Plus anytime?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Your plan stays active until the end of the period you paid for, then it does not renew."
+              "text": "Yes. Open the billing portal with the Manage subscription link on the pricing page, or from your account menu after sign-in. Your plan stays active until the end of the period you paid for, then it does not renew."
             }
           },
           {
