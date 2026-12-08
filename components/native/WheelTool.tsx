@@ -146,33 +146,33 @@ export function WheelTool({
     if (q.get("max")) setMaxRaw(q.get("max") as string);
   }, []);
 
-  // The pool of labels the wheel is drawn from right now: the list when it has
-  // entries, otherwise the number range.
+  // The pool of labels the wheel is drawn from right now: the list in entries
+  // mode, the number range in range mode — the mode decides, never the fallback.
   const pool = useMemo(() => {
-    const entryLabels = parseEntries(entriesRaw).map((e) => e.label);
-    if (entryLabels.length > 0) return entryLabels;
-    const r = parseRange(minRaw, maxRaw);
-    if (!r) return [];
-    if (r.max < r.min) return [];
-    const out: string[] = [];
-    for (let n = r.min; n <= r.max && out.length < MAX_SLICES; n += 1) out.push(String(n));
-    return out;
-  }, [entriesRaw, minRaw, maxRaw]);
+    if (mode === "range") {
+      const r = parseRange(minRaw, maxRaw);
+      if (!r || r.max < r.min) return [];
+      const out: string[] = [];
+      for (let n = r.min; n <= r.max && out.length < MAX_SLICES; n += 1) out.push(String(n));
+      return out;
+    }
+    return parseEntries(entriesRaw).map((e) => e.label);
+  }, [mode, entriesRaw, minRaw, maxRaw]);
 
   const live = useMemo(() => pool.filter((label) => !removed.has(label)), [pool, removed]);
 
-  // Live validation: an impossible range only matters while the list is empty.
+  // Live validation: an impossible range is an error whatever the mode —
+  // a spin whose minimum sits above its maximum must never run.
   useEffect(() => {
     const r = parseRange(minRaw, maxRaw);
-    const listHasEntries = parseEntries(entriesRaw).length > 0;
-    if (!listHasEntries && r && r.max < r.min) {
+    if (r && r.max < r.min) {
       setError(s.errorMaxMin);
       setState("error");
     } else {
       setError(null);
       setState((cur) => (cur === "error" ? "ready" : cur));
     }
-  }, [entriesRaw, minRaw, maxRaw, s.errorMaxMin]);
+  }, [minRaw, maxRaw, s.errorMaxMin]);
 
   const segments = useMemo(
     () => buildSegments(live.map((label) => ({ label, weight: 1 })), WHEEL_PALETTE),
@@ -183,6 +183,7 @@ export function WheelTool({
 
   const spin = useCallback(() => {
     if (state === "spinning") return;
+    if (state === "error") return;
     if (live.length === 0) {
       setError(mode === "entries" ? s.errorEmpty : s.errorMaxMin);
       setState("error");
@@ -426,7 +427,10 @@ export function WheelTool({
             data-tool-input="entries"
             spellCheck={false}
             value={entriesRaw}
-            onChange={(e) => setEntriesRaw(e.target.value)}
+            onChange={(e) => {
+              setEntriesRaw(e.target.value);
+              if (mode !== "entries") setMode("entries");
+            }}
             placeholder={s.namesPlaceholder}
           />
           {live.length > 0 ? (
@@ -453,11 +457,11 @@ export function WheelTool({
           <div className="rangebox open">
             <div className="field">
               <label htmlFor={`minN-${toolId}`}>{s.minLabel}</label>
-              <input id={`minN-${toolId}`} data-min data-tool-input="min" type="number" value={minRaw} onChange={(e) => setMinRaw(e.target.value)} />
+              <input id={`minN-${toolId}`} data-min data-tool-input="min" type="number" value={minRaw} onChange={(e) => { setMinRaw(e.target.value); if (mode !== "range") setMode("range"); }} />
             </div>
             <div className="field">
               <label htmlFor={`maxN-${toolId}`}>{s.maxLabel}</label>
-              <input id={`maxN-${toolId}`} data-max data-tool-input="max" type="number" value={maxRaw} onChange={(e) => setMaxRaw(e.target.value)} />
+              <input id={`maxN-${toolId}`} data-max data-tool-input="max" type="number" value={maxRaw} onChange={(e) => { setMaxRaw(e.target.value); if (mode !== "range") setMode("range"); }} />
             </div>
           </div>
           <p className="countbadge" data-entry-count>
@@ -530,6 +534,11 @@ export function WheelTool({
               {s.winnerLabel}: {winner}
             </p>
           ) : null}
+          {error ? (
+            <p className="countbadge tool-error" role="alert" data-tool-output data-state="error">
+              {error}
+            </p>
+          ) : null}
         </div>
 
         <div className="quietlinks">
@@ -565,11 +574,6 @@ export function WheelTool({
           </a>
         </div>
 
-        {error ? (
-          <p className="countbadge tool-error" role="alert">
-            {error}
-          </p>
-        ) : null}
         <p className="countbadge" id="statusLine" aria-live="polite">
           {status}
         </p>
