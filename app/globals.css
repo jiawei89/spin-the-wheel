@@ -239,3 +239,14 @@ header nav{gap:14px}
 /* Wheel title the header's "Name this wheel" entry sets */
 .wheel-title{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--accent);text-align:center}
 .tool-error{color:#8a1f1f;background:#fbeaea;border-radius:10px;padding:10px 14px;margin-top:10px}
+
+/* ToolFinder: three requirement filters over the site's own comparison dataset */
+.findergrid{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 18px}
+.findergrid .field{flex:1 1 200px;display:flex;flex-direction:column;gap:8px}
+.finderlist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.finderlist li{display:flex;flex-direction:column;gap:4px;background:var(--surface-raised);border:1px solid var(--edge);border-radius:var(--radius-small);padding:12px 14px}
+.finderlist li>a{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;color:var(--accent)}
+.findernote{font-size:15px;color:var(--text)}
+.findermeta{font-size:13px;color:#B7C9BE}
+.findermeta a{color:var(--accent)}
+.resultbadge{font-weight:700}

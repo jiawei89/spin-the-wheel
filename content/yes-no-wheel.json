@@ -31,7 +31,7 @@
         },
         {
           "title": "Read the answer",
-          "body": "The slice under the pointer is the answer. Spin again as often as you like: each result is drawn with crypto.getRandomValues, the same cryptographic random source browsers use for security keys, so every spin is an independent 50/50 draw made on your device."
+          "body": "The slice under the pointer is the answer. Spin again for another draw: each result is drawn with crypto.getRandomValues, the same cryptographic random source browsers use for security keys, so every spin is an independent 50/50 draw made on your device."
         }
       ],
       "image": {
@@ -85,7 +85,7 @@
     },
     {
       "question": "Is it free, and is anything collected?",
-      "answer": "Free, with no sign-up and no daily count: the spin happens on your own device, so there is nothing to create an account for. Your question never leaves your screen — the site has no way to know what you were deciding between, and no result is stored anywhere."
+      "answer": "Free, with no sign-up: the spin happens on your own device, so there is nothing to create an account for. Your question never leaves your screen — the site has no way to know what you were deciding between, and no result is stored anywhere."
     }
   ],
   "schema": {

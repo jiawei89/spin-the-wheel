@@ -27,7 +27,7 @@
         },
         {
           "title": "Spin and read the result",
-          "body": "One click stops the wheel on one entry, drawn uniformly at random with the browser's cryptographic random source. Spin as often as you like."
+          "body": "One click stops the wheel on one entry, drawn uniformly at random with the browser's cryptographic random source. Spin again for another draw."
         },
         {
           "title": "Swap to a custom wheel when your entries differ",
@@ -236,7 +236,7 @@
             "cells": [
               "Spin the Wheel presets",
               "Yes, uniform draw from a cryptographic random source",
-              "Any number of entries on the custom wheel",
+              "Up to 500 entries on the custom wheel",
               "Yes, shown on screen"
             ],
             "status": "working",
@@ -263,7 +263,7 @@
           {
             "cells": [
               "Number of Options",
-              "✓ Unlimited",
+              "✓ Up to 500 options",
               "Limited by paper/hat size",
               "✗ Only 2 choices",
               ""

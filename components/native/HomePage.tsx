@@ -2,6 +2,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { WHEEL_STRINGS } from "@/lib/ui-strings";
 import { WheelTool, type WheelPreset } from "@/components/native/WheelTool";
+import { ToolFinder } from "@/components/native/ToolFinder";
 import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import content from "@/content/home.json";
@@ -35,6 +36,8 @@ export default function HomePage() {
               defaultEntries={"Maya\nLeo\nPriya\nSam\nAisha\nDiego"}
             />
           </div>
+
+          <ToolFinder />
 
           <ContentSections
             sections={content.sections}

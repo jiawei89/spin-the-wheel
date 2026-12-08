@@ -158,7 +158,7 @@ export function WheelTool({
       for (let n = r.min; n <= r.max && out.length < MAX_SLICES; n += 1) out.push(String(n));
       return out;
     }
-    return parseEntries(entriesRaw).map((e) => e.label);
+    return parseEntries(entriesRaw).slice(0, MAX_SLICES).map((e) => e.label);
   }, [mode, entriesRaw, minRaw, maxRaw]);
 
   const live = useMemo(() => pool.filter((label) => !removed.has(label)), [pool, removed]);
@@ -492,7 +492,6 @@ export function WheelTool({
       ) : null}
 
         <div
-          data-capability="number-wheel"
           data-operation="range"
           data-state={state === "winner" ? "result" : state}
         >

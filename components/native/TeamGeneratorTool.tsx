@@ -31,8 +31,16 @@ export function TeamGeneratorTool({ strings = TEAM_STRINGS }: { strings?: TeamSt
     [namesRaw],
   );
 
+  const teamCount = parseInt(teamsRaw, 10);
+  /** Derived, not click-set: an invalid team count shows its error as soon as it is typed. */
+  const derivedError = Number.isFinite(teamCount) && teamCount < 1 ? s.errorTeamsFew : null;
+  const shownError = derivedError ?? error;
+
   function generate() {
-    const teamCount = parseInt(teamsRaw, 10);
+    if (shownError) {
+      setDraw(null);
+      return;
+    }
     if (!Number.isFinite(teamCount) || teamCount < 1) {
       setError(s.errorTeamsFew);
       setDraw(null);
@@ -50,7 +58,7 @@ export function TeamGeneratorTool({ strings = TEAM_STRINGS }: { strings?: TeamSt
   }
 
   return (
-    <div className="toolcard" data-tool="team-generator" data-tool-id="team-generator">
+    <div className="toolcard" data-tool="team-generator" data-tool-id="team-generator" data-capability="team-generator" data-operation="generate" data-state={shownError ? "error" : draw ? "success" : "idle"}>
       <div className="toolgrid">
         <div className="field">
           <label htmlFor="tg-names">{s.namesLabel}</label>
@@ -84,13 +92,13 @@ export function TeamGeneratorTool({ strings = TEAM_STRINGS }: { strings?: TeamSt
         </div>
       </div>
 
-      {error && (
+      {shownError && (
         <p className="countbadge tool-error" role="alert" data-tool-output data-state="error">
-          {error}
+          {shownError}
         </p>
       )}
 
-      {draw && (
+      {draw && !shownError && (
         <div className="teamsbox" data-tool-output data-state="result">
           <p className="countbadge resultbadge">
             {formatMessage(s.drawnLine, { n: names.length, t: Math.min(parseInt(teamsRaw, 10) || 1, names.length) })}

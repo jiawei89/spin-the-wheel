@@ -31,7 +31,7 @@
         },
         {
           "title": "Read the answer",
-          "body": "The pointer stops on Yes or No. Spin again as often as you like; the odds never drift."
+          "body": "The pointer stops on Yes or No. Spin again for another draw; the odds never drift."
         }
       ]
     },
@@ -77,7 +77,7 @@
     },
     {
       "question": "Do I need an account to spin?",
-      "answer": "No. The wheel works straight away with no sign-up, no payment and no daily count. The paid Plus plan only applies to cloud generations, which this preset does not use."
+      "answer": "No. The wheel works straight away in your browser, with no sign-up and no payment. The paid Plus plan only applies to cloud generations, which this preset does not use."
     },
     {
       "question": "Can I change Yes and No to my own options?",
@@ -123,7 +123,7 @@
             "name": "Do I need an account to spin?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The wheel works straight away with no sign-up, no payment and no daily count."
+              "text": "No. The wheel works straight away in your browser, with no sign-up and no payment."
             }
           }
         ]

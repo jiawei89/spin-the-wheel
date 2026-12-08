@@ -81,7 +81,7 @@
     },
     {
       "question": "How many names can I add?",
-      "answer": "As many as your list has, from a handful to a whole class. The wheel redraws a slice for every entry you type or paste, so the picture always matches the list. With very many names the slices get thin, but the draw itself stays exactly as fair as with three names."
+      "answer": "The wheel draws a slice for every entry you type or paste, from a handful to a whole class, so the picture always matches the list. With very many names the slices get thin, but the draw itself stays exactly as fair as with three names."
     },
     {
       "question": "Do I need an account, and is my list saved anywhere?",
@@ -127,7 +127,7 @@
             "name": "How many names can I add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "As many as your list has, from a handful to a whole class. The wheel redraws a slice for every entry."
+              "text": "From a handful to a whole class. The wheel redraws a slice for every entry you paste."
             }
           },
           {
