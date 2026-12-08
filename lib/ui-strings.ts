@@ -52,3 +52,123 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
+
+// The wheel tool's own words (labels, states, results), by key, passed into
+// the client tool as props — never literals inside the component.
+export type WheelStringsType = {
+  tapToSpin: string;
+  spinning: string;
+  winnerLabel: string;
+  spinButton: string;
+  spinAgain: string;
+  removeWinner: string;
+  countOne: string;
+  addEntries: string;
+  namesLabel: string;
+  namesPlaceholder: string;
+  rangeLabel: string;
+  minLabel: string;
+  maxLabel: string;
+  keepRange: string;
+  eliminateLabel: string;
+  presetLabel: string;
+  presetChoose: string;
+  shareLink: string;
+  downloadLink: string;
+  resetLink: string;
+  linkCopied: string;
+  downloaded: string;
+  resetDone: string;
+  errorMaxMin: string;
+  errorEmpty: string;
+  fairLine: string;
+  namesTab: string;
+  rangeTab: string;
+  ariaWheel: string;
+  wheelTitleLabel: string;
+  spinNow: string;
+  setRange: string;
+  modeLabel: string;
+  removeWinnerNumber: string;
+  entriesOnWheel: string;
+  rangeOnWheel: string;
+  winsLine: string;
+  afterSpinLabel: string;
+  keepEntries: string;
+  removeWinnerOption: string;
+  countOption: string;
+};
+
+export const WHEEL_STRINGS: WheelStringsType = {
+  tapToSpin: "Tap to spin",
+  spinning: "Spinning…",
+  winnerLabel: "Winner",
+  spinButton: "Spin the wheel",
+  spinAgain: "Spin again",
+  removeWinner: "Remove winner",
+  countOne: "Count +1",
+  addEntries: "Add at least one option",
+  namesLabel: "Names or options, one per line",
+  namesPlaceholder: "Maya\nLeo\nPriya\nSam",
+  rangeLabel: "Number range",
+  minLabel: "Minimum",
+  maxLabel: "Maximum",
+  keepRange: "Keep the range",
+  eliminateLabel: "Remove the winner each spin (elimination)",
+  presetLabel: "Load a preset",
+  presetChoose: "Choose…",
+  shareLink: "Copy share link",
+  downloadLink: "Download result as text",
+  resetLink: "Reset removed entries",
+  linkCopied: "Share link copied to your clipboard",
+  downloaded: "Result downloaded as wheel-result.txt",
+  resetDone: "Removed entries restored",
+  spinNow: "Spin now",
+  setRange: "Set a range",
+  modeLabel: "Wheel type",
+  removeWinnerNumber: "Remove the winning number",
+  entriesOnWheel: "{n} entries on the wheel",
+  rangeOnWheel: "Numbers {a}–{b}: {n} slices on the wheel",
+  winsLine: "{name}: {n} wins",
+  afterSpinLabel: "After the spin",
+  keepEntries: "Keep all options",
+  removeWinnerOption: "Remove the winner",
+  countOption: "Keep and count wins",
+  errorMaxMin: "Maximum must be greater than minimum",
+  errorEmpty: "Add at least one entry to spin",
+  fairLine: "Every spin is a fresh random event — the same winner twice is normal. Nothing leaves your device.",
+  namesTab: "Names / options",
+  rangeTab: "Number range",
+  ariaWheel: "Wheel spinner",
+  wheelTitleLabel: "Wheel name",
+};
+
+/** The team generator tool's own words, by key, passed into it as props. */
+export type TeamStringsType = {
+  namesLabel: string;
+  namesPlaceholder: string;
+  teamsLabel: string;
+  generateButton: string;
+  redraw: string;
+  errorTeamsFew: string;
+  errorTeamsEmpty: string;
+  privacyLine: string;
+  namesCount: string;
+  drawnLine: string;
+  teamName: string;
+};
+
+export const TEAM_STRINGS: TeamStringsType = {
+  namesLabel: "Names, one per line",
+  namesPlaceholder: "Ava\nBen\nCara\nDan\nEli\nFay",
+  teamsLabel: "Number of teams",
+  generateButton: "Generate teams",
+  redraw: "Re-draw",
+  errorTeamsFew: "Pick at least 1 team",
+  errorTeamsEmpty: "Add at least one name",
+  privacyLine: "Names stay on your device — nothing is uploaded.",
+  namesCount: "{n} names ready",
+  drawnLine: "{n} names split into {t} teams",
+  teamName: "Team {n}",
+};
+

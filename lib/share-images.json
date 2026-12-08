@@ -1,1 +1,8 @@
-{}
+{
+  "/images/carnival-wheel.png": {
+    "src": "/images/derived/share/carnival-wheel.f8430f8c.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "f8430f8c19485b5c11da1321a49e43eb27abafbe858f7e0e3c98605ac9c39fca"
+  }
+}

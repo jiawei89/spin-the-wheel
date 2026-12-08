@@ -31,6 +31,11 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as how long a spin took and how many entries it chose among) so we can see which tools are used. The contents of your list, your names and your numbers never leave your browser: a spin is drawn with crypto.getRandomValues on your own device, and the team generator shuffles your roster there too. Nothing you paste is written to a server, shared with a third party or used to train anything."
+    },
+    {
       "id": "payments-and-removal",
       "title": "Payments and removal",
       "body": "Payments for the Plus plan are processed by Stripe; the site never sees your card details. To have a contact message or account deleted, write through the contact form and we will confirm once it is gone."
