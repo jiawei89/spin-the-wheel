@@ -4,7 +4,8 @@ import type { PageSection } from "@/lib/content";
 type TableSpec = {
   caption?: string;
   columns?: string[];
-  rows?: { cells?: (string | number)[] }[];
+  rows?: { cells?: (string | number)[]; observedAt?: string }[];
+  lastCheckedAt?: string;
 };
 
 /**
@@ -36,6 +37,8 @@ export function ContentSections({
         const items = (section as { items?: { title: string; body: string }[] }).items;
         const steps = section.steps;
         const table = (section as { table?: TableSpec }).table;
+        const checkedAt =
+          table?.lastCheckedAt ?? [...(table?.rows ?? [])].reverse().find((r) => r.observedAt)?.observedAt;
         const image = section.image;
         const isFaqSection = faq && section.id === faqSectionId;
         return (
@@ -105,6 +108,15 @@ export function ContentSections({
                           return cellIndex === 0 ? (
                             <th key={cellIndex} scope="row">
                               {cell === undefined ? "" : richCopy(String(cell))}
+                              {row.observedAt && row.observedAt !== checkedAt && (
+                                <span className="smallprint">
+                                  {" "}
+                                  updated{" "}
+                                  <time dateTime={String(row.observedAt)}>
+                                    {String(row.observedAt).slice(0, 10)}
+                                  </time>
+                                </span>
+                              )}
                             </th>
                           ) : (
                             <td key={cellIndex}>{cell === undefined ? "" : richCopy(String(cell))}</td>
@@ -114,6 +126,11 @@ export function ContentSections({
                     ))}
                   </tbody>
                 </table>
+                {checkedAt && (
+                  <p className="smallprint">
+                    Checked <time dateTime={String(checkedAt)}>{String(checkedAt).slice(0, 10)}</time>
+                  </p>
+                )}
               </div>
             )}
             {isFaqSection && (
