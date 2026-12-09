@@ -149,14 +149,14 @@ function useMomentSlot(moment: PaywallMoment, experiment: PaywallExperiment | un
 // ---- Marks ----
 
 function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-paywall": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id };
+  const out: Record<string, string> = { "data-shipsite-paywall": "true", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id };
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   if (marks.experiment) { out["data-experiment"] = marks.experiment.id; out["data-variant"] = marks.experiment.variant; }
   return out;
 }
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
+  const out: Record<string, string> = { "data-shipsite-cta": offer.id, "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
 }

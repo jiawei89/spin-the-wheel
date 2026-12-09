@@ -58,6 +58,10 @@ export function PricingPage() {
                         href={`/api/pay/checkout?plan=${kind}`}
                         data-shipsite-checkout
                         data-product={kind}
+                        data-shipsite-cta={kind}
+                        data-shipsite-moment="page"
+                        data-shipsite-offer={kind}
+                        data-shipsite-variant="control"
                       >
                         {kind === "plus" && primaryCta ? "Get Plus" : "Get Plus yearly"}
                       </a>
