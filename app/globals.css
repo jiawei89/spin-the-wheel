@@ -79,7 +79,11 @@ header nav a:hover{color:var(--accent)}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
 [data-state=ready] .wheelwrap{animation:breathe 4s ease-in-out infinite}
 [data-state=spinning] .wheelwrap,[data-state=winner] .wheelwrap{animation:none}
-.wheelspin{transform-origin:50% 50%}
+/* The wheel's rotation comes from the SVG transform attribute only:
+   rotate(value, 200, 200). Any CSS transform-origin here would compose with
+   that attribute (translate(origin) rotate(v,200,200) translate(-origin)) and
+   turn the spin into a swing about a different point (the owner's P25). */
+.wheelspin{transform-origin:0 0}
 .hublabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .hublabel span{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(14px,1.5vw,19px);color:var(--accent-ink);background:var(--text);border-radius:50%;width:30%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:5%}
 .overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;text-align:center;padding:18px;background:rgba(15,43,35,.9);border-radius:50%}
@@ -232,9 +236,13 @@ header nav{gap:14px}
 .dialogkeys{display:flex;gap:12px;justify-content:flex-end}
 @media (max-width:760px){
   .site-header .wrap{flex-wrap:wrap}
-  header nav{display:none}
+  /* The nav stays visible on phones: hiding it behind a menu is how the
+     Pricing link became unreachable (owner request orq_rl7zmfswyz). Labels
+     are short; the actions row wraps below. The menu button and its panel
+     are the same links, so they go away rather than duplicate them. */
+  header nav{display:flex;gap:16px;flex-wrap:wrap}
   .header-actions{margin-left:auto}
-  .menu-btn{display:block}
+  .menu-btn{display:none}
 }
 
 /* Wheel title the header's "Name this wheel" entry sets */
