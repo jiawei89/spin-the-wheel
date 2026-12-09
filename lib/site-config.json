@@ -103,8 +103,8 @@
     {
       "path": "/random-name-picker/",
       "contentKey": "random-name-picker",
-      "title": "Random Name Picker – Free Name Wheel | Spin the Wheel",
-      "description": "Free random name picker that runs in your browser. Paste your list, spin the wheel and get one fair winner. No sign-up, nothing uploaded.",
+      "title": "Spin the Wheel Names – Random Name Picker & Wheel of Names Name Picker",
+      "description": "Free spin the wheel name picker: paste your list, spin the wheel of names and get one fair winner in your browser. No sign-up, nothing uploaded.",
       "index": true,
       "canonical": "/random-name-picker/",
       "navLabel": "Name Picker",
@@ -243,8 +243,8 @@
     {
       "path": "/wheels/custom-range/",
       "contentKey": "wheel-custom-range",
-      "title": "Custom Number Range Wheel – Set Your Own Range | Spin the Wheel",
-      "description": "Set any minimum and maximum whole number and spin a wheel built for that range, with an optional remove-winner mode. Free, on your device.",
+      "title": "Spin the Wheel Custom – Custom Wheel Generator & Number Range Spinner",
+      "description": "Make a custom spin the wheel: set your own number range or entries, colors and title, then spin your custom wheel generator output right in the browser. Free.",
       "index": true,
       "canonical": "/wheels/custom-range/",
       "navLabel": "Custom Range",
