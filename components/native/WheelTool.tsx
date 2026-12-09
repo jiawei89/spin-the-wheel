@@ -132,7 +132,10 @@ export function WheelTool({
   const [spinCount, setSpinCount] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [winner, setWinner] = useState<string | null>(null);
-  const [rotation, setRotation] = useState(0);
+  // The wheel's rotation lives in rotationRef and is painted imperatively on
+  // the <g> (single transform source). No React state drives it: a state write
+  // after a spin re-rendered the <g> with a reduced target % 360 and snapped
+  // the wheel visibly backwards over React's stale virtual value.
   const [status, setStatus] = useState("");
   const rotationRef = useRef(0);
   const rafRef = useRef(0);
@@ -235,9 +238,11 @@ export function WheelTool({
       if (t < 1) {
         rafRef.current = requestAnimationFrame(step);
       } else {
+        // Keep the internal rotation small for the next spin's maths, but do
+        // NOT repaint the reduced value: the last painted frame is `target`,
+        // the same visual angle, and rewriting it as target % 360 would snap
+        // the wheel visibly backwards (the swing-back the owner reported).
         rotationRef.current = target % 360;
-        setRotation(target % 360);
-        spinGRef.current?.setAttribute("transform", `rotate(${target % 360} 200 200)`);
         spinningRef.current = false;
         const chosen = list[idx] ?? list[0];
         setWinner(chosen);
@@ -416,7 +421,7 @@ export function WheelTool({
               }
             }}
           >
-            <g className="wheelspin" ref={spinGRef} transform={`rotate(${rotation} 200 200)`}>
+            <g className="wheelspin" ref={spinGRef} transform="rotate(0 200 200)">
               {segments.map((seg) => {
                 const lab = labelFor(seg);
                 return (
