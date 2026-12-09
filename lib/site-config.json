@@ -660,6 +660,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/random-number-generator/",
+      "contentKey": "random-number-generator",
+      "role": "tool_variant",
+      "title": "Random Number Generator – Free Online Number Picker",
+      "description": "Free online random number generator: set a range, get an instant, verifiable random number. No sign-up, no ads over results, powered by your browser.",
+      "index": true,
+      "navLabel": "Number Generator",
+      "lastModified": "2026-12-09",
+      "canonical": "/random-number-generator/"
     }
   ],
   "nav": [
@@ -687,6 +698,10 @@
         {
           "label": "Fairness",
           "href": "/randomness/"
+        },
+        {
+          "label": "Number Generator",
+          "href": "/random-number-generator/"
         }
       ]
     }
@@ -2602,6 +2617,10 @@
         {
           "label": "Random Team Generator",
           "href": "/random-team-generator/"
+        },
+        {
+          "label": "Number Generator",
+          "href": "/random-number-generator/"
         }
       ]
     },

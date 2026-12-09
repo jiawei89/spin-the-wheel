@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Two numbers are all the setup this wheel needs.",
+      "body": "Two numbers are all the setup this wheel needs. If you only want the number itself, with no spin to watch, the [random number generator](/random-number-generator/) draws one from the same range.",
       "steps": [
         {
           "title": "Set the range",

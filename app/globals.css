@@ -259,3 +259,6 @@ header nav{gap:14px}
 .findermeta{font-size:13px;color:#B7C9BE}
 .findermeta a{color:var(--accent)}
 .resultbadge{font-weight:700}
+
+/* Random number generator: the drawn number itself */
+.rng-number{display:block;font-size:2.6rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;margin:2px 0 0}
