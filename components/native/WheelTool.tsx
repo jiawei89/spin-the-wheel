@@ -5,6 +5,8 @@
 // (crypto.getRandomValues, uniform pick, ease-out spin).
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { OfferCard } from "@/components/Paywall";
+import { PLUS_INTRO_OFFER, PLUS_RESULT_CARD } from "@/lib/plus-offer";
 import {
   buildSegments,
   parseEntries,
@@ -609,6 +611,21 @@ export function WheelTool({
                 {s.winnerLabel}: {winner}
               </p>
             </div>
+          ) : null}
+          {/* The result moment's one paid choice: the shared entry-offer card.
+              The funnel delegate (lib/funnel.ts) reports paywall_shown when it
+              becomes visible and cta_click on its checkout button, so it is
+              never hand-tracked here. The OfferCard's page registry keeps
+              exactly one card per moment. */}
+          {winner ? (
+            <OfferCard
+              moment="result"
+              offer={PLUS_INTRO_OFFER}
+              variant="control"
+              title={PLUS_RESULT_CARD.title}
+              bullets={PLUS_RESULT_CARD.bullets}
+              workaround={PLUS_RESULT_CARD.workaround}
+            />
           ) : null}
           {spinCount !== null ? (
             <p className="fairline" data-spin-count>
