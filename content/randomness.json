@@ -14,7 +14,7 @@
     {
       "id": "how-it-picks",
       "title": "How a spin is picked",
-      "body": "Under the animation, a spin is one draw from a uniform random source. Here is what happens between your click and the winner on screen.",
+      "body": "Under the animation, a spin is one draw from a uniform random source. Here is what happens between your click and the winner on screen. The [random number generator](/random-number-generator/) makes the same kind of draw with no animation at all, so you can tally its output on this page's self-audit steps just as easily.",
       "items": [
         {
           "title": "One call, one winner",

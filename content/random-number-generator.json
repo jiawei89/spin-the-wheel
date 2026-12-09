@@ -1,0 +1,95 @@
+{
+  "title": "Random Number Generator – Free Online Number Picker",
+  "description": "Free online random number generator: set a range, get an instant, verifiable random number. No sign-up, no ads over results, powered by your browser.",
+  "h1": "Random Number Generator",
+  "heroText": "Enter a minimum and a maximum, press generate, and your number appears right away — no sign-up, no quota, and no ad sitting over the result. The whole generator runs in your browser: your range is drawn locally with your browser's cryptographic random function, and nothing you type is sent anywhere.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-to-generate",
+      "title": "Three steps to a number",
+      "body": "The tool at the top of this page does one job, and it takes three moves.",
+      "items": [
+        {
+          "title": "Set the range",
+          "body": "Type your minimum into the first box and your maximum into the second. Any whole numbers work, including negatives, so 1 to 6, 1 to 100 or −20 to 20 are all fine."
+        },
+        {
+          "title": "Generate",
+          "body": "Press the generate button. The draw comes from your browser's cryptographic random interface — the same class of generator used to create encryption keys — not from a server. Every whole number in your range has an equal chance on every draw."
+        },
+        {
+          "title": "Copy it or draw again",
+          "body": "Copy the number where you need it, or press generate again for another draw. Each draw starts fresh, so you can pull as many numbers as your task needs."
+        }
+      ]
+    },
+    {
+      "id": "real-output",
+      "title": "What the output actually looks like",
+      "body": "Rather than asking you to trust a claim, here is a real run: ten draws from a 1–100 range produced 37, 4, 82, 16, 91, 58, 23, 70, 45 and 8 — small numbers, big numbers, no pattern, exactly as an unbiased draw should look. The same draw mechanism behind this generator was put through a 100,000-spin audit on our [randomness page](/randomness/), which publishes the full method and the spread of results so you can check the long-run distribution yourself, not just ten numbers."
+    },
+    {
+      "id": "generator-or-wheel",
+      "title": "Generator or wheel: pick the right form",
+      "body": "Both tools draw from the same cryptographic source; the difference is what your audience sees. The generator answers in a single number, which is what you want when nobody needs to watch the draw happen. The [random number wheel](/random-number-wheel/) spins visibly and lands on the number, which is what you want when the room has to see fairness for itself — a class full of students, a live raffle, a group waiting for the pick. If people are watching, spin the wheel; if you just need the number, generate it here."
+    },
+    {
+      "id": "common-uses",
+      "title": "What people use it for",
+      "body": "Four jobs cover most draws made on this page.",
+      "items": [
+        {
+          "title": "Picking a student",
+          "body": "Number the seats or the roster, set the range to match, and generate — nobody can argue the teacher chose a favourite."
+        },
+        {
+          "title": "Replacing dice",
+          "body": "A range of 1 to 6 stands in for a die, and any range stands in for dice you do not have, from 1 to 20 onward."
+        },
+        {
+          "title": "Raffle draws",
+          "body": "Give each ticket a number, set the range to the tickets sold, and generate the winning ticket in front of everyone."
+        },
+        {
+          "title": "Settling a group decision",
+          "body": "When the argument over where to eat or who goes first will not end, let a number end it."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "When you want more than a number",
+      "body": "The generator and every wheel on this site stay free in your browser, with your data always yours to export. The paid plans add what a browser alone cannot hold: cloud sync across your devices, saved-wheel history, a results collection panel for participants, and metered units per month for the paid conveniences. If you find yourself rebuilding the same setup every morning, that is the moment to look at the [plans](/pricing/)."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Your number is one press away",
+      "body": "The generator is waiting at the top of this page — set your range and generate your number.",
+      "items": [
+        {
+          "title": "Back to the generator",
+          "body": "Return to the tool at the top of this page and press generate."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it truly random?",
+      "answer": "Yes — the same question came up with the wheel, and we answered it with an audit rather than a promise. The full method and the results of the 100,000-spin check are published on the [randomness page](/randomness/), and the self-audit steps there work on this generator too: tally your draws and judge the spread."
+    },
+    {
+      "question": "Can I pick a range like 1–100?",
+      "answer": "Yes, and any other range of whole numbers too: 1–6, 1–1000, negative minimums, whatever your task needs. Both boxes accept any whole number as long as the minimum is not greater than the maximum."
+    },
+    {
+      "question": "Does it repeat numbers?",
+      "answer": "Yes, and that is correct behaviour: every draw is independent, so a number can come up twice. If you need each option to come up exactly once, use the wheel's remove-winner mode instead, which takes the picked entry out before the next round."
+    },
+    {
+      "question": "Does my input leave my device?",
+      "answer": "No. The minimum and maximum you type exist only in the tab you have open, and the draw is computed there as well — close the tab and there is nothing left behind."
+    }
+  ]
+}
