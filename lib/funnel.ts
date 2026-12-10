@@ -25,6 +25,7 @@ declare global {
   interface Window {
     __shipsiteEvents?: Array<{ name: string; props: FunnelProps; path: string; sid: string; at: string }>;
     __shipsiteFunnel?: unknown;
+    clarity?: (action: string, ...args: unknown[]) => void;
   }
 }
 
@@ -37,6 +38,16 @@ export function track(name: string, props: FunnelProps = {}): void {
   if (typeof window === "undefined" || !EVENT_NAME.test(name)) return;
   const event = { name, props, path: location.pathname, sid: "", at: new Date().toISOString() };
   (window.__shipsiteEvents ??= []).push(event);
+  try {
+    // owner-accounts.md, "Events" (2): mirror every event to the analytics
+    // platforms the page loads, so Clarity's recordings can be found by what
+    // the visitor did (Studio opens them filtered on task_start, checkout).
+    // No-op on preview, where Clarity is not loaded.
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
+  } catch {
+    // Clarity absent or blocked: the queue and the POST carry the event.
+  }
   try {
     void fetch("/api/_site/events", {
       method: "POST",
