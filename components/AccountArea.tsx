@@ -189,13 +189,19 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
+  if (account.status === "loading") {
+    // Nothing while the account state is unknown: the control a visitor (or a check) locates is then
+    // already its final element — an <a> when sign-in is ready — and is never detached and replaced
+    // mid-click by the loading → signed-out swap.
+    return null;
+  }
   if (account.status !== "signed-in") {
-    const ready = account.status === "signed-out" && account.signInReady;
+    const ready = account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
           ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{words.comingSoon}</button>}
       </div>
     );
   }

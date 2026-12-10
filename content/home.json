@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "1. Paste your entries",
-          "body": "Type or paste a list of names, options or choices — one per line. Each entry becomes a slice of the wheel spinner, so the whole group can see every option at once."
+          "body": "Type or paste names or options, one per line — each entry becomes a slice of the wheel."
         },
         {
           "title": "2. Spin",
-          "body": "Click the wheel to spin it. The result is one entry drawn uniformly at random using crypto.getRandomValues, the browser's own cryptographic random function — the same source of randomness your browser uses to keep connections secure."
+          "body": "Click the wheel to spin. The result is drawn uniformly at random with crypto.getRandomValues, your browser's cryptographic random function."
         },
         {
           "title": "3. Read the result",
-          "body": "The winner lands front and centre where everyone can see it. Spinning again draws a fresh entry, and the [random number wheel](/random-number-wheel/) has an optional remove-winner mode so a number that has already come up cannot win twice."
+          "body": "The winner lands front and centre; spin again for a fresh entry. The [random number wheel](/random-number-wheel/) adds a remove-winner mode."
         }
       ],
       "image": {
@@ -48,23 +48,23 @@
       "items": [
         {
           "title": "Classroom picks",
-          "body": "Teachers call on students without favourites or repetition: paste the class list, spin, and the answer reads itself off the board."
+          "body": "Paste the class list and spin — call on students without favourites or repetition."
         },
         {
           "title": "Raffles and giveaways",
-          "body": "Paste entrants into the wheel for a prize draw the whole room watches. For a ready-to-spin raffle, use the [prize draw wheel](/wheels/prize-draw/)."
+          "body": "Paste entrants for a draw the whole room watches, or start from the [prize draw wheel](/wheels/prize-draw/)."
         },
         {
           "title": "Daily decisions",
-          "body": "When two options will not settle it, the [yes or no wheel](/yes-no-wheel/) gives a fast, fair verdict; the [what to eat wheel](/wheels/what-to-eat/) settles lunch."
+          "body": "Settle two-option ties with the [yes or no wheel](/yes-no-wheel/) or the [what to eat wheel](/wheels/what-to-eat/)."
         },
         {
           "title": "Groups and teams",
-          "body": "Split a list into balanced teams in one go with the [random team generator](/random-team-generator/) instead of counting off by hand."
+          "body": "Split a list into balanced teams in one go with the [random team generator](/random-team-generator/)."
         },
         {
           "title": "Party games",
-          "body": "Keep a game night moving with the [truth or dare wheel](/wheels/truth-or-dare/) or browse every ready-made wheel below."
+          "body": "Keep game night moving with the [truth or dare wheel](/wheels/truth-or-dare/), or browse every ready-made wheel below."
         }
       ],
       "image": {
