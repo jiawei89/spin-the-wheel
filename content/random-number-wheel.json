@@ -1,8 +1,8 @@
 {
-  "title": "Random Number Wheel – Free Number Spinner | Spin the Wheel",
-  "description": "Set a minimum and maximum, spin the random number wheel, and get one fair number from your range. Optional remove-winner mode. Free, no sign-up.",
-  "h1": "Random Number Wheel",
-  "heroText": "Set a minimum and a maximum, and this random number wheel picks one fairly — free, on your device.",
+  "title": "Random Number Wheel – Free Wheel Spinner | Spin the Wheel",
+  "description": "Spin this free wheel spinner to draw a fair random number from any range you set. Custom options, remove-winner mode and presets, all in your browser — free, no sign-up.",
+  "h1": "Random Number Wheel – Free Wheel Spinner",
+  "heroText": "Set a minimum and a maximum, and this free wheel spinner picks a number fairly — your custom range drawn as slices, spun in your browser.",
   "ctas": [
     {
       "label": "Spin a number",
@@ -18,7 +18,7 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the number wheel works",
+      "title": "How the wheel spinner works",
       "body": "You choose the range; the wheel does the drawing. Three steps, about five seconds.",
       "steps": [
         {
@@ -40,6 +40,16 @@
         "credit": "Jonathan Cooper via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-ticket-with-numbers-on-it-27639885/"
       }
+    },
+    {
+      "id": "custom-options",
+      "title": "Wheel spinner custom options",
+      "body": "Most wheel spinners ask you to type every option by hand. This one builds the slices from your custom options: type any minimum and maximum, and every whole number between them, both ends included, becomes its own slice — two options or two thousand. The custom options go further: remove-winner mode strips each picked number off the wheel so it cannot win twice, and the [preset wheels](/wheels/) load a ready-made range in one click."
+    },
+    {
+      "id": "free-wheel-spinner",
+      "title": "A free wheel spinner, no sign-up",
+      "body": "This page is a free wheel spinner: no account, no spin limit and no mark on the result. The draw runs in your browser, so nothing you type is uploaded, and it costs nothing on desktop or mobile. The only paid part of this site is an optional Plus plan for cloud-saved generations, sold on the [pricing page](/pricing/) — the wheel here never needs it."
     },
     {
       "id": "use-cases",
@@ -66,7 +76,7 @@
     },
     {
       "id": "faq",
-      "title": "Random number wheel questions",
+      "title": "Wheel spinner questions",
       "body": "The questions people ask before their first spin."
     }
   ],
@@ -86,6 +96,18 @@
     {
       "question": "Do my numbers go to a server?",
       "answer": "No. Setting the range, spinning and removing winners all happen on your own device, inside your browser. Nothing about your range or your results is uploaded, stored or shared, and you do not need an account to use the wheel."
+    },
+    {
+      "question": "What is a wheel spinner?",
+      "answer": "A wheel spinner is a wheel you spin to make a random pick: your options sit on the slices, the wheel turns, and the slice the pointer lands on is the result. This one is a wheel spinner for numbers — set a minimum and a maximum and every whole number in the range gets its own slice."
+    },
+    {
+      "question": "Can I add custom options to the wheel spinner?",
+      "answer": "Yes. The custom options are the range itself: type any minimum and maximum — 1 to 100, 250 to 500, negatives included — and the wheel renders exactly those numbers as slices. Turn on remove-winner and each winning number leaves the wheel as it is drawn, so you can hand out several prizes from one custom range. For names or other options instead of numbers, the [preset wheels page](/wheels/) covers those too."
+    },
+    {
+      "question": "Is this wheel spinner free?",
+      "answer": "Yes. This wheel spinner is free to use, needs no account and puts no limit on spins — the draw runs on your own device, inside your browser. The paid Plus plan only adds cloud-saved wheels, for people who want their ranges ready on every device."
     }
   ],
   "schema": {
@@ -100,7 +122,7 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "A random number wheel that renders your own minimum-to-maximum range as slices and draws one fair number in your browser.",
+    "description": "A free wheel spinner for numbers: set your own minimum-to-maximum range and this random number wheel draws one fair result in your browser.",
     "publisher": {
       "@type": "Organization",
       "name": "Spin the Wheel"
