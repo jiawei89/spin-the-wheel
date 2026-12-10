@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Open the page",
-          "body": "Yes and No sit on the wheel as two slices of exactly the same size. Nothing to type, nothing to import."
+          "body": "Yes and No sit on the wheel as two equal slices. Nothing to type, nothing to import."
         },
         {
           "title": "Click Spin",
-          "body": "The wheel accelerates, slows, and stops on one slice. Every spin takes a couple of seconds, so you can settle several questions in a minute."
+          "body": "One click: the wheel slows and stops on a slice in a couple of seconds."
         },
         {
           "title": "Read the answer",
-          "body": "The slice under the pointer is the answer. Spin again for another draw: each result is drawn with crypto.getRandomValues, the same cryptographic random source browsers use for security keys, so every spin is an independent 50/50 draw made on your device."
+          "body": "The slice under the pointer wins, drawn with crypto.getRandomValues — an independent 50/50 draw made on your device. Spin again for another."
         }
       ],
       "image": {
@@ -48,19 +48,19 @@
       "items": [
         {
           "title": "Ordering dinner",
-          "body": "Cook or order in? Give the tie to the wheel and start eating sooner. For questions with more than two options, the [what-to-eat preset](/wheels/what-to-eat/) covers it."
+          "body": "Cook or order in? Let the wheel close the tie. More than two options? The [what-to-eat preset](/wheels/what-to-eat/) covers it."
         },
         {
           "title": "Group chat debates",
-          "body": "Movie A or movie B, Friday or Saturday? Post a screenshot of the result and the argument is over, fairly. Curious how the draw stays even? The [fairness page](/randomness/) explains the random source."
+          "body": "Movie A or B? Post the result and the debate is settled, fairly. The [fairness page](/randomness/) explains how the draw stays even."
         },
         {
           "title": "Quick calls in meetings",
-          "body": "Kick off with option one or option two? Spin on a shared screen instead of a five-minute discussion nobody needed."
+          "body": "Option one or option two? Spin on a shared screen instead of a five-minute discussion."
         },
         {
           "title": "Classroom warm-ups",
-          "body": "Teachers use it for instant polls: will we do the quiz today? A fullscreen mode is worth looking for when you present on a projector, so the whole room sees the spin."
+          "body": "Instant polls: will we do the quiz today? Present it fullscreen so the whole room sees the spin."
         }
       ]
     },

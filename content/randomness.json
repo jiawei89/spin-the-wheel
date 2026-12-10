@@ -151,7 +151,7 @@
         },
         {
           "title": "Repeat with a different page",
-          "body": "Run the same 100-spin tally on the random number wheel with a range of 1 to 4, or on the [random name picker](/random-name-picker/) with four names. Same mechanism, different surface: the spread should look the same."
+          "body": "Run the same 100-spin tally on the [random number wheel](/random-number-wheel/) with a range of 1 to 4, or on the [random name picker](/random-name-picker/) with four names. Same mechanism, different surface: the spread should look the same."
         }
       ]
     },
