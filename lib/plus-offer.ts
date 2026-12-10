@@ -8,11 +8,20 @@
 
 import type { PaywallOffer } from "@/components/Paywall";
 
+// Owner request orq_r1c8hintnw: a 14-day money-back guarantee, in the
+// European market's style. One number, one line, shown wherever the offer's
+// terms show (paywall card terms, pricing page, checkout entry).
+export const MONEY_BACK_DAYS = 14;
+export const MONEY_BACK_LINE =
+  "14-day money-back guarantee — cancel anytime; full refund within 14 days of purchase, no questions asked.";
+
 export const PLUS_INTRO_OFFER: PaywallOffer = {
   id: "plus-intro",
   tierId: "plus",
   button: "Get Plus — $2.99 first month",
   terms: "then $5/month",
+  moneyBackDays: MONEY_BACK_DAYS,
+  moneyBackLine: MONEY_BACK_LINE,
   href: "/api/pay/checkout?plan=plus",
 };
 

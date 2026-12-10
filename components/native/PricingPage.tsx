@@ -20,13 +20,6 @@ export function PricingPage() {
   const plans = content.sections.find((section) => section.id === "plans");
   const planItems = (plans as { items?: { title: string; body: string }[] } | undefined)?.items ?? [];
   const rest = content.sections.filter((section) => section.id !== "plans");
-  const schema = content.schema as
-    | { "@graph"?: { "@type"?: string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] }[] }
-    | undefined;
-  const faq =
-    (schema?.["@graph"] ?? [])
-      .find((node) => node["@type"] === "FAQPage")
-      ?.mainEntity?.map((q) => ({ question: q.name, answer: q.acceptedAnswer.text })) ?? [];
   const primaryCta = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
 
   return (
@@ -79,21 +72,7 @@ export function PricingPage() {
           </section>
         )}
 
-        <ContentSections sections={rest} headingIdPrefix="pricing" />
-
-        {faq.length > 0 && (
-          <section className="notes" aria-labelledby="pricing-faq">
-            <h2 id="pricing-faq">Billing questions</h2>
-            <dl className="faq">
-              {faq.map((entry) => (
-                <div key={entry.question}>
-                  <dt>{richCopy(entry.question)}</dt>
-                  <dd>{richCopy(entry.answer)}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
+        <ContentSections sections={rest} headingIdPrefix="pricing" faq={content.faq} />
         </div>
       </main>
       <SiteFooter config={config} />

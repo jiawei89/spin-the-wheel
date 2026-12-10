@@ -46,6 +46,10 @@ export function introOffer(env) {
     label: "$2.99 for your first month — new customers only, then $5/month",
     ends_at: new Date(end).toISOString(),
     first_purchase_only: true,
+    // Owner request orq_r1c8hintnw: the offer carries a 14-day money-back
+    // guarantee (European market practice), on the contract itself so every
+    // surface that reads it can show the same number.
+    money_back_days: 14,
     active: Date.now() < end,
   };
 }
@@ -227,12 +231,14 @@ async function handlePlan(request, env, url) {
               first_purchase_only: true,
             }
           : null,
+        money_back_days: 14,
         limits: PLUS_LIMITS,
       },
       "plus-annual": {
         name: "Plus yearly",
         price_usd: 48,
         billing_period: "year",
+        money_back_days: 14,
         // The pricing page's "about $4/month": 48 / 12.
         monthly_equivalent_usd: 4,
         limits: PLUS_LIMITS,
@@ -394,10 +400,42 @@ async function handleWebhook(request, env) {
           plan: meta.tier || "plus",
           billing: meta.billing || null,
         });
+        // The funnel's "Paid" step (owner request orq_rl7qmst162): the
+        // Worker's own purchase event, with the tier and the amount paid —
+        // the contract price, at the intro $2.99 only for the account's
+        // first order (the same first-purchase rule the checkout uses).
+        const tier = meta.tier === "plus-annual" ? "plus-annual" : "plus";
+        let amountUsd = tier === "plus-annual" ? 48 : 5;
+        if (tier === "plus" && env.DB && meta.account_id) {
+          const prior = await env.DB.prepare(
+            "SELECT COUNT(*) AS n FROM orders WHERE account_id = ? AND status IN ('active', 'canceled', 'refunded') AND provider_checkout_id <> ?"
+          )
+            .bind(meta.account_id, obj.id || null)
+            .all();
+          if (!(prior.results && prior.results[0] && prior.results[0].n > 0)) amountUsd = 2.99;
+        }
+        await recordWorkerEvent(env, "purchase", "/api/pay/webhook", {
+          plan: tier,
+          billing: meta.billing || null,
+          amount_usd: amountUsd,
+        });
       }
     }
     else if (type.startsWith("subscription")) await applySubscription(env, obj);
-    else if (type === "refund.created") await applyRefund(env, obj);
+    else if (type === "refund.created") {
+      const refunded = await applyRefund(env, obj);
+      if (refunded) {
+        // The refund side of the paid funnel: the tier and the amount that
+        // went back, at this site's own contract prices.
+        const meta = (obj && obj.metadata) || {};
+        const tier = meta.tier === "plus-annual" ? "plus-annual" : "plus";
+        await recordWorkerEvent(env, "refund", "/api/pay/webhook", {
+          plan: tier,
+          billing: meta.billing || null,
+          amount_usd: tier === "plus-annual" ? 48 : 5,
+        });
+      }
+    }
   } catch (err) {
     return json({ ok: false, error: "apply_failed", message: String(err && err.message) }, 500);
   }

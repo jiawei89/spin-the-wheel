@@ -22,11 +22,11 @@
         },
         {
           "title": "Plus, monthly",
-          "body": "For heavy users who want the site's server to run generations for them. Intro price $2.99 for your first month, new customers only, then $5/month. Offer ends Dec 18, 2026. Includes 50 generations a month."
+          "body": "For heavy users who want the site's server to run generations for them. Intro price $2.99 for your first month, new customers only, then $5/month. Offer ends Dec 18, 2026. Includes 50 generations a month. 14-day money-back guarantee — cancel anytime."
         },
         {
           "title": "Plus, yearly",
-          "body": "Same 50 generations a month at the year's rate: the best value if you will keep using it. $4 a month, save 20%, billed $48 yearly."
+          "body": "Same 50 generations a month at the year's rate: the best value if you will keep using it. $4 a month, save 20%, billed $48 yearly. 14-day money-back guarantee — cancel anytime."
         }
       ]
     },
@@ -46,7 +46,8 @@
             "cells": [
               "What you pay",
               "$0",
-              "$2.99 first month, then $5/month"
+              "$2.99 first month, then $5/month",
+              "$4 a month, billed $48 yearly"
             ],
             "status": "working",
             "recordKey": "pricing-price",
@@ -103,7 +104,7 @@
     },
     {
       "question": "How do refunds work?",
-      "answer": "If a charge looks wrong or the plan did not do what you needed, write to us through the form on the contact page with the email you paid from and what happened, and we will sort it out with you directly."
+      "answer": "Every Plus purchase carries a 14-day money-back guarantee: write to us through the form on the contact page within 14 days of purchase with the email you paid from, and we refund you in full, no questions asked. You can also cancel any time, and the plan keeps running to the end of the period you already paid for."
     },
     {
       "question": "Do unused generations roll over?",
