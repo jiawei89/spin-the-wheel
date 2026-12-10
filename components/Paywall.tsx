@@ -50,6 +50,10 @@ export type PaywallOffer = {
   terms: string | null;
   /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
   href: string;
+  /** Days of the money-back guarantee the contract gives this offer, when it gives one. */
+  moneyBackDays?: number;
+  /** The guarantee's own line (the contract's copy), shown under the terms wherever the checkout entry shows. */
+  moneyBackLine?: string | null;
 };
 
 export type PaywallExperiment = { id: string; variant: string };
@@ -204,6 +208,7 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
     <>
       <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      {offer.moneyBackLine ? <p style={look.terms}>{offer.moneyBackLine}</p> : null}
     </>
   );
 }
