@@ -25,6 +25,31 @@ export const PLUS_INTRO_OFFER: PaywallOffer = {
   href: "/api/pay/checkout?plan=plus",
 };
 
+// The contract's own end of the entry offer (content/pricing.json: "Offer
+// ends Dec 18, 2026"; the Worker enforces the same date). A fixed date, so a
+// countdown to it can only run out — it never resets.
+export const INTRO_ENDS_AT = Date.parse("2026-12-18T23:59:59Z");
+
+// The yearly tier's own offer: $48 a year, the contract's "about $4/month".
+export const PLUS_ANNUAL_OFFER: PaywallOffer = {
+  id: "plus-annual",
+  tierId: "plus-annual",
+  button: "Get Plus yearly — $48/year",
+  terms: "billed once a year — about $4 a month",
+  moneyBackDays: MONEY_BACK_DAYS,
+  moneyBackLine: MONEY_BACK_LINE,
+  href: "/api/pay/checkout?plan=plus-annual",
+};
+
+// The monthly tier once the intro offer has run out: the contract's real
+// price, no intro words left to promise.
+export const plusMonthlyAfterIntro = (): PaywallOffer => ({
+  ...PLUS_INTRO_OFFER,
+  id: "plus-monthly",
+  button: "Get Plus — $5/month",
+  terms: null,
+});
+
 /** The result-moment card's words, all from the approved pricing copy. */
 export const PLUS_RESULT_CARD = {
   title: "Want the site's server to do the work?",

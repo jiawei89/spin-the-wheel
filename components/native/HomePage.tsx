@@ -1,11 +1,13 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, findRoute } from "@/lib/site-config";
 import { WHEEL_STRINGS } from "@/lib/ui-strings";
 import { WheelTool, type WheelPreset } from "@/components/native/WheelTool";
 import { ToolFinder } from "@/components/native/ToolFinder";
 import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import content from "@/content/home.json";
+
+const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 const HOME_PRESETS: WheelPreset[] = [
   { id: "yes-no", label: "Yes / No", mode: "entries", entries: "Yes\nNo" },
@@ -18,6 +20,10 @@ const HOME_PRESETS: WheelPreset[] = [
 /** / — the wheel spinner on the first screen, the site's approved copy below it. */
 export default function HomePage() {
   const config = siteConfig;
+  const lastModified = findRoute("/")?.lastModified;
+  const updated = lastModified
+    ? { iso: lastModified, label: UPDATED_FORMAT.format(new Date(lastModified)) }
+    : null;
   return (
     <>
       <SiteHeader config={config} />
@@ -26,6 +32,12 @@ export default function HomePage() {
           <section className="hero">
             <h1>{content.h1}</h1>
             <p className="lead">{richCopy(content.heroText)}</p>
+            {updated && (
+              <p className="page-updated">
+                Last updated:{" "}
+                <time dateTime={updated.iso}>{updated.label}</time>
+              </p>
+            )}
           </section>
 
           <div id="tool">

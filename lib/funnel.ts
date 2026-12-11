@@ -158,6 +158,21 @@ function installShipsiteFunnel(track: Track): unknown | null {
         var plan = box.getAttribute("data-product");
         if (plan) cprops.plan = plan;
         report("checkout", cprops);
+        // Owner request orq_ripu7k21gj (conversion step 8, Recovery): the
+        // visitor clicked the buy button but the payment has not happened yet.
+        // Record the plan they left behind in this browser so RecoveryOffer
+        // can bring exactly that offer back on their next visit. First-party
+        // data, this browser only; RecoveryOffer clears it once shown.
+        try {
+          if (plan) {
+            window.localStorage.setItem(
+              "stw:abandonedCheckout",
+              JSON.stringify({ plan: plan, at: Date.now() })
+            );
+          }
+        } catch (_e) {
+          /* private mode: recovery simply does not fire */
+        }
       }
     },
     true
