@@ -185,6 +185,10 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .plan-card .btn{margin-top:auto;justify-self:stretch;text-align:center;min-height:44px;display:flex;align-items:center}
 .plan-card-paid .btn-primary{width:100%}
 .plan-manage{margin-top:16px;color:var(--text-quiet);font-size:14.5px}
+/* The buyer comes back from the payment provider to /pricing/?checkout=…;
+   CheckoutReturn settles the checkout after first paint and reports here. */
+.checkout-return{margin:0 0 24px;padding:14px 18px;background:var(--surface-raised);border:1px solid var(--accent);border-radius:var(--radius-small)}
+.checkout-return p{margin:0;color:var(--text)}
 dl.faq{display:grid;gap:14px;margin-top:18px;max-width:var(--measure)}
 dl.faq > div{background:var(--surface);border-radius:var(--radius);padding:14px 18px}
 dl.faq dt{font-weight:600;color:var(--text)}

@@ -95,7 +95,63 @@
           "title": "Fair by design",
           "body": "Every slice is the same size and every entry has exactly the same chance — see [how picks are made](/randomness/)."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Wheel spinner vs. the ways people pick now",
+        "columns": [
+          "Way to pick",
+          "Fair result",
+          "Handles many options",
+          "Setup"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Spin the Wheel wheel spinner",
+              "Yes, cryptographic draw",
+              "No stated cap on entries",
+              "Paste a list, seconds"
+            ],
+            "status": "working",
+            "recordKey": "cmp-wheel-spinner",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Names in a hat",
+              "Only if papers are identical",
+              "Slow to prepare",
+              "Write and fold every entry"
+            ],
+            "status": "working",
+            "recordKey": "cmp-hat",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Coin toss",
+              "Close to 50/50",
+              "Two outcomes only",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "cmp-coin",
+            "observedAt": "2026-11-27"
+          },
+          {
+            "cells": [
+              "Cardboard prize wheel",
+              "Pegs and wear add bias",
+              "Usually 8–24 slices",
+              "Physical build"
+            ],
+            "status": "working",
+            "recordKey": "cmp-cardboard",
+            "observedAt": "2026-11-27"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      }
     },
     {
       "id": "faq",
@@ -113,8 +169,16 @@
       "answer": "No. Every slice on this wheel spinner is the same size and every entry has exactly the same chance of winning. If you need an entry to appear more often, the simple workaround is to paste it more than once — each copy carries its own equal slice."
     },
     {
+      "question": "Is Spin the Wheel free to use?",
+      "answer": "Yes. The wheel on this page is free, needs no account and has no daily limit, because it runs on your own device. The only paid product is Plus, a subscription for cloud generations; its details are on the pricing page."
+    },
+    {
       "question": "Do I need to install anything?",
       "answer": "No. The wheel runs in the browser you already have, on a laptop, a Chromebook or a phone, and nothing is downloaded or installed. Open the page, paste your list and spin."
+    },
+    {
+      "question": "Where are the ready-made wheels?",
+      "answer": "On the preset wheels page. It holds wheel templates like a coin flip, a dice roll, letters A–Z, weekday pickers and a chores wheel, all pre-filled so you can spin without typing a list."
     }
   ],
   "schema": {
