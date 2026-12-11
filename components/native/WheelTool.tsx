@@ -6,6 +6,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OfferCard } from "@/components/Paywall";
+import { accountNow } from "@/components/AccountArea";
+import { track } from "@/lib/funnel";
 import { PLUS_INTRO_OFFER, PLUS_RESULT_CARD } from "@/lib/plus-offer";
 import {
   buildSegments,
@@ -300,8 +302,32 @@ export function WheelTool({
     setStatus(fill(s.winsLine, { name: winner, n: (wins[winner] ?? 0) + 1 }));
   };
 
+  // Measurement (plan hypothesis «free tier cloud wheels: 0 (Plus: 20)»): a
+  // free visitor's save/share stops at this local-link wall — the cloud save
+  // the Plus plan's 20 cloud wheels pay for never happens. Read-only: one
+  // save_wall_blocked event per result through the funnel's own track()
+  // (lib/funnel.ts), no copy change, no new upsell UI.
+  const saveWallLoggedRef = useRef<string | null>(null);
+  const recordSaveWall = () => {
+    const account = accountNow();
+    if (account.status === "loading") return; // plan not read yet: no guess
+    const plan = account.status === "signed-in" ? account.plan.trim().toLowerCase() : "free";
+    if (!plan || plan.startsWith("plus")) return; // Plus keeps its 20 cloud wheels
+    const key = winner === null ? "no-result" : String(winner);
+    if (saveWallLoggedRef.current === key) return;
+    saveWallLoggedRef.current = key;
+    track("save_wall_blocked", {
+      plan,
+      signed_in: account.status === "signed-in" ? "true" : "false",
+      tool: toolId,
+      upgrade_prompt_offered: winner === null ? "false" : "true",
+      where: winner === null ? "none" : "result",
+    });
+  };
+
   const share = async (e?: React.MouseEvent<HTMLAnchorElement>) => {
     e?.preventDefault();
+    recordSaveWall();
     const q = new URLSearchParams();
     q.set("m", mode);
     if (mode === "entries") q.set("e", entriesRaw);
