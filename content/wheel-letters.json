@@ -27,7 +27,7 @@
         },
         {
           "title": "Click to spin",
-          "body": "One click draws one letter with crypto.getRandomValues, so each letter has exactly a one-in-26 chance."
+          "body": "The wheel spins and settles on one slice, and the result banner names the letter in large type so everyone in the room can see it."
         },
         {
           "title": "Use the letter",

@@ -39,7 +39,7 @@ export function ContentSections({
         const image = section.image;
         const isFaqSection = faq && section.id === faqSectionId;
         return (
-          <section key={section.id} className={isFaqSection ? "notes faq" : "notes"} aria-labelledby={headingId}>
+          <section key={section.id} id={section.id} className={isFaqSection ? "notes faq" : "notes"} aria-labelledby={headingId}>
             <h2 id={headingId}>{richCopy(section.title)}</h2>
             {section.body && <p className="notes-lede">{richCopy(section.body)}</p>}
             {image && (
@@ -132,7 +132,7 @@ export function ContentSections({
         );
       })}
       {faq && !faqSectionId && (
-        <section className="notes faq" aria-labelledby={`${headingIdPrefix}-faq`}>
+        <section className="notes faq" id="faq" aria-labelledby={`${headingIdPrefix}-faq`}>
           <h2 id={`${headingIdPrefix}-faq`}>{faqHeading}</h2>
           <ol className="faqlist">
             {faq.map((item) => (

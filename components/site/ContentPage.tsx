@@ -81,7 +81,7 @@ export function ContentPageBody({
           const section = raw as SectionShape;
           if (override?.[section.id]) {
             return (
-              <section key={section.id} className="notes" aria-labelledby={`${headingIdPrefix}-${section.id}`}>
+              <section key={section.id} id={section.id} className="notes" aria-labelledby={`${headingIdPrefix}-${section.id}`}>
                 <h2 id={`${headingIdPrefix}-${section.id}`}>{richCopy(section.title)}</h2>
                 {section.body && <p className="notes-lede">{richCopy(section.body)}</p>}
                 {override[section.id]}
@@ -89,7 +89,7 @@ export function ContentPageBody({
             );
           }
           return (
-            <section key={section.id} className="notes" aria-labelledby={`${headingIdPrefix}-${section.id}`}>
+            <section key={section.id} id={section.id} className="notes" aria-labelledby={`${headingIdPrefix}-${section.id}`}>
               <h2 id={`${headingIdPrefix}-${section.id}`}>{richCopy(section.title)}</h2>
               {section.body && <p className="notes-lede">{richCopy(section.body)}</p>}
               {section.steps && (
