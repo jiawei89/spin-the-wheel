@@ -105,6 +105,14 @@ header nav a:hover{color:var(--accent)}
 @media (prefers-reduced-motion: reduce){.confetti i{animation:none;opacity:0}}
 .overlay .wlabel{font-size:14px;color:var(--text-quiet)}
 .overlay .wname{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4vw,52px);color:var(--accent);line-height:1.05;word-break:break-word}
+/* The overlay backdrop respins on tap (see WheelTool), so it needs the
+   pointer cursor; the buttons inside stay tappable themselves. */
+.overlay{cursor:pointer}
+.overlay .wkeys{pointer-events:auto}
+/* iOS Safari 44x44 touch targets + visible pressed feedback for the
+   result-overlay buttons (every wheel page). */
+.overlay .wkeys .btn-secondary{min-height:44px;min-width:44px;padding:10px 20px;transition:transform .12s ease,filter .12s ease,border-color .15s ease,color .15s ease}
+.overlay .wkeys .btn-secondary:active{transform:scale(.96);filter:brightness(.82)}
 .wkeys{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
 .fairline{margin-top:14px;font-size:13.5px;color:var(--text-quiet)}
 .panel{padding:24px 26px;display:flex;flex-direction:column;gap:13px}

@@ -484,20 +484,53 @@ export function WheelTool({
             <span>{hubText}</span>
           </div>
           {winner ? (
-            <div className="overlay" data-state="winner" data-tool-output data-result>
+            /* The overlay covers the whole wheel, so a tap anywhere on its
+               backdrop respins (close-and-respin in one tap — on iOS Safari
+               the backdrop used to swallow the tap and the taps landed on
+               nothing). The buttons inside stopPropagation so each keeps its
+               own behaviour. */
+            <div
+              className="overlay"
+              data-state="winner"
+              data-tool-output
+              data-result
+              onClick={() => spin()}
+            >
               <div className="wlabel">{s.winnerLabel}</div>
               <div className="wname" data-winner>
                 {winner}
               </div>
               <div className="wkeys">
-                <button className="btn-secondary" type="button" onClick={spin}>
+                <button
+                  className="btn-secondary"
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    spin();
+                  }}
+                >
                   {s.spinAgain}
                 </button>
-                <button className="btn-secondary" type="button" onClick={removeWinner} data-remove-winner>
+                <button
+                  className="btn-secondary"
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    removeWinner();
+                  }}
+                  data-remove-winner
+                >
                   {s.removeWinner}
                 </button>
                 {showCount ? (
-                  <button className="btn-secondary" type="button" onClick={countWin}>
+                  <button
+                    className="btn-secondary"
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      countWin();
+                    }}
+                  >
                     {s.countOne}
                   </button>
                 ) : null}
