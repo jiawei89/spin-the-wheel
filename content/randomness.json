@@ -26,7 +26,7 @@
         },
         {
           "title": "Numbers work the same way",
-          "body": "The random number wheel maps the same cryptographic draw onto the range you set. A spin between 1 and 100 gives each whole number in that range the same 1-in-100 chance, with no bias toward the middle or the edges."
+          "body": "The random number wheel maps the same cryptographic draw onto the range you set. A spin between 1 and 100 gives each whole number in that range the same 1-in-100 chance, with no bias toward the middle or the edges. For any range beyond 1 to 100, the [custom wheel generator](/wheels/custom-range/) takes the two numbers you type."
         },
         {
           "title": "No server in the free path",
