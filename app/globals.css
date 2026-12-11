@@ -113,6 +113,9 @@ header nav a:hover{color:var(--accent)}
    result-overlay buttons (every wheel page). */
 .overlay .wkeys .btn-secondary{min-height:44px;min-width:44px;padding:10px 20px;transition:transform .12s ease,filter .12s ease,border-color .15s ease,color .15s ease}
 .overlay .wkeys .btn-secondary:active{transform:scale(.96);filter:brightness(.82)}
+.plan-terms{margin:8px 0 0;font-size:14px;color:var(--text-quiet);text-align:center}
+.recovery{display:grid;gap:12px;padding-block:24px}
+.recovery-decline{justify-self:start;min-height:44px}
 .wkeys{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
 .fairline{margin-top:14px;font-size:13.5px;color:var(--text-quiet)}
 .panel{padding:24px 26px;display:flex;flex-direction:column;gap:13px}

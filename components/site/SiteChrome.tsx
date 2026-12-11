@@ -15,6 +15,8 @@ const sameRoute = (href: string, pathname: string) => {
   return norm(href) === norm(pathname);
 };
 
+import RecoveryOffer from "@/components/RecoveryOffer";
+
 export function SiteHeader({
   config,
   currentPath,
@@ -141,6 +143,8 @@ export function SiteHeader({
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
+    <>
+    <RecoveryOffer />
     <footer className="site-footer">
       <div className="wrap">
       <div className="footerwrap">
@@ -166,5 +170,6 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       </div>
       </div>
     </footer>
+    </>
   );
 }

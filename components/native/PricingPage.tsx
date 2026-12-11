@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site-config";
 import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import content from "@/content/pricing.json";
+import { PLUS_INTRO_OFFER, PLUS_ANNUAL_OFFER } from "@/lib/plus-offer";
 
 type PlanKind = "free" | "plus" | "plus-annual";
 
@@ -39,25 +40,29 @@ export function PricingPage() {
             <ul className="plans">
               {planItems.map((item) => {
                 const kind = planKindFor(item.title);
+                const offer = kind === "free" ? null : kind === "plus" ? PLUS_INTRO_OFFER : PLUS_ANNUAL_OFFER;
                 return (
                   <li className={`plan-card${kind !== "free" ? " plan-card-paid" : ""}`} key={item.title}>
                     <strong>{richCopy(item.title)}</strong>
                     <p>{richCopy(item.body)}</p>
-                    {kind === "free" ? (
-                      <a className="btn btn-secondary" href={primaryCta?.href ?? "/"}>{primaryCta?.label ?? "Start with the free wheel"}</a>
+                    {kind !== "free" && offer ? (
+                      <>
+                        <a
+                          className="btn btn-primary"
+                          href={offer.href}
+                          data-shipsite-checkout
+                          data-product={offer.tierId}
+                          data-shipsite-cta={offer.tierId}
+                          data-shipsite-moment="page"
+                          data-shipsite-offer={offer.id}
+                          data-shipsite-variant="control"
+                        >
+                          {offer.button}
+                        </a>
+                        {offer.terms ? <p className="plan-terms">{offer.terms}</p> : null}
+                      </>
                     ) : (
-                      <a
-                        className="btn btn-primary"
-                        href={`/api/pay/checkout?plan=${kind}`}
-                        data-shipsite-checkout
-                        data-product={kind}
-                        data-shipsite-cta={kind}
-                        data-shipsite-moment="page"
-                        data-shipsite-offer={kind}
-                        data-shipsite-variant="control"
-                      >
-                        {kind === "plus" && primaryCta ? "Get Plus" : "Get Plus yearly"}
-                      </a>
+                      <a className="btn btn-secondary" href={primaryCta?.href ?? "/"}>{primaryCta?.label ?? "Start with the free wheel"}</a>
                     )}
                   </li>
                 );
