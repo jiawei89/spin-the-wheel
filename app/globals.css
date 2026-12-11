@@ -68,6 +68,8 @@ header nav a:hover{color:var(--accent)}
 .hero h1{font-size:clamp(30px,3.6vw,48px)}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p{color:var(--text-quiet);max-width:var(--measure);margin-top:6px}
+.page-updated{font-size:13.5px;margin-top:10px;color:var(--text-quiet);opacity:.85}
+.page-updated time{font-variant-numeric:tabular-nums}
 .stage{background:var(--surface);border-radius:var(--radius);overflow:hidden}
 .stage-surface{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
 .stage-surface > .wheelzone{grid-column:1}
