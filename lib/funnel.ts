@@ -143,6 +143,22 @@ function installShipsiteFunnel(track: Track): unknown | null {
       var a = el.closest("a[href]");
       if (a) decorate(a as HTMLAnchorElement);
       report("cta_click", tagsOf(el));
+      // owner-accounts.md "Events": the checkout event is the checkout click
+      // itself, through the same helper. Every checkout link carries
+      // data-shipsite-checkout with its tier id in data-product (the pricing
+      // page's buy buttons, a paywall card's button), so one check here covers
+      // them all; cta_click above is the card's own click and stays as it is.
+      var box: Element | null = el.hasAttribute("data-shipsite-checkout")
+        ? el
+        : a && a.hasAttribute("data-shipsite-checkout")
+          ? (a as Element)
+          : null;
+      if (box) {
+        var cprops = tagsOf(box);
+        var plan = box.getAttribute("data-product");
+        if (plan) cprops.plan = plan;
+        report("checkout", cprops);
+      }
     },
     true
   );
