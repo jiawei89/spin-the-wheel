@@ -1,6 +1,6 @@
 {
-  "title": "Spin the Wheel Names – Random Name Picker & Wheel of Names Name Picker",
-  "description": "Free spin the wheel name picker: paste your list, spin the wheel of names and get one fair winner in your browser. No sign-up, nothing uploaded.",
+  "title": "Spin the Wheel Names – Wheel of Names Random Name Picker & Spin the Wheel of Names",
+  "description": "Free wheel of names random name picker: paste your list, spin the wheel of names and get one fair winner in your browser. No sign-up, nothing uploaded.",
   "h1": "Spin the Wheel Names – Free Random Name Picker",
   "heroText": "Spin the wheel of names: paste your class list, guests or raffle entries and let the name wheel pick one fair winner on your own device. Works as a random name picker for any list, free, no account.",
   "ctas": [
@@ -18,7 +18,7 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the name wheel works",
+      "title": "Spin the wheel of names: how it works",
       "body": "Three short steps, and the pick is done. The wheel is drawn from your list, so what you see is exactly what can win.",
       "steps": [
         {
@@ -59,6 +59,25 @@
       ]
     },
     {
+      "id": "hat",
+      "title": "Wheel of names vs picking from a hat",
+      "body": "Drawing names from a hat is the classic way to leave a pick to chance, and in one room it works. A wheel of names does the same job with fewer ways to go wrong.",
+      "items": [
+        {
+          "title": "Fairness everyone can watch",
+          "body": "With a hat, only whoever mixed the papers knows they were even. The wheel shows every name as a slice before the spin, and the cryptographic draw gives each name the same chance in front of the room."
+        },
+        {
+          "title": "Long lists stay workable",
+          "body": "Thirty folded papers tangle, stick together and get drawn unevenly. Thirty names on the wheel each keep their own slice, however long the list runs."
+        },
+        {
+          "title": "Nothing to set up or clean up",
+          "body": "A hat draw needs printing, cutting and shuffling. Paste the list once, spin, and the same list is ready for the next pick — no scraps to tidy away afterwards."
+        }
+      ]
+    },
+    {
       "id": "alternatives",
       "title": "Compared with other name pickers",
       "body": "Most name wheels do the same core job. The differences worth knowing are where your list lives and what the tool asks of you.",
@@ -77,7 +96,7 @@
   "faq": [
     {
       "question": "Is the pick actually fair?",
-      "answer": "Yes. Each name on the wheel has exactly the same chance, one out of the number of entries, and the winner comes from your browser's cryptographic random number generator rather than a simple pattern. Nothing about the list order or spin timing changes who wins. A fuller explanation of the random source lives on our fairness page: [Is the wheel random?](/randomness/)"
+      "answer": "Yes. This wheel of names random name picker gives each name exactly the same chance, one out of the number of entries, and the winner comes from your browser's cryptographic random number generator rather than a simple pattern. Nothing about the list order or spin timing changes who wins. A fuller explanation of the random source lives on our fairness page: [Is the wheel random?](/randomness/)"
     },
     {
       "question": "How many names can I add?",

@@ -2,7 +2,7 @@
   "title": "Spin the Wheel Custom – Custom Wheel Generator & Number Range Spinner",
   "description": "Make a custom spin the wheel: set your own number range or entries, colors and title, then spin your custom wheel generator output right in the browser. Free.",
   "h1": "Custom Number Range Wheel",
-  "heroText": "Type any range, click spin, and one number comes up with an even chance — free, on your own device, no sign-up.",
+  "heroText": "Make your own custom spinning wheel: type any number range, or paste your own options — names, foods, tasks — and spin for one fair result. Free, on your own device, no sign-up.",
   "ctas": [
     {
       "label": "Spin my own range",
@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Two numbers are all the setup this wheel needs. If you only want the number itself, with no spin to watch, the [random number generator](/random-number-generator/) draws one from the same range.",
+      "body": "Two numbers are all the setup this wheel needs. This page is the number half of the custom wheel generator: set any range and spin it. If you only want the number itself, with no spin to watch, the [random number generator](/random-number-generator/) draws one from the same range — and for options you paste yourself, the section below shows where to build that wheel.",
       "steps": [
         {
           "title": "Set the range",
@@ -55,6 +55,29 @@
       ]
     },
     {
+      "id": "custom-options",
+      "title": "Make a custom wheel with your own options",
+      "body": "Numbers are not the only thing worth spinning for. The same custom wheel generator takes any list you paste — names for a raffle, foods for dinner, tasks for chores, players for team picks — and draws each entry as an equal slice of the wheel. Open the [custom wheel](/) on the home page, paste one entry per line, and the wheel redraws itself instantly.",
+      "items": [
+        {
+          "title": "Your own entries",
+          "body": "Paste names, foods, tasks or anything else, one per line: a raffle list, a classroom roster, a chore chart or a set of team picks. Every entry gets its own slice and exactly the same chance of coming up."
+        },
+        {
+          "title": "Colors and title",
+          "body": "The wheel colours its slices for you from the site's festival palette, and you can give the wheel your own title from the header above the tool, so \"Friday raffle\" reads on the wheel while you spin."
+        },
+        {
+          "title": "Save and share",
+          "body": "\"Copy share link\" builds a link that carries your entries and range, so the wheel you built opens again exactly as you left it — save the link as a bookmark, or send it to whoever runs the draw."
+        },
+        {
+          "title": "Where it gets used",
+          "body": "Raffles and prize draws, picking the next reader in class, settling whose turn it is on chores, and drawing fair team picks before a match all start from the same pasted list."
+        }
+      ]
+    },
+    {
       "id": "presets-or-custom",
       "title": "Preset or custom?",
       "body": "If your range is one of the common ones, a preset saves even the two numbers. The [1–10 preset](/wheels/numbers-1-10/) opens ready to spin, and the [number wheel](/random-number-wheel/) covers the full-size version. For anything else, set the range here."
@@ -76,6 +99,14 @@
     {
       "question": "Is there a limit on the range size?",
       "answer": "Very wide ranges render as a wheel with very thin slices, which is hard to read. For a range beyond a few hundred numbers, the draw is exact but the picture is decorative."
+    },
+    {
+      "question": "How do I make a custom spin the wheel?",
+      "answer": "Decide what goes on it first. For numbers, type a minimum and a maximum on this page and spin — the wheel draws your range as equal slices. For your own options, open the [custom wheel](/) on the home page and paste them one per line: names, foods, tasks, anything. Both wheels draw with crypto.getRandomValues, so every option on the wheel has an equal chance."
+    },
+    {
+      "question": "Can I save and share my custom wheel?",
+      "answer": "Yes. \"Copy share link\" encodes your entries and range in the link itself, so the wheel opens again exactly as you built it — no account needed. Keep the link as a bookmark to save the wheel, or send it to whoever is running the draw. If you want wheels stored in the cloud under your account, that is part of Spin the Wheel Plus, on the [pricing page](/pricing/)."
     }
   ],
   "schema": {
@@ -105,6 +136,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. The draw uses crypto.getRandomValues on your device, so each integer between your minimum and maximum is equally likely."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I make a custom spin the wheel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For numbers, set a minimum and a maximum on this page and spin. For your own options, open the custom wheel on the home page and paste them one per line; each becomes an equal slice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I save and share my custom wheel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Copy share link encodes your entries and range in the link itself, so the wheel opens again exactly as you built it, with no account."
             }
           }
         ]
