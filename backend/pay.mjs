@@ -380,7 +380,15 @@ async function handleCheckout(request, env, url) {
     return json({ error: code, ...(extra || {}) }, status);
   };
   const account = await currentAccount(env, request);
-  if (!account) return accountGate(request, url);
+  if (!account) {
+    // Every sign-in request the checkout asks for is counted (orq_rjjt0mz1cz):
+    // a signed-out visitor's create-fetch is the moment they are asked to
+    // sign in on the paying path.
+    if (request.method === "POST") {
+      await recordWorkerEvent(env, "sign_in_required", url.pathname, { plan });
+    }
+    return accountGate(request, url);
+  }
   if (!env.PAYMENT_API_KEY) return fail("payments_not_configured", 503);
   if (!env.DB) return fail("storage_unavailable", 503);
 
