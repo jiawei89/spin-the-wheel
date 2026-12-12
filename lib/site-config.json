@@ -2693,10 +2693,12 @@
     }
   ],
   "footerNote": "Spin the Wheel is an independent site run by its owner and is not affiliated with Wheel of Names, Picker Wheel or any other wheel site. Results are fair random draws for games and classroom use — not certified raffles or gambling advice.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-ZKYFQW6N7Y",
     "clarity": "zpdaufvc11",
     "cloudflare": "487608b524904be585342ff4ea2e3efb",
+    "gtm": "GTM-N4BHTKS3",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "spinthewheel.date"
