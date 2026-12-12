@@ -431,7 +431,19 @@ export function WheelTool({
         className="stage-surface"
         data-state={state === "winner" ? "result" : state}
       >
-      <div className="wheelzone">
+      <div
+        className="wheelzone"
+        onClick={() => {
+          // The result overlay covers the whole wheel, so on iOS Safari a tap
+          // outside the overlay — on the wheel padding or under the buttons —
+          // used to land on nothing at all (chg_ux_494ea452d44c9c76). With a
+          // result showing, any tap in the wheel zone respins; spin() guards
+          // double presses itself (spinningRef + state), so the tap bubbling
+          // through the overlay's and the SVG's own handlers cannot start
+          // two spins.
+          if (winner) spin();
+        }}
+      >
         {wheelTitle ? <p className="wheel-title">{wheelTitle}</p> : null}
         <div className="wheelwrap">
           <div className="pointer" aria-hidden="true" />
@@ -494,7 +506,9 @@ export function WheelTool({
               data-state="winner"
               data-tool-output
               data-result
-              onClick={() => spin()}
+              onClick={() => {
+                if (!spinningRef.current && state !== "spinning") spin();
+              }}
             >
               <div className="wlabel">{s.winnerLabel}</div>
               <div className="wname" data-winner>

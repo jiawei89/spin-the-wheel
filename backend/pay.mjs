@@ -1,4 +1,4 @@
-import { json, hex, accountGate, currentAccount } from "./util.mjs";
+import { json, hex, accountGate, currentAccount, wantsHtml } from "./util.mjs";
 import { recordWorkerEvent } from "./events.mjs";
 
 // Selling used to run on the owner's Creem account (the payment platform this
@@ -190,12 +190,25 @@ async function applyRefund(env, obj) {
 async function handlePlan(request, env, url) {
   const sessionId = url.searchParams.get("session_id");
   if (sessionId && env.DB) {
-    const { results } = await env.DB.prepare(
-      "SELECT tier, status FROM orders WHERE provider_checkout_id = ? ORDER BY created_at DESC LIMIT 1"
-    )
-      .bind(sessionId)
-      .all();
-    const order = results && results[0];
+    const read = async () => {
+      const { results } = await env.DB.prepare(
+        "SELECT tier, status FROM orders WHERE provider_checkout_id = ? ORDER BY created_at DESC LIMIT 1"
+      )
+        .bind(sessionId)
+        .all();
+      return (results && results[0]) || null;
+    };
+    let order = await read();
+    // The return route redirects here before any provider round-trip, so
+    // this fetch is where the buyer's checkout gets settled if the webhook
+    // has not landed yet (the webhook stays the source of truth).
+    if (order && order.status === "pending" && env.PAYMENT_API_KEY) {
+      const got = await creem(env, `/checkouts/${encodeURIComponent(sessionId)}`);
+      if (got.ok && got.data) {
+        await applyCheckout(env, got.data);
+        order = (await read()) || order;
+      }
+    }
     const status = order ? order.status : "pending";
     return json({
       status,
@@ -247,14 +260,137 @@ async function handlePlan(request, env, url) {
   });
 }
 
+// The checkout's first screen (owner request orq_rjjt0mz1cz, chg_ux_740a3d297db089df):
+// a browser navigation gets this self-contained page instead of waiting on
+// the provider round-trip — the provider checkout is created from the page
+// itself once it has painted. No external assets, no fonts, no third-party
+// request before first paint: everything the buyer sees is in this one
+// response. The countdown is the contract's own fixed end (INTRO_ENDS_AT),
+// so it can never reset; the only promise is the real 14-day money-back.
+function checkoutScreen(env, url, plan, error) {
+  const annual = plan === "plus-annual";
+  const months = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  const end = env.INTRO_ENDS_AT ? Date.parse(env.INTRO_ENDS_AT) : NaN;
+  const countdown =
+    !annual && !Number.isNaN(end) && Date.now() < end
+      ? `<p class="ends">Intro price ends ${months[new Date(end).getUTCMonth()]} ${new Date(end).getUTCDate()}, ${new Date(end).getUTCFullYear()} — ${Math.max(1, Math.ceil((end - Date.now()) / 86400000))} days left.</p>`
+      : "";
+  const fail = error
+    ? `<p class="err" role="alert">${error.message || "Checkout could not start."}</p>`
+    : "";
+  const price = annual ? "$48/year" : "$2.99 for your first month";
+  const terms = annual
+    ? "Billed once a year — about $4 a month."
+    : "Then $5/month. New customers only.";
+  return new Response(
+`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Spin The Wheel Plus</title>
+<style>
+body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+  background:#0F2B23; color:#F4EFE3; font:16px/1.5 "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif }
+.card { max-width:430px; width:100%; background:#17402F; border:1px solid #2A5A44; border-radius:16px; padding:28px 26px }
+.eyebrow { margin:0 0 4px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#E8896B }
+h1 { margin:0 0 12px; font-size:26px; line-height:1.2; color:#FFC24B }
+.price { margin:0; font-size:22px; font-weight:700 }
+.terms { margin:2px 0 14px; color:#CBDDD2 }
+.benefits { margin:0 0 14px; padding:0; list-style:none }
+.benefits li { padding:6px 0 6px 26px; position:relative }
+.benefits li::before { content:"✓"; position:absolute; left:2px; color:#FFC24B; font-weight:700 }
+.guarantee { margin:0 0 10px; padding:10px 12px; background:#1D4A38; border-radius:10px; font-size:14px }
+.ends { margin:0 0 10px; font-size:14px; color:#E8896B }
+.err { margin:0 0 10px; padding:10px 12px; background:#4A2430; border-radius:10px; font-size:14px; color:#FFD9D9 }
+.go { display:block; width:100%; margin-top:14px; min-height:48px; border:0; border-radius:999px;
+  background:#FFC24B; color:#14231C; font:inherit; font-weight:700; font-size:17px; cursor:pointer }
+.go:disabled { opacity:.7 }
+.fine { margin:12px 0 0; font-size:13px; color:#9FB8AC }
+.fine a { color:#FFC24B }
+</style>
+</head>
+<body>
+<main class="card">
+<p class="eyebrow">Spin The Wheel</p>
+<h1>${annual ? "Get Plus yearly" : "Get Plus"}</h1>
+<p class="price">${price}</p>
+<p class="terms">${terms}</p>
+<ul class="benefits">
+<li>50 AI entry ideas a month</li>
+<li>20 wheels synced to your account</li>
+<li>100 collected results a month</li>
+</ul>
+<p class="guarantee"><strong>14-day money-back guarantee</strong> — cancel within 14 days of paying for a full refund.</p>
+${countdown}
+${fail}
+<button class="go" id="go" type="button">Continue to secure payment</button>
+<p class="fine">Secure payment on Creem. You come straight back to the site afterwards.</p>
+<noscript><p class="fine"><a href="/pricing/">Back to pricing</a></p></noscript>
+</main>
+<script>
+(function(){
+var b=document.getElementById("go");
+function go(){
+b.disabled=true;b.textContent="Opening secure checkout…";
+fetch("/api/pay/checkout?plan=${plan}",{method:"POST",credentials:"same-origin"})
+.then(function(r){return r.json().then(function(j){return[r.status,j]})})
+.then(function(a){var s=a[0],j=a[1]||{};
+if(j.url){location.replace(j.url);return}
+if(s===401){location.replace("/api/auth/google/start?returnTo="+encodeURIComponent(location.pathname+location.search));return}
+b.disabled=false;b.textContent=j.message||"Could not open checkout — tap to try again.";
+})
+.catch(function(){b.disabled=false;b.textContent="Network problem — tap to try again."});
+}
+b.addEventListener("click",go);
+go();
+})();
+</script>
+</body>
+</html>`,
+    {
+      status: 200,
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+    }
+  );
+}
+
 async function handleCheckout(request, env, url) {
   const plan = url.searchParams.get("plan") || "plus";
   const spec = TIERS[plan];
+  // Owner request orq_rjjt0mz1cz: every checkout a browser opens is counted —
+  // the buy links are navigations, so this is the "Get Plus" click. The
+  // screen's own creation fetch below is not a second open.
+  const navigate = request.method === "GET" && wantsHtml(request);
+  if (navigate) {
+    await recordWorkerEvent(env, "checkout_open", url.pathname, {
+      plan,
+      billing: spec ? spec.billing : null,
+    });
+  }
   if (!spec) return json({ error: "unknown_plan", message: "That plan does not exist." }, 404);
+  // No third-party round-trip before first paint (orq_rjjt0mz1cz): the
+  // browser gets the checkout's first screen straight away and creates the
+  // provider checkout from the page itself once it has painted.
+  if (navigate) return checkoutScreen(env, url, plan, null);
+  const fail = async (code, status, extra) => {
+    // Every checkout error is counted (orq_rjjt0mz1cz).
+    await recordWorkerEvent(env, "checkout_error", url.pathname, { plan, error: code });
+    return json({ error: code, ...(extra || {}) }, status);
+  };
   const account = await currentAccount(env, request);
-  if (!account) return accountGate(request, url);
-  if (!env.PAYMENT_API_KEY) return json({ error: "payments_not_configured" }, 503);
-  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  if (!account) {
+    // Every sign-in request the checkout asks for is counted (orq_rjjt0mz1cz):
+    // a signed-out visitor's create-fetch is the moment they are asked to
+    // sign in on the paying path.
+    if (request.method === "POST") {
+      await recordWorkerEvent(env, "sign_in_required", url.pathname, { plan });
+    }
+    return accountGate(request, url);
+  }
+  if (!env.PAYMENT_API_KEY) return fail("payments_not_configured", 503);
+  if (!env.DB) return fail("storage_unavailable", 503);
 
   // The first month at the intro price is for first-time customers only:
   // the checkout picks the intro product when the account never paid and the
@@ -270,7 +406,7 @@ async function handleCheckout(request, env, url) {
   if (plan === "plus" && !everPaid && introEnds && Date.now() < introEnds && env[spec.introVar]) {
     productId = env[spec.introVar];
   }
-  if (!productId) return json({ error: "product_not_configured" }, 503);
+  if (!productId) return fail("product_not_configured", 503);
 
   const origin = env.NEXT_PUBLIC_SITE_URL || url.origin;
   const created = await creem(env, "/checkouts", {
@@ -285,7 +421,7 @@ async function handleCheckout(request, env, url) {
   });
   const checkout = created.data;
   if (!created.ok || !checkout || !checkout.checkout_url) {
-    return json({ error: "checkout_failed", detail: checkout || null }, 502);
+    return fail("checkout_failed", 502, { detail: checkout || null });
   }
   await env.DB.prepare(
     "INSERT INTO orders (id, account_id, tier, billing, status, provider, provider_checkout_id, created_at) VALUES (?, ?, ?, ?, 'pending', 'creem', ?, ?)"
@@ -307,26 +443,15 @@ async function handleCheckout(request, env, url) {
 }
 
 async function handleReturn(request, env, url) {
-  // Creem sends the buyer back with ?checkout_id=...; the webhook is the
-  // source of truth, but the return route settles a granted checkout it can
-  // already see so the buyer's page says "Plus" right away.
+  // Creem sends the buyer back with ?checkout_id=... The settle used to wait
+  // on a Creem GET here — the blocking round-trip behind the ~2s dead page —
+  // so the redirect now answers at once and /pricing/ settles the checkout
+  // client-side (handlePlan's session_id branch) after it has painted
+  // (orq_rjjt0mz1cz, chg_ux_740a3d297db089df). The webhook stays the source
+  // of truth.
   const checkoutId = url.searchParams.get("checkout_id") || url.searchParams.get("checkout");
   const target = new URL("/pricing/", env.NEXT_PUBLIC_SITE_URL || url.origin);
-  if (checkoutId) {
-    target.searchParams.set("checkout", checkoutId);
-    if (env.DB) {
-      const { results } = await env.DB.prepare(
-        "SELECT status FROM orders WHERE provider_checkout_id = ? LIMIT 1"
-      )
-        .bind(checkoutId)
-        .all();
-      const order = results && results[0];
-      if (order && order.status === "pending") {
-        const got = await creem(env, `/checkouts/${encodeURIComponent(checkoutId)}`);
-        if (got.ok && got.data) await applyCheckout(env, got.data);
-      }
-    }
-  }
+  if (checkoutId) target.searchParams.set("checkout", checkoutId);
   return new Response(null, { status: 302, headers: { Location: target.toString(), "Cache-Control": "no-store" } });
 }
 

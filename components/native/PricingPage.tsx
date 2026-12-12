@@ -4,6 +4,7 @@ import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import content from "@/content/pricing.json";
 import { PLUS_INTRO_OFFER, PLUS_ANNUAL_OFFER } from "@/lib/plus-offer";
+import { CheckoutReturn } from "@/components/native/CheckoutReturn";
 
 type PlanKind = "free" | "plus" | "plus-annual";
 
@@ -28,6 +29,7 @@ export function PricingPage() {
       <SiteHeader config={config} />
       <main id="main">
         <div className="wrap">
+        <CheckoutReturn />
         <header className="hero">
           <h1>{content.h1}</h1>
           <p className="lead">{richCopy(content.heroText)}</p>
