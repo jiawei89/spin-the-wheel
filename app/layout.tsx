@@ -6,6 +6,8 @@
 import "./globals.css";
 import AnalyticsTags from "../components/AnalyticsTags";
 import Funnel from "../components/Funnel";
+import { SiteEvents } from "../components/SiteEvents";
+import { ToolEvents } from "../components/ToolEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -18,6 +20,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {children}
       <AnalyticsTags />
       <Funnel />
+      <SiteEvents />
+      <ToolEvents />
     </>
   );
 }

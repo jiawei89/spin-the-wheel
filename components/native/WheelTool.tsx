@@ -727,6 +727,7 @@ export function WheelTool({
           <a
             href="#download"
             data-download-result
+            data-shipsite-export="txt"
             onClick={(e) => {
               e.preventDefault();
               download();
