@@ -307,6 +307,8 @@ h1 { margin:0 0 12px; font-size:26px; line-height:1.2; color:#FFC24B }
 .go { display:block; width:100%; margin-top:14px; min-height:48px; border:0; border-radius:999px;
   background:#FFC24B; color:#14231C; font:inherit; font-weight:700; font-size:17px; cursor:pointer }
 .go:disabled { opacity:.7 }
+.go.google { background:#F6F1E4 }
+.signin { margin:12px 0 0; padding:10px 12px; background:#1D4A38; border-radius:10px; font-size:14px; color:#F4EFE3 }
 .fine { margin:12px 0 0; font-size:13px; color:#9FB8AC }
 .fine a { color:#FFC24B }
 </style>
@@ -326,6 +328,7 @@ h1 { margin:0 0 12px; font-size:26px; line-height:1.2; color:#FFC24B }
 ${countdown}
 ${fail}
 <button class="go" id="go" type="button">Continue to secure payment</button>
+<p class="signin" id="signin" hidden>One quick sign-in with Google keeps your plan with your account — the checkout opens right after, and you come straight back here.</p>
 <p class="fine">Secure payment on Creem. You come straight back to the site afterwards.</p>
 <noscript><p class="fine"><a href="/pricing/">Back to pricing</a></p></noscript>
 </main>
@@ -334,16 +337,24 @@ ${fail}
 var b=document.getElementById("go");
 function go(){
 b.disabled=true;b.textContent="Opening secure checkout…";
-fetch("/api/pay/checkout?plan=${plan}",{method:"POST",credentials:"same-origin"})
+var done=null,timer=null,opts={method:"POST",credentials:"same-origin"};
+if(window.AbortController){done=new AbortController();opts.signal=done.signal;timer=setTimeout(function(){done.abort()},15000)}
+fetch("/api/pay/checkout?plan=${plan}",opts)
 .then(function(r){return r.json().then(function(j){return[r.status,j]})})
-.then(function(a){var s=a[0],j=a[1]||{};
+.then(function(a){clearTimeout(timer);var s=a[0],j=a[1]||{};
 if(j.url){location.replace(j.url);return}
-if(s===401){location.replace("/api/auth/google/start?returnTo="+encodeURIComponent(location.pathname+location.search));return}
+if(s===401){
+// Stay on this screen and ask: the old silent redirect to Google read as a
+// dead click — the visitor left the offer mid-flow and never came back.
+signedOut=true;b.disabled=false;b.className="go google";b.textContent="Continue with Google";n.hidden=false;return}
 b.disabled=false;b.textContent=j.message||"Could not open checkout — tap to try again.";
 })
-.catch(function(){b.disabled=false;b.textContent="Network problem — tap to try again."});
+.catch(function(){clearTimeout(timer);b.disabled=false;b.textContent="Network problem — tap to try again."});
 }
-b.addEventListener("click",go);
+var n=document.getElementById("signin");
+var signedOut=false;
+var start="/api/auth/google/start?returnTo="+encodeURIComponent(location.pathname+location.search);
+b.addEventListener("click",function(){if(signedOut){location.href=start}else{go()}});
 go();
 })();
 </script>
