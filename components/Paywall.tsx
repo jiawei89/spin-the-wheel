@@ -35,7 +35,6 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
-import { SIGNIN_NOTE } from "@/lib/plus-offer";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -184,7 +183,6 @@ const look = {
   line: { margin: 0, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px", fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
   link: { color: "var(--accent, inherit)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "2px", overflowWrap: "anywhere" },
   close: { marginInlineStart: "auto", minWidth: "32px", minHeight: "32px", padding: 0, border: "none", background: "transparent", color: "inherit", font: "inherit", fontSize: "1.125rem", lineHeight: 1, cursor: "pointer" },
-  note: { flexBasis: "100%", margin: 0, fontSize: "0.8125rem", color: "var(--text-muted, inherit)" },
   dismiss: { boxSizing: "border-box", width: "100%", minHeight: "44px", padding: "10px 16px", border: "1px solid var(--line, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", fontWeight: 600, cursor: "pointer" },
 } satisfies Record<string, CSSProperties>;
 
@@ -205,14 +203,10 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-// exp_checkout_signin_explain_2026-12-13: the reassurance line under every buy
-// control, and aria-busy from the press while navigation to sign-in/checkout starts.
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
-  const [busy, setBusy] = useState(false);
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button} aria-busy={busy || undefined} onClick={() => setBusy(true)}>{offer.button}</a>
-      <p style={look.terms}>{SIGNIN_NOTE}</p>
+      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
       {offer.moneyBackLine ? <p style={look.terms}>{offer.moneyBackLine}</p> : null}
     </>
@@ -292,7 +286,6 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
   const mine = useMomentSlot("wait", marks.experiment);
   const titleId = useTitleId();
   const [hidden, setHidden] = useState(false);
-  const [busy, setBusy] = useState(false);
   if (hidden || !mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
@@ -303,8 +296,7 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} {...ctaMarks("wait", offer, marks)} style={look.link} aria-busy={busy || undefined} onClick={() => setBusy(true)}>{offer.button}</a>
-        <span style={look.note}>{SIGNIN_NOTE}</span>
+        <a href={offer.href} {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
     );

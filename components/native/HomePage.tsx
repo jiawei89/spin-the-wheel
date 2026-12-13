@@ -32,12 +32,6 @@ export default function HomePage() {
           <section className="hero">
             <h1>{content.h1}</h1>
             <p className="lead">{richCopy(content.heroText)}</p>
-            {updated && (
-              <p className="page-updated">
-                Last updated:{" "}
-                <time dateTime={updated.iso}>{updated.label}</time>
-              </p>
-            )}
           </section>
 
           <div id="tool">
@@ -48,6 +42,13 @@ export default function HomePage() {
               defaultEntries={"Maya\nLeo\nPriya\nSam\nAisha\nDiego"}
             />
           </div>
+
+          {updated && (
+            <p className="page-updated">
+              Last updated:{" "}
+              <time dateTime={updated.iso}>{updated.label}</time>
+            </p>
+          )}
 
           <ToolFinder />
 

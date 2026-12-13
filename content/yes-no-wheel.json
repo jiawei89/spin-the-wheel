@@ -2,7 +2,7 @@
   "title": "Yes or No Wheel – Spin to Decide | Spin the Wheel",
   "description": "A yes or no wheel already set up for you. Click Spin and get a fair 50/50 answer in seconds, right in your browser. Free, no sign-up.",
   "h1": "Yes or No Wheel",
-  "heroText": "Stuck between two options? This yes or no wheel is ready to spin: click once and a fair Yes or No lands in seconds, on your own device.",
+  "heroText": "Stuck between two options? One click lands a fair Yes or No — free, right in your browser.",
   "ctas": [
     {
       "label": "Spin now",
@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "The wheel arrives ready. There is no list to paste and no option to tick before your first spin.",
+      "body": "The wheel arrives ready: no list to paste, nothing to tick before your first spin.",
       "steps": [
         {
           "title": "Open the page",
@@ -31,7 +31,7 @@
         },
         {
           "title": "Read the answer",
-          "body": "The slice under the pointer is the answer. Spin again for another draw: each result is drawn with crypto.getRandomValues, the same cryptographic random source browsers use for security keys, so every spin is an independent 50/50 draw made on your device."
+          "body": "The slice under the pointer is the answer. Spin again for another draw — every spin is an independent 50/50 draw made on your device."
         }
       ],
       "image": {

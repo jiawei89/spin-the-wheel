@@ -135,6 +135,11 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .mode{display:flex;align-items:center;gap:9px;font-size:14.5px;color:var(--text-quiet);cursor:pointer;min-height:44px}
 .mode input{accent-color:var(--accent);width:18px;height:18px}
 .spinrow{display:flex;gap:12px;align-items:center;margin-top:2px}
+.spinhint{font-size:13.5px;color:var(--text-quiet);max-width:26ch;line-height:1.45}
+/* First-load invitation on the main button: a soft amber pulse that stops
+   after the first spin of the visit (chg_ux_d750d055878f2db9). */
+@keyframes pulsebtn{0%,100%{box-shadow:0 0 0 0 rgba(255,194,75,0)}55%{box-shadow:0 0 0 10px rgba(255,194,75,.3)}}
+.btn-primary[data-pulse]{animation:pulsebtn 2.4s ease-out infinite}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
 .closing-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;margin-top:14px}
 .closing-actions .btn{min-height:48px}
@@ -161,8 +166,8 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .btn-quiet:hover{color:#FFD56E}
 .narrow{max-width:var(--measure);margin-inline:auto}
 .notes{max-width:var(--measure);margin-inline:auto}
-.notes,.featuregrid,.faq,.closing{margin-top:var(--space-section)}
-.notes-lede,.band-lede{color:var(--text-quiet);max-width:var(--measure);margin-top:6px}
+.notes,.featuregrid,.faq,.closing,#tool{margin-top:var(--space-section)}
+.notes-lede,.band-lede{color:var(--text-quiet);max-width:66ch;margin-top:6px}
 .notes h2,.featuregrid h2,.faq h2,.closing h2{font-size:26px}
 .notes strong{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--text);font-size:15.5px;margin-bottom:4px}
 .steps{list-style:none;padding:0;margin:18px 0 0;max-width:var(--measure);display:grid;gap:16px;counter-reset:step}

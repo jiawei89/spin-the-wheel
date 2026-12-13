@@ -13,6 +13,7 @@ export default function RandomNamePickerPage() {
   const howItWorks = section("how-it-works");
   const useCases = section("use-cases");
   const hat = section("hat");
+  const alternatives = section("alternatives");
   const fairness = section("fairness");
   const faq = section("faq");
   const closing = section("start-spinning");
@@ -77,6 +78,21 @@ export default function RandomNamePickerPage() {
             <p className="notes-lede">{richCopy(hat.body)}</p>
             <ul className="itemgrid">
               {((hat.items ?? []) as Item[]).map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <p>{richCopy(item.body)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {alternatives && (
+          <section className="notes" aria-labelledby="rnp-alt">
+            <h2 id="rnp-alt">{richCopy(alternatives.title)}</h2>
+            <p className="notes-lede">{richCopy(alternatives.body)}</p>
+            <ul className="itemgrid">
+              {((alternatives.items ?? []) as Item[]).map((item) => (
                 <li key={item.title}>
                   <strong>{item.title}</strong>
                   <p>{richCopy(item.body)}</p>

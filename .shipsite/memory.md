@@ -25,6 +25,7 @@ _(none yet)_
 - 2026-11-27 · The wheel supports an optional custom title shown above the wheel, and the entry point for setting it sits in the header, not inside the tool card (owner: "可以允许用户设置一个标题显示在转轮上方，设置入口放在header里"). — why: Owner decision 2026-11-27; keeps the tool's working area uncluttered (matches P25). (from run_02768bcd-542)
 
 ## Open issues
+- 2026-12-13 · 首页首屏修复连续多轮在动文件前停止，原因是构建先去导入业主 GitHub 仓库提交被拦（提交过多）；改用站点自身代码的补丁也同样被导入步骤挡住；2026-12-13 本轮自动修复额度已用尽，需业主在聊天中发起新一轮才能继续。 — why: 避免未来轮次继续重试同一条被拦的导入路径，浪费时间并重复消耗修复额度。 (from dijiang:turn_81386bb7a0b84f77b922)
 - 2026-12-08 · QA keeps finding: route-21:no unlimited claims — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_2731b38e-4b6-infra-qa)
 - 2026-12-08 · QA keeps finding: route-1:security:open-redirect:location write from a non-literal target (possible open redirect): location.pathname — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 14×] (from run_2731b38e-4b6-infra-qa)
 - 2026-12-08 · check_design 的「components」检查项在本站始终误报：组件规范（primary button/secondary button/text input/select (dropdown)/slider 及全部状态）已完整写入 prose、visual_recipe.css、顶级 components、design_system.components（对象/字符串/小写键名）共 8 种位置，检查器一律返回同一句 "doe — why: run_（design，2026-12）14 次 check 全部耗在同一发现上；CSS 已画出每个控件的 hover/active/disabled 状态并通过 render 的 controls sheet。 (from run_aeb8fc2c-efa-design)

@@ -161,7 +161,7 @@
     {
       "id": "example",
       "title": "An original example: one real spin of a real list",
-      "body": "Example lists on this site are public domain (CC0), and the one below is what this page opens with. To write this section we made one real spin of that exact list with the wheel's own draw — crypto.getRandomValues, six equal entries — and wrote down what actually landed. No retakes, no edited screenshot.",
+      "body": "The one below is what this page opens with. To write this section we made one real spin of that exact list with the wheel's own draw — crypto.getRandomValues, six equal entries — and wrote down what actually landed. No retakes, no edited screenshot.",
       "table": {
         "caption": "One real spin, recorded as it happened",
         "columns": [

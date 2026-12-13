@@ -2,7 +2,7 @@
   "title": "Spin the Wheel Names – Wheel of Names Random Name Picker & Spin the Wheel of Names",
   "description": "Free wheel of names random name picker: paste your list, spin the wheel of names and get one fair winner in your browser. No sign-up, nothing uploaded.",
   "h1": "Spin the Wheel Names – Free Random Name Picker",
-  "heroText": "Spin the wheel of names: paste your class list, guests or raffle entries and let the name wheel pick one fair winner on your own device. Works as a random name picker for any list, free, no account.",
+  "heroText": "Spin the wheel of names: paste your list and get one fair winner, free, right in your browser.",
   "ctas": [
     {
       "label": "Pick a name now",
@@ -91,6 +91,11 @@
           "body": "Offers several pick modes and file storage ([pickerwheel.com](https://pickerwheel.com/), read 27 Nov 2026). If you just need one fair winner from a pasted list, this page gets you there with fewer settings."
         }
       ]
+    },
+    {
+      "id": "start-spinning",
+      "title": "Ready to pick? Spin the wheel",
+      "body": "Paste your names into the tool at the top of this page, click Spin once, and the wheel lands one fair winner. Spin again as often as you need — every draw is independent, and the list never leaves your device."
     }
   ],
   "faq": [

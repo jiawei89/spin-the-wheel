@@ -98,6 +98,7 @@ export type WheelStringsType = {
   removeWinnerOption: string;
   countOption: string;
   spinCount: string;
+  spinHint?: string;
 };
 
 export const WHEEL_STRINGS: WheelStringsType = {
@@ -136,6 +137,7 @@ export const WHEEL_STRINGS: WheelStringsType = {
   removeWinnerOption: "Remove the winner",
   countOption: "Keep and count wins",
   spinCount: "Spins completed here: {n}",
+  spinHint: "One click spins it — tap the wheel or this button.",
   errorMaxMin: "Maximum must be greater than minimum",
   errorEmpty: "Add at least one entry to spin",
   fairLine: "Fresh crypto-random draw every spin — nothing leaves your device.",

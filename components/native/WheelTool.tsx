@@ -64,6 +64,8 @@ export type WheelStrings = {
   removeWinnerOption: string;
   countOption: string;
   spinCount: string;
+  /** Short one-click guidance shown beside the spin button, when a page wants it. */
+  spinHint?: string;
 };
 
 export function fill(template: string, vars: Record<string, string | number>): string {
@@ -136,6 +138,9 @@ export function WheelTool({
   const [spinCount, setSpinCount] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [winner, setWinner] = useState<string | null>(null);
+  // First-load pulse on the main button (chg_ux_d750d055878f2db9): it invites
+  // the one click and stops for good once the wheel has spun this visit.
+  const [hasSpun, setHasSpun] = useState(false);
   // The wheel's rotation lives in rotationRef and is painted imperatively on
   // the <g> (single transform source). No React state drives it: a state write
   // after a spin re-rendered the <g> with a reduced target % 360 and snapped
@@ -224,6 +229,7 @@ export function WheelTool({
     // in the same frame would otherwise start two rAF loops fighting over the
     // same rotation, the visible "abnormal spin".
     spinningRef.current = true;
+    setHasSpun(true);
     setState("spinning");
     setWinner(null);
     setStatus("");
@@ -663,6 +669,7 @@ export function WheelTool({
               type="button"
               data-jtbd-action="start"
               data-tool-primary
+              data-pulse={hasSpun ? undefined : "true"}
               aria-disabled={state === "spinning" ? "true" : undefined}
               onClick={() => {
                 if (spinningRef.current || state === "spinning") return;
@@ -671,6 +678,7 @@ export function WheelTool({
             >
               {primaryLabel}
             </button>
+            {s.spinHint ? <span className="spinhint">{s.spinHint}</span> : null}
           </div>
 
           {winner ? (
