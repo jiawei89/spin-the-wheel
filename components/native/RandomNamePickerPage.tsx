@@ -25,7 +25,6 @@ export default function RandomNamePickerPage() {
         <div className="wrap">
         <section className="hero narrow">
           <h1>{content.h1}</h1>
-          <p className="lead">{richCopy(content.heroText)}</p>
         </section>
 
         <div id="tool">
@@ -35,6 +34,8 @@ export default function RandomNamePickerPage() {
             defaultEntries={"Maya\nLeo\nPriya\nSam\nAisha\nDiego"}
           />
         </div>
+
+        <p className="lead under-tool">{richCopy(content.heroText)}</p>
 
         {howItWorks && (
           <section className="notes" aria-labelledby="rnp-how">

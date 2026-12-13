@@ -49,6 +49,7 @@ export type WheelStrings = {
   linkCopied: string;
   downloaded: string;
   resetDone: string;
+  moreOptions?: string;
   errorMaxMin: string;
   errorEmpty: string;
   fairLine: string;
@@ -720,38 +721,47 @@ export function WheelTool({
           ) : null}
         </div>
 
+        {/* Share / download / reset are secondary: folded behind one
+            disclosure so the first screen keeps six decisions or fewer.
+            The details opens by itself once a result exists, so the
+            download action is visible at the result moment (P6). */}
         <div className="quietlinks">
-          {showShare ? (
-            <a
-              href="#share"
-              onClick={(e) => {
-                e.preventDefault();
-                void share();
-              }}
-            >
-              {s.shareLink}
-            </a>
-          ) : null}
-          <a
-            href="#download"
-            data-download-result
-            data-shipsite-export="txt"
-            onClick={(e) => {
-              e.preventDefault();
-              download();
-            }}
-          >
-            {s.downloadLink}
-          </a>
-          <a
-            href="#reset"
-            onClick={(e) => {
-              e.preventDefault();
-              resetRemoved();
-            }}
-          >
-            {s.resetLink}
-          </a>
+          <details className="quietlinks-fold" open={winner ? true : undefined}>
+            <summary>{s.moreOptions ?? "More options"}</summary>
+            <div>
+              {showShare ? (
+                <a
+                  href="#share"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    void share();
+                  }}
+                >
+                  {s.shareLink}
+                </a>
+              ) : null}
+              <a
+                href="#download"
+                data-download-result
+                data-shipsite-export="txt"
+                onClick={(e) => {
+                  e.preventDefault();
+                  download();
+                }}
+              >
+                {s.downloadLink}
+              </a>
+              <a
+                href="#reset"
+                onClick={(e) => {
+                  e.preventDefault();
+                  resetRemoved();
+                }}
+              >
+                {s.resetLink}
+              </a>
+            </div>
+          </details>
         </div>
 
         <p className="countbadge" id="statusLine" aria-live="polite">

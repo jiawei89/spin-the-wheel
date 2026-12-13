@@ -31,7 +31,6 @@ export default function HomePage() {
         <div className="wrap">
           <section className="hero">
             <h1>{content.h1}</h1>
-            <p className="lead">{richCopy(content.heroText)}</p>
           </section>
 
           <div id="tool">
@@ -42,6 +41,8 @@ export default function HomePage() {
               defaultEntries={"Maya\nLeo\nPriya\nSam\nAisha\nDiego"}
             />
           </div>
+
+          <p className="lead under-tool">{richCopy(content.heroText)}</p>
 
           {updated && (
             <p className="page-updated">

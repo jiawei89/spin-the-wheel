@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, findRoute } from "@/lib/site-config";
 import { WHEEL_STRINGS } from "@/lib/ui-strings";
 import { WheelTool } from "@/components/native/WheelTool";
 import { richCopy } from "@/components/site/RichCopy";
@@ -9,6 +9,10 @@ import content from "@/content/random-number-wheel.json";
 /** /random-number-wheel/ — number wheel, range mode on load, approved copy below. */
 export default function RandomNumberWheelPage() {
   const config = siteConfig;
+  const lastModified = findRoute("/random-number-wheel/")?.lastModified;
+  const updated = lastModified
+    ? { iso: lastModified, label: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(lastModified)) }
+    : null;
   return (
     <>
       <SiteHeader config={config} />
@@ -16,7 +20,12 @@ export default function RandomNumberWheelPage() {
         <div className="wrap">
           <section className="hero narrow">
             <h1>{content.h1}</h1>
-            <p className="lead">{richCopy(content.heroText)}</p>
+            {updated && (
+              <p className="page-updated">
+                Last updated:{" "}
+                <time dateTime={updated.iso}>{updated.label}</time>
+              </p>
+            )}
           </section>
 
           <div id="tool">
@@ -28,6 +37,8 @@ export default function RandomNumberWheelPage() {
               defaultMax={100}
             />
           </div>
+
+          <p className="lead under-tool">{richCopy(content.heroText)}</p>
 
           <ContentSections
             sections={content.sections}

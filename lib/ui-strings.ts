@@ -99,6 +99,7 @@ export type WheelStringsType = {
   countOption: string;
   spinCount: string;
   spinHint?: string;
+  moreOptions?: string;
 };
 
 export const WHEEL_STRINGS: WheelStringsType = {
@@ -138,6 +139,7 @@ export const WHEEL_STRINGS: WheelStringsType = {
   countOption: "Keep and count wins",
   spinCount: "Spins completed here: {n}",
   spinHint: "One click spins it — tap the wheel or this button.",
+  moreOptions: "More options",
   errorMaxMin: "Maximum must be greater than minimum",
   errorEmpty: "Add at least one entry to spin",
   fairLine: "Fresh crypto-random draw every spin — nothing leaves your device.",

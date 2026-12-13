@@ -16,12 +16,13 @@ export default function RandomTeamGeneratorPage() {
         <div className="wrap">
           <section className="hero narrow">
             <h1>{content.h1}</h1>
-            <p className="lead">{richCopy(content.heroText)}</p>
           </section>
 
           <div id="tool">
             <TeamGeneratorTool strings={TEAM_STRINGS} />
           </div>
+
+          <p className="lead under-tool">{richCopy(content.heroText)}</p>
 
           <ContentSections
             sections={content.sections}

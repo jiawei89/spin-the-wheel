@@ -22,7 +22,6 @@ export default function YesNoWheelPage() {
         <div className="wrap">
           <section className="hero narrow">
             <h1>{content.h1}</h1>
-            <p className="lead">{richCopy(content.heroText)}</p>
             {updated && (
               <p className="page-updated">
                 Last updated:{" "}
@@ -39,6 +38,8 @@ export default function YesNoWheelPage() {
               defaultEntries={"Yes\nNo"}
             />
           </div>
+
+          <p className="lead under-tool">{richCopy(content.heroText)}</p>
 
           <ContentSections
             sections={content.sections}
