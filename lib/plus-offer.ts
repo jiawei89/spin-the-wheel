@@ -11,6 +11,14 @@ import type { PaywallOffer } from "@/components/Paywall";
 // Owner request orq_r1c8hintnw: a 14-day money-back guarantee, in the
 // European market's style. One number, one line, shown wherever the offer's
 // terms show (paywall card terms, pricing page, checkout entry).
+// Experiment exp_checkout_signin_explain_2026-12-13 (checkout step, lever
+// friction): a signed-out visitor who presses a buy control lands on Google
+// sign-in with no explanation and abandons there. One short reassurance
+// line under every buy control, the same words on every surface that shows
+// the checkout entry (paywall cards, pricing page). No price claim in it.
+export const SIGNIN_NOTE =
+  "You'll sign in with Google first (it's part of buying), then go straight to checkout.";
+
 export const MONEY_BACK_DAYS = 14;
 export const MONEY_BACK_LINE =
   "14-day money-back guarantee — cancel anytime; full refund within 14 days of purchase, no questions asked.";
