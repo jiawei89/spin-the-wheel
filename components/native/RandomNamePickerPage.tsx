@@ -3,9 +3,13 @@ import { siteConfig } from "@/lib/site-config";
 import { WHEEL_STRINGS } from "@/lib/ui-strings";
 import { WheelTool } from "@/components/native/WheelTool";
 import { richCopy } from "@/components/site/RichCopy";
+import { ContentSections } from "@/components/site/ContentSections";
+import type { PageSection } from "@/lib/content";
 import content from "@/content/random-name-picker.json";
 
 type Item = { title: string; body: string };
+
+const LEAD_SECTION_IDS = ["definition", "example", "ways-to-draw", "classroom"];
 
 export default function RandomNamePickerPage() {
   const config = siteConfig;
@@ -17,6 +21,9 @@ export default function RandomNamePickerPage() {
   const fairness = section("fairness");
   const faq = section("faq");
   const closing = section("start-spinning");
+  const leadSections = content.sections.filter((s) =>
+    (LEAD_SECTION_IDS as readonly string[]).includes(s.id)
+  ) as unknown as PageSection[];
 
   return (
     <>
@@ -35,10 +42,15 @@ export default function RandomNamePickerPage() {
           />
         </div>
 
+        <article>
         <p className="lead under-tool">{richCopy(content.heroText)}</p>
 
+        {leadSections.length > 0 && (
+          <ContentSections sections={leadSections} headingIdPrefix="rnp" />
+        )}
+
         {howItWorks && (
-          <section className="notes" aria-labelledby="rnp-how">
+          <section className="notes" id="how-it-works" aria-labelledby="rnp-how">
             <h2 id="rnp-how">{richCopy(howItWorks.title)}</h2>
             <p className="notes-lede">{richCopy(howItWorks.body)}</p>
             <ol className="steps">
@@ -53,7 +65,7 @@ export default function RandomNamePickerPage() {
         )}
 
         {useCases && (
-          <section className="band" aria-labelledby="rnp-use">
+          <section className="band" id="use-cases" aria-labelledby="rnp-use">
             <h2 id="rnp-use">{richCopy(useCases.title)}</h2>
             <p className="band-lede">{richCopy(useCases.body)}</p>
             <div className="photocards">
@@ -74,7 +86,7 @@ export default function RandomNamePickerPage() {
         )}
 
         {hat && (
-          <section className="notes" aria-labelledby="rnp-hat">
+          <section className="notes" id="hat" aria-labelledby="rnp-hat">
             <h2 id="rnp-hat">{richCopy(hat.title)}</h2>
             <p className="notes-lede">{richCopy(hat.body)}</p>
             <ul className="itemgrid">
@@ -89,7 +101,7 @@ export default function RandomNamePickerPage() {
         )}
 
         {alternatives && (
-          <section className="notes" aria-labelledby="rnp-alt">
+          <section className="notes" id="alternatives" aria-labelledby="rnp-alt">
             <h2 id="rnp-alt">{richCopy(alternatives.title)}</h2>
             <p className="notes-lede">{richCopy(alternatives.body)}</p>
             <ul className="itemgrid">
@@ -104,7 +116,7 @@ export default function RandomNamePickerPage() {
         )}
 
         {fairness && (
-          <section className="notes" aria-labelledby="rnp-fair">
+          <section className="notes" id="fairness" aria-labelledby="rnp-fair">
             <h2 id="rnp-fair">{richCopy(fairness.title)}</h2>
             <p className="notes-lede">{richCopy(fairness.body)}</p>
             <ul className="itemgrid">
@@ -119,7 +131,7 @@ export default function RandomNamePickerPage() {
         )}
 
         {faq && (
-          <section className="faq" aria-labelledby="rnp-faq">
+          <section className="faq" id="faq" aria-labelledby="rnp-faq">
             <h2 id="rnp-faq">{richCopy(faq.title)}</h2>
             <p className="notes-lede">{richCopy(faq.body)}</p>
             <ol className="faqlist">
@@ -136,7 +148,7 @@ export default function RandomNamePickerPage() {
         )}
 
         {closing && (
-          <section className="closing" aria-labelledby="rnp-close">
+          <section className="closing" id="start-spinning" aria-labelledby="rnp-close">
             <h2 id="rnp-close">{richCopy(closing.title)}</h2>
             <p>{richCopy(closing.body)}</p>
             <a className="btn-primary closingbtn" href="#tool">
@@ -144,6 +156,7 @@ export default function RandomNamePickerPage() {
             </a>
           </section>
         )}
+          </article>
         </div>
       </main>
       <SiteFooter config={config} />

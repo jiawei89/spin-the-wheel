@@ -84,7 +84,7 @@ export function ContentSections({
             )}
             {table && table.rows && table.rows.length > 0 && (
               <div className="tablewrap">
-                {table.caption && <p className="table-caption">{richCopy(table.caption)}</p>}
+                {table.caption && <p className="tbl-caption">{richCopy(table.caption)}</p>}
                 <table className="datatable">
                   {table.columns && (
                     <thead>
