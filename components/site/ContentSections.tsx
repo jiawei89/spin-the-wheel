@@ -41,6 +41,9 @@ export function ContentSections({
         return (
           <section key={section.id} id={section.id} className={isFaqSection ? "notes faq" : "notes"} aria-labelledby={headingId}>
             <h2 id={headingId}>{richCopy(section.title)}</h2>
+            {(section as { callout?: string }).callout && (
+              <p className="direct-answer">{richCopy((section as { callout?: string }).callout!)}</p>
+            )}
             {section.body && <p className="notes-lede">{richCopy(section.body)}</p>}
             {image && (
               <figure className="photocards">
