@@ -67,6 +67,45 @@
           "body": "Keep game night moving with the [truth or dare wheel](/wheels/truth-or-dare/), or browse every ready-made wheel below."
         }
       ],
+      "table": {
+        "caption": "Pick your situation, open the wheel built for it",
+        "columns": [
+          "Situation",
+          "Start from"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Calling on students",
+              "[Wheel of names](/random-name-picker/)"
+            ]
+          },
+          {
+            "cells": [
+              "Raffle or giveaway",
+              "[Prize draw wheel](/wheels/prize-draw/)"
+            ]
+          },
+          {
+            "cells": [
+              "A two-option tie",
+              "[Yes or no wheel](/yes-no-wheel/)"
+            ]
+          },
+          {
+            "cells": [
+              "Splitting into teams",
+              "[Random team generator](/random-team-generator/)"
+            ]
+          },
+          {
+            "cells": [
+              "Game night",
+              "[Truth or dare wheel](/wheels/truth-or-dare/)"
+            ]
+          }
+        ]
+      },
       "image": {
         "src": "/images/game-night.png",
         "alt": "Friends around a table playing a board game on a night in",
@@ -156,7 +195,21 @@
     {
       "id": "definition",
       "title": "What is a spin-the-wheel? A definition you can quote",
-      "body": "A spin wheel is a circular random picker: the options are laid out as slices of a wheel, the wheel spins and decelerates, and the slice that stops under the pointer is the result. The spin wheel on this page is the tool itself, not a picture of one — the first screen is the wheel: paste your list, tap it to spin, the draw runs on your browser's cryptographic random number generator, and Copy share link turns the whole wheel into a link. That is what \"spin the wheel\" means in practice: give it your options, give it one tap, take one fair answer."
+      "body": "A spin wheel is a circular random picker: the options are laid out as slices of a wheel, the wheel spins and decelerates, and the slice that stops under the pointer is the result.",
+      "items": [
+        {
+          "title": "The tool itself, not a picture of one",
+          "body": "The first screen of this page is the wheel itself: paste your list, tap it to spin, and the draw runs on your browser's cryptographic random number generator."
+        },
+        {
+          "title": "The wheel lives in the link",
+          "body": "Copy share link turns the whole wheel into a web address — no account, no setup on the other side."
+        },
+        {
+          "title": "In practice",
+          "body": "That is what \"spin the wheel\" means here: give it your options, give it one tap, take one fair answer."
+        }
+      ]
     },
     {
       "id": "example",
@@ -201,7 +254,45 @@
           "title": "Repeatable in the open",
           "body": "Paste the same list on two devices or two tabs and spin: the results are independent. For a bigger sample, spin a Yes / No wheel fifty times and count — roughly half each way is what fair looks like."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Each claim, checked by hand — no trust required",
+        "columns": [
+          "Claim",
+          "How to check it",
+          "What you should see"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Equal slices, stated odds",
+              "Read the wheel before you spin",
+              "Six entries → six equal slices, one chance in six"
+            ]
+          },
+          {
+            "cells": [
+              "A cryptographic draw",
+              "Watch the spin's source: crypto.getRandomValues",
+              "Nothing on the page can nudge it"
+            ]
+          },
+          {
+            "cells": [
+              "Nothing leaves your device",
+              "Open your browser's network panel while you spin",
+              "No request carries your list or the result"
+            ]
+          },
+          {
+            "cells": [
+              "Repeatable in the open",
+              "Spin a Yes / No wheel fifty times and count",
+              "Roughly half each way"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "after-spin",
