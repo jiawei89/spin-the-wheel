@@ -127,9 +127,12 @@ function eventObject(event) {
 async function applyCheckout(env, checkout) {
   if (!env.DB || !checkout) return false;
   const meta = checkout.metadata || {};
-  const accountId = meta.account_id;
+  // Guest orders carry no account_id: the paid email (from the provider's
+  // customer record) is what a verified Google account later matches on
+  // restore. A signed-in buyer's order keeps linking to their account.
+  const accountId = meta.account_id || null;
   const checkoutId = checkout.id;
-  if (!accountId || !checkoutId) return false;
+  if (!checkoutId) return false;
   const { results } = await env.DB.prepare(
     "SELECT id, status FROM orders WHERE provider_checkout_id = ? ORDER BY created_at DESC LIMIT 1"
   )
@@ -140,10 +143,11 @@ async function applyCheckout(env, checkout) {
   if (checkout.status && checkout.status !== "completed") return false;
   const sub = checkout.subscription || null;
   const customer = checkout.customer || {};
+  const email = (customer && customer.email) || checkout.email || null;
   await env.DB.prepare(
     `UPDATE orders SET status = 'active',
        provider_order_id = ?, provider_subscription_id = ?, provider_customer_id = ?,
-       current_period_end = ?, updated_at = ?
+       current_period_end = ?, email = COALESCE(email, ?), updated_at = ?
      WHERE id = ?`
   )
     .bind(
@@ -151,11 +155,12 @@ async function applyCheckout(env, checkout) {
       (sub && sub.id) || null,
       customer.id || null,
       (sub && sub.current_period_end_date) || null,
+      email,
       new Date().toISOString(),
       order.id
     )
     .run();
-  if (customer.id) {
+  if (accountId && customer.id) {
     await env.DB.prepare("UPDATE accounts SET creem_customer_id = ? WHERE id = ? AND (creem_customer_id IS NULL OR creem_customer_id = '')")
       .bind(customer.id, accountId)
       .run();
@@ -391,27 +396,26 @@ async function handleCheckout(request, env, url) {
     return json({ error: code, ...(extra || {}) }, status);
   };
   const account = await currentAccount(env, request);
-  if (!account) {
-    // Every sign-in request the checkout asks for is counted (orq_rjjt0mz1cz):
-    // a signed-out visitor's create-fetch is the moment they are asked to
-    // sign in on the paying path.
-    if (request.method === "POST") {
-      await recordWorkerEvent(env, "sign_in_required", url.pathname, { plan });
-    }
-    return accountGate(request, url);
-  }
   if (!env.PAYMENT_API_KEY) return fail("payments_not_configured", 503);
   if (!env.DB) return fail("storage_unavailable", 503);
 
   // The first month at the intro price is for first-time customers only:
-  // the checkout picks the intro product when the account never paid and the
-  // offer has not ended (the end also lives on the product at the provider).
-  const { results } = await env.DB.prepare(
-    "SELECT COUNT(*) AS n FROM orders WHERE account_id = ? AND status IN ('active', 'canceled', 'refunded')"
-  )
-    .bind(account.id)
-    .all();
-  const everPaid = results && results[0] && results[0].n > 0;
+  // the checkout picks the intro product when the buyer never paid and the
+  // offer has not ended (the end also lives on the product at the provider,
+  // restricted to a first transaction, so a guest cannot re-earn it either).
+  // A signed-out visitor may buy as a guest (post-launch finding: never
+  // require login to buy): the order starts without an account, records the
+  // paid email on completion, and a verified Google account can restore it
+  // later server-side.
+  let everPaid = false;
+  if (account) {
+    const { results } = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM orders WHERE account_id = ? AND status IN ('active', 'canceled', 'refunded')"
+    )
+      .bind(account.id)
+      .all();
+    everPaid = Boolean(results && results[0] && results[0].n > 0);
+  }
   const introEnds = env.INTRO_ENDS_AT ? Date.parse(env.INTRO_ENDS_AT) : 0;
   let productId = env[spec.productVar];
   if (plan === "plus" && !everPaid && introEnds && Date.now() < introEnds && env[spec.introVar]) {
@@ -424,10 +428,12 @@ async function handleCheckout(request, env, url) {
     method: "POST",
     body: {
       product_id: productId,
-      request_id: `${account.id}_${Date.now()}`,
+      request_id: `${account ? account.id : "guest"}_${Date.now()}`,
       success_url: `${origin}/api/pay/return`,
-      metadata: { account_id: account.id, tier: plan, billing: spec.billing },
-      customer: { email: account.email },
+      metadata: account
+        ? { account_id: account.id, tier: plan, billing: spec.billing }
+        : { tier: plan, billing: spec.billing },
+      ...(account ? { customer: { email: account.email } } : {}),
     },
   });
   const checkout = created.data;
@@ -437,7 +443,7 @@ async function handleCheckout(request, env, url) {
   await env.DB.prepare(
     "INSERT INTO orders (id, account_id, tier, billing, status, provider, provider_checkout_id, created_at) VALUES (?, ?, ?, ?, 'pending', 'creem', ?, ?)"
   )
-    .bind(`ord_${hex(16)}`, account.id, plan, spec.billing, checkout.id, new Date().toISOString())
+    .bind(`ord_${hex(16)}`, account ? account.id : null, plan, spec.billing, checkout.id, new Date().toISOString())
     .run();
   await recordWorkerEvent(env, "checkout_started", url.pathname, {
     plan,
@@ -599,10 +605,54 @@ export function handleStatus(env) {
 
 export async function handlePay(request, env, url, path) {
   if (path === "/api/pay/status" && request.method === "GET") return handleStatus(env);
+
+  // POST /api/pay/restore: a signed-in Google account claims the purchases
+  // made as a guest with its email. The match is server-side against the
+  // verified identity's email — nothing is granted from a return URL — and
+  // linking the guest orders to this account makes paidTier() return the
+  // entitlement on this or any other device the account signs in on.
+  async function handleRestore(request, env, url) {
+    const account = await currentAccount(env, request);
+    if (!account) return accountGate(request, url);
+    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+    if (!account.email) {
+      return json({ error: "no_email", restored: null, message: "This Google account has no email to match a purchase with." }, 422);
+    }
+    const now = new Date().toISOString();
+    const { results } = await env.DB.prepare(
+      `SELECT id, tier, status, provider_customer_id FROM orders
+       WHERE LOWER(email) = LOWER(?) AND (account_id IS NULL OR account_id <> ?)
+         AND status IN ('active', 'canceled')
+         AND (current_period_end IS NULL OR current_period_end > ?)
+       ORDER BY created_at DESC`
+    )
+      .bind(account.email, account.id, now)
+      .all();
+    if (!results || results.length === 0) {
+      return json({ restored: null, message: "No active purchase matches the email on this Google account." }, 404);
+    }
+    for (const order of results) {
+      await env.DB.prepare(
+        "UPDATE orders SET account_id = ?, updated_at = ? WHERE id = ? AND (account_id IS NULL OR account_id <> ?)"
+      )
+        .bind(account.id, now, order.id, account.id)
+        .run();
+    }
+    if (results[0].provider_customer_id) {
+      await env.DB.prepare(
+        "UPDATE accounts SET creem_customer_id = ? WHERE id = ? AND (creem_customer_id IS NULL OR creem_customer_id = '')"
+      )
+        .bind(results[0].provider_customer_id, account.id)
+        .run();
+    }
+    return json({ restored: results[0].tier, status: results[0].status, orders: results.length });
+  }
+
   if (path === "/api/pay/plan" && request.method === "GET") return handlePlan(request, env, url);
   if (path === "/api/pay/checkout" && (request.method === "GET" || request.method === "POST"))
     return handleCheckout(request, env, url);
   if (path === "/api/pay/portal" && request.method === "GET") return handlePortal(request, env, url);
+  if (path === "/api/pay/restore" && request.method === "POST") return handleRestore(request, env, url);
   if (path === "/api/pay/return" && request.method === "GET") return handleReturn(request, env, url);
   if (path === "/api/pay/webhook" && request.method === "POST") return handleWebhook(request, env);
   return json({ error: "not_found" }, 404);

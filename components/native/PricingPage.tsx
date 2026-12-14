@@ -5,6 +5,7 @@ import { ContentSections } from "@/components/site/ContentSections";
 import content from "@/content/pricing.json";
 import { PLUS_INTRO_OFFER, PLUS_ANNUAL_OFFER } from "@/lib/plus-offer";
 import { CheckoutReturn } from "@/components/native/CheckoutReturn";
+import { RestorePurchase } from "@/components/native/RestorePurchase";
 
 type PlanKind = "free" | "plus" | "plus-annual";
 
@@ -76,6 +77,7 @@ export function PricingPage() {
                 Manage or cancel your subscription
               </a>
             </p>
+            <RestorePurchase />
           </section>
         )}
 

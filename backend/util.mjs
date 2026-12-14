@@ -77,12 +77,13 @@ const SCHEMA_DDL = [
   `CREATE TABLE IF NOT EXISTS oauth_states (
   state TEXT PRIMARY KEY, return_to TEXT, created_at TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS orders (
-  id TEXT PRIMARY KEY, account_id TEXT, tier TEXT, billing TEXT, status TEXT,
+  id TEXT PRIMARY KEY, account_id TEXT, email TEXT, tier TEXT, billing TEXT, status TEXT,
   provider TEXT DEFAULT 'creem', provider_checkout_id TEXT, provider_order_id TEXT,
   provider_subscription_id TEXT, provider_customer_id TEXT, current_period_end TEXT,
   created_at TEXT NOT NULL, updated_at TEXT)`,
   `CREATE INDEX IF NOT EXISTS idx_orders_checkout ON orders (provider_checkout_id)`,
   `CREATE INDEX IF NOT EXISTS idx_orders_account ON orders (account_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_orders_email ON orders (email)`,
   `CREATE INDEX IF NOT EXISTS idx_orders_subscription ON orders (provider_subscription_id)`,
   `CREATE TABLE IF NOT EXISTS processed_events (
   id TEXT PRIMARY KEY, applied_at TEXT NOT NULL)`,
@@ -107,6 +108,14 @@ export async function ensureSchema(db) {
   // error is the idempotency signal here, not a failure.
   try {
     await db.prepare("ALTER TABLE accounts ADD COLUMN picture TEXT").run();
+  } catch (err) {
+    const message = String((err && err.message) || err).toLowerCase();
+    if (!message.includes("duplicate column")) throw err;
+  }
+  // Same shape change for guest orders (migrations/0003): the paid email is
+  // stored on the order so a verified Google account can claim it later.
+  try {
+    await db.prepare("ALTER TABLE orders ADD COLUMN email TEXT").run();
   } catch (err) {
     const message = String((err && err.message) || err).toLowerCase();
     if (!message.includes("duplicate column")) throw err;
