@@ -62,6 +62,8 @@ export type PageSection = {
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
+  /** Definition-style short answer, rendered as a distinct block under the h2. */
+  callout?: string;
   steps?: { title: string; body: string; image?: PageImage }[];
 };
 
