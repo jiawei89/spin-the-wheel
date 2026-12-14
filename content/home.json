@@ -142,7 +142,7 @@
             "cells": [
               "Cardboard prize wheel",
               "Pegs and wear add bias",
-              "Usually 8–24 slices",
+              "Fixed slice count, built in",
               "Physical build"
             ],
             "status": "working",
@@ -292,7 +292,7 @@
     },
     {
       "question": "Is my list uploaded when I share a spin wheel link?",
-      "answer": "No. The share link carries your entries inside the web address itself; nothing is stored on a server and the site has no record of what you pasted. Whoever opens the link gets the wheel from the link, not from a database."
+      "answer": "No. Nothing you paste is stored on a server, and the site keeps no record of it — the link itself is the only copy. A wheel you never share exists only in your browser tab: clear the address and it is gone, so save the URL somewhere before you close it."
     },
     {
       "question": "When should I spin again instead of removing the winner?",

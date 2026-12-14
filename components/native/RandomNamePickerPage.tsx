@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, findRoute } from "@/lib/site-config";
 import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import type { PageSection } from "@/lib/content";
@@ -7,10 +7,16 @@ import content from "@/content/random-name-picker.json";
 
 type Item = { title: string; body: string };
 
+const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
 const LEAD_SECTION_IDS = ["definition", "example", "ways-to-draw", "classroom"];
 
 export default function RandomNamePickerPage() {
   const config = siteConfig;
+  const lastModified = findRoute("/random-name-picker/")?.lastModified;
+  const updated = lastModified
+    ? { iso: lastModified, label: UPDATED_FORMAT.format(new Date(lastModified)) }
+    : null;
   const section = (id: string) => content.sections.find((s) => s.id === id);
   const howItWorks = section("how-it-works");
   const useCases = section("use-cases");
@@ -40,6 +46,13 @@ export default function RandomNamePickerPage() {
 
         <article>
         <p className="lead under-tool">{richCopy(content.heroText)}</p>
+
+        {updated && (
+          <p className="page-updated">
+            Last updated:{" "}
+            <time dateTime={updated.iso}>{updated.label}</time>
+          </p>
+        )}
 
         {leadSections.length > 0 && (
           <ContentSections sections={leadSections} headingIdPrefix="rnp" />
