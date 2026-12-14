@@ -41,6 +41,7 @@ export function PresetPageBody({
     return (
       <section
         key={section.id}
+        id={section.id}
         className={isClosing ? "closing" : "notes"}
         aria-labelledby={headingId}
       >
