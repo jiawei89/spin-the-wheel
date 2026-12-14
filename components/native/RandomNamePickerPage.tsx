@@ -1,7 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
-import { WHEEL_STRINGS } from "@/lib/ui-strings";
-import { WheelTool } from "@/components/native/WheelTool";
 import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import type { PageSection } from "@/lib/content";
@@ -34,12 +32,10 @@ export default function RandomNamePickerPage() {
           <h1>{content.h1}</h1>
         </section>
 
-        <div id="tool">
-          <WheelTool
-            toolId="wheel-spinner"
-            strings={WHEEL_STRINGS}
-            defaultEntries={"Maya\nLeo\nPriya\nSam\nAisha\nDiego"}
-          />
+        <div id="tool" className="handoff">
+          <a className="btn-primary" href={content.ctas[0].href}>
+            {content.ctas[0].label}
+          </a>
         </div>
 
         <article>
@@ -151,7 +147,7 @@ export default function RandomNamePickerPage() {
           <section className="closing" id="start-spinning" aria-labelledby="rnp-close">
             <h2 id="rnp-close">{richCopy(closing.title)}</h2>
             <p>{richCopy(closing.body)}</p>
-            <a className="btn-primary closingbtn" href="#tool">
+            <a className="btn-primary closingbtn" href="/">
               Spin the wheel now
             </a>
           </section>
