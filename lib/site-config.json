@@ -682,6 +682,17 @@
       "navLabel": "Umamusume Wheel",
       "lastModified": "2026-12-14",
       "canonical": "/wheels/umamusume/"
+    },
+    {
+      "path": "/wheels/animal/",
+      "contentKey": "wheels-animal",
+      "role": "tool_variant",
+      "title": "Animal Wheel Spinner – Random Animal Picker | Spin the Wheel",
+      "description": "Spin an animal wheel spinner with a built-in, editable list of common animals. Free random animal picker for classroom games and family play – no account needed.",
+      "index": true,
+      "navLabel": "Animal Wheel",
+      "lastModified": "2026-12-14",
+      "canonical": "/wheels/animal/"
     }
   ],
   "nav": [
@@ -701,6 +712,10 @@
         {
           "label": "Preset Wheels",
           "href": "/wheels/"
+        },
+        {
+          "label": "Animal Wheel",
+          "href": "/wheels/animal/"
         },
         {
           "label": "Number Wheel",
@@ -2673,6 +2688,10 @@
         {
           "label": "Truth or Dare",
           "href": "/wheels/truth-or-dare/"
+        },
+        {
+          "label": "Animal Wheel",
+          "href": "/wheels/animal/"
         },
         {
           "label": "Umamusume Wheel",

@@ -1,0 +1,62 @@
+{
+  "title": "Animal Wheel Spinner – Random Animal Picker | Spin the Wheel",
+  "description": "Spin an animal wheel spinner with a built-in, editable list of common animals. Free random animal picker for classroom games and family play – no account needed.",
+  "h1": "Animal Wheel Spinner – Spin for a Random Animal",
+  "heroText": "The animal wheel is at the top of this page, ready to spin the moment it loads — no account, no sign-up. It comes stocked with a list of common animals you can edit in place, and every spin is drawn inside your browser with its cryptographic random function, so the pick is fair and nothing about your wheel travels anywhere.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "whats-on-the-wheel",
+      "title": "Check the list, then change it",
+      "body": "Every segment of the wheel carries an animal's name, so the room can read along as it turns — one reason people also call it an animal name wheel. The built-in list holds the animals everyone can already recognise: cat, dog, elephant, tiger, panda, dolphin, lion, penguin, kangaroo and owl are all on it before you touch anything. Nothing is hidden: open the editor and read the full list segment by segment. You can delete any animal, type in new ones, and run the duplicate check so a name never appears twice on the same wheel."
+    },
+    {
+      "id": "classroom-games",
+      "title": "Three animal games for the classroom",
+      "body": "A wheel of animals covers a whole lesson with almost no preparation.",
+      "items": [
+        {
+          "title": "Name that animal",
+          "body": "Spin, show the result, and the class names the animal or matches it to a flashcard. Because every child is answering the same spin at once, the game runs on the wheel rather than on any one student."
+        },
+        {
+          "title": "Spin a quiz question",
+          "body": "Use the result as your prompt: where does this animal live, what does it eat, is it a mammal? One spin sets the topic, the whole class answers together."
+        },
+        {
+          "title": "Act it out",
+          "body": "For drama time, the class mimics the animal the wheel lands on — the walk, the sound, the movement — as a group game rather than a solo performance."
+        }
+      ]
+    },
+    {
+      "id": "gentle-spinning",
+      "title": "Spinning without the stage fright",
+      "body": "A random picker can feel like being called out if it is framed as picking a person. Keep the animal the centre of attention instead: spin with the whole class watching and answering together, so the result belongs to the room. If you are using the wheel to choose an actor, let the teacher take the first turn and demonstrate, and let a picked child choose a classmate to join them. When the spin produces a task for everyone, nobody is standing alone in front of it."
+    },
+    {
+      "id": "what-is",
+      "title": "What is an animal wheel spinner?",
+      "body": "An animal wheel spinner is an online wheel pre-loaded with common animals that selects one of them at random when you spin. As a random animal picker it answers the moment you need a creature for a game, a writing prompt or a lesson — press spin, read the result, carry on."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Your animal is one spin away",
+      "body": "The wheel is waiting at the top of this page with its animals already in place — spin it and see what the pointer lands on. If you want a different kind of draw, the [wheel library](/wheels/) has presets for every occasion, from the [truth or dare wheel](/wheels/truth-or-dare/) for party games to the [random team generator](/random-team-generator/) for splitting a roster."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The wheel runs entirely in your browser, so it works on a phone or tablet exactly as on a laptop — nothing to install, and the spin lives in the tab you already have open."
+    },
+    {
+      "question": "Can I save my animal list?",
+      "answer": "Yes. Save the wheel to your device and it will be there next time you open the site, with your edits intact. Your list stays local by default — it never leaves your device unless you choose to share it."
+    },
+    {
+      "question": "How do I share a wheel?",
+      "answer": "Copy the share link and send it to whoever needs it. The whole list is encoded into the link, so when they open it they land on your exact wheel — same animals, same edits, ready to spin."
+    }
+  ]
+}
