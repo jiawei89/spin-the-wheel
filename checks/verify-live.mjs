@@ -213,7 +213,7 @@ async function phoneRun(browser) {
     if (spinReal) {
       const t0 = Date.now();
       try {
-        await page.goto(BASE + "/random-name-picker/", { waitUntil: "networkidle" });
+        await page.goto(BASE + "/", { waitUntil: "networkidle" });
         const text = fs.readFileSync(spinReal, "utf8");
         await page.locator('[data-tool-input="entries"]').fill(text);
         await page.locator('[data-tool-primary]').click();
@@ -233,11 +233,10 @@ async function phoneRun(browser) {
   // Core flows on every tool page.
   await checkSpinner(page, "/", "home");
   await checkSpinner(page, "/yes-no-wheel/", "yes-no");
-  await checkSpinner(page, "/random-name-picker/", "names");
   await numberWheel(page);
   await teamGen(page, null);
   await downloadOnce(page, "/", "svg-download");
-  await shareRoundTrip(ctx, "/random-name-picker/", "names");
+  await shareRoundTrip(ctx, "/", "names");
 
   // Every page answers 200 with its h1.
   const routes = ["/", "/yes-no-wheel/", "/random-number-wheel/", "/random-name-picker/", "/random-team-generator/", "/wheels/", "/wheels/yes-no/", "/wheels/numbers-1-10/", "/wheels/custom-range/", "/wheels/dice-1-6/", "/wheels/coin-flip/", "/wheels/letters/", "/wheels/truth-or-dare/", "/wheels/what-to-eat/", "/wheels/numbers-1-20/", "/wheels/weekdays/", "/wheels/chores/", "/wheels/prize-draw/", "/randomness/", "/pricing/", "/contact/", "/privacy/", "/terms/"];

@@ -24,7 +24,7 @@
     {
       "id": "example",
       "title": "A verifiable example: a 12-name list and one real draw",
-      "body": "This record is real. On 14 Dec 2026 we pasted the twelve names below into the wheel at the top of this page and made exactly one draw — it landed on Ava, the name at the top of the list. Chance does that: each name had a 1-in-12 chance, and you can check it by pasting the same twelve names and spinning.",
+      "body": "This record is real. On 14 Dec 2026 we pasted the twelve names below into the tool on our home page and made exactly one draw — it landed on Ava, the name at the top of the list. Chance does that: each name had a 1-in-12 chance, and you can check it by pasting the same twelve names and spinning.",
       "table": {
         "caption": "Full record — the 12-name list and its one real draw (14 Dec 2026)",
         "columns": ["Slice", "Name pasted", "Outcome of the one draw"],
@@ -47,7 +47,7 @@
     {
       "id": "ways-to-draw",
       "title": "Three ways to draw: single draw, remove after draw, count comparison",
-      "body": "The tool above gives every wheel the same three after-spin modes, set just under the wheel. Choose the one that matches the job before you spin.",
+      "body": "The tool gives every wheel the same three after-spin modes, set just under the wheel. Choose the one that matches the job before you spin.",
       "table": {
         "caption": "The three ways to draw, and what each is for",
         "columns": ["Way to draw", "What happens", "Best for"],
@@ -152,7 +152,7 @@
     {
       "id": "start-spinning",
       "title": "Ready to pick? Spin the wheel",
-      "body": "Paste your names into the tool at the top of this page, click Spin once, and the wheel lands one fair winner. Spin again as often as you need — every draw is independent, and the list never leaves your device."
+      "body": "Paste your names into the wheel on the home page, click Spin once, and the wheel lands one fair winner. Spin again as often as you need — every draw is independent, and the list never leaves your device."
     }
   ],
   "faq": [
@@ -170,7 +170,7 @@
     },
     {
       "question": "What does the paid plan add?",
-      "answer": "The free wheel above covers the everyday job completely. Spin the Wheel Plus is for cloud generation: 50 generations a month at $5 a month, bought after you try the free tool, with the first month at $2.99 for new customers until Dec 18, 2026. The details are on the [pricing page](/pricing/)."
+      "answer": "The free wheel covers the everyday job completely. Spin the Wheel Plus is for cloud generation: 50 generations a month at $5 a month, bought after you try the free tool, with the first month at $2.99 for new customers until Dec 18, 2026. The details are on the [pricing page](/pricing/)."
     },
     {
       "question": "Can I save my list of names?",
@@ -178,7 +178,7 @@
     },
     {
       "question": "Can I share a wheel with someone else?",
-      "answer": "Yes. Click Copy share link under the wheel and it copies a link to this page with your entries encoded in it. Whoever opens that link sees the same wheel with the same names and can spin it themselves — no account needed on either side, and the names travel in the link rather than on any server."
+      "answer": "Yes. Click Copy share link under the wheel and it copies a link to the wheel page with your entries encoded in it. Whoever opens that link sees the same wheel with the same names and can spin it themselves — no account needed on either side, and the names travel in the link rather than on any server."
     },
     {
       "question": "Does it work on a phone or tablet?",
