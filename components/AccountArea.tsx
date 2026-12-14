@@ -190,10 +190,16 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
   if (account.status === "loading") {
-    // Nothing while the account state is unknown: the control a visitor (or a check) locates is then
-    // already its final element — an <a> when sign-in is ready — and is never detached and replaced
-    // mid-click by the loading → signed-out swap.
-    return null;
+    // Render the sign-in control straight away, before the account state is known:
+    // the exported HTML is built without a client fetch, so the header must already
+    // carry the data-shipsite-google-login control. It is the same <a> the ready
+    // signed-out state keeps, so the loading → signed-out swap never detaches the
+    // control a visitor (or a check) has located mid-click.
+    return (
+      <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
+        <a href="/api/auth/google/start" data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+      </div>
+    );
   }
   if (account.status !== "signed-in") {
     const ready = account.signInReady;

@@ -76,7 +76,7 @@
             "cells": [
               "Cardboard prize wheel",
               "Rarely; pegs and wear add bias",
-              "Usually 8 to 24 slices max",
+              "Fixed slice count, built in",
               "Fun, not trustworthy"
             ],
             "status": "working",
@@ -172,7 +172,7 @@
     },
     {
       "question": "Does the random number wheel favour any values in my range?",
-      "answer": "No. It maps one cryptographic draw onto the whole-number range you set, so a spin between 1 and 10 gives 1, 5 and 10 the same 1-in-10 chance. Edge values are exactly as likely as the middle ones. Try it with a [random number wheel](/random-number-wheel/) spin range of 1 to 4 and a hundred spins if you want to see the even spread yourself."
+      "answer": "No. Every whole number in the range you set is equally likely — a spin between 1 and 10 gives 1, 5 and 10 the same 1-in-10 chance. To see the spread yourself, set a [random number wheel](/random-number-wheel/) to 1 to 4, spin a hundred times, and count: each number should land roughly 25 times."
     },
     {
       "question": "Why did the same entry win three times in a row?",

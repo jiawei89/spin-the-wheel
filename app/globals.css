@@ -73,6 +73,10 @@ header nav a:hover{color:var(--accent)}
 .hero p{color:var(--text-quiet);max-width:var(--measure);margin-top:6px}
 .page-updated{font-size:13.5px;margin-top:10px;color:var(--text-quiet);opacity:.85}
 .page-updated time{font-variant-numeric:tabular-nums}
+/* Skip link: the page's first focusable control, jumps past the header to #main.
+   Hidden in the layout until focused so the header row stays clean. */
+.skip-link{position:absolute;left:-9999px;top:12px;z-index:90;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;padding:10px 16px;border-radius:var(--radius-small);text-decoration:none}
+.skip-link:focus{left:12px}
 .stage{background:var(--surface);border-radius:var(--radius);overflow:hidden}
 .stage-surface{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
 .stage-surface > .wheelzone{grid-column:1}
@@ -208,7 +212,7 @@ dl.faq dt{font-weight:600;color:var(--text)}
 dl.faq dd{margin-top:6px;color:var(--text-quiet);font-size:15px;line-height:1.5}
 .datatable{width:100%;border-collapse:collapse;font-size:15px}
 .datatable th,.datatable td{border:1px solid var(--edge);padding:10px 14px;text-align:left}
-.datatable thead th{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--text)}
+.datatable thead th{font-family:'Fredoka',sans-serif;font-weight:600;color:var(--text);min-width:9.5rem}
 .datatable tbody th[scope=row]{color:var(--text);font-weight:600}
 .datatable td{color:var(--text-quiet)}
 .smallprint{margin-top:12px;font-size:13px;color:var(--text-quiet)}

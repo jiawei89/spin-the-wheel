@@ -81,7 +81,7 @@
    "name": "Cardboard prize wheel",
    "fields": {
     "fair": "Rarely; pegs and wear add bias",
-    "works-for-30-options": "Usually 8 to 24 slices max",
+    "works-for-30-options": "Fixed slice count, built in",
     "visible-to-a-group": "Very",
     "our-verdict": "Fun, not trustworthy"
    },

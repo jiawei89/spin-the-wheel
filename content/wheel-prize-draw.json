@@ -117,7 +117,7 @@
     },
     {
       "question": "Can I draw several prizes from one list?",
-      "answer": "Yes. After each winner, delete their line and spin again for the next prize. That keeps every remaining entrant's chance level across all the rounds instead of letting early winners re-enter."
+      "answer": "Yes — one prize per spin. With 10 entrants and 3 prizes, each entrant's chance is 1-in-10 in the first round, 1-in-9 in the second and 1-in-8 in the third, so nobody's odds change until their own name comes up."
     },
     {
       "question": "Can entrants watch the draw happen?",
@@ -159,7 +159,7 @@
             "name": "Can I draw several prizes from one list?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. After each winner, delete their line and spin again for the next prize."
+              "text": "Yes — one prize per spin: with 10 entrants and 3 prizes, chances run 1-in-10, then 1-in-9, then 1-in-8."
             }
           },
           {

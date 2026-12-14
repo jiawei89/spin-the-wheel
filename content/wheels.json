@@ -212,7 +212,7 @@
             "cells": [
               "Cardboard prize wheel",
               "Rarely; pegs and wear add bias",
-              "Usually 8 to 24 slices",
+              "Fixed slice count, built in",
               "Very"
             ],
             "status": "working",

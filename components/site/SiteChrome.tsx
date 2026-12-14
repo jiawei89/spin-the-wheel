@@ -70,6 +70,7 @@ export function SiteHeader({
 
   return (
     <header className="site-header">
+      <a className="skip-link" href="#main">Skip to content</a>
       <div className="wrap">
       <a className="brand" href="/">
         {config.brandLogo ? (
