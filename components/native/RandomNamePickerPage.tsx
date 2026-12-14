@@ -140,7 +140,7 @@ export default function RandomNamePickerPage() {
             <h2 id="rnp-close">{richCopy(closing.title)}</h2>
             <p>{richCopy(closing.body)}</p>
             <a className="btn-primary closingbtn" href="#tool">
-              Pick a name now
+              Spin the wheel now
             </a>
           </section>
         )}
