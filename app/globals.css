@@ -48,17 +48,23 @@
   --radius-control: var(--radius-control);
 }
 
-:root{--background:#0F2B23;--surface:#17402F;--surface-raised:#1D4A38;--text:#F6F1E4;--text-quiet:#C8C2AE;--accent:#FFC24B;--on-accent:#14231C;--accent-ink:var(--on-accent);--secondary:#E8896B;--edge:#3C6450;--radius:16px;--radius-small:10px;--space-section:64px;--measure:760px}
+:root{--background:#0F2B23;--surface:#17402F;--surface-raised:#1D4A38;--text:#F6F1E4;--text-quiet:#C8C2AE;--accent:#FFC24B;--on-accent:#14231C;--accent-ink:var(--on-accent);--secondary:#E8896B;--edge:#3C6450;--radius:16px;--radius-small:10px;--space-section:64px;--measure:760px;--measure-text:620px}
 *{box-sizing:border-box;margin:0}
 html{background:var(--background);color:var(--text);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:17px;line-height:1.6}
 body{min-height:100vh}
 a{color:var(--accent)}
 .notes a,.faq a,.band a,.lead a,.steps a,.points a,.itemgrid a{text-decoration:underline;text-underline-offset:2px}
 h1,h2,h3{text-wrap:balance;font-family:'Fredoka','Trebuchet MS',sans-serif;font-weight:600;letter-spacing:-0.01em;line-height:1.15}
-.lead{line-height:1.5;color:var(--text-quiet);text-wrap:balance;max-width:66ch}
+.lead{line-height:1.5;color:var(--text-quiet);text-wrap:balance;max-width:880px}
 p,li,figcaption{text-wrap:pretty}
+/* One measure for reading text and one for headings across every page:
+   body text and dd clamp to the text measure, headings to the block measure.
+   Class rules (.lead's 880px lead measure, .hero p, .notes-lede) override by
+   specificity where a block needs its own width. */
+main p,main dd{max-width:var(--measure-text)}
+main h1,main h2,main h3{max-width:var(--measure)}
 /* Definition-style direct answer: the section's one-sentence answer block. */
-.direct-answer{max-width:var(--measure);margin-top:18px;padding:18px 22px;background:var(--surface-raised);border-left:4px solid var(--accent);border-radius:var(--radius-small);font-size:1.12rem;color:var(--text)}
+.direct-answer{max-width:var(--measure-text);margin-top:18px;padding:18px 22px;background:var(--surface-raised);border-left:4px solid var(--accent);border-radius:var(--radius-small);font-size:1.12rem;color:var(--text)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 header{display:flex;align-items:center;gap:26px;padding:16px 0}
@@ -178,7 +184,7 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .narrow{max-width:var(--measure);margin-inline:auto}
 .notes{max-width:var(--measure);margin-inline:auto}
 .notes,.featuregrid,.faq,.closing,#tool{margin-top:var(--space-section)}
-.notes-lede,.band-lede{color:var(--text-quiet);max-width:66ch;margin-top:6px}
+.notes-lede,.band-lede{color:var(--text-quiet);max-width:var(--measure-text);margin-top:6px;text-wrap:balance}
 .notes h2,.featuregrid h2,.faq h2,.closing h2{font-size:26px}
 .notes strong{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--text);font-size:15.5px;margin-bottom:4px}
 .steps{list-style:none;padding:0;margin:18px 0 0;max-width:var(--measure);display:grid;gap:16px;counter-reset:step}
@@ -186,7 +192,7 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .steps li::before{content:counter(step);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
 .itemgrid{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .itemgrid li{background:var(--surface);border-radius:var(--radius);padding:16px 18px}
-.points{list-style:none;padding:0;margin:18px 0 0;max-width:var(--measure);display:grid;gap:14px}
+.points{list-style:none;padding:0;margin:18px 0 0;max-width:var(--measure);display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .points li{background:var(--surface);border-radius:var(--radius);padding:14px 18px}
 .steps p,.itemgrid p,.points p{color:var(--text-quiet);font-size:15px;margin-top:4px}
 .faqlist{display:grid;gap:12px;margin-top:18px;max-width:var(--measure)}
@@ -216,7 +222,7 @@ dl.faq dd{margin-top:6px;color:var(--text-quiet);font-size:15px;line-height:1.5}
 .datatable tbody th[scope=row]{color:var(--text);font-weight:600}
 .datatable td{color:var(--text-quiet)}
 .smallprint{margin-top:12px;font-size:13px;color:var(--text-quiet)}
-.closing p{color:var(--text-quiet);max-width:var(--measure)}
+.closing p{color:var(--text-quiet);max-width:var(--measure-text)}
 .band{background:var(--surface);border-radius:var(--radius);padding:34px 34px;margin-top:var(--space-section)}
 .band h2{font-size:26px;margin-bottom:18px}
 .photocards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:8px}
@@ -236,6 +242,7 @@ header nav{gap:14px}
 .wheelzone{border-radius:var(--radius) var(--radius) 0 0;padding:20px 12px 16px}
 .wheelwrap{width:min(320px,88vw)}
 .itemgrid{grid-template-columns:1fr}
+.points{grid-template-columns:1fr}
 .photocards{grid-template-columns:1fr}
 .band{padding:24px 18px}
 }
