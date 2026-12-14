@@ -24,6 +24,7 @@ import WheelsNumbers110Page from "./WheelsNumbers110Page";
 import WheelsNumbers120Page from "./WheelsNumbers120Page";
 import WheelsPrizeDrawPage from "./WheelsPrizeDrawPage";
 import WheelsTruthOrDarePage from "./WheelsTruthOrDarePage";
+import WheelsUmamusumePage from "./WheelsUmamusumePage";
 import WheelsWeekdaysPage from "./WheelsWeekdaysPage";
 import WheelsWhatToEatPage from "./WheelsWhatToEatPage";
 import WheelsYesNoPage from "./WheelsYesNoPage";
@@ -60,6 +61,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/wheels/numbers-1-20/": WheelsNumbers120Page,
   "/wheels/prize-draw/": WheelsPrizeDrawPage,
   "/wheels/truth-or-dare/": WheelsTruthOrDarePage,
+  "/wheels/umamusume/": WheelsUmamusumePage,
   "/wheels/weekdays/": WheelsWeekdaysPage,
   "/wheels/what-to-eat/": WheelsWhatToEatPage,
   "/wheels/yes-no/": WheelsYesNoPage,
