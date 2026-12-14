@@ -671,6 +671,17 @@
       "navLabel": "Number Generator",
       "lastModified": "2026-12-09",
       "canonical": "/random-number-generator/"
+    },
+    {
+      "path": "/wheels/umamusume/",
+      "contentKey": "wheels-umamusume",
+      "role": "tool_variant",
+      "title": "Umamusume Wheel of Names – Random Character Picker",
+      "description": "Spin a free Umamusume wheel of names: a built-in roster of characters you can verify, encrypted in-browser randomness, elimination mode, no account. Works on mobile.",
+      "index": true,
+      "navLabel": "Umamusume Wheel",
+      "lastModified": "2026-12-14",
+      "canonical": "/wheels/umamusume/"
     }
   ],
   "nav": [
@@ -702,6 +713,10 @@
         {
           "label": "Number Generator",
           "href": "/random-number-generator/"
+        },
+        {
+          "label": "Umamusume Wheel",
+          "href": "/wheels/umamusume/"
         }
       ]
     }
@@ -2658,6 +2673,10 @@
         {
           "label": "Truth or Dare",
           "href": "/wheels/truth-or-dare/"
+        },
+        {
+          "label": "Umamusume Wheel",
+          "href": "/wheels/umamusume/"
         }
       ]
     },

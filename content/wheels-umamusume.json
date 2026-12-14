@@ -1,0 +1,79 @@
+{
+  "title": "Umamusume Wheel of Names – Random Character Picker",
+  "description": "Spin a free Umamusume wheel of names: a built-in roster of characters you can verify, encrypted in-browser randomness, elimination mode, no account. Works on mobile.",
+  "h1": "Umamusume Wheel of Names – Spin for a Random Character",
+  "heroText": "The Umamusume wheel sits on this page, loaded with the character roster and ready to spin the moment you arrive — no sign-up, no upload, no setup. Press spin, and the wheel picks one character at random. If the roster needs tweaking for your task, add or remove entries before you spin.",
+  "ctas": [
+    {
+      "label": "Spin the Umamusume wheel",
+      "href": "/wheels/umamusume/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What an Umamusume wheel of names is",
+      "body": "It is a spinner preloaded with the Umamusume character roster that picks one character at random. That single answer covers most of what people bring here: deciding who to train next, drawing a prompt subject, handing a stream chat its next pick, or settling a debate over who the best girl is without arguing about it."
+    },
+    {
+      "id": "roster",
+      "title": "The built-in roster, out in the open",
+      "body": "The wheel arrives loaded with a preset roster drawn from the publicly published Umamusume character list, so you can read every name before you trust the spin: Special Week, Silence Suzuka, Tokai Teio, El Condor Pasa, Grass Wonder, Fuji Kiseki, Oguri Cap, Mejiro McQueen, Super Creek, Symboli Rudolf, Air Groove, Gold Ship, Vodka, Daiwa Scarlet, Fine Motion, Taiki Shuttle, Agnes Digital, Curren Chan, Sakura Bakushin O, King Halo, Haru Urara, Smart Falcon, Mayano Top Gun, Biwa Hayahide and Narita Brian. Every entry is editable: remove the ones your task rules out, add the ones it needs, and the wheel redraws itself around your list."
+    },
+    {
+      "id": "how-to-play",
+      "title": "Three ways to spin it",
+      "body": "One wheel covers three different draws, depending on how strict you need the pick to be.",
+      "items": [
+        {
+          "title": "Spin once for a single pick",
+          "body": "Press spin and the wheel lands on one character. Spin again whenever you want another independent pick — repeats are possible, which is what you want for prompts and quick decisions."
+        },
+        {
+          "title": "Elimination mode for stream-style draws",
+          "body": "Turn on elimination mode and the wheel becomes a Umamusume random character picker that removes each winner before the next round: chat names a viewer's character, it gets picked, and it cannot come up again. No list-matching mid-stream."
+        },
+        {
+          "title": "Run the whole roster",
+          "body": "Keep elimination mode on and keep spinning, and the wheel walks you through the entire roster once — every character in a no-repeat run. Useful for ranked lists, 'play them all' challenges, and month-long roster projects."
+        }
+      ]
+    },
+    {
+      "id": "fairness",
+      "title": "Why the pick holds up in front of an audience",
+      "body": "The winner is drawn by your browser's cryptographic random interface — the same audited path behind every Spin the Wheel wheel — not by a server you have to take on faith. If someone in the room wants proof rather than a promise, the method and the full results are published on our [randomness page](/randomness/), and the self-check steps there work on this wheel too."
+    },
+    {
+      "id": "related-wheels",
+      "title": "If this wheel is not quite the one",
+      "body": "The preset roster is here so you never have to type the Umamusume names in yourself. If your draw uses a list the wheel does not know — your class, your viewers, your own roster — load it into the general [random name picker](/random-name-picker/). And for the other half of a stream night, the [truth or dare wheel](/wheels/truth-or-dare/) picks the dare while this one picks who trains it. The full preset collection lives on the [wheels page](/wheels/)."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Your character is one spin away",
+      "body": "The Umamusume wheel is at the top of this page, still loaded and waiting — give it a spin and meet your trainer's next pick.",
+      "items": [
+        {
+          "title": "Back to the wheel",
+          "body": "Return to the wheel at the top of this page and press spin."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it work on phones?",
+      "answer": "Yes. The wheel, the roster editing and elimination mode all run in a mobile browser the same as on a desktop, so the spin works wherever your viewers or friends are gathered — including projected or screen-shared from the phone itself."
+    },
+    {
+      "question": "How do I save the wheel to reuse it later?",
+      "answer": "Save the wheel in your browser and it stays on your device — the roster and your edits are stored locally, so the next time you open the page your version of the wheel is still there, ready to spin."
+    },
+    {
+      "question": "How do I share the wheel with someone else?",
+      "answer": "Share it as a link: the whole wheel — roster and settings — is encoded into the URL, so whoever opens your link lands on an identical wheel with no account needed on their side."
+    }
+  ]
+}
