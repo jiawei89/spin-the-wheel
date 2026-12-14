@@ -15,6 +15,7 @@ import RandomTeamGeneratorPage from "./RandomTeamGeneratorPage";
 import { RandomnessPage } from "./RandomnessPage";
 import { TermsPage } from "./TermsPage";
 import { WheelsPage } from "./WheelsPage";
+import WheelsAnimalPage from "./WheelsAnimalPage";
 import WheelsChoresPage from "./WheelsChoresPage";
 import WheelsCoinFlipPage from "./WheelsCoinFlipPage";
 import WheelsCustomRangePage from "./WheelsCustomRangePage";
@@ -52,6 +53,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/randomness/": RandomnessPage,
   "/terms/": TermsPage,
   "/wheels/": WheelsPage,
+  "/wheels/animal/": WheelsAnimalPage,
   "/wheels/chores/": WheelsChoresPage,
   "/wheels/coin-flip/": WheelsCoinFlipPage,
   "/wheels/custom-range/": WheelsCustomRangePage,
