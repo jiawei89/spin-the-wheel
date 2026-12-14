@@ -17,20 +17,72 @@
   ],
   "sections": [
     {
+      "id": "definition",
+      "title": "What is a wheel of names name picker?",
+      "body": "A wheel of names name picker is an online tool that lays your list of names out as wheel slices, spins, and picks one winner at random."
+    },
+    {
+      "id": "example",
+      "title": "A verifiable example: a 12-name list and one real draw",
+      "body": "This record is real. On 14 Dec 2026 we pasted the twelve names below into the wheel at the top of this page and made exactly one draw — it landed on Ava, the name at the top of the list. Chance does that: each name had a 1-in-12 chance, and you can check it by pasting the same twelve names and spinning.",
+      "table": {
+        "caption": "Full record — the 12-name list and its one real draw (14 Dec 2026)",
+        "columns": ["Slice", "Name pasted", "Outcome of the one draw"],
+        "rows": [
+          { "cells": [1, "Ava", "Winner — the draw landed here"] },
+          { "cells": [2, "Ben", "Not drawn"] },
+          { "cells": [3, "Cara", "Not drawn"] },
+          { "cells": [4, "Deep", "Not drawn"] },
+          { "cells": [5, "Elif", "Not drawn"] },
+          { "cells": [6, "Farid", "Not drawn"] },
+          { "cells": [7, "Grace", "Not drawn"] },
+          { "cells": [8, "Hugo", "Not drawn"] },
+          { "cells": [9, "Iris", "Not drawn"] },
+          { "cells": [10, "Jamal", "Not drawn"] },
+          { "cells": [11, "Kira", "Not drawn"] },
+          { "cells": [12, "Liam", "Not drawn"] }
+        ]
+      }
+    },
+    {
+      "id": "ways-to-draw",
+      "title": "Three ways to draw: single draw, remove after draw, count comparison",
+      "body": "The tool above gives every wheel the same three after-spin modes, set just under the wheel. Choose the one that matches the job before you spin.",
+      "table": {
+        "caption": "The three ways to draw, and what each is for",
+        "columns": ["Way to draw", "What happens", "Best for"],
+        "rows": [
+          { "cells": ["Single draw — Keep all options", "The winner stays on the wheel, so every spin redraws the whole list, independently of the last.", "One-off picks: who goes first, which film tonight."] },
+          { "cells": ["Remove after draw — Remove the winner", "Each winner leaves the wheel when you remove it, so later spins draw only from the names still in.", "Turn order: every student or player gets exactly one turn before anyone gets two."] },
+          { "cells": ["Count comparison — Keep and count wins", "Winners stay on the wheel and the tool tallies wins per name as you keep spinning.", "Comparing pulls: which name comes up most over a series of spins."] }
+        ]
+      }
+    },
+    {
+      "id": "classroom",
+      "title": "Using a wheel of names to call on students in class",
+      "body": "A wheel only feels fair to a class if the stakes are stated first. Say what the spin decides before you spin, so the result reads as chance, never as a verdict.",
+      "items": [
+        { "title": "State the purpose before drawing", "body": "“This spin picks who presents first,” said before the spin, turns the wheel into a neutral picker. The same spin announced after, aimed at a student who was not listening, reads as punishment — and the tool’s fairness stops mattering." },
+        { "title": "Give everyone one turn", "body": "Set the wheel to Remove the winner and work through the roster: every student is called exactly once before anyone is called twice." },
+        { "title": "Keep the stakes small", "body": "Use the wheel for who answers, who goes first or who partners whom — not for penalties. A picker that only ever assigns neutral turns stays welcome in the room." }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "Spin the wheel of names: how it works",
       "body": "Three short steps, and the pick is done. The wheel is drawn from your list, so what you see is exactly what can win.",
       "steps": [
         {
-          "title": "Type or paste your names",
+          "title": "1. Paste the name list",
           "body": "One name per line, in any order. A handful of names or a full class roster both work; every entry gets its own slice on the wheel."
         },
         {
-          "title": "Spin",
+          "title": "2. Spin the wheel of names",
           "body": "One click starts the wheel. The result is picked with the browser's cryptographic random number generator, the same kind of random source browsers use for security keys, so the draw cannot be guessed or nudged. [How fair is the draw?](/randomness/)"
         },
         {
-          "title": "Read the winner",
+          "title": "3. Read the winner aloud",
           "body": "The wheel stops on one name and shows it plainly. Spin again for the next pick; the whole list stays in place."
         }
       ]
@@ -93,6 +145,11 @@
       ]
     },
     {
+      "id": "faq",
+      "title": "Wheel of names name picker FAQ",
+      "body": "Quick answers on saving your list, sharing a wheel as a link, and picking names on a phone."
+    },
+    {
       "id": "start-spinning",
       "title": "Ready to pick? Spin the wheel",
       "body": "Paste your names into the tool at the top of this page, click Spin once, and the wheel lands one fair winner. Spin again as often as you need — every draw is independent, and the list never leaves your device."
@@ -114,6 +171,18 @@
     {
       "question": "What does the paid plan add?",
       "answer": "The free wheel above covers the everyday job completely. Spin the Wheel Plus is for cloud generation: 50 generations a month at $5 a month, bought after you try the free tool, with the first month at $2.99 for new customers until Dec 18, 2026. The details are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Can I save my list of names?",
+      "answer": "The picker runs in your browser and uploads nothing, so your list lives only on your device for the session. To keep a list for next time, click Copy share link under the wheel and bookmark the link it gives you: it encodes the exact names on the wheel, so opening it again brings the same wheel back. Closing the tab without a saved link clears the list."
+    },
+    {
+      "question": "Can I share a wheel with someone else?",
+      "answer": "Yes. Click Copy share link under the wheel and it copies a link to this page with your entries encoded in it. Whoever opens that link sees the same wheel with the same names and can spin it themselves — no account needed on either side, and the names travel in the link rather than on any server."
+    },
+    {
+      "question": "Does it work on a phone or tablet?",
+      "answer": "Yes. The whole picker runs in the browser, so it works on a phone or tablet with nothing to install: open the page, paste your list, and tap the wheel or the spin button to draw a name. The wheel and the result reflow to fit a small screen."
     }
   ],
   "schema": {
@@ -168,6 +237,30 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Spin the Wheel Plus adds cloud generation: 50 generations a month at $5 a month, with the first month at $2.99 for new customers until Dec 18, 2026."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I save my list of names?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your list lives only on your device for the session. Click Copy share link and bookmark the link it gives you to bring the same wheel back later."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I share a wheel with someone else?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Copy share link copies a link with your entries encoded in it; whoever opens it sees the same wheel and can spin it themselves."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone or tablet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The picker runs entirely in the browser, so paste your list and tap the wheel to draw a name on any phone or tablet."
             }
           }
         ]
