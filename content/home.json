@@ -199,15 +199,15 @@
       "items": [
         {
           "title": "The tool itself, not a picture of one",
-          "body": "The first screen of this page is the wheel itself: paste your list, tap it to spin, and the draw runs on your browser's cryptographic random number generator."
+          "body": "Paste your list, tap to spin, and your browser's crypto-random engine draws."
         },
         {
           "title": "The wheel lives in the link",
-          "body": "Copy share link turns the whole wheel into a web address — no account, no setup on the other side."
+          "body": "Copy share link turns the wheel into a web address — no account, no setup on the other side."
         },
         {
           "title": "In practice",
-          "body": "That is what \"spin the wheel\" means here: give it your options, give it one tap, take one fair answer."
+          "body": "Give it your options, give it one tap, take one fair answer."
         }
       ]
     },
@@ -317,7 +317,7 @@
       "id": "direct-answer",
       "title": "What is spin the wheel?",
       "callout": "Spin the wheel is a free online random picker: paste names or options, spin once, and the wheel selects one winner at random, instantly and fairly.",
-      "body": "Method: 20 consecutive spins of a 6-entry wheel (Maya, Leo, Priya, Sam, Aisha, Diego) with the built-in crypto-random engine, recorded verbatim on 2026-12-14 — a tally that sits close to the even 3.3 each entry expects. Rerun the same six entries in the tool above and compare your own distribution against the spin-by-spin record below.",
+      "body": "Method: 20 consecutive spins of the six-entry wheel this page opens with, using the built-in crypto-random engine, recorded verbatim on 2026-12-14 — a tally that sits close to the even 3.3 each entry expects. Rerun the same six entries in the tool above and compare your own distribution against the spin-by-spin record below.",
       "table": {
         "caption": "The recorded run, spin by spin",
         "columns": ["Spin #", "Result"],
