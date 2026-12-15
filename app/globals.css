@@ -235,7 +235,7 @@ dl.faq dd{margin-top:6px;color:var(--text-quiet);font-size:15px;line-height:1.5}
 .datatable tbody th[scope=row]{color:var(--text);font-weight:600}
 .datatable td{color:var(--text-quiet)}
 .smallprint{margin-top:12px;font-size:13px;color:var(--text-quiet)}
-.closing p{color:var(--text-quiet);max-width:var(--measure-text)}
+.closing p{color:var(--text-quiet);max-width:var(--measure-text);text-wrap:balance}
 .band{background:var(--surface);border-radius:var(--radius);padding:34px 34px;margin-top:var(--space-section)}
 .band h2{font-size:26px;margin-bottom:18px}
 .photocards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:8px}

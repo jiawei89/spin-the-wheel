@@ -24,15 +24,15 @@
       "steps": [
         {
           "title": "Open the page",
-          "body": "Yes and No sit on the wheel as two slices of exactly the same size. Nothing to type, nothing to import."
+          "body": "Yes and No are already on the wheel as two equal slices — nothing to type."
         },
         {
           "title": "Click Spin",
-          "body": "The wheel accelerates, slows, and stops on one slice. Every spin takes a couple of seconds, so you can settle several questions in a minute."
+          "body": "The wheel slows and stops on one slice — a couple of seconds per call."
         },
         {
           "title": "Read the answer",
-          "body": "The slice under the pointer is the answer. Spin again for another draw — every spin is an independent 50/50 draw made on your device."
+          "body": "The slice under the pointer is the answer; each further spin is a fresh 50/50 draw on your device."
         }
       ],
       "image": {
@@ -45,7 +45,21 @@
     {
       "id": "spin-record",
       "title": "A real example: one yes or no spin record you can re-run",
-      "body": "To show what a run looks like, we spun this page's Yes / No wheel twenty times in a row with the built-in crypto-random engine and wrote down each landing as it happened, no retakes:\n\nY N Y Y N Y Y N N Y Y N Y N N Y Y N Y N\n\nEleven Yes, nine No. Twenty taps of your own give you a tally to compare against ours — spin the yes or no wheel above and note each result, or switch the after-spin setting to keep and count wins and let the tally build itself. Your run will not match ours spin for spin, because each draw is its own; near-even is what a fair 50/50 looks like over a short run, and neither side should run away with the page.",
+      "body": "To show what a run looks like, we spun this page's Yes / No wheel twenty times in a row with the built-in crypto-random engine and wrote down each landing as it happened, no retakes.",
+      "items": [
+        {
+          "title": "The run, as it landed",
+          "body": "Y N Y Y N Y Y N N Y Y N Y N N Y Y N Y N — eleven Yes, nine No."
+        },
+        {
+          "title": "Re-run it yourself",
+          "body": "Spin the yes or no wheel above and note each result, or switch the after-spin setting to keep and count wins and let the tally build itself."
+        },
+        {
+          "title": "Why yours won't match ours",
+          "body": "Each draw is its own — near-even is what a fair 50/50 looks like over a short run, and neither side should run away with the page."
+        }
+      ],
       "table": {
         "caption": "The recorded run, tallied",
         "columns": [
