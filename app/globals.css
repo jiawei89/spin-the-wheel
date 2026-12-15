@@ -131,6 +131,10 @@ header nav a:hover{color:var(--accent)}
 .recovery-decline{justify-self:start;min-height:44px}
 .wkeys{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
 .fairline{margin-top:14px;font-size:13.5px;color:var(--text-quiet)}
+.offer-hint{display:flex;align-items:center;gap:10px}
+.offer-hint span{flex:1}
+.offer-hint a{color:inherit}
+.offer-hint-close{flex:none;background:none;border:0;color:inherit;font:inherit;font-size:16px;line-height:1;cursor:pointer;padding:2px 6px}
 .panel{padding:24px 26px;display:flex;flex-direction:column;gap:13px}
 .tabs{display:flex;background:var(--surface-raised);border-radius:var(--radius-small);padding:4px;gap:4px}
 .tabs button{flex:1;border:none;background:transparent;color:var(--text-quiet);font:inherit;font-size:15px;min-height:40px;border-radius:8px;cursor:pointer}

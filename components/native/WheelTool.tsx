@@ -104,6 +104,36 @@ export type WheelToolProps = {
 const MAX_SLICES = 500;
 const SPIN_MS = 2600;
 
+// Result-moment paywall, once per browser session (chg_ux_f7fbf9bc6a220a9a).
+// The first result of a session shows the full OfferCard and stamps
+// stw:offerShownTs; every later result in the same session shows only the
+// small dismissible offer-hint, hidden for 10 minutes on "×"
+// (stw:offerHintDismissedTs). sessionStorage keeps it per session, wrapped in
+// try/catch because storage can be unavailable (private mode, embeddings).
+const OFFER_SHOWN_KEY = "stw:offerShownTs";
+const OFFER_HINT_DISMISS_KEY = "stw:offerHintDismissedTs";
+const OFFER_HINT_COOLDOWN_MS = 10 * 60 * 1000;
+
+function readOfferTs(key: string): number | null {
+  try {
+    const raw = sessionStorage.getItem(key);
+    if (!raw) return null;
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  } catch {
+    /* storage unavailable */
+    return null;
+  }
+}
+
+function writeOfferTs(key: string, value: number): void {
+  try {
+    sessionStorage.setItem(key, String(value));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 type Mode = "entries" | "range";
 type ToolState = "ready" | "spinning" | "winner" | "error";
 
@@ -161,6 +191,17 @@ export function WheelTool({
   // kept so one ↺ chip can put it back (replaced on each delete, never a stack).
   const listRef = useRef<HTMLTextAreaElement | null>(null);
   const [lastDeleted, setLastDeleted] = useState<{ text: string; index: number } | null>(null);
+  // The result paywall's once-per-session state (chg_ux_f7fbf9bc6a220a9a).
+  // resultSeq counts landed results (the winner string alone can repeat on a
+  // second spin, so it cannot retrigger the decision); offerShownRef starts
+  // null until the mount effect reads the session stamp, so a reload
+  // mid-session never brings the full card back.
+  const [resultSeq, setResultSeq] = useState(0);
+  const [offerCardOn, setOfferCardOn] = useState(false);
+  const [offerHintOn, setOfferHintOn] = useState(false);
+  const [offerHintHidden, setOfferHintHidden] = useState(false);
+  const offerShownRef = useRef<boolean | null>(null);
+  const offerHintTimerRef = useRef(0);
 
   // Restore a shared link's state once on mount.
   useEffect(() => {
@@ -297,6 +338,7 @@ export function WheelTool({
         spinningRef.current = false;
         const chosen = list[idx] ?? list[0];
         setWinner(chosen);
+        setResultSeq((n) => n + 1);
         setState("winner");
         setSpinCount((cur) => {
           const next = (cur ?? 0) + 1;
@@ -323,6 +365,7 @@ export function WheelTool({
   }, [state, live, entriesRaw, defaultEntries, eliminate, mode, s.errorEmpty, s.errorMaxMin]);
 
   useEffect(() => {
+    offerShownRef.current = readOfferTs(OFFER_SHOWN_KEY) !== null;
     try {
       const v = Number(localStorage.getItem("stw-spins") || "0");
       if (v > 0) setSpinCount(v);
@@ -332,8 +375,43 @@ export function WheelTool({
     return () => {
       cancelAnimationFrame(rafRef.current);
       spinningRef.current = false;
+      if (offerHintTimerRef.current) window.clearTimeout(offerHintTimerRef.current);
     };
   }, []);
+
+  // The once-per-session paywall decision, made when a result lands: the
+  // first result of the session gets the full OfferCard (and stamps
+  // stw:offerShownTs); every later result only the offer-hint, unless the
+  // last dismissal is still inside its 10-minute cooldown. Never the full
+  // card again this session.
+  useEffect(() => {
+    if (resultSeq === 0) return;
+    if (offerShownRef.current === null) offerShownRef.current = readOfferTs(OFFER_SHOWN_KEY) !== null;
+    if (!offerShownRef.current) {
+      offerShownRef.current = true;
+      writeOfferTs(OFFER_SHOWN_KEY, Date.now());
+      setOfferCardOn(true);
+      setOfferHintOn(false);
+      return;
+    }
+    const dismissedAt = readOfferTs(OFFER_HINT_DISMISS_KEY);
+    setOfferCardOn(false);
+    setOfferHintHidden(dismissedAt !== null && Date.now() - dismissedAt < OFFER_HINT_COOLDOWN_MS);
+    setOfferHintOn(true);
+  }, [resultSeq]);
+
+  // "×" on the hint: hide it and stamp the 10-minute cooldown; the hint (never
+  // the card) comes back after the cooldown, still inside the same session.
+  const dismissOfferHint = () => {
+    const now = Date.now();
+    writeOfferTs(OFFER_HINT_DISMISS_KEY, now);
+    setOfferHintHidden(true);
+    if (offerHintTimerRef.current) window.clearTimeout(offerHintTimerRef.current);
+    offerHintTimerRef.current = window.setTimeout(() => {
+      offerHintTimerRef.current = 0;
+      setOfferHintHidden(false);
+    }, OFFER_HINT_COOLDOWN_MS);
+  };
 
   const removeWinner = () => {
     if (winner === null) return;
@@ -762,7 +840,14 @@ export function WheelTool({
               becomes visible and cta_click on its checkout button, so it is
               never hand-tracked here. The OfferCard's page registry keeps
               exactly one card per moment. */}
-          {winner ? (
+          {/* The result moment's one paid choice (chg_ux_f7fbf9bc6a220a9a):
+              the full OfferCard only on the first result of the session; later
+              results get the small offer-hint below, so spins, remove-winner
+              and counting run without interruption. OfferCard carries the
+              data-shipsite-paywall mark the funnel delegate (lib/funnel.ts)
+              watches — the hint deliberately carries none, so paywall_shown is
+              still reported exactly once per session, on the card. */}
+          {winner && offerCardOn ? (
             <OfferCard
               moment="result"
               offer={PLUS_INTRO_OFFER}
@@ -771,6 +856,22 @@ export function WheelTool({
               bullets={PLUS_RESULT_CARD.bullets}
               workaround={PLUS_RESULT_CARD.workaround}
             />
+          ) : null}
+          {winner && offerHintOn && !offerHintHidden ? (
+            <p className="fairline offer-hint">
+              <span>
+                Plus: $2.99 first month, then $5/month —{" "}
+                <a href="/pricing/">see plans</a>
+              </span>
+              <button
+                type="button"
+                className="offer-hint-close"
+                aria-label="Dismiss the Plus offer hint"
+                onClick={dismissOfferHint}
+              >
+                ×
+              </button>
+            </p>
           ) : null}
           {spinCount !== null ? (
             <p className="fairline" data-spin-count>
