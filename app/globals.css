@@ -180,8 +180,8 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .chip{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--text);background:transparent;border:none;border-radius:2px;padding:0 4px;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .chip:hover{color:var(--accent)}
 .chip-more{color:var(--text-quiet);cursor:default;text-decoration:none}
-.chip-actions{display:none;align-items:center;position:relative;z-index:2}
-.chip:hover .chip-actions,.chip:focus-within .chip-actions{display:inline-flex}
+.chip-actions{display:inline-flex;align-items:center;position:relative;z-index:2;opacity:.45}
+.chip:hover .chip-actions,.chip:focus-within .chip-actions{opacity:1}
 .chip-btn{border:0;background:none;color:var(--text-quiet);cursor:pointer;font-size:inherit;line-height:1;padding:12px 8px;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
 .chip-btn:hover{color:var(--accent)}
 .chip-undo{cursor:pointer;font:inherit}
