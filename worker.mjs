@@ -120,19 +120,58 @@ export function workersDevRedirectFor(requestUrl, siteUrl) {
 
 // - Production's www.<domain> is a second address of the same site; P25 has
 //   one of the pair redirect to the canonical host, so a www visitor lands on
-//   the bare domain with the same path and query. Never on the preview.
-export function wwwRedirectFor(requestUrl, siteUrl) {
-  let url;
+//   the bare domain with the same path. Only static public pages are moved:
+//   an address whose canonical host is uncertain (no dot, a workers.dev or
+//   pages.dev host, a port, a non-https scheme, a path) or a request that
+//   smells like a signed-in or paid flow (an auth/billing path, a code,
+//   token, state or session_id query) is served where it landed instead of
+//   redirected. Never on the preview.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
   let site;
-  try { url = new URL(requestUrl); } catch { return null; }
-  try { site = new URL(siteUrl); } catch { return null; }
-  const host = url.hostname.toLowerCase();
-  const siteHost = site.hostname.toLowerCase();
-  if (!siteHost || host !== `www.${siteHost}`) return null;
-  site.protocol = "https:";
-  site.pathname = url.pathname;
-  site.search = url.search;
-  return site.toString();
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// - A hashed stylesheet the current build no longer ships (a deploy raced a
+//   page view, or a cached HTML still references the older CSS) answered 404
+//   and the page rendered unstyled. Production keeps the last good copy of
+//   each public hashed stylesheet in the edge cache: a 404 for one is
+//   answered with that exact cached file, and a fresh 200 is written ahead of
+//   the next miss. GET only, no query, no authorized or ranged request, and
+//   only the public hashed paths (/_next/static chunks and css,
+//   /__shipsite/static). Cache availability never blocks asset delivery: any
+//   cache error falls through to the asset layer's own answer. The worker
+//   then applies its security headers to whichever response this returned.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
 }
 
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
@@ -153,7 +192,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's own /api routes answer before any shadow-address redirect
@@ -169,7 +208,10 @@ export default {
     // redirects to the canonical form); API routes answer where they are
     // called.
     if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL && !isApiRoute) {
-      const siteUrl = workersDevRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL) || wwwRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
+      // Both aliases of the canonical host: the production workers.dev
+      // address and the www.<domain> twin (static public pages only, and
+      // never when the configured canonical host is uncertain).
+      const siteUrl = workersDevRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL) || publicHostRedirect(request, env);
       if (siteUrl) return new Response(null, { status: 301, headers: { Location: siteUrl, "Cache-Control": "public, max-age=3600" } });
     }
     if (isApiRoute) {
@@ -182,8 +224,13 @@ export default {
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
     const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    // Production only: a missing public hashed stylesheet is answered with
+    // the last good edge-cached copy, and every fresh copy is cached ahead of
+    // the next miss. Awaits before the headers below are applied, so a
+    // restored response carries the same security headers as a fresh one.
+    const assetResponse = await retainedStyle(request, response, env, ctx);
+    const headers = new Headers(assetResponse.headers);
+    const cacheControl = cacheControlFor(new URL(request.url).pathname, assetResponse.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
@@ -207,7 +254,7 @@ export default {
       const manifest = await loadCspManifest(env, request.url);
       // Unknown paths serve the exported 404 page, so its hashes are the
       // right ones for every 404 response regardless of the requested path.
-      const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
+      const routeKey = assetResponse.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
@@ -217,7 +264,7 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
-    const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    const status = permanentRedirectStatus(assetResponse.status);
+    return new Response(assetResponse.body, { status, statusText: status === assetResponse.status ? assetResponse.statusText : "Permanent Redirect", headers });
   },
 };
