@@ -317,7 +317,7 @@
       "id": "direct-answer",
       "title": "What is spin the wheel?",
       "callout": "Spin the wheel is a free online random picker: paste names or options, spin once, and the wheel selects one winner at random, instantly and fairly.",
-      "body": "Method: 20 consecutive spins of a 6-entry wheel (Maya, Leo, Priya, Sam, Aisha, Diego) with the built-in crypto-random engine, recorded verbatim on 2026-12-14. The tally across the run — Maya 3, Leo 3, Priya 5, Sam 2, Aisha 4, Diego 3 — sits close to the even 3.3 each entry expects. Rerun the same six entries in the tool above and compare your own distribution against the record below.",
+      "body": "Method: 20 consecutive spins of a 6-entry wheel (Maya, Leo, Priya, Sam, Aisha, Diego) with the built-in crypto-random engine, recorded verbatim on 2026-12-14 — a tally that sits close to the even 3.3 each entry expects. Rerun the same six entries in the tool above and compare your own distribution against the spin-by-spin record below.",
       "table": {
         "caption": "The recorded run, spin by spin",
         "columns": ["Spin #", "Result"],

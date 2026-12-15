@@ -17,7 +17,7 @@
   ],
   "sections": [
     {
-      "id": "direct-answer",
+      "id": "how-it-works",
       "title": "One direct answer: the yes or no wheel gives exactly Yes or No",
       "callout": "A yes or no wheel is a two-slice spinner for yes-or-no questions: spin once, and the yes or no picker stops on Yes or No — nothing in between.",
       "body": "Yes and No arrive already loaded as two slices of exactly the same size, every result is drawn with crypto-random inside your own browser, and after a spin you can remove the winning side from the next draw or keep a count of Yes and No wins. Nothing to paste, nothing to set up.",
