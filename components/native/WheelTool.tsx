@@ -625,11 +625,25 @@ export function WheelTool({
           {live.length > 0 ? (
             <ul className="chiplist">
               {live.slice(0, 60).map((label, i) => (
-                <li key={`${label}-${i}`} className="chip" data-entry-row>
+                <li
+                  key={`${label}-${i}`}
+                  className="chip"
+                  data-entry-row
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Edit ${label}`}
+                  onClick={() => editEntry(label)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      editEntry(label);
+                    }
+                  }}
+                >
                   {label}
                   <span className="chip-actions">
-                    <button type="button" className="chip-btn" data-entry-edit aria-label={`Edit ${label}`} onClick={() => editEntry(label)}>✎</button>
-                    <button type="button" className="chip-btn" data-entry-remove aria-label={`Remove ${label}`} onClick={() => removeEntry(label)}>×</button>
+                    <button type="button" className="chip-btn" data-entry-edit aria-label={`Edit ${label}`} onClick={(e) => { e.stopPropagation(); e.preventDefault(); editEntry(label); }}>✎</button>
+                    <button type="button" className="chip-btn" data-entry-remove aria-label={`Remove ${label}`} onClick={(e) => { e.stopPropagation(); e.preventDefault(); removeEntry(label); }}>×</button>
                   </span>
                 </li>
               ))}
