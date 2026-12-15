@@ -8,6 +8,7 @@ import type { PageContent, PageSection } from "@/lib/content";
 
 type Item = { title: string; body: string };
 type Row = (string | number)[][];
+type Updated = { iso: string; label: string };
 
 /**
  * Generic renderer for the pages the drafts drew in one shared shape: a tool
@@ -19,12 +20,15 @@ export function PresetPageBody({
   tool,
   children,
   headingIdPrefix,
+  updated,
 }: {
   content: PageContent;
   /** The page's tool, when it has one. Pages without a tool pass children. */
   tool?: ReactNode;
   children?: ReactNode;
   headingIdPrefix: string;
+  /** The page's last-updated marker, when its route commits one. */
+  updated?: Updated | null;
 }) {
   const config = siteConfig;
   const sections = content.sections;
@@ -104,6 +108,12 @@ export function PresetPageBody({
       <main id="main">
         <section className="hero narrow">
           <h1>{content.h1}</h1>
+          {updated && (
+            <p className="page-updated">
+              Last updated:{" "}
+              <time dateTime={updated.iso}>{updated.label}</time>
+            </p>
+          )}
           <p className="lead">{richCopy(content.heroText)}</p>
         </section>
 
