@@ -147,7 +147,7 @@ input[type=number]{width:100%;min-height:44px;background:var(--surface-raised);c
 select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--text);border:2px solid var(--edge);border-radius:var(--radius-small);padding:8px 12px;font:inherit;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FFC24B' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 .mode{display:flex;align-items:center;gap:9px;font-size:14.5px;color:var(--text-quiet);cursor:pointer;min-height:44px}
 .mode input{accent-color:var(--accent);width:18px;height:18px}
-.spinrow{display:flex;gap:12px;align-items:center;margin-top:2px}
+.spinrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:2px}
 .spinhint{font-size:13.5px;color:var(--text-quiet);max-width:26ch;line-height:1.45}
 /* First-load invitation on the main button: a soft amber pulse that stops
    after the first spin of the visit (chg_ux_d750d055878f2db9). */
@@ -156,7 +156,7 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
 .closing-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;margin-top:14px}
 .closing-actions .btn{min-height:48px}
-.btn-primary{background:var(--accent);color:var(--accent-ink);border:none;border-radius:var(--radius-small);min-height:48px;padding:10px 26px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;cursor:pointer}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border:none;border-radius:var(--radius-small);min-height:48px;padding:10px 26px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;cursor:pointer;white-space:nowrap}
 .btn-primary:hover{background:#FFD56E}
 .btn-primary:active{background:#EAB335}
 .btn-primary[aria-disabled=true]{background:#3A5144;color:#8FA296;cursor:not-allowed}
@@ -170,8 +170,9 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .lead.under-tool{margin-top:28px}
 .countbadge{font-size:13.5px;color:var(--text-quiet)}
 .chiplist{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;position:relative;z-index:2;pointer-events:auto}
-.chip{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--edge);border-radius:999px;padding:3px 10px;cursor:pointer}
-.chip-more{color:var(--text-quiet);cursor:default}
+.chip{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--text);background:transparent;border:none;border-radius:2px;padding:0 4px;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.chip:hover{color:var(--accent)}
+.chip-more{color:var(--text-quiet);cursor:default;text-decoration:none}
 .chip-actions{display:none;align-items:center;position:relative;z-index:2}
 .chip:hover .chip-actions,.chip:focus-within .chip-actions{display:inline-flex}
 .chip-btn{border:0;background:none;color:var(--text-quiet);cursor:pointer;font-size:inherit;line-height:1;padding:12px 8px;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
