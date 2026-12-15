@@ -156,6 +156,11 @@ export function WheelTool({
   // The spinning group is painted imperatively, one frame at a time; React
   // state is synced only when the spin lands.
   const spinGRef = useRef<SVGGElement | null>(null);
+  // Per-entry edit/delete (chg_ux_0ec82e6b2901f4b7): the textarea ref lets a
+  // chip's ✎ focus and select exactly that entry's line; the last removal is
+  // kept so one ↺ chip can put it back (replaced on each delete, never a stack).
+  const listRef = useRef<HTMLTextAreaElement | null>(null);
+  const [lastDeleted, setLastDeleted] = useState<{ text: string; index: number } | null>(null);
 
   // Restore a shared link's state once on mount.
   useEffect(() => {
@@ -200,6 +205,41 @@ export function WheelTool({
     () => buildSegments(live.map((label) => ({ label, weight: 1 })), WHEEL_PALETTE),
     [live],
   );
+
+  // A chip acts on its own line in the raw textarea text: the first line whose
+  // trimmed text is the entry (a "Name ×3" weight line matches its label too).
+  const findEntryLine = (lines: string[], label: string) => {
+    const plain = lines.findIndex((l) => l.trim() === label);
+    if (plain >= 0) return plain;
+    return lines.findIndex((l) => l.trim().replace(/\s*[×xX*]\s*\d{1,3}$/, "").trim() === label);
+  };
+
+  const editEntry = (label: string) => {
+    const lines = entriesRaw.split("\n");
+    const i = findEntryLine(lines, label);
+    const el = listRef.current;
+    if (i < 0 || !el) return;
+    const start = lines.slice(0, i).reduce((n, l) => n + l.length + 1, 0);
+    el.focus();
+    el.setSelectionRange(start, start + lines[i].length);
+  };
+
+  const removeEntry = (label: string) => {
+    const lines = entriesRaw.split("\n");
+    const i = findEntryLine(lines, label);
+    if (i < 0) return;
+    const [text] = lines.splice(i, 1);
+    setEntriesRaw(lines.join("\n"));
+    setLastDeleted({ text, index: i });
+  };
+
+  const undoRemove = () => {
+    if (!lastDeleted) return;
+    const lines = entriesRaw.split("\n");
+    lines.splice(Math.min(lastDeleted.index, lines.length), 0, lastDeleted.text);
+    setEntriesRaw(lines.join("\n"));
+    setLastDeleted(null);
+  };
 
   const ready = live.length >= 1 && state !== "spinning" && !error;
 
@@ -572,10 +612,12 @@ export function WheelTool({
             id={`list-${toolId}`}
             data-entries
             data-tool-input="entries"
+            ref={listRef}
             spellCheck={false}
             value={entriesRaw}
             onChange={(e) => {
               setEntriesRaw(e.target.value);
+              setLastDeleted(null);
               if (mode !== "entries") setMode("entries");
             }}
             placeholder={s.namesPlaceholder}
@@ -585,10 +627,17 @@ export function WheelTool({
               {live.slice(0, 60).map((label, i) => (
                 <li key={`${label}-${i}`} className="chip" data-entry-row>
                   {label}
+                  <span className="chip-actions">
+                    <button type="button" className="chip-btn" data-entry-edit aria-label={`Edit ${label}`} onClick={() => editEntry(label)}>✎</button>
+                    <button type="button" className="chip-btn" data-entry-remove aria-label={`Remove ${label}`} onClick={() => removeEntry(label)}>×</button>
+                  </span>
                 </li>
               ))}
               {live.length > 60 ? <li className="chip chip-more">+{live.length - 60}</li> : null}
             </ul>
+          ) : null}
+          {lastDeleted ? (
+            <button type="button" className="chip chip-undo" data-entry-undo onClick={undoRemove}>↺ {lastDeleted.text.trim()}</button>
           ) : null}
           <p className="countbadge" data-entry-count data-entries-count>
             {fill(s.entriesOnWheel, { n: live.length })}
