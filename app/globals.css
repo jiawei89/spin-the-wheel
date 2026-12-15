@@ -169,12 +169,12 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .quietlinks-fold > div{display:flex;gap:18px;flex-wrap:wrap}
 .lead.under-tool{margin-top:28px}
 .countbadge{font-size:13.5px;color:var(--text-quiet)}
-.chiplist{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
-.chip{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--edge);border-radius:999px;padding:3px 10px}
-.chip-more{color:var(--text-quiet)}
-.chip-actions{display:none;align-items:center}
+.chiplist{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;position:relative;z-index:2;pointer-events:auto}
+.chip{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--edge);border-radius:999px;padding:3px 10px;cursor:pointer}
+.chip-more{color:var(--text-quiet);cursor:default}
+.chip-actions{display:none;align-items:center;position:relative;z-index:2}
 .chip:hover .chip-actions,.chip:focus-within .chip-actions{display:inline-flex}
-.chip-btn{border:0;background:none;color:var(--text-quiet);cursor:pointer;font-size:inherit;line-height:1;padding:10px 6px;min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+.chip-btn{border:0;background:none;color:var(--text-quiet);cursor:pointer;font-size:inherit;line-height:1;padding:12px 8px;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
 .chip-btn:hover{color:var(--accent)}
 .chip-undo{cursor:pointer;font:inherit}
 .field-narrow{flex:0 0 220px;display:flex;flex-direction:column;gap:10px}
