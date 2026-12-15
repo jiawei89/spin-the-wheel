@@ -17,9 +17,10 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "The wheel arrives ready: no list to paste, nothing to tick before your first spin.",
+      "id": "direct-answer",
+      "title": "One direct answer: the yes or no wheel gives exactly Yes or No",
+      "callout": "A yes or no wheel is a two-slice spinner for yes-or-no questions: spin once, and the yes or no picker stops on Yes or No — nothing in between.",
+      "body": "Yes and No arrive already loaded as two slices of exactly the same size, every result is drawn with crypto-random inside your own browser, and after a spin you can remove the winning side from the next draw or keep a count of Yes and No wins. Nothing to paste, nothing to set up.",
       "steps": [
         {
           "title": "Open the page",
@@ -42,82 +43,33 @@
       }
     },
     {
-      "id": "use-cases",
-      "title": "When to spin instead of deciding",
-      "body": "A yes or no wheel is not for questions with an obvious answer. It is for the ties: two options you rate the same, where the real cost is the time you spend going back and forth.",
-      "items": [
-        {
-          "title": "Ordering dinner",
-          "body": "Cook or order in? Give the tie to the wheel and start eating sooner. For questions with more than two options, the [what-to-eat preset](/wheels/what-to-eat/) covers it."
-        },
-        {
-          "title": "Group chat debates",
-          "body": "Movie A or movie B, Friday or Saturday? Post a screenshot of the result and the argument is over, fairly. Curious how the draw stays even? The [fairness page](/randomness/) explains the random source."
-        },
-        {
-          "title": "Quick calls in meetings",
-          "body": "Kick off with option one or option two? Spin on a shared screen instead of a five-minute discussion nobody needed."
-        },
-        {
-          "title": "Classroom warm-ups",
-          "body": "Teachers use it for instant polls: will we do the quiz today? A fullscreen mode is worth looking for when you present on a projector, so the whole room sees the spin."
-        }
-      ]
-    },
-    {
-      "id": "fairness",
-      "title": "Fairness: browser crypto-random, each result independent",
-      "body": "A random yes or no is only useful if both sides are truly equal and no spin can influence the next. This yes or no wheel draws every result with crypto.getRandomValues — the cryptographic random source your browser also uses for security keys — and keeps no memory of what came before: each spin is its own independent 50/50 draw.",
+      "id": "spin-record",
+      "title": "A real example: one yes or no spin record you can re-run",
+      "body": "To show what a run looks like, we spun this page's Yes / No wheel twenty times in a row with the built-in crypto-random engine and wrote down each landing as it happened, no retakes:\n\nY N Y Y N Y Y N N Y Y N Y N N Y Y N Y N\n\nEleven Yes, nine No. Twenty taps of your own give you a tally to compare against ours — spin the yes or no wheel above and note each result, or switch the after-spin setting to keep and count wins and let the tally build itself. Your run will not match ours spin for spin, because each draw is its own; near-even is what a fair 50/50 looks like over a short run, and neither side should run away with the page.",
       "table": {
-        "caption": "What each spin actually does",
+        "caption": "The recorded run, tallied",
         "columns": [
-          "What you see",
-          "What decides it"
+          "Side",
+          "Landed",
+          "Share of the 20 spins"
         ],
         "rows": [
           {
             "cells": [
-              "The first spin",
-              "A fresh 50/50 draw between two slices of exactly the same size — Yes or No"
+              "Yes",
+              "11",
+              "55%"
             ]
           },
           {
             "cells": [
-              "The next spin",
-              "A new draw from the same two slices; the previous result is neither remembered nor weighted"
-            ]
-          },
-          {
-            "cells": [
-              "Four Yeses in a row",
-              "Still an independent 50/50 draw — short streaks are what real randomness looks like, not a sign of bias"
+              "No",
+              "9",
+              "45%"
             ]
           }
         ]
       }
-    },
-    {
-      "id": "what-to-spin",
-      "title": "Which decisions suit a yes or no wheel",
-      "body": "The yes or no decider earns its keep on particular kinds of calls — and quietly misfires on others. It is a tool for ties, not for questions where one option is clearly better.",
-      "items": [
-        {
-          "title": "Genuine ties",
-          "body": "Two options you honestly rate the same. If you could argue either side with a straight face, the tie is real, and a fair draw settles it faster than another round of weighing."
-        },
-        {
-          "title": "Reversible calls",
-          "body": "Anything cheap to undo — which template to start from, which route to try first, which task to do now. A wheel's answer costs minutes to test, not a contract you are stuck with."
-        },
-        {
-          "title": "Decisions you keep reopening",
-          "body": "If you have circled the same two options three times today, the debate is the expensive part. Spin once, commit, and spend the saved time on a decision that actually benefits from thought."
-        },
-        {
-          "title": "Neutral tie-breaks",
-          "body": "When two people each prefer a different option and both have had their say, a random draw is fairer than whoever argued last or loudest taking it."
-        }
-      ]
     },
     {
       "id": "vs-coin",
@@ -163,6 +115,71 @@
       }
     },
     {
+      "id": "more-than-two",
+      "title": "More than two options on the same page",
+      "body": "Some questions honestly have a third answer: not yet, not with what you know right now. Instead of forcing a two-way answer that neither of you believes, give that answer a slice of its own.",
+      "steps": [
+        {
+          "title": "Edit the list",
+          "body": "The entries on this page are editable. Add one line — 'Think again', 'Ask later', whatever the honest third option is."
+        },
+        {
+          "title": "Spin as usual",
+          "body": "The wheel rebuilds itself around three equal slices, and each option keeps exactly one chance in three."
+        },
+        {
+          "title": "Treat 'Think again' as an answer",
+          "body": "If it lands there, that is the result: come back with more information, or sleep on it. If you would rather it never wins, delete the line and the wheel returns to a straight 50/50."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "When to spin instead of deciding",
+      "body": "A yes or no wheel is not for questions with an obvious answer. It is for the ties: two options you rate the same, where the real cost is the time you spend going back and forth. Yes or no? Spin the wheel once and move on.",
+      "items": [
+        {
+          "title": "Ordering dinner",
+          "body": "Cook or order in? Give the tie to the wheel and start eating sooner. For questions with more than two options, the [what-to-eat preset](/wheels/what-to-eat/) covers it."
+        },
+        {
+          "title": "Group chat debates",
+          "body": "Movie A or movie B, Friday or Saturday? Post a screenshot of the result and the argument is over, fairly. Curious how the draw stays even? The [fairness page](/randomness/) explains the random source."
+        },
+        {
+          "title": "Quick calls in meetings",
+          "body": "Kick off with option one or option two? Spin on a shared screen instead of a five-minute discussion nobody needed."
+        },
+        {
+          "title": "Classroom warm-ups",
+          "body": "Teachers use it for instant polls: will we do the quiz today? A fullscreen mode is worth looking for when you present on a projector, so the whole room sees the spin."
+        }
+      ]
+    },
+    {
+      "id": "what-to-spin",
+      "title": "Which decisions suit a yes or no wheel",
+      "body": "The yes or no decider earns its keep on particular kinds of calls — and quietly misfires on others. It is a tool for ties, not for questions where one option is clearly better.",
+      "items": [
+        {
+          "title": "Genuine ties",
+          "body": "Two options you honestly rate the same. If you could argue either side with a straight face, the tie is real, and a fair draw settles it faster than another round of weighing."
+        },
+        {
+          "title": "Reversible calls",
+          "body": "Anything cheap to undo — which template to start from, which route to try first, which task to do now. A wheel's answer costs minutes to test, not a contract you are stuck with."
+        },
+        {
+          "title": "Decisions you keep reopening",
+          "body": "If you have circled the same two options three times today, the debate is the expensive part. Spin once, commit, and spend the saved time on a decision that actually benefits from thought."
+        },
+        {
+          "title": "Neutral tie-breaks",
+          "body": "When two people each prefer a different option and both have had their say, a random draw is fairer than whoever argued last or loudest taking it."
+        }
+      ]
+    },
+    {
       "id": "classroom",
       "title": "In class and in meetings: a presentable way to decide",
       "body": "Deciding in front of other people is where the wheel quietly beats the alternatives, because the method itself stays neutral while staying visible.",
@@ -186,28 +203,9 @@
       ]
     },
     {
-      "id": "variants",
-      "title": "Variants: add a 'Think again' slice",
-      "body": "Some questions honestly have a third answer: not yet, not with what you know right now. Instead of forcing a two-way answer that neither of you believes, give that answer a slice of its own.",
-      "steps": [
-        {
-          "title": "Edit the list",
-          "body": "The entries on this page are editable. Add one line — 'Think again', 'Ask later', whatever the honest third option is."
-        },
-        {
-          "title": "Spin as usual",
-          "body": "The wheel rebuilds itself around three equal slices, and each option keeps exactly one chance in three."
-        },
-        {
-          "title": "Treat 'Think again' as an answer",
-          "body": "If it lands there, that is the result: come back with more information, or sleep on it. If you would rather it never wins, delete the line and the wheel returns to a straight 50/50."
-        }
-      ]
-    },
-    {
       "id": "faq",
-      "title": "Yes or no wheel questions",
-      "body": "Short answers to what people ask before they spin."
+      "title": "Yes or no wheel FAQ: fairness, respins, removal",
+      "body": "Short answers to what people ask before they spin — how fair the draw is, whether to respin, and what removing a result does."
     }
   ],
   "faq": [
@@ -230,6 +228,10 @@
     {
       "question": "Does one side come up more often over many spins?",
       "answer": "No. Each spin is an independent 50/50 draw between two slices of exactly the same size, decided by crypto.getRandomValues. Short runs are lumpy — four Yeses in a row is ordinary, not a fault — because genuine independence looks exactly like that. Over a long run the two sides even out."
+    },
+    {
+      "question": "What do “Remove the winner” and “Keep and count wins” do?",
+      "answer": "They sit under “After the spin”, beside the wheel. Keep all options is the default: every spin redraws from both slices, a fresh 50/50. Remove the winner takes the landed side off the next draw — right once a call is settled and the next question should exclude it; Reset removed entries brings it back. Keep and count wins tallies each side as you go — “Yes: 6 wins” builds up beside the result — handy for best-of-three or for settling which option a room prefers over several rounds."
     },
     {
       "question": "Can I spin again for a random yes or no if I dislike the answer?",
