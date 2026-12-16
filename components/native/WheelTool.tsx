@@ -106,13 +106,14 @@ const SPIN_MS = 2600;
 
 // Result-moment paywall, once per browser session (chg_ux_f7fbf9bc6a220a9a).
 // The first result of a session shows the full OfferCard and stamps
-// stw:offerShownTs; every later result in the same session shows only the
-// small dismissible offer-hint, hidden for 10 minutes on "×"
-// (stw:offerHintDismissedTs). sessionStorage keeps it per session, wrapped in
-// try/catch because storage can be unavailable (private mode, embeddings).
+// stw:offerShownTs; the next result shows the small dismissible offer-hint
+// once (stw:offerHintShownTs) and never again this session. After any card
+// of the session, later triggers stay silent, so spins, remove-winner and
+// counting run without interruption. sessionStorage keeps it per session,
+// wrapped in try/catch because storage can be unavailable (private mode,
+// embeddings).
 const OFFER_SHOWN_KEY = "stw:offerShownTs";
-const OFFER_HINT_DISMISS_KEY = "stw:offerHintDismissedTs";
-const OFFER_HINT_COOLDOWN_MS = 10 * 60 * 1000;
+const OFFER_HINT_SHOWN_KEY = "stw:offerHintShownTs";
 
 function readOfferTs(key: string): number | null {
   try {
@@ -199,9 +200,7 @@ export function WheelTool({
   const [resultSeq, setResultSeq] = useState(0);
   const [offerCardOn, setOfferCardOn] = useState(false);
   const [offerHintOn, setOfferHintOn] = useState(false);
-  const [offerHintHidden, setOfferHintHidden] = useState(false);
   const offerShownRef = useRef<boolean | null>(null);
-  const offerHintTimerRef = useRef(0);
 
   // Restore a shared link's state once on mount.
   useEffect(() => {
@@ -375,15 +374,14 @@ export function WheelTool({
     return () => {
       cancelAnimationFrame(rafRef.current);
       spinningRef.current = false;
-      if (offerHintTimerRef.current) window.clearTimeout(offerHintTimerRef.current);
     };
   }, []);
 
   // The once-per-session paywall decision, made when a result lands: the
   // first result of the session gets the full OfferCard (and stamps
-  // stw:offerShownTs); every later result only the offer-hint, unless the
-  // last dismissal is still inside its 10-minute cooldown. Never the full
-  // card again this session.
+  // stw:offerShownTs); the next result the offer-hint, stamped
+  // stw:offerHintShownTs so it shows once per session and never again.
+  // Never the full card again this session.
   useEffect(() => {
     if (resultSeq === 0) return;
     if (offerShownRef.current === null) offerShownRef.current = readOfferTs(OFFER_SHOWN_KEY) !== null;
@@ -394,23 +392,18 @@ export function WheelTool({
       setOfferHintOn(false);
       return;
     }
-    const dismissedAt = readOfferTs(OFFER_HINT_DISMISS_KEY);
     setOfferCardOn(false);
-    setOfferHintHidden(dismissedAt !== null && Date.now() - dismissedAt < OFFER_HINT_COOLDOWN_MS);
-    setOfferHintOn(true);
+    // The light line shows at most once per session, on the same session
+    // record pattern the full card uses: shown once, then silent.
+    const hintShown = readOfferTs(OFFER_HINT_SHOWN_KEY) !== null;
+    setOfferHintOn(!hintShown);
+    if (!hintShown) writeOfferTs(OFFER_HINT_SHOWN_KEY, Date.now());
   }, [resultSeq]);
 
-  // "×" on the hint: hide it and stamp the 10-minute cooldown; the hint (never
-  // the card) comes back after the cooldown, still inside the same session.
+  // "×" on the hint: hide it for the rest of the session (the hint shows at
+  // most once per session either way; never the full card again).
   const dismissOfferHint = () => {
-    const now = Date.now();
-    writeOfferTs(OFFER_HINT_DISMISS_KEY, now);
-    setOfferHintHidden(true);
-    if (offerHintTimerRef.current) window.clearTimeout(offerHintTimerRef.current);
-    offerHintTimerRef.current = window.setTimeout(() => {
-      offerHintTimerRef.current = 0;
-      setOfferHintHidden(false);
-    }, OFFER_HINT_COOLDOWN_MS);
+    setOfferHintOn(false);
   };
 
   const removeWinner = () => {
@@ -857,7 +850,7 @@ export function WheelTool({
               workaround={PLUS_RESULT_CARD.workaround}
             />
           ) : null}
-          {winner && offerHintOn && !offerHintHidden ? (
+          {winner && offerHintOn ? (
             <p className="fairline offer-hint">
               <span>
                 Plus: $2.99 first month, then $5/month —{" "}
