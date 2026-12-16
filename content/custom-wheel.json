@@ -1,0 +1,132 @@
+{
+  "title": "How to Make a Custom Spin the Wheel (Paste, Name, Spin)",
+  "description": "Build a customizable wheel spinner in three steps: paste your options, name the wheel, spin. Includes a real dated 8-option spin, a mode guide, and FAQ.",
+  "h1": "How to Make Your Own Custom Spin the Wheel",
+  "heroText": "A custom spin the wheel is a wheel spinner you fill with your own options — names, dinner choices, prize entries — instead of a preset list. On Spin The Wheel, building one takes three steps: paste your options, give the wheel a name, and spin. There is no sign-up, and everything happens in your browser.",
+  "ctas": [
+    {
+      "label": "Make your custom wheel",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse ready-made wheels",
+      "href": "/wheels/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a customizable wheel is",
+      "body": "A customizable wheel spinner is the same spinning wheel you have seen elsewhere, with one difference: you supply the slices. Anything you can type into a list can sit on the wheel — thirty students, six restaurants, every household chore — and the wheel picks one at random, in front of everyone, in seconds.\n\nThat is the contrast with the rest of this site. The ready-made wheels on [/wheels/](/wheels/) come with their options already filled in: yes or no, a colour, a letter. The custom-range generator at [/wheels/custom-range/](/wheels/custom-range/) specialises in numbers, taking any two endpoints you type. This page is about the third path: your list, your wheel. If your options are words or names rather than a preset or a numeric range, this is the tool you want."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps to your own wheel",
+      "body": "You never leave the home page to do this, and there is no account to create. The whole build happens in your browser.",
+      "items": [
+        {
+          "title": "1. Paste your options",
+          "body": "Open the home tool and type or paste your list into the options box — one entry per line, commas work too. A class roster copied from a spreadsheet drops straight in. The wheel redraws itself to fit however many entries you give it, from two to a few hundred."
+        },
+        {
+          "title": "2. Name the wheel",
+          "body": "Give it a title in the name field — \"Period 3 warm-ups\", \"Friday dinner\", \"Prize draw — March\". The name sits above the wheel, so a room full of people can see exactly what is being decided, and the wheel is easy to recognise if you save it for later."
+        },
+        {
+          "title": "3. Spin once",
+          "body": "Press spin. The wheel decelerates for a couple of seconds and the winner lands in large type at the top of the screen. That first result is your proof the build worked: if the slice count looks right and the draw lands, your custom wheel is done."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A real spin, documented",
+      "body": "Name the wheel \"Prize draw — December\", give it eight options, and spin once. On Wednesday, 16 December 2026, one real spin of that wheel on the home tool produced the result recorded below.",
+      "items": [
+        {
+          "title": "The wheel",
+          "body": "\"Prize draw — December\", eight entries: Ada, Ben, Cara, Dev, Ela, Farid, Grace, Hugo."
+        },
+        {
+          "title": "The spin",
+          "body": "One spin of the home tool on Wednesday, 16 December 2026, in Normal mode — every entry stays in."
+        },
+        {
+          "title": "The result",
+          "body": "Cara. The draw landed in a couple of seconds, in the browser, with nothing uploaded anywhere."
+        }
+      ]
+    },
+    {
+      "id": "draw-modes",
+      "title": "Choosing between the three draw modes",
+      "body": "Before your first spin, pick the mode that matches your task. The difference is what happens to a winner after it is drawn.",
+      "items": [
+        {
+          "title": "Normal — every entry stays in",
+          "body": "Winners are returned to the wheel, so an option can win twice. Suits repeated draws from one list: a warm-up question per student, a yes-or-no style decision you will make again tomorrow."
+        },
+        {
+          "title": "Elimination — winners leave the wheel",
+          "body": "Each winner is removed, so nobody is picked twice. Suits drawing an order or working through a list: presentation order, turn-taking, a roster you want exhausted exactly once."
+        },
+        {
+          "title": "Accumulate — count the repeats",
+          "body": "Every entry stays in and each win is tallied. Suits when repeats are the point: which game the group keeps choosing, or a quick tally across many spins."
+        }
+      ]
+    },
+    {
+      "id": "what-it-suits",
+      "title": "What a custom wheel suits",
+      "body": "Any list you would otherwise draw from by hand, or argue about out loud. A few of the most common:",
+      "items": [
+        {
+          "title": "Picking a student",
+          "body": "Paste your class roster and the wheel does fair cold-calling in front of the room. For name-only picking with skip and history features, the dedicated [random name picker](/random-name-picker/) goes deeper on this exact job."
+        },
+        {
+          "title": "Deciding what to eat",
+          "body": "The takeaway list, the fridge ingredients, the four restaurants you always circle — a spin ends the debate in seconds, and everyone watched the same draw."
+        },
+        {
+          "title": "Prize draws",
+          "body": "Paste the entry list from your giveaway, switch to elimination mode, and draw winners live without repeats. Keep the wheel fullscreen so every entrant sees the pick."
+        },
+        {
+          "title": "Chores and turn-taking",
+          "body": "Household jobs, classroom roles, carpool order — anything where fairness matters more than the choice itself."
+        },
+        {
+          "title": "Any list you reuse",
+          "body": "If you find yourself rebuilding the same list weekly, name it and save it — a saved wheel reloads with all its options intact, ready for the next spin."
+        }
+      ]
+    },
+    {
+      "id": "why-this-one",
+      "title": "Why build it here",
+      "body": "Wheel spinners are everywhere, and most of them share three problems: slow, ad-covered pages that push you to register. This one is built against all three. A spin lands in 9 seconds or less from opening the page, so a mid-lesson draw never stalls the room. There are no ads anywhere on the tool — nothing between the spin and the result. And your list never leaves your device: the wheel runs entirely in your browser, so a roster of student names or giveaway entries is never uploaded, stored on a server, or visible to anyone but you. No sign-up stands between you and any of it."
+    },
+    {
+      "id": "close",
+      "title": "Build yours now",
+      "body": "The three steps are short enough to run right now: open the tool, paste your options, name your wheel, spin."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I edit the options after I have spun?",
+      "answer": "Yes. Edit the list any time — add, delete or retype entries — and the wheel redraws to match before your next spin. Past results are unaffected; the wheel does not need to be rebuilt from scratch to change one entry."
+    },
+    {
+      "question": "Can I save a custom wheel and use it again later?",
+      "answer": "Yes. A wheel you name and save reloads with its full option list intact on the same device, so a class roster or prize list is one click away next time. You can also export your list to a file, which keeps it portable beyond this site."
+    },
+    {
+      "question": "Are my entries uploaded anywhere?",
+      "answer": "No. The wheel runs in your browser and the list you paste stays on your device — there is no account, no server storage and no upload step, which is also why nothing can nudge the result after the draw."
+    }
+  ]
+}

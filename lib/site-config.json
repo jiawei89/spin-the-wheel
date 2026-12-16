@@ -693,6 +693,17 @@
       "navLabel": "Animal Wheel",
       "lastModified": "2026-12-14",
       "canonical": "/wheels/animal/"
+    },
+    {
+      "path": "/custom-wheel/",
+      "contentKey": "custom-wheel",
+      "role": "guide",
+      "title": "How to Make a Custom Spin the Wheel (Paste, Name, Spin)",
+      "description": "Build a customizable wheel spinner in three steps: paste your options, name the wheel, spin. Includes a real dated 8-option spin, a mode guide, and FAQ.",
+      "index": true,
+      "navLabel": "Custom Wheel Guide",
+      "lastModified": "2026-12-16",
+      "canonical": "/custom-wheel/"
     }
   ],
   "nav": [
@@ -709,6 +720,10 @@
     {
       "label": "Guides",
       "items": [
+        {
+          "label": "Custom Wheel Guide",
+          "href": "/custom-wheel/"
+        },
         {
           "label": "Preset Wheels",
           "href": "/wheels/"
