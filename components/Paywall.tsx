@@ -278,15 +278,24 @@ export type WaitCompareProps = Marks & {
   headingLevel?: HeadingLevel;
   /** The full card instead of the light line; the wait stays soft unless a reliable experiment says otherwise. */
   strong?: boolean;
-  /** The light line's close control's accessible name ("Hide"); the line is dismissible only with it. */
+  /** The light line's close control's accessible name; defaults to "Hide", so the line is always dismissible. */
   dismissLabel?: string;
 };
 
-export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel, ...marks }: WaitCompareProps) {
+export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel = "Hide", ...marks }: WaitCompareProps) {
   const mine = useMomentSlot("wait", marks.experiment);
   const titleId = useTitleId();
   const [hidden, setHidden] = useState(false);
-  if (hidden || !mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
+  // Session-once, on the same record a full card stamps: this moment's card or
+  // line shows at most once per session, so repeated triggers never re-print it.
+  const showable = offerIsShowable(offer) && Boolean(title.trim()) && waitIsComparable(freeSeconds, paidSeconds);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (!showable) return;
+    if (sheetSeen("wait")) { setSeen(true); return; }
+    markSheetSeen("wait");
+  }, [showable, freeSeconds, paidSeconds]);
+  if (seen || hidden || !mine || !showable) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
   const say = formatSeconds ?? ((seconds: number) => formatWait(seconds, lang));
@@ -387,6 +396,9 @@ export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimited
 // ---- BottomSheet ----
 
 const SHEET_KEY = "shipsite_sheet:";
+// Session-wide record: once ANY moment has shown a full card (sheet or strong
+// inline) this session, later triggers of any moment never open a sheet again.
+const SHEET_ANY_KEY = SHEET_KEY + "__any";
 const seenInMemory = new Set<string>();
 
 type SeenStore = Pick<Storage, "getItem" | "setItem">;
@@ -399,17 +411,19 @@ function sessionStore(): SeenStore | null {
   }
 }
 
-/** Whether this moment's sheet was shown in this tab's session. */
+/** Whether this moment's sheet was shown in this tab's session — or any moment's was (the session-wide rule). */
 export function sheetSeen(moment: PaywallMoment, store: SeenStore | null = sessionStore()): boolean {
   try {
-    if (store?.getItem(SHEET_KEY + moment) === "1") return true;
+    if (store?.getItem(SHEET_KEY + moment) === "1" || store?.getItem(SHEET_ANY_KEY) === "1") return true;
   } catch { /* the memory record below */ }
-  return seenInMemory.has(moment);
+  return seenInMemory.has(moment) || seenInMemory.has(SHEET_ANY_KEY);
 }
 
 export function markSheetSeen(moment: PaywallMoment, store: SeenStore | null = sessionStore()): void {
   seenInMemory.add(moment);
+  seenInMemory.add(SHEET_ANY_KEY);
   try { store?.setItem(SHEET_KEY + moment, "1"); } catch { /* kept in memory for this page */ }
+  try { store?.setItem(SHEET_ANY_KEY, "1"); } catch { /* kept in memory for this page */ }
 }
 
 /** The least height a sheet needs; less room above the keyboard line keeps the card in place. */
@@ -458,14 +472,16 @@ export function BottomSheet({ moment, open, onClose, notNowLabel, keepClear, pho
   closeRef.current = onClose;
   const titleId = useId();
 
-  // Decided once each time the moment opens, so marking it seen does not move a sheet already on screen.
+  // Decided once each time the moment opens, so marking it seen does not move a card already on screen.
+  // A sheet or a strong inline card is a full card: either one stamps the
+  // session-wide record, so no later trigger of any moment opens a sheet again.
   useEffect(() => {
     if (!open) { setShown({ mode: "none", room: null }); return; }
     const phone = typeof window.matchMedia === "function" && window.matchMedia(phoneQuery).matches;
     const clear = keepClear?.current?.getBoundingClientRect();
     const room = clear ? Math.floor(window.innerHeight - Math.max(0, clear.bottom) - 8) : null;
     const mode = sheetMode({ open, phone, seen: sheetSeen(moment), room });
-    if (mode === "sheet") markSheetSeen(moment);
+    if (mode !== "none") markSheetSeen(moment);
     setShown({ mode, room });
   }, [open, moment, phoneQuery, keepClear]);
 
