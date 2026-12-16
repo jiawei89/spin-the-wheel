@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import { ContactPage } from "./ContactPage";
+import { CustomWheelPage } from "./CustomWheelPage";
 import { PricingPage } from "./PricingPage";
 import { PrivacyPage } from "./PrivacyPage";
 import RandomNamePickerPage from "./RandomNamePickerPage";
@@ -44,6 +45,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
+  "/custom-wheel/": CustomWheelPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/random-name-picker/": RandomNamePickerPage,
