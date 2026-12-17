@@ -1,11 +1,18 @@
+import { findRoute } from "@/lib/site-config";
 import { WHEEL_STRINGS } from "@/lib/ui-strings";
 import { WheelTool } from "@/components/native/WheelTool";
 import { PresetPageBody } from "@/components/site/PresetPage";
 import content from "@/content/wheel-truth-or-dare.json";
 
+const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
 export default function WheelsTruthOrDarePage() {
+  const lastModified = findRoute("/wheels/truth-or-dare/")?.lastModified;
+  const updated = lastModified
+    ? { iso: lastModified, label: UPDATED_FORMAT.format(new Date(lastModified)) }
+    : null;
   return (
-    <PresetPageBody content={content} headingIdPrefix="wheel-truth-or-dare">
+    <PresetPageBody content={content} headingIdPrefix="wheel-truth-or-dare" updated={updated}>
       <WheelTool toolId="wheel-truth-or-dare" strings={WHEEL_STRINGS} modes={["entries"]} defaultMode="entries" defaultEntries={"Truth\nDare"} />
     </PresetPageBody>
   );
