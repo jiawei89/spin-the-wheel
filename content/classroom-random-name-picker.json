@@ -1,0 +1,86 @@
+{
+  "title": "Random Name Picker for Classroom – Fair Student Wheel",
+  "description": "Pick students fairly in class with a preloaded classroom name wheel. Elimination mode means no repeats, every pick is verifiable, and it's free.",
+  "h1": "Classroom Random Name Picker",
+  "heroText": "The wheel above opens already loaded with a class roster you can edit, so you can call your first student the moment the page loads — no setup, no sign-in, no account. Every spin happens in your browser, in front of the whole class, and each picked student is removed from the wheel until you start a new round, so nobody is called twice in one roll call.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Your roll call in three steps",
+      "body": "The classroom preset at the top of this page does one job, and it takes three moves.",
+      "items": [
+        {
+          "title": "Paste or edit the roster",
+          "body": "The wheel arrives preloaded with an editable class list. Paste your own roster in (one name per line) or trim and type over the sample — the wheel updates as soon as the list does."
+        },
+        {
+          "title": "Spin to call a student",
+          "body": "Press spin. The wheel turns visibly on the screen and lands on a name, so the whole class watches the same pick you do — no drawing sticks from a cup, no quiet pointing."
+        },
+        {
+          "title": "Spin again for the next one",
+          "body": "The called student is already gone from the wheel, so the very next spin works through the remaining names. One roll call across the whole class takes seconds per pick."
+        }
+      ]
+    },
+    {
+      "id": "elimination-mode",
+      "title": "No student called twice",
+      "body": "Elimination mode is switched on in this preset by default: the moment the wheel names a student, that name comes off the wheel before the next spin. Within one round, the same student can never come up twice, and you always know who has already answered. When you want a fresh round — a new question, a new activity — reset the wheel and the full roster returns."
+    },
+    {
+      "id": "worked-example",
+      "title": "One lesson, thirty names, no repeats",
+      "body": "Here is a real shape of a lesson: a 30-student class, the roster pasted in at the start of the period. The first spins called Amara, then Dev, then Sofia, then Marcus — each name disappearing from the wheel as it landed. Spin five showed 29 names left, spin ten showed 21, and by the end of the period the wheel emptied toward zero, one name gone per pick, with no student in the class called twice. Nobody had to remember who had answered, and nobody could claim the wheel kept coming back to them."
+    },
+    {
+      "id": "fairness",
+      "title": "Fairness you can defend to the class",
+      "body": "The pick comes from your browser's cryptographic random interface — the same class of generator used to create encryption keys — not from a server, a formula, or a teacher's judgement. The spin itself is visible to everyone watching the screen, so the class sees the result happen, not just hear you announce it. If a student asks how they know it is fair, the [randomness page](/randomness/) publishes the method and a 100,000-spin audit you can walk through together."
+    },
+    {
+      "id": "your-roster",
+      "title": "Your list stays on your device",
+      "body": "Paste your own student list one name per line, and the browser keeps it saved locally so the class list is ready at the start of the next lesson — no re-typing. The roster never leaves the device: there is no account, and nothing you paste is sent anywhere. Wipe the browser and the list goes with it; keep the device and your class comes back with you."
+    },
+    {
+      "id": "more-ways-to-split",
+      "title": "When the pick needs a next step",
+      "body": "This classroom preset is one setup of the site's general [random name picker](/random-name-picker/), which takes any list with the same wheel and randomness underneath. If the lesson calls for groups rather than individuals, the [random team generator](/random-team-generator/) splits a roster into teams in one go. And the [preset wheel library](/wheels/) shows how far one wheel stretches — from classroom lists to fan wheels like the [Umamusume character wheel](/wheels/umamusume/)."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Your class is one spin away",
+      "body": "The classroom wheel is at the top of this page with the roster already loaded — edit the names, spin, and call your first student.",
+      "items": [
+        {
+          "title": "Back to the wheel",
+          "body": "Return to the tool at the top of this page and press spin."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will a student be picked twice in one round?",
+      "answer": "No. Elimination mode is on by default in this preset, so each picked name leaves the wheel before the next spin. One spin per student works through the whole class exactly once."
+    },
+    {
+      "question": "How large a class does it handle?",
+      "answer": "Classes in the typical 20–40 student range run comfortably, and the wheel accepts any roster you paste. Bigger lists simply mean a busier wheel, not a different tool."
+    },
+    {
+      "question": "Are the names stored anywhere?",
+      "answer": "No — not on a server, not in an account. The roster is saved locally in the browser on the device you are using, so it is ready next lesson and never leaves that device."
+    },
+    {
+      "question": "A student was absent — how do I get their name back?",
+      "answer": "Reset the wheel or add the name back to the roster list. A reset restores the full class for a new round, which is also what you want at the start of a fresh activity."
+    },
+    {
+      "question": "Can I run it from the classroom computer or projector?",
+      "answer": "Yes. It runs in any browser with nothing to install, so open it on the classroom computer, put it on the projector, and the whole class watches each spin. The wheel's fullscreen mode makes the result readable from the back row."
+    }
+  ]
+}
