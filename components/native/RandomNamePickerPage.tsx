@@ -13,15 +13,21 @@ const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month:
 
 const LEAD_SECTION_IDS = ["definition", "example", "ways-to-draw", "classroom"];
 
-/** The six "automatic name picker" sections, rendered in approved order after the leads. */
+/** The five "automatic name picker" sections, rendered in approved order after the leads. */
 const AUTO_SECTION_IDS = [
   "auto-answer",
   "auto-record",
   "auto-vs-manual",
   "auto-or-manual",
   "auto-faq",
-  "auto-back-to-tool",
 ];
+
+/**
+ * The article's one handoff into the tool: rendered after the automatic-picking
+ * sections with a real call to action, so the guide teaches the task and hands
+ * the reader to the wheel the moment they are ready to try it.
+ */
+const HANDOFF_SECTION_ID = "auto-back-to-tool";
 
 /**
  * The same eight names the page's real automatic-draw record (17 Dec 2026)
@@ -44,6 +50,7 @@ export default function RandomNamePickerPage() {
   const fairness = section("fairness");
   const faq = section("faq");
   const closing = section("start-spinning");
+  const handoff = section(HANDOFF_SECTION_ID);
   const leadSections = content.sections.filter((s) =>
     (LEAD_SECTION_IDS as readonly string[]).includes(s.id)
   ) as unknown as PageSection[];
@@ -87,6 +94,16 @@ export default function RandomNamePickerPage() {
 
         {autoSections.length > 0 && (
           <ContentSections sections={autoSections} headingIdPrefix="rnp-auto" />
+        )}
+
+        {handoff && (
+          <section className="notes" id={handoff.id} aria-labelledby="rnp-handoff">
+            <h2 id="rnp-handoff">{richCopy(handoff.title)}</h2>
+            <p className="notes-lede">{richCopy(handoff.body)}</p>
+            <a className="btn-primary closingbtn" href="#tool">
+              Spin the wheel now
+            </a>
+          </section>
         )}
 
         {howItWorks && (
