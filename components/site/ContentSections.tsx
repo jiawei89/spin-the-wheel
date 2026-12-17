@@ -33,7 +33,7 @@ export function ContentSections({
     <>
       {sections.map((section: PageSection, index) => {
         const headingId = `${headingIdPrefix}-${section.id}`;
-        const items = (section as { items?: { title: string; body: string }[] }).items;
+        const items = (section as { items?: { title: string; body: string; bullets?: string[] }[] }).items;
         const steps = section.steps;
         const table = (section as { table?: TableSpec }).table;
         const image = section.image;
@@ -81,6 +81,13 @@ export function ContentSections({
                   <li key={item.title}>
                     <strong>{richCopy(item.title)}</strong>
                     <p>{richCopy(item.body)}</p>
+                    {item.bullets && item.bullets.length > 0 && (
+                      <ul className="sublist">
+                        {item.bullets.map((bullet) => (
+                          <li key={bullet}>{richCopy(bullet)}</li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>
