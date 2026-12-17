@@ -66,6 +66,8 @@ export type WheelStrings = {
   spinCount: string;
   /** Short one-click guidance shown beside the spin button, when a page wants it. */
   spinHint?: string;
+  /** Quiet fold label that hides the per-entry edit/remove chips from the first screen. */
+  editEntries?: string;
 };
 
 export function fill(template: string, vars: Record<string, string | number>): string {
@@ -676,33 +678,40 @@ export function WheelTool({
             }}
             placeholder={s.namesPlaceholder}
           />
+          {/* The per-entry chips are the same list as the textarea above, one
+              row of convenience actions each — folded behind one quiet
+              disclosure so the first screen keeps one main path: the input,
+              then the primary. The ↺ undo stays outside, transient. */}
           {live.length > 0 ? (
-            <ul className="chiplist">
-              {live.slice(0, 60).map((label, i) => (
-                <li
-                  key={`${label}-${i}`}
-                  className="chip"
-                  data-entry-row
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Edit ${label}`}
-                  onClick={() => editEntry(label)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      editEntry(label);
-                    }
-                  }}
-                >
-                  {label}
-                  <span className="chip-actions">
-                    <button type="button" className="chip-btn" data-entry-edit aria-label={`Edit ${label}`} onClick={(e) => { e.stopPropagation(); e.preventDefault(); editEntry(label); }}>✎</button>
-                    <button type="button" className="chip-btn" data-entry-remove aria-label={`Remove ${label}`} onClick={(e) => { e.stopPropagation(); e.preventDefault(); removeEntry(label); }}>×</button>
-                  </span>
-                </li>
-              ))}
-              {live.length > 60 ? <li className="chip chip-more">+{live.length - 60}</li> : null}
-            </ul>
+            <details className="quietlinks-fold chipfold">
+              <summary>{s.editEntries ?? "Edit or remove an entry"}</summary>
+              <ul className="chiplist">
+                {live.slice(0, 60).map((label, i) => (
+                  <li
+                    key={`${label}-${i}`}
+                    className="chip"
+                    data-entry-row
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Edit ${label}`}
+                    onClick={() => editEntry(label)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        editEntry(label);
+                      }
+                    }}
+                  >
+                    {label}
+                    <span className="chip-actions">
+                      <button type="button" className="chip-btn" data-entry-edit aria-label={`Edit ${label}`} onClick={(e) => { e.stopPropagation(); e.preventDefault(); editEntry(label); }}>✎</button>
+                      <button type="button" className="chip-btn" data-entry-remove aria-label={`Remove ${label}`} onClick={(e) => { e.stopPropagation(); e.preventDefault(); removeEntry(label); }}>×</button>
+                    </span>
+                  </li>
+                ))}
+                {live.length > 60 ? <li className="chip chip-more">+{live.length - 60}</li> : null}
+              </ul>
+            </details>
           ) : null}
           {lastDeleted ? (
             <button type="button" className="chip chip-undo" data-entry-undo onClick={undoRemove}>↺ {lastDeleted.text.trim()}</button>
