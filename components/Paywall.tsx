@@ -371,8 +371,17 @@ export type LimitCardProps = Marks & {
 export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
-  if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
-  if (limit.paid === null && !unlimitedLabel?.trim()) return null;
+  const showable = offerIsShowable(offer) && Boolean(title.trim()) && allowanceIsComparable(limit)
+    && (limit.paid !== null || Boolean(unlimitedLabel?.trim()));
+  // Session-once, on the same record a full card stamps: this moment's card shows at most once per
+  // session, so repeated triggers (spin, remove-winner) never re-print it — the same gate WaitCompare has.
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (!showable) return;
+    if (sheetSeen("limit")) { setSeen(true); return; }
+    markSheetSeen("limit");
+  }, [showable]);
+  if (seen || !mine || !showable) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));
   return (
     <div id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
@@ -430,12 +439,15 @@ export function markSheetSeen(moment: PaywallMoment, store: SeenStore | null = s
 export const SHEET_MIN_ROOM_PX = 180;
 
 /**
- * How an open offer shows: as the sheet on a phone the first time this session, in place on a wider screen, after
- * the sheet was shown once, or when the sheet would cover the tool's primary action; nothing while closed.
+ * How an open offer shows: as the sheet on a phone the first time this session, or in place on a wider
+ * screen the first time; once any moment's full card has been shown this session (seen), nothing —
+ * the session-wide record means the paywall shows at most once per session, never again as a full
+ * inline card on later triggers; nothing while closed.
  */
 export function sheetMode(input: { open: boolean; phone: boolean; seen: boolean; room: number | null }): "sheet" | "inline" | "none" {
   if (!input.open) return "none";
-  if (!input.phone || input.seen) return "inline";
+  if (input.seen) return "none";
+  if (!input.phone) return "inline";
   if (input.room !== null && input.room < SHEET_MIN_ROOM_PX) return "inline";
   return "sheet";
 }
