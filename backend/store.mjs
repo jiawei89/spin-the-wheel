@@ -6,7 +6,8 @@
 // plusAccount answers plan_required with the upgrade link, and nothing is
 // metered on the free tier — its work runs on the visitor's device.
 import { json, hex, accountGate, currentAccount } from "./util.mjs";
-import { paidTier } from "./pay.mjs";
+import { paidTier, tierLimits } from "./pay.mjs";
+import { settleTrialTask, trialTaskSlot } from "./trial-task.mjs";
 
 const WHEEL_CAP = 20; // stored wheels per Plus account (storage, not metered)
 const COLLECT_CAP = 100; // participant results per month
@@ -185,34 +186,64 @@ async function aiIdeas(env, request, url) {
       403
     );
   }
+  // Server-only measurement: one trial_task row per logical job (this
+  // attempt), settled by backend/trial-task.mjs. The free tier never gets
+  // here (plan_required above), so "free" work stays unmeasured device work.
+  const month = monthStart().slice(0, 7);
+  const slot = await trialTaskSlot(env, "ai-ideas", ent.account.id, month, used);
+  const settle = (outcome) =>
+    settleTrialTask(env, request, {
+      capability: "ai-ideas",
+      account: ent.account,
+      month,
+      slot,
+      path: url.pathname,
+      access: ent.tier && String(ent.tier).startsWith("plus") ? "paid" : "free",
+      outcome,
+      allowanceFreeLimit: tierLimits(null).ai_ideas_per_month,
+      hitLimit: outcome === "ok" && used + 1 >= AI_CAP,
+      // cost_micros stays null: the owner's LLM key carries no per-call USD
+      // cost, and none is inferred (trial-task.mjs reports the gap).
+    });
   // Gemini on the owner's key — the plan's chosen provider. LLM_BASE_URL and
   // LLM_MODEL point it at a compatible endpoint if the owner swaps keys.
   const base = env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta";
   const model = env.LLM_MODEL || "gemini-2.0-flash";
-  const res = await fetch(`${base}/models/${model}:generateContent`, {
-    method: "POST",
-    headers: { "x-goog-api-key": env.LLM_API_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [
-        {
-          parts: [
-            {
-              text:
-                "You suggest entries for a random-picker wheel. Answer with a JSON array of 8 short strings, no numbering, no commentary." +
-                (topic ? `\n\nWheel topic: ${topic}` : "\n\nSuggest 8 fun wheel entries."),
-            },
-          ],
-        },
-      ],
-      generationConfig: { temperature: 0.8 },
-    }),
-  });
+  let res;
+  try {
+    res = await fetch(`${base}/models/${model}:generateContent`, {
+      method: "POST",
+      headers: { "x-goog-api-key": env.LLM_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              {
+                text:
+                  "You suggest entries for a random-picker wheel. Answer with a JSON array of 8 short strings, no numbering, no commentary." +
+                  (topic ? `\n\nWheel topic: ${topic}` : "\n\nSuggest 8 fun wheel entries."),
+              },
+            ],
+          },
+        ],
+        generationConfig: { temperature: 0.8 },
+      }),
+    });
+  } catch {
+    // The job ran and failed before any usable delivery: it settles as an
+    // error row, and the browser gets the same answer shape as before.
+    await settle("error");
+    return json({ error: "ai_failed" }, 502);
+  }
   const data = await res.json().catch(() => null);
   const content =
     data && data.candidates && data.candidates[0] && data.candidates[0].content
       ? (data.candidates[0].content.parts || []).map((p) => p.text || "").join("")
       : "";
-  if (!res.ok || !content) return json({ error: "ai_failed" }, 502);
+  if (!res.ok || !content) {
+    await settle("error");
+    return json({ error: "ai_failed" }, 502);
+  }
   let ideas = [];
   try {
     const parsed = JSON.parse(content);
@@ -220,6 +251,12 @@ async function aiIdeas(env, request, url) {
   } catch {
     ideas = content.split("\n").map((s) => s.replace(/^[-*\d.\s]+/, "").trim()).filter(Boolean).slice(0, 8);
   }
+  if (!ideas.length) {
+    // Nothing usable came back: the job ran, so it settles as an error too.
+    await settle("error");
+    return json({ error: "ai_failed" }, 502);
+  }
+  await settle("ok");
   // A failed generation is not charged to the allowance: the row lands only
   // after the ideas came back.
   await env.DB.prepare("INSERT INTO generations (id, account_id, kind, created_at) VALUES (?, ?, ?, ?)")

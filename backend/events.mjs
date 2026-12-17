@@ -35,11 +35,21 @@ export async function handleEvents(request, env, url) {
   const good = events.filter(validEvent).slice(0, 20);
   if (good.length === 0) return json({ error: "invalid_event", message: "No valid event in the batch." }, 400);
 
-  // The paid-funnel events are the Worker's own word about a payment: a page
-  // (and so any browser) may never write them here.
-  const WORKER_ONLY = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+  // The paid-funnel events and the trial_task settlement are the Worker's own
+  // word about a payment or a metered job: a page (and so any browser) may
+  // never write them here.
+  const WORKER_ONLY = new Set([
+    "purchase",
+    "refund",
+    "checkout_started",
+    "checkout_completed",
+    "trial_task",
+  ]);
   if (good.some((e) => WORKER_ONLY.has(e.name))) {
-    return json({ error: "reserved_event", message: "Payment events are written by the site's server only." }, 400);
+    return json(
+      { error: "reserved_event", message: "Server-only events are written by the site's server, never by a browser." },
+      400
+    );
   }
 
   const limited = await rateLimit(env.DB, `events:${visitorKey(request)}`, 120, 5 * 60 * 1000);
