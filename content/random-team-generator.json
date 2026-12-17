@@ -46,7 +46,7 @@
         {
           "body": "Split a class into project teams without the same strong students always landing together.",
           "bullets": [
-            "For picking one student at a time, the random name picker is the lighter tool.",
+            "For picking one student at a time, the [random name picker](/random-name-picker/) is the lighter tool.",
             "For a whole lesson of no-repeat roll call the [classroom random name picker](/classroom-random-name-picker/) is the one with elimination mode on.",
             "For a random animal in class games the [animal wheel spinner](/wheels/animal/) is the one to open."
           ],

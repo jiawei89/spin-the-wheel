@@ -2,6 +2,8 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig, findRoute } from "@/lib/site-config";
 import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
+import { WHEEL_STRINGS } from "@/lib/ui-strings";
+import { WheelTool } from "@/components/native/WheelTool";
 import type { PageSection } from "@/lib/content";
 import content from "@/content/random-name-picker.json";
 
@@ -10,6 +12,23 @@ type Item = { title: string; body: string };
 const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 const LEAD_SECTION_IDS = ["definition", "example", "ways-to-draw", "classroom"];
+
+/** The six "automatic name picker" sections, rendered in approved order after the leads. */
+const AUTO_SECTION_IDS = [
+  "auto-answer",
+  "auto-record",
+  "auto-vs-manual",
+  "auto-or-manual",
+  "auto-faq",
+  "auto-back-to-tool",
+];
+
+/**
+ * The same eight names the page's real automatic-draw record (17 Dec 2026)
+ * was made with, so the record is reproducible on the page: paste nothing,
+ * keep Remove the winner on, spin eight times, draw each name exactly once.
+ */
+const PICKER_DEFAULT_ENTRIES = ["Ava", "Ben", "Cara", "Deep", "Elif", "Farid", "Grace", "Hugo"].join("\n");
 
 export default function RandomNamePickerPage() {
   const config = siteConfig;
@@ -28,6 +47,9 @@ export default function RandomNamePickerPage() {
   const leadSections = content.sections.filter((s) =>
     (LEAD_SECTION_IDS as readonly string[]).includes(s.id)
   ) as unknown as PageSection[];
+  const autoSections = content.sections.filter((s) =>
+    (AUTO_SECTION_IDS as readonly string[]).includes(s.id)
+  ) as unknown as PageSection[];
 
   return (
     <>
@@ -39,9 +61,14 @@ export default function RandomNamePickerPage() {
         </section>
 
         <div id="tool" className="handoff">
-          <a className="btn-primary" href={content.ctas[0].href}>
-            {content.ctas[0].label}
-          </a>
+          <WheelTool
+            toolId="random-name-picker"
+            strings={WHEEL_STRINGS}
+            modes={["entries"]}
+            defaultMode="entries"
+            defaultEntries={PICKER_DEFAULT_ENTRIES}
+            defaultAfterSpin="remove-winner"
+          />
         </div>
 
         <article>
@@ -56,6 +83,10 @@ export default function RandomNamePickerPage() {
 
         {leadSections.length > 0 && (
           <ContentSections sections={leadSections} headingIdPrefix="rnp" />
+        )}
+
+        {autoSections.length > 0 && (
+          <ContentSections sections={autoSections} headingIdPrefix="rnp-auto" />
         )}
 
         {howItWorks && (
@@ -160,7 +191,7 @@ export default function RandomNamePickerPage() {
           <section className="closing" id="start-spinning" aria-labelledby="rnp-close">
             <h2 id="rnp-close">{richCopy(closing.title)}</h2>
             <p>{richCopy(closing.body)}</p>
-            <a className="btn-primary closingbtn" href="/">
+            <a className="btn-primary closingbtn" href="#tool">
               Spin the wheel now
             </a>
           </section>
