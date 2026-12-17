@@ -94,7 +94,7 @@
       "items": [
         {
           "title": "Classroom name picker",
-          "body": "Teachers paste the class roster and let the wheel choose who answers, presents or goes first. A visible spin settles it faster than picking yourself, and nobody argues the order was personal."
+          "body": "Teachers paste the class roster and let the wheel choose who answers, presents or goes first. A visible spin settles it faster than picking yourself, and nobody argues the order was personal. For a class list you reuse, the [random name picker classroom](/classroom-random-name-picker/) opens with a roster loaded and elimination mode on."
         },
         {
           "title": "Raffles and prize draws",
