@@ -96,6 +96,8 @@ export type WheelToolProps = {
   /** Which modes the visitor can pick; null hides the switch and locks the mode. */
   modes?: Array<"entries" | "range"> | null;
   defaultMode?: "entries" | "range";
+  /** Where the after-spin select starts; a classroom preset ships elimination on. */
+  defaultAfterSpin?: "normal" | "remove-winner" | "count";
   showCount?: boolean;
   showShare?: boolean;
   fairLine?: string;
@@ -154,6 +156,7 @@ export function WheelTool({
   defaultMax = 100,
   modes = ["entries", "range"],
   defaultMode = "entries",
+  defaultAfterSpin = "normal",
   showCount = true,
   showShare = true,
   fairLine,
@@ -162,7 +165,7 @@ export function WheelTool({
   const [entriesRaw, setEntriesRaw] = useState(defaultEntries);
   const [minRaw, setMinRaw] = useState(String(defaultMin));
   const [maxRaw, setMaxRaw] = useState(String(defaultMax));
-  const [afterSpin, setAfterSpin] = useState<AfterSpin>("normal");
+  const [afterSpin, setAfterSpin] = useState<AfterSpin>(defaultAfterSpin);
   const eliminate = afterSpin === "remove-winner";
   const [removed, setRemoved] = useState<Set<string>>(new Set());
   const [wins, setWins] = useState<Record<string, number>>({});

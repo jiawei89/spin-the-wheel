@@ -704,6 +704,17 @@
       "navLabel": "Custom Wheel Guide",
       "lastModified": "2026-12-16",
       "canonical": "/custom-wheel/"
+    },
+    {
+      "path": "/classroom-random-name-picker/",
+      "contentKey": "classroom-random-name-picker",
+      "role": "tool_variant",
+      "title": "Random Name Picker for Classroom – Fair Student Wheel",
+      "description": "Pick students fairly in class with a preloaded classroom name wheel. Elimination mode means no repeats, every pick is verifiable, and it's free.",
+      "index": true,
+      "navLabel": "Classroom Name Picker",
+      "lastModified": "2026-12-17",
+      "canonical": "/classroom-random-name-picker/"
     }
   ],
   "nav": [
@@ -727,6 +738,10 @@
         {
           "label": "Preset Wheels",
           "href": "/wheels/"
+        },
+        {
+          "label": "Classroom Name Picker",
+          "href": "/classroom-random-name-picker/"
         },
         {
           "label": "Animal Wheel",
@@ -2658,6 +2673,10 @@
         {
           "label": "Random Name Picker",
           "href": "/random-name-picker/"
+        },
+        {
+          "label": "Classroom Name Picker",
+          "href": "/classroom-random-name-picker/"
         },
         {
           "label": "Random Team Generator",
