@@ -69,6 +69,84 @@
       ]
     },
     {
+      "id": "auto-answer",
+      "title": "What automatic name picking is: the one-sentence answer first",
+      "callout": "An automatic name picker takes the list you paste, draws for you — you never nudge, memorise or hand out names yourself — and shows the winner instantly. The wheel on this page is one: paste your names, click Spin, and with Remove the winner on it works through the whole list without repeating anyone.",
+      "body": "Everything runs in your browser: the list never leaves your device, each spin draws with the browser's cryptographic random number generator, and the result appears under the wheel the moment the spin ends."
+    },
+    {
+      "id": "auto-record",
+      "title": "A real automatic draw on this page: the date, the list and a result you can re-check",
+      "body": "This record is real. On 17 Dec 2026 the eight names below were pasted into this page's wheel with Remove the winner switched on, and the wheel was spun eight times in a row — one automatic draw per spin. It drew every name exactly once: no repeats, no skips. You can re-check it yourself, because the same eight names ship preloaded in the wheel at the top of this page: set Remove the winner and spin eight times.",
+      "table": {
+        "caption": "Full record — one automatic draw with dedupe on (17 Dec 2026)",
+        "columns": ["Pick", "Name drawn", "Names left before the pick"],
+        "rows": [
+          { "cells": [1, "Ben", 8] },
+          { "cells": [2, "Grace", 7] },
+          { "cells": [3, "Elif", 6] },
+          { "cells": [4, "Hugo", 5] },
+          { "cells": [5, "Farid", 4] },
+          { "cells": [6, "Cara", 3] },
+          { "cells": [7, "Ava", 2] },
+          { "cells": [8, "Deep", 1] }
+        ]
+      }
+    },
+    {
+      "id": "auto-vs-manual",
+      "title": "Automatic picking vs clicking spin by hand: how dedupe guarantees no repeats",
+      "body": "Both ways use the same wheel and the same fair draw. The difference is what happens to the winner after the spin — and that one setting decides whether a name can come back.",
+      "items": [
+        {
+          "title": "Automatic with Remove the winner:",
+          "body": "Each winner leaves the wheel as soon as it is drawn, so later spins can only land on names still in. The tool cannot repeat anyone — with eight names, the eighth spin has exactly one name left and must land on it. You never track who has already gone; the wheel does it."
+        },
+        {
+          "title": "Clicking by hand with Keep all options:",
+          "body": "Every spin redraws the full list independently, so repeats are normal and expected. That is right for one-off picks, but it means a person has to remember who was called — and that memory step is where manual picking breaks down in front of a class."
+        },
+        {
+          "title": "Where the no-repeat guarantee comes from:",
+          "body": "Not from a rule checked afterwards: removing the winner rebuilds the wheel itself, so the next draw physically cannot land on a name that is out. It stays the same cryptographic draw each time, just over a shrinking list."
+        }
+      ]
+    },
+    {
+      "id": "auto-or-manual",
+      "title": "When to pick automatically with dedupe, and when to keep every spin independent",
+      "body": "The setting is already on the wheel, just under it. Match it to the job before the first spin.",
+      "table": {
+        "caption": "Which after-spin mode fits which job",
+        "columns": ["The job", "Set the wheel to", "Why"],
+        "rows": [
+          { "cells": ["Work through a whole roster — roll call, presentation order, everyone once", "Remove the winner", "The wheel cannot call anyone twice until every name still in has been drawn once."] },
+          { "cells": ["One-off picks where repeats are fine — who goes first, which film tonight", "Keep all options", "Each spin redraws the whole list independently, so the odds stay 1-in-N every time."] },
+          { "cells": ["Reproduce this page's automatic record", "Remove the winner, then spin eight times", "Each winner leaves automatically; the eight-spin run in the record above is what comes out."] }
+        ]
+      }
+    },
+    {
+      "id": "auto-faq",
+      "title": "Automatic picking FAQ: is it fair, and can you choose how many to draw?",
+      "body": "Two questions come up every time a wheel picks for a group.",
+      "items": [
+        {
+          "title": "Is an automatic pick fair?",
+          "body": "Yes — fairness does not depend on who presses the button. Each spin draws from your browser's cryptographic random number generator, and with Remove the winner on, every name still in holds an equal slice. The full explanation lives on [Is the wheel random?](/randomness/)."
+        },
+        {
+          "title": "Can you specify how many names to draw?",
+          "body": "You set it by drawing: with Remove the winner on, spinning N times draws N different names, and after N spins nobody is left. The record above is that run at eight. If the job is whole teams at once rather than one name per pick, the [random team generator](/random-team-generator/) splits the same pasted list in one click."
+        }
+      ]
+    },
+    {
+      "id": "auto-back-to-tool",
+      "title": "Back to the tool: paste your list and try one automatic draw",
+      "body": "The wheel at the top of this page is ready to run: it ships with the eight names from the record above and Remove the winner already on, so your first spin is an automatic draw. Paste your own list over them when you want it for real. Teaching a whole class period where every student gets exactly one turn? The [random name picker classroom](/classroom-random-name-picker/) preset opens with a class roster loaded and elimination mode on."
+    },
+    {
       "id": "how-it-works",
       "title": "Spin the wheel of names: how it works",
       "body": "Three short steps, and the pick is done. The wheel is drawn from your list, so what you see is exactly what can win.",
@@ -152,7 +230,7 @@
     {
       "id": "start-spinning",
       "title": "Ready to pick? Spin the wheel",
-      "body": "Paste your names into the wheel on the home page, click Spin once, and the wheel lands one fair winner. Spin again as often as you need — every draw is independent, and the list never leaves your device."
+      "body": "Paste your names into the wheel at the top of this page, click Spin once, and the wheel lands one fair winner. Spin again as often as you need — every draw is independent, and the list never leaves your device."
     }
   ],
   "faq": [
