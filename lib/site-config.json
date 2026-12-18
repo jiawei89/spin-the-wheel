@@ -715,6 +715,17 @@
       "navLabel": "Classroom Name Picker",
       "lastModified": "2026-12-17",
       "canonical": "/classroom-random-name-picker/"
+    },
+    {
+      "path": "/decision-wheel/",
+      "contentKey": "decision-wheel",
+      "role": "tool_variant",
+      "title": "Decision Wheel – Let the Wheel Decide | Spin the Wheel",
+      "description": "A fair decision wheel with editable options: spin, remove the picked one, spin again until one answer is left. Food, yes/no and custom wheels compared.",
+      "index": true,
+      "navLabel": "Decision Wheel",
+      "lastModified": "2026-12-18",
+      "canonical": "/decision-wheel/"
     }
   ],
   "nav": [
@@ -746,6 +757,10 @@
         {
           "label": "Animal Wheel",
           "href": "/wheels/animal/"
+        },
+        {
+          "label": "Decision Wheel",
+          "href": "/decision-wheel/"
         },
         {
           "label": "Number Wheel",
@@ -2673,6 +2688,10 @@
         {
           "label": "Random Name Picker",
           "href": "/random-name-picker/"
+        },
+        {
+          "label": "Decision Wheel",
+          "href": "/decision-wheel/"
         },
         {
           "label": "Classroom Name Picker",

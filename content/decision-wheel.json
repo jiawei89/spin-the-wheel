@@ -1,0 +1,95 @@
+{
+  "title": "Decision Wheel – Let the Wheel Decide | Spin the Wheel",
+  "description": "A fair decision wheel with editable options: spin, remove the picked one, spin again until one answer is left. Food, yes/no and custom wheels compared.",
+  "h1": "Decision Wheel – Let the Wheel Decide",
+  "heroText": "You have the options. You just can't pick one. The decision wheel on this page is loaded and ready to spin — and because the wheel picks instead of you, the result is trusted and nobody in the room can be blamed for it. It runs entirely in your browser: no sign-up, no quota, and your list never leaves your device. Edit any option below before your first spin, or spin as-is.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "why-a-wheel",
+      "title": "Why hand the decision to a wheel",
+      "body": "A group can argue about four restaurants for twenty minutes and end no closer than it started. The problem is not a lack of good options — it is that any choice a person makes can be second-guessed. When the wheel picks, the choice is the wheel's, the spin is visibly fair, and the argument ends where it should have started: at the result. That is the whole value of a decision wheel — it trades a debate you can't win for a spin everyone accepts."
+    },
+    {
+      "id": "the-wheel-on-this-page",
+      "title": "The wheel is already set up for decisions",
+      "body": "The tool on this page arrives with a decision wheel preset: named options a group would actually be choosing between, loaded and ready to spin. Nothing needs configuring before your first turn — but nothing is locked either. Edit any option in place, delete one that doesn't apply, or add your own until the list matches the decision in front of you. Then spin."
+    },
+    {
+      "id": "how-to-decide",
+      "title": "How to decide: spin, remove, spin again",
+      "body": "One spin answers \"which one right now?\" — but a decision wheel can narrow a whole candidate list down to a single answer in one session. The workflow is three moves, and here it is with the preset's kind of options so you can see the output as it happens:",
+      "items": [
+        {
+          "title": "Spin for a fair pick",
+          "body": "Suppose your list is Movie night, Board games, Try that new ramen place, Stay in. Press spin. The wheel lands on one of them — say, Board games — drawn by your browser's cryptographic random function, so the pick is genuinely even."
+        },
+        {
+          "title": "Remove the picked option",
+          "body": "Delete Board games from the list right where it sits. In elimination mode, a removed option stays out of every later spin — it cannot come back by accident."
+        },
+        {
+          "title": "Spin again until one is left",
+          "body": "Spin, remove, repeat: the list shrinks to three, then two, then one. The last option standing is your answer — reached fairly, one elimination at a time, with the whole room having watched every spin."
+        }
+      ]
+    },
+    {
+      "id": "food-decisions",
+      "title": "The lunch call: a food decision wheel",
+      "body": "The most common decision a wheel settles is what to eat. When a group cannot converge on a meal or a restaurant, swap the preset options for the dishes or places you are actually weighing and let the spins do the settling — the workflow above works exactly the same on a food list. For a ready-made food wheel with meal options already loaded, use the [what to eat wheel](/wheels/what-to-eat/)."
+    },
+    {
+      "id": "wheel-or-yes-no",
+      "title": "Decision wheel or yes/no wheel?",
+      "body": "Both wheels settle things with a spin; they differ in what they are weighing. A yes/no wheel answers one fixed question — do it or don't — with two possible outcomes. A decision wheel takes any number of named options and weighs them one spin at a time, so it fits when the question is \"which one?\" rather than \"yes or no?\". If your question really is a single yes-or-no, the [yes/no wheel preset](/wheels/yes-no/) is the shorter path; the [yes/no wheel page](/yes-no-wheel/) explains that variant in full."
+    },
+    {
+      "id": "questions",
+      "title": "Decisions this wheel fits",
+      "body": "Any \"which one?\" with a short list of named options is wheel material. Four situations cover most spins made on this page.",
+      "items": [
+        {
+          "title": "Where to go",
+          "body": "Restaurants, neighborhoods, weekend destinations — list the candidates, spin until one survives."
+        },
+        {
+          "title": "What to watch",
+          "body": "Four shows queued, no agreement in the room: put the titles on the wheel and let the last one standing be tonight's pick."
+        },
+        {
+          "title": "Which task first",
+          "body": "When every chore on the list is someone's least favourite, the wheel decides the order without anyone volunteering anyone else."
+        },
+        {
+          "title": "Who picks tonight's plan",
+          "body": "Put the names in instead of the options, and the wheel chooses whose turn it is to choose."
+        }
+      ]
+    },
+    {
+      "id": "your-own-wheel",
+      "title": "Make a wheel from your own options",
+      "body": "If you keep making the same kind of decision, replace the preset with your own list in the site's [wheel spinner](/custom-wheel/) — the guide there walks through editing entries in place and building a wheel from scratch. Your wheel saves locally for reuse, so tomorrow's lunch call (or roll call, or raffle) is one load away. It is one of many presets and builds in the site's [wheel library](/wheels/), which runs from the yes/no wheel to an [animal wheel](/wheels/animal/)."
+    },
+    {
+      "id": "spin-now",
+      "title": "Your answer is one spin away",
+      "body": "The decision wheel is set up and waiting on this page — settle the question now."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I bring back an option I removed?",
+      "answer": "Yes. Type it back into the list (or edit an existing entry) before your next spin — nothing is permanently deleted until you close the tab."
+    },
+    {
+      "question": "Does it work with a group watching?",
+      "answer": "That is what it is built for. The spin is large and visible, the result announces itself, and the wheel can go fullscreen so a whole room can watch the pick happen."
+    },
+    {
+      "question": "Can the wheel pick the same option twice in a row?",
+      "answer": "Only if you let it. On a normal spin every remaining option is in play each time, so repeats can happen — but in elimination mode you remove each pick before spinning again, so nothing comes up twice within a session."
+    }
+  ]
+}

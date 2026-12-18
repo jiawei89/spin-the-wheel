@@ -5,6 +5,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import ClassroomRandomNamePickerPage from "./ClassroomRandomNamePickerPage";
+import DecisionWheelPage from "./DecisionWheelPage";
 import HomePage from "./HomePage";
 import { ContactPage } from "./ContactPage";
 import { CustomWheelPage } from "./CustomWheelPage";
@@ -48,6 +49,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/classroom-random-name-picker/": ClassroomRandomNamePickerPage,
   "/contact/": ContactPage,
   "/custom-wheel/": CustomWheelPage,
+  "/decision-wheel/": DecisionWheelPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/random-name-picker/": RandomNamePickerPage,

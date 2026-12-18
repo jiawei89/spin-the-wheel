@@ -77,7 +77,7 @@
     },
     {
       "question": "Can I change Yes and No to my own options?",
-      "answer": "This preset is fixed to Yes and No. For your own labels, open the homepage builder, paste your two options as a list, and spin that wheel instead."
+      "answer": "This preset is fixed to Yes and No. For your own labels, open the homepage builder, paste your two options as a list, and spin that wheel instead. When the question has more than two options, the [decision wheel](/decision-wheel/) takes a whole list and removes each pick until one answer remains."
     },
     {
       "question": "Does it work on a phone?",
