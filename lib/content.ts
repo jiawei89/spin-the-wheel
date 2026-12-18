@@ -65,6 +65,10 @@ export type PageSection = {
   /** Definition-style short answer, rendered as a distinct block under the h2. */
   callout?: string;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Extra ids this section answers to: frozen anchors an earlier copy
+   *  version published (other pages link to them) that a later reorganisation
+   *  renamed away. Rendered as hidden jump targets inside the section. */
+  anchors?: string[];
 };
 
 export type PageContent = {
@@ -76,6 +80,8 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** Extra ids the FAQ section answers to (same purpose as PageSection.anchors). */
+  faqAnchors?: string[];
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
