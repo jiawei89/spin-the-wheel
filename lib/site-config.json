@@ -726,6 +726,17 @@
       "navLabel": "Decision Wheel",
       "lastModified": "2026-12-18",
       "canonical": "/decision-wheel/"
+    },
+    {
+      "path": "/random-letter-generator/",
+      "contentKey": "random-letter-generator",
+      "role": "tool_variant",
+      "title": "Random Letter Generator | Spin the Wheel",
+      "description": "Spin the letter wheel to pick a random letter A–Z or your own set. Remove confusing letters, edit the wheel on the spot, and see an equal-chance result.",
+      "index": true,
+      "navLabel": "Letter Generator",
+      "lastModified": "2026-12-18",
+      "canonical": "/random-letter-generator/"
     }
   ],
   "nav": [
@@ -773,6 +784,10 @@
         {
           "label": "Number Generator",
           "href": "/random-number-generator/"
+        },
+        {
+          "label": "Letter Generator",
+          "href": "/random-letter-generator/"
         },
         {
           "label": "Umamusume Wheel",
@@ -2702,10 +2717,14 @@
           "href": "/random-team-generator/"
         },
         {
-          "label": "Number Generator",
-          "href": "/random-number-generator/"
-        }
-      ]
+   "label": "Number Generator",
+   "href": "/random-number-generator/"
+  },
+  {
+   "label": "Letter Generator",
+   "href": "/random-letter-generator/"
+  }
+ ]
     },
     {
       "title": "Preset Wheels",

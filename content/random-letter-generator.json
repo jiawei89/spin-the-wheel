@@ -1,0 +1,123 @@
+{
+  "title": "Random Letter Generator | Spin the Wheel",
+  "description": "Spin the letter wheel to pick a random letter A–Z or your own set. Remove confusing letters, edit the wheel on the spot, and see an equal-chance result.",
+  "h1": "Random Letter Generator",
+  "heroText": "The letter wheel below is already set with A–Z: one spin lands on one visible random alphabet letter that the whole room can read. Edit the set on the spot, spin as often as you like — no sign-in, no quota, and the draw runs entirely in your browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "three-steps",
+      "title": "Three steps to a letter",
+      "body": "The wheel at the top of this page does one job, and it takes three moves.",
+      "items": [
+        {
+          "title": "Open the wheel",
+          "body": "It arrives preset with all 26 letters of the alphabet, nothing to configure. If A–Z is what you need, you are already ready."
+        },
+        {
+          "title": "Spin once",
+          "body": "Press the centre of the wheel. It spins for a few seconds with sound, so everyone watching can follow it to the stop."
+        },
+        {
+          "title": "Read the letter",
+          "body": "The pointer lands on one letter, shown large for the room to see. Spin again for the next draw — each spin is independent and ready the moment the last one ends."
+        }
+      ]
+    },
+    {
+      "id": "edit-the-set",
+      "title": "Edit the letter set on the spot",
+      "body": "The full alphabet is only a starting point. Every change you make redraws the wheel instantly, and each entry you keep gets an equal slice.",
+      "items": [
+        {
+          "title": "Keep the full A–Z",
+          "body": "Leave it as it is and every letter from A to Z stays in the running."
+        },
+        {
+          "title": "Remove the confusing ones",
+          "body": "In a classroom, an I can read as a lowercase l and an O as a zero. Delete the letters that will cause arguments and the wheel rebuilds without them."
+        },
+        {
+          "title": "Narrow to a range",
+          "body": "Teaching only the first half of the alphabet? Trim to A–M, or any stretch you need, and the wheel matches your lesson."
+        },
+        {
+          "title": "Type your own set",
+          "body": "Any characters work as entries — letters, digraphs like SH and CH, whatever your activity calls for. Type them in and spin."
+        }
+      ]
+    },
+    {
+      "id": "example-results",
+      "title": "What a spin looks like",
+      "body": "Three real setups and the kind of result each one produces.",
+      "items": [
+        {
+          "title": "Full A–Z set",
+          "body": "Twenty-six equal slices, and the pointer stops on something like Q — any of the 26 letters is as likely as any other."
+        },
+        {
+          "title": "Trimmed set without confusing letters",
+          "body": "Take out I and O and the wheel shows 24 slices. The result might be R — a letter nobody has to squint at to read aloud."
+        },
+        {
+          "title": "Custom range",
+          "body": "Set A–M for a phonics drill and the wheel holds just those 13 letters. A result like G is exactly what the lesson asked for."
+        }
+      ]
+    },
+    {
+      "id": "where-it-fits",
+      "title": "Where a random letter picker fits",
+      "body": "A random letter generator earns its keep anywhere a letter — not a name or a number — is the pick.",
+      "items": [
+        {
+          "title": "Party and word games",
+          "body": "Draw the starting letter for a scavenger hunt, a category round, or a name-game tiebreaker, in front of the players."
+        },
+        {
+          "title": "Classroom letter of the day",
+          "body": "Spin the letter of the day, then run spelling drills off it. Trimming the wheel to the letters your class has covered keeps the draw inside the lesson."
+        },
+        {
+          "title": "Draws and raffles",
+          "body": "When tickets or entrants are labelled by letter, spin for the winning letter instead of maintaining a separate name or number list. If the labels are names or numbers, the [random name picker](/random-name-picker/) and the [random number wheel](/random-number-wheel/) are the same wheel set up for those."
+        }
+      ]
+    },
+    {
+      "id": "fairness",
+      "title": "Every letter gets an equal chance",
+      "body": "The wheel engine gives every entry in the current set the same probability of winning, and the draw comes from your browser's cryptographic random source — the same class of generator used to create encryption keys, computed in your tab rather than on a server. The [randomness page](/randomness/) publishes the method and the results of a 100,000-spin audit, so you can check the long-run spread yourself instead of taking our word for it."
+    },
+    {
+      "id": "back-to-wheel",
+      "title": "Your letter is one spin away",
+      "body": "The letter wheel is waiting at the top of this page, still set the way you left it. Head back up and spin again for your next letter.",
+      "items": [
+        {
+          "title": "Spin the letter wheel again",
+          "body": "Return to the wheel at the top of this page and press spin."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How is this different from the letters wheel in the presets?",
+      "answer": "The [letters preset](/wheels/letters/) is the same wheel saved with the standard A–Z set, one click from the [wheel library](/wheels/). This page gives you the same tool with the alphabet already loaded and the letter-specific editing — trimming confusing letters, narrowing to a range, typing custom entries — done right here."
+    },
+    {
+      "question": "How do I remove letters from the wheel?",
+      "answer": "Open the entry list next to the wheel and delete any letter you do not want; the wheel redraws the moment you do. Deleting I and O is the common classroom move, but any entry can come out the same way."
+    },
+    {
+      "question": "Can the same letter come up twice?",
+      "answer": "Yes. Each spin is independent, so a letter can win again on the next spin. If you need every letter to come up exactly once — spelling-bee style — use the wheel's remove-winner mode, which takes the landed letter out before the next round."
+    },
+    {
+      "question": "Can the wheel hold characters that are not English letters?",
+      "answer": "Yes. Entries are just text, so accented letters, digraphs like SH and CH, or characters from other alphabets all work. Type the set you need and the wheel treats each entry the same as any letter of the alphabet."
+    }
+  ]
+}

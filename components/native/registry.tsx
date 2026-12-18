@@ -11,6 +11,7 @@ import { ContactPage } from "./ContactPage";
 import { CustomWheelPage } from "./CustomWheelPage";
 import { PricingPage } from "./PricingPage";
 import { PrivacyPage } from "./PrivacyPage";
+import RandomLetterGeneratorPage from "./RandomLetterGeneratorPage";
 import RandomNamePickerPage from "./RandomNamePickerPage";
 import RandomNumberGeneratorPage from "./RandomNumberGeneratorPage";
 import RandomNumberWheelPage from "./RandomNumberWheelPage";
@@ -52,6 +53,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/decision-wheel/": DecisionWheelPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
+  "/random-letter-generator/": RandomLetterGeneratorPage,
   "/random-name-picker/": RandomNamePickerPage,
   "/random-number-generator/": RandomNumberGeneratorPage,
   "/random-number-wheel/": RandomNumberWheelPage,
