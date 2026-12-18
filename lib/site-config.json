@@ -687,11 +687,11 @@
       "path": "/wheels/animal/",
       "contentKey": "wheels-animal",
       "role": "tool_variant",
-      "title": "Animal Wheel Spinner – Random Animal Picker | Spin the Wheel",
-      "description": "Spin an animal wheel spinner with a built-in, editable list of common animals. Free random animal picker for classroom games and family play – no account needed.",
+      "title": "Animal Wheel – Random Animal Generator & Picker | Spin the Wheel",
+      "description": "Spin the animal wheel — a random animal generator with ten editable animals, cat to owl. Free animal spinner for class games and family play, no account.",
       "index": true,
       "navLabel": "Animal Wheel",
-      "lastModified": "2026-12-14",
+      "lastModified": "2026-12-18",
       "canonical": "/wheels/animal/"
     },
     {
