@@ -49,6 +49,9 @@ export function PresetPageBody({
         className={isClosing ? "closing" : "notes"}
         aria-labelledby={headingId}
       >
+        {(section.anchors ?? []).map((anchor) => (
+          <span key={anchor} id={anchor} aria-hidden="true" className="anchor-target" />
+        ))}
         <h2 id={headingId}>{richCopy(section.title)}</h2>
         {section.body && <p className="notes-lede">{richCopy(section.body)}</p>}
         {steps && (
@@ -123,6 +126,9 @@ export function PresetPageBody({
 
         {faq.length > 0 && (
           <section className="notes faq" aria-labelledby={`${headingIdPrefix}-faq`}>
+            {(content.faqAnchors ?? []).map((anchor) => (
+              <span key={anchor} id={anchor} aria-hidden="true" className="anchor-target" />
+            ))}
             <h2 id={`${headingIdPrefix}-faq`}>Frequently asked questions</h2>
             <dl className="faq-list">
               {faq.map((qa) => (

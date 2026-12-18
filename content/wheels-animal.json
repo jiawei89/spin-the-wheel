@@ -7,6 +7,7 @@
   "sections": [
     {
       "id": "animal-wheel",
+      "anchors": ["whats-on-the-wheel"],
       "title": "The animal wheel, ready from the first screen",
       "body": "An animal wheel spinner is an online wheel pre-loaded with common animals that picks one at random when you spin. As a random animal picker it answers the moment you need a creature for a game, a writing prompt or a lesson. Every segment carries an animal's name, so the room can read along as it turns — one reason people also call it an animal name wheel. The built-in list holds cat, dog, elephant, tiger, panda, dolphin, lion, penguin, kangaroo and owl before you touch anything; open the editor to read the full list segment by segment."
     },
@@ -61,6 +62,7 @@
     },
     {
       "id": "where-to-use",
+      "anchors": ["classroom-games"],
       "title": "Where to use it: classroom, games, drawing lots",
       "body": "A wheel of animals covers a whole lesson or a whole party with almost no preparation — and because the wheel picks an animal rather than a person, nobody stands alone in front of the result. If the spin produces a task for everyone — name it, mimic it, answer together — the outcome belongs to the room.",
       "items": [
@@ -80,15 +82,18 @@
     },
     {
       "id": "fairness",
+      "anchors": ["gentle-spinning"],
       "title": "Fairness: every animal has the same chance",
       "body": "Each animal occupies an equal slice of the wheel, and the winner is drawn with the browser's cryptographic random function (crypto.getRandomValues), not a repeating pattern. One spin, one fair result: no animal is weighted, no spin is remembered, and nothing about your wheel leaves the page. That is what makes it a real random animal picker rather than a demo."
     },
     {
       "id": "spin-now",
+      "anchors": ["back-to-tool"],
       "title": "Back to the animal wheel",
       "body": "The wheel is waiting at the top of this page with its animals already in place — spin it and see what the pointer lands on. If you want a different kind of draw, the [wheel library](/wheels/) has presets for every occasion, from the [truth or dare wheel](/wheels/truth-or-dare/) for party games to the [random team generator](/random-team-generator/) for splitting a roster. And when the question is not which animal but which of several options to go with, the [decision wheel](/decision-wheel/) spins a list down to one answer."
     }
   ],
+  "faqAnchors": ["what-is"],
   "faq": [
     {
       "question": "Does it work on a phone?",
