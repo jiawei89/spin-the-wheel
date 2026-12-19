@@ -3,7 +3,7 @@ import { siteConfig } from "@/lib/site-config";
 import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import content from "@/content/pricing.json";
-import { PLUS_INTRO_OFFER, PLUS_ANNUAL_OFFER } from "@/lib/plus-offer";
+import { plusMonthlyAfterIntro, PLUS_ANNUAL_OFFER } from "@/lib/plus-offer";
 import { CheckoutReturn } from "@/components/native/CheckoutReturn";
 
 type PlanKind = "free" | "plus" | "plus-annual";
@@ -42,10 +42,23 @@ export function PricingPage() {
             <ul className="plans">
               {planItems.map((item) => {
                 const kind = planKindFor(item.title);
-                const offer = kind === "free" ? null : kind === "plus" ? PLUS_INTRO_OFFER : PLUS_ANNUAL_OFFER;
+                const offer = kind === "free" ? null : kind === "plus" ? plusMonthlyAfterIntro() : PLUS_ANNUAL_OFFER;
+                // The contract's exact price per plan, with its billing
+                // period: Free $0; Plus $5/month; Plus $48/year (billed
+                // yearly), the yearly price beside the monthly one.
+                const price =
+                  kind === "free"
+                    ? { amount: "$0", period: null as string | null }
+                    : kind === "plus"
+                      ? { amount: "$5", period: "/month" }
+                      : { amount: "$48", period: "/year" };
                 return (
                   <li className={`plan-card${kind !== "free" ? " plan-card-paid" : ""}`} key={item.title}>
                     <strong>{richCopy(item.title)}</strong>
+                    <p className="plan-price">
+                      <span className="plan-amount">{price.amount}</span>
+                      {price.period ? <span className="plan-period">{price.period}</span> : null}
+                    </p>
                     <p>{richCopy(item.body)}</p>
                     {kind !== "free" && offer ? (
                       <>
