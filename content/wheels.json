@@ -31,7 +31,13 @@
         },
         {
           "title": "Swap to a custom wheel when your entries differ",
-          "body": "If your options are your own, paste them into the main wheel. For numbers of your own choosing, the [random number wheel](/random-number-wheel/) takes any range you set, and the [custom range wheel](/wheels/custom-range/) is the preset version of the same job. For names, use the [random name picker](/random-name-picker/), or the [random name picker classroom](/classroom-random-name-picker/) when the list is a class roster and every student needs exactly one turn. For fair groups out of one list, the [random team generator](/random-team-generator/) splits it for you. For letters — a trimmed alphabet or a set you type yourself — the [random letter generator](/random-letter-generator/) is the same wheel with the letter set editable."
+          "body": "If your options are your own, paste them into the main wheel.",
+          "bullets": [
+            "For numbers of your own choosing, the [random number wheel](/random-number-wheel/) takes any range you set, and the [custom range wheel](/wheels/custom-range/) is the preset version of the same job.",
+            "For names, use the [random name picker](/random-name-picker/), or the [random name picker classroom](/classroom-random-name-picker/) when the list is a class roster and every student needs exactly one turn.",
+            "For fair groups out of one list, the [random team generator](/random-team-generator/) splits it for you.",
+            "For letters — a trimmed alphabet or a set you type yourself — the [random letter generator](/random-letter-generator/) is the same wheel with the letter set editable."
+          ]
         }
       ]
     },
