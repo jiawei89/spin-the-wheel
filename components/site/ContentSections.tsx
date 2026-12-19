@@ -71,6 +71,13 @@ export function ContentSections({
                   <li key={step.title}>
                     <strong>{step.title}</strong>
                     <p>{richCopy(step.body)}</p>
+                    {step.bullets && step.bullets.length > 0 && (
+                      <ul className="sublist">
+                        {step.bullets.map((bullet) => (
+                          <li key={bullet}>{richCopy(bullet)}</li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ol>

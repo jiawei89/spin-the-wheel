@@ -64,7 +64,7 @@ export type PageSection = {
   table?: PageTable;
   /** Definition-style short answer, rendered as a distinct block under the h2. */
   callout?: string;
-  steps?: { title: string; body: string; image?: PageImage }[];
+  steps?: { title: string; body: string; image?: PageImage; bullets?: string[] }[];
   /** Extra ids this section answers to: frozen anchors an earlier copy
    *  version published (other pages link to them) that a later reorganisation
    *  renamed away. Rendered as hidden jump targets inside the section. */
@@ -190,7 +190,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body), bullets: item.bullets?.map((bullet) => sanitizeProse(bullet)) })),
-      steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
+      steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body), bullets: step.bullets?.map((bullet) => sanitizeProse(bullet)) })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
