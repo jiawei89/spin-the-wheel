@@ -48,7 +48,8 @@
           "bullets": [
             "For picking one student at a time, the [random name picker](/random-name-picker/) is the lighter tool.",
             "For a whole lesson of no-repeat roll call the [classroom random name picker](/classroom-random-name-picker/) is the one with elimination mode on.",
-            "For a random animal in class games the [animal wheel spinner](/wheels/animal/) is the one to open."
+            "For a random animal in class games the [animal wheel spinner](/wheels/animal/) is the one to open.",
+            "To show the draw spinning on a real wheel first, the [wheel of names](/random-name-picker/) view is the visual pick-one tool."
           ],
           "title": "Classroom groups:"
         },
