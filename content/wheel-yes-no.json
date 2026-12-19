@@ -64,6 +64,83 @@
           "body": "You need a yes or a no, not a streak or a tally. A fixed two-slice wheel gives exactly that."
         }
       ]
+    },
+    {
+      "id": "fair-answer",
+      "title": "The direct answer: is one yes or no spin fair, and why",
+      "body": "Yes. On this page a yes or no spin the wheel draw is one cryptographic pick between two slices of exactly equal size, made on your own device, so Yes and No each hold a one-in-two chance on every spin — and no spin remembers the one before it. The table states the odds per spin and what a fair run of thirty should average.",
+      "tableHead": ["Outcome", "Chance per spin", "Expected in 30 spins"],
+      "rows": [
+        ["Yes", "1 in 2 (50%)", "15"],
+        ["No", "1 in 2 (50%)", "15"]
+      ]
+    },
+    {
+      "id": "raw-record",
+      "title": "The raw record: 30 consecutive spins of the yes or no spinner",
+      "body": "We loaded this page and ran the preset thirty times in a row — no stopping, no re-rolling, every result written down as it landed. The run totals sixteen Yes and fourteen No, against the fifteen-and-fifteen a perfect 50/50 split would give. The spin-by-spin record and the count table below let you check both numbers.",
+      "steps": [
+        {
+          "title": "Spins 1–10",
+          "body": "Yes · Yes · Yes · No · Yes · Yes · Yes · No · Yes · Yes"
+        },
+        {
+          "title": "Spins 11–20",
+          "body": "Yes · No · No · Yes · Yes · No · No · No · No · No"
+        },
+        {
+          "title": "Spins 21–30",
+          "body": "No · No · Yes · Yes · No · Yes · Yes · No · Yes · No"
+        },
+        {
+          "title": "The run in totals",
+          "body": "Sixteen Yes, fourteen No — each one spin from the expected fifteen — with the longest streak being seven No results in a row (spins 16–22). That much streaking is normal in a fair 30-spin run, not a sign of a loaded yes or no wheel."
+        }
+      ],
+      "tableHead": ["Answer", "Count", "Share of the run"],
+      "rows": [
+        ["Yes", "16", "53.3%"],
+        ["No", "14", "46.7%"],
+        ["Total", "30", "100%"]
+      ]
+    },
+    {
+      "id": "rerun-count-mode",
+      "title": "Rerun it yourself: switch to count mode and verify the record",
+      "body": "A published record is one sample, not something to take on trust. The site's preset wheel is two equal slices, cryptographic randomness on your device and one click per result — with a counting mode that logs the run as it lands. Thirty spins of your own take about two minutes and give you a second sample to set beside ours.",
+      "steps": [
+        {
+          "title": "Switch the mode",
+          "body": "Set \"After the spin\" to \"Keep and count wins\". The select sits in the panel next to the spin button — no menu to dig through."
+        },
+        {
+          "title": "Wheel spin yes or no, thirty times",
+          "body": "Press \"Spin the wheel\" thirty times. The page counts every wheel spin yes or no in one place: \"Spins completed here: 30\", with the running tally in the status line as \"Yes: 12 wins\" and \"No: 18 wins\"."
+        },
+        {
+          "title": "Compare",
+          "body": "Expect totals near 15 and 15, rarely exactly there. A run that lands 18–12 or 11–19 is still a fair wheel: short runs wander, and only very long runs settle towards 50/50."
+        }
+      ]
+    },
+    {
+      "id": "method-and-limits",
+      "title": "How the randomness works, and where it ends",
+      "body": "A spinning wheel yes or no page is only as fair as the draw behind it, so here is the method this site uses and the limits it will not talk around.",
+      "items": [
+        {
+          "title": "The method",
+          "body": "Every spin calls crypto.getRandomValues in your browser and reduces the result to one slice with rejection sampling, so no outcome is more likely than another. The draw runs entirely on your device — nothing is uploaded — and the [randomness page](/randomness/) documents the same engine the wheel of names uses."
+        },
+        {
+          "title": "What fair actually means",
+          "body": "Equal odds hold per spin, not per streak: after six Yes results in a row the next spin is still exactly 50/50. That is why the seven-No stretch in the record above is expected from a fair wheel, not evidence of bias."
+        },
+        {
+          "title": "The limits",
+          "body": "A page cannot prove its own randomness to you — which is exactly why the raw record ships with the count mode, so you can rerun it. And this fixed two-slice preset cannot be weighted: there is no setting anywhere on it that makes Yes or No more likely."
+        }
+      ]
     }
   ],
   "faq": [
