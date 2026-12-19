@@ -213,6 +213,7 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .steps p,.itemgrid p,.points p{color:var(--text-quiet);font-size:15px;margin-top:4px}
 .steps .sublist,.points .sublist{margin:8px 0 0;padding-left:18px;list-style:disc;display:grid;gap:4px}
 .steps .sublist li,.points .sublist li{color:var(--text-quiet);font-size:15px}
+.steps .sublist strong,.points .sublist strong{display:inline;font-family:inherit;font-size:inherit;font-weight:600;color:var(--text);margin-bottom:0}
 .faqlist{display:grid;gap:12px;margin-top:18px;max-width:var(--measure)}
 .faqlist details{background:var(--surface);border-radius:var(--radius);padding:14px 18px}
 .faqlist summary{cursor:pointer;font-weight:600;color:var(--text);min-height:24px}
