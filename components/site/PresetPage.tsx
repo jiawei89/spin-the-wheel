@@ -31,7 +31,8 @@ export function PresetPageBody({
   updated?: Updated | null;
 }) {
   const config = siteConfig;
-  const sections = content.sections;
+  const sections = content.sections.filter((s) => !s.afterFaq);
+  const afterFaqSections = content.sections.filter((s) => s.afterFaq);
   const faq = content.faq ?? [];
   const lastId = sections[sections.length - 1]?.id;
 
@@ -140,6 +141,7 @@ export function PresetPageBody({
             </dl>
           </section>
         )}
+        {afterFaqSections.map((section) => renderSection(section, 0))}
       </main>
       <SiteFooter config={config} />
     </>
