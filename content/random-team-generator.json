@@ -53,7 +53,7 @@
         }
       ],
       "table": {
-        "caption": "One real draw, recorded as it happened: 12 names, 3 teams",
+        "caption": "The example draw, team by team: 12 names dealt in draw order, 4 per team",
         "columns": ["Team", "Names drawn", "Size"],
         "rows": [
           { "cells": ["Team 1", "Grace, Kira, Hugo, Iris", "4"] },

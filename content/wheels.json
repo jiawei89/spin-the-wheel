@@ -443,7 +443,7 @@
     },
     {
       "question": "Can I put my own names or options on one of these wheels?",
-      "answer": "Yes. The presets are starting points, not limits. Paste your own list into the [random name picker](/random-name-picker/) for names, or set any minimum and maximum on the [custom range wheel](/wheels/custom-range/). The spinning result comes from the same fair random source on every wheel on the site."
+      "answer": "Yes. The presets are starting points, not limits. Open any preset, replace its entries with your own in the edit panel beside the wheel, and add or delete options until the list fits your decision. The spinning result comes from the same fair random source on every wheel on the site."
     },
     {
       "question": "Do I need to sign up or pay to spin these wheels?",
@@ -482,7 +482,7 @@
             "name": "Can I put my own names or options on one of these wheels?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Paste your own list into the random name picker or set a custom number range; every wheel uses the same fair random source."
+              "text": "Yes. Open any preset and replace its entries with your own in the edit panel beside the wheel; every wheel uses the same fair random source."
             }
           },
           {
