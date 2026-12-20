@@ -35,6 +35,35 @@
       "title": "How it works"
     },
     {
+      "callout": "Paste a list, choose the number of teams, and this random group generator splits everyone into balanced groups with no repeats.",
+      "body": "Worked example: one real draw of 12 names into 3 teams, recorded as it happened. Each team came out at exactly 4 — as balanced as 12 into 3 allows — and nobody landed twice. This is a single draw, not a fixed answer: press Redraw on your own list and the whole split is dealt again from scratch, so your teams will not match the ones below.",
+      "id": "grouping",
+      "items": [
+        {
+          "body": "Indirectly. You set the number of teams, and sizes balance themselves: 12 into 3 comes out 4, 4, 4, and 23 into 4 comes out 6, 6, 6 and 5. For groups of about a chosen size, set the team count to your list length divided by that size, rounded off.",
+          "title": "Can I control group size instead of team count?"
+        },
+        {
+          "body": "No. The draw shuffles the whole list once and deals each name out to exactly one team, so no name appears twice in the same split. Redrawing starts a fresh, independent draw.",
+          "title": "Are repeats possible within one draw?"
+        },
+        {
+          "body": "No. The list is shuffled with crypto-grade randomness before it is dealt, so being first or last in your paste changes nothing about which team a name lands on.",
+          "title": "Does the order of the list matter?"
+        }
+      ],
+      "table": {
+        "caption": "One real draw, recorded as it happened: 12 names, 3 teams",
+        "columns": ["Team", "Names drawn", "Size"],
+        "rows": [
+          { "cells": ["Team 1", "Grace, Kira, Hugo, Iris", "4"] },
+          { "cells": ["Team 2", "Fay, Liam, Cara, Ava", "4"] },
+          { "cells": ["Team 3", "Dan, Ben, Jack, Eli", "4"] }
+        ]
+      },
+      "title": "Random group generator: the short answer"
+    },
+    {
       "body": "The tool draws each assignment with crypto.getRandomValues, the random source browsers reserve for security-sensitive work, and the draw runs entirely on your device. No names are uploaded, no account is kept, and nothing about who was picked is recorded anywhere but your screen.",
       "id": "fairness",
       "title": "Why the split is fair"
