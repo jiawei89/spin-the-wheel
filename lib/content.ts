@@ -65,6 +65,9 @@ export type PageSection = {
   /** Definition-style short answer, rendered as a distinct block under the h2. */
   callout?: string;
   steps?: { title: string; body: string; image?: PageImage; bullets?: string[] }[];
+  /** Render this section after the page's FAQ block instead of in list order
+   *  (a growth record that orders 常见问题 before the closing section). */
+  afterFaq?: boolean;
   /** Extra ids this section answers to: frozen anchors an earlier copy
    *  version published (other pages link to them) that a later reorganisation
    *  renamed away. Rendered as hidden jump targets inside the section. */

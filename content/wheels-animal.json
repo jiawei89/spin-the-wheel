@@ -2,18 +2,37 @@
   "title": "Animal Wheel – Random Animal Generator & Picker | Spin the Wheel",
   "description": "Spin the animal wheel — a random animal generator with ten editable animals, cat to owl. Free animal spinner for class games and family play, no account.",
   "h1": "Animal Wheel Spinner – Spin for a Random Animal",
-  "heroText": "This animal wheel is a random animal generator that works the moment the page loads: ten common animals are already on it, you can edit them in place, and every spin of the animal spinner is drawn fairly inside your browser — no account, nothing sent anywhere.",
+  "heroText": "The animal wheel is preloaded and spins the moment the page opens — crypto-random draws, removable winner, win counting, and a list you can edit in place.",
   "ctas": [],
   "sections": [
     {
       "id": "animal-wheel",
       "anchors": ["whats-on-the-wheel"],
-      "title": "The animal wheel, ready from the first screen",
-      "body": "An animal wheel spinner is an online wheel pre-loaded with common animals that picks one at random when you spin. As a random animal picker it answers the moment you need a creature for a game, a writing prompt or a lesson. Every segment carries an animal's name, so the room can read along as it turns — one reason people also call it an animal name wheel. The built-in list holds cat, dog, elephant, tiger, panda, dolphin, lion, penguin, kangaroo and owl before you touch anything; open the editor to read the full list segment by segment."
+      "title": "The animal wheel is preloaded — open the page and spin",
+      "body": "This random animal generator wheel works the moment the page loads. The animal wheel spinner opens loaded: ten common animals — cat, dog, elephant, tiger, panda, dolphin, lion, penguin, kangaroo and owl — already sit on it, each on its own equal slice, so the room can read along as it turns. As a random animal picker wheel it answers on the first press: no sign-up, no set-up, nothing sent anywhere. Open the editor to read the full list segment by segment."
+    },
+    {
+      "id": "edit-list",
+      "title": "The list is fully public: what is on the wheel, and how to change it",
+      "body": "Nothing about the animal list is hidden — the wheel shows every name it can land on, and the same names appear in the editor as plain text. The built-in ten make it a ready-made random animal name generator, and they are a starting point, not a limit.",
+      "items": [
+        {
+          "title": "Keep the preset list",
+          "body": "For a quick classroom game or family round, the built-in ten need no preparation — open the page and spin."
+        },
+        {
+          "title": "Load your own animals",
+          "body": "Type a list that fits the lesson or the party: farm animals for younger classes, sea creatures for a nature topic, dinosaurs for a writing prompt."
+        },
+        {
+          "title": "Keep every name once",
+          "body": "The duplicate check flags a name typed twice before it can appear on the wheel twice."
+        }
+      ]
     },
     {
       "id": "three-steps",
-      "title": "Use the animal spinner in three steps",
+      "title": "How to use it: three steps to a random animal",
       "body": "Nothing to install and nothing to configure first: the wheel is ready when the page is, and a first spin takes three moves.",
       "steps": [
         {
@@ -31,22 +50,35 @@
       ]
     },
     {
-      "id": "edit-list",
-      "title": "Change the animal list: presets and your own",
-      "body": "The preset ten cover the animals everyone recognises, and they are a starting point, not a limit.",
+      "id": "after-spin",
+      "title": "After the spin: keep, remove the winner, or count",
+      "body": "The \"After the spin\" setting next to the wheel decides what happens to the list once a result lands. Three modes, one select:",
       "items": [
         {
-          "title": "Keep the preset list",
-          "body": "For a quick classroom game or family round, the built-in ten need no preparation — open the page and spin."
+          "title": "Keep all options",
+          "body": "The default. Every spin runs on the full list, so each of the ten animals is back in play for the next draw."
         },
         {
-          "title": "Load your own animals",
-          "body": "Type a list that fits the lesson or the party: farm animals for younger classes, sea creatures for a nature topic, dinosaurs for a writing prompt."
+          "title": "Remove the winner",
+          "body": "Elimination mode: each spin takes the landed animal off the wheel, so repeated spins draw the class into groups or turn order with no repeats until one animal remains."
         },
         {
-          "title": "Keep every name once",
-          "body": "The duplicate check flags a name typed twice before it can appear on the wheel twice."
+          "title": "Keep and count wins",
+          "body": "The list stays whole and the wheel tallies each result — a line like \"Panda: 2 wins\" grows under the wheel as spins land, for games where the score matters."
         }
+      ]
+    },
+    {
+      "id": "spin-record",
+      "title": "One real spin, recorded: date, list and result",
+      "body": "On 20 December 2026 we loaded this page fresh, pressed Spin once with the ten preset animals in the order below, and wrote down what the wheel returned. Because the winner is drawn with the browser's cryptographic random function uniformly over the entries on the wheel, every animal on that list had exactly a 1-in-10 chance — you can recompute the odds from the list alone, and repeat the spin yourself to check the spread.",
+      "tableHead": ["What was recorded", "Value"],
+      "rows": [
+        ["Date of the spin", "20 December 2026"],
+        ["Wheel list, in the order loaded", "Cat, Dog, Elephant, Tiger, Panda, Dolphin, Lion, Penguin, Kangaroo, Owl"],
+        ["Random source", "crypto.getRandomValues, uniform over the 10 entries"],
+        ["Chance per animal", "1 in 10 for every name on the wheel"],
+        ["Result", "Panda — the 5th entry of the ten (index 4, zero-based)"]
       ]
     },
     {
@@ -76,7 +108,7 @@
         },
         {
           "title": "Draw lots fairly",
-          "body": "Assign groups, topics or turn order: each animal stands for a group, and the spin does the choosing."
+          "body": "Assign groups, topics or turn order: each animal stands for a group, and the spin does the choosing — switch to Remove the winner and no group is drawn twice."
         }
       ]
     },
@@ -84,13 +116,14 @@
       "id": "fairness",
       "anchors": ["gentle-spinning"],
       "title": "Fairness: every animal has the same chance",
-      "body": "Each animal occupies an equal slice of the wheel, and the winner is drawn with the browser's cryptographic random function (crypto.getRandomValues), not a repeating pattern. One spin, one fair result: no animal is weighted, no spin is remembered, and nothing about your wheel leaves the page. That is what makes it a real random animal picker rather than a demo."
+      "body": "As an animal randomizer wheel it stays honest the same way every spin: each animal occupies an equal slice of the wheel, and the winner is drawn with the browser's cryptographic random function (crypto.getRandomValues), not a repeating pattern. One spin, one fair result: no animal is weighted, no spin is remembered, and nothing about your wheel leaves the page. That is what makes it a real random animal picker rather than a demo."
     },
     {
       "id": "spin-now",
       "anchors": ["back-to-tool"],
-      "title": "Back to the animal wheel",
-      "body": "The wheel is waiting at the top of this page with its animals already in place — spin it and see what the pointer lands on. If you want a different kind of draw, the [wheel library](/wheels/) has presets for every occasion, from the [truth or dare wheel](/wheels/truth-or-dare/) for party games to the [random team generator](/random-team-generator/) for splitting a roster. And when the question is not which animal but which of several options to go with, the [decision wheel](/decision-wheel/) spins a list down to one answer."
+      "afterFaq": true,
+      "title": "Next: the other preset wheels",
+      "body": "The animal wheel is one of a set. For a different kind of draw, try the [yes or no wheel](/wheels/yes-no/), the [numbers 1–10 wheel](/wheels/numbers-1-10/), the [dice wheel](/wheels/dice-1-6/), the [coin flip](/wheels/coin-flip/), the [letter wheel](/wheels/letters/) or the [truth or dare wheel](/wheels/truth-or-dare/) — or browse the whole [wheel library](/wheels/) for presets for every occasion, from party games to the [random team generator](/random-team-generator/) for splitting a roster."
     }
   ],
   "faqAnchors": ["what-is"],
