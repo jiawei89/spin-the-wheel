@@ -5,6 +5,7 @@ import { WheelTool, type WheelPreset } from "@/components/native/WheelTool";
 import { ToolFinder } from "@/components/native/ToolFinder";
 import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
+import { SpinRecord } from "@/components/site/SpinRecord";
 import content from "@/content/home.json";
 
 const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -50,6 +51,8 @@ export default function HomePage() {
               <time dateTime={updated.iso}>{updated.label}</time>
             </p>
           )}
+
+          <SpinRecord />
 
           <ToolFinder />
 

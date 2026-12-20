@@ -314,38 +314,6 @@
       ]
     },
     {
-      "id": "direct-answer",
-      "title": "What is spin the wheel?",
-      "callout": "Spin the wheel is a free online random picker: paste names or options, spin once, and the wheel selects one winner at random, instantly and fairly.",
-      "body": "Method: 20 consecutive spins of the six-entry wheel this page opens with, using the built-in crypto-random engine, recorded verbatim on 2026-12-14 — a tally that sits close to the even 3.3 each entry expects. Rerun the same six entries in the tool above and compare your own distribution against the spin-by-spin record below.",
-      "table": {
-        "caption": "The recorded run, spin by spin",
-        "columns": ["Spin #", "Result"],
-        "rows": [
-          { "cells": ["1", "Priya"] },
-          { "cells": ["2", "Priya"] },
-          { "cells": ["3", "Aisha"] },
-          { "cells": ["4", "Priya"] },
-          { "cells": ["5", "Maya"] },
-          { "cells": ["6", "Aisha"] },
-          { "cells": ["7", "Aisha"] },
-          { "cells": ["8", "Leo"] },
-          { "cells": ["9", "Maya"] },
-          { "cells": ["10", "Maya"] },
-          { "cells": ["11", "Diego"] },
-          { "cells": ["12", "Diego"] },
-          { "cells": ["13", "Sam"] },
-          { "cells": ["14", "Priya"] },
-          { "cells": ["15", "Priya"] },
-          { "cells": ["16", "Aisha"] },
-          { "cells": ["17", "Sam"] },
-          { "cells": ["18", "Diego"] },
-          { "cells": ["19", "Leo"] },
-          { "cells": ["20", "Leo"] }
-        ]
-      }
-    },
-    {
       "id": "save-share",
       "title": "Save and share: the link is the wheel",
       "body": "Copy share link encodes the spin wheel's entries into the web address itself. Send it to a colleague, a class or the group chat, and anyone who opens it lands on the same spin wheel, pre-filled and ready to go — no account, no setup on their side. Because the wheel lives in the link rather than in a server archive, there is nothing to expire and nothing to lose: keep the URL and you can reopen exactly that wheel next week. Download result as a file when you need the outcome on record — who won, on which wheel, when."
