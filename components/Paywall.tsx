@@ -174,6 +174,7 @@ const look = {
   button: { boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", width: "100%", minHeight: "52px", padding: "14px 20px", border: "none", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontSize: "1.125rem", fontWeight: 700, lineHeight: 1.3, textAlign: "center", textDecoration: "none", whiteSpace: "normal", overflowWrap: "anywhere", cursor: "pointer" },
   terms: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)", textAlign: "center" },
   aside: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
+  example: { margin: 0, padding: "10px 12px", borderRadius: "var(--radius, 12px)", background: "var(--surface-2, rgba(127, 127, 127, 0.12))", fontSize: "0.875rem", color: "var(--text, inherit)", textAlign: "start" },
   facts: { margin: 0, display: "grid", gap: "8px" },
   fact: { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", columnGap: "12px", rowGap: "4px" },
   factName: { margin: 0, fontWeight: 600 },
@@ -223,12 +224,14 @@ export type OfferCardProps = Marks & {
   title: string;
   /** What the plan adds, from the contract's entitlements: two or three; more are not shown. */
   bullets: readonly string[];
+  /** One concrete before/after example: the free gap, then what Plus does about it. */
+  example?: string | null;
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
   headingLevel?: HeadingLevel;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer, title, bullets, example, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
@@ -237,6 +240,7 @@ export function OfferCard({ moment = "result", offer, title, bullets, workaround
     <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
+      {example?.trim() ? <p style={look.example}>{example}</p> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </section>

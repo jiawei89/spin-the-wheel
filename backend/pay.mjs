@@ -265,24 +265,18 @@ async function handlePlan(request, env, url) {
 // the provider round-trip — the provider checkout is created from the page
 // itself once it has painted. No external assets, no fonts, no third-party
 // request before first paint: everything the buyer sees is in this one
-// response. The countdown is the contract's own fixed end (INTRO_ENDS_AT),
-// so it can never reset; the only promise is the real 14-day money-back.
+// response. The contract's expired $2.99 intro (ended Dec 18, 2026) is gone
+// from this screen: it sells the real price, no countdown, no ends date; the
+// only promise is the real 14-day money-back.
 function checkoutScreen(env, url, plan, error) {
   const annual = plan === "plus-annual";
-  const months = ["January", "February", "March", "April", "May", "June", "July",
-    "August", "September", "October", "November", "December"];
-  const end = env.INTRO_ENDS_AT ? Date.parse(env.INTRO_ENDS_AT) : NaN;
-  const countdown =
-    !annual && !Number.isNaN(end) && Date.now() < end
-      ? `<p class="ends">Intro price ends ${months[new Date(end).getUTCMonth()]} ${new Date(end).getUTCDate()}, ${new Date(end).getUTCFullYear()} — ${Math.max(1, Math.ceil((end - Date.now()) / 86400000))} days left.</p>`
-      : "";
   const fail = error
     ? `<p class="err" role="alert">${error.message || "Checkout could not start."}</p>`
     : "";
-  const price = annual ? "$48/year" : "$2.99 for your first month";
+  const price = annual ? "$48/year" : "$5/month";
   const terms = annual
     ? "Billed once a year — about $4 a month."
-    : "Then $5/month. New customers only.";
+    : "Cancel any time.";
   return new Response(
 `<!doctype html>
 <html lang="en">
@@ -302,7 +296,6 @@ h1 { margin:0 0 12px; font-size:26px; line-height:1.2; color:#FFC24B }
 .benefits li { padding:6px 0 6px 26px; position:relative }
 .benefits li::before { content:"✓"; position:absolute; left:2px; color:#FFC24B; font-weight:700 }
 .guarantee { margin:0 0 10px; padding:10px 12px; background:#1D4A38; border-radius:10px; font-size:14px }
-.ends { margin:0 0 10px; font-size:14px; color:#E8896B }
 .err { margin:0 0 10px; padding:10px 12px; background:#4A2430; border-radius:10px; font-size:14px; color:#FFD9D9 }
 .go { display:block; width:100%; margin-top:14px; min-height:48px; border:0; border-radius:999px;
   background:#FFC24B; color:#14231C; font:inherit; font-weight:700; font-size:17px; cursor:pointer }
@@ -325,7 +318,6 @@ h1 { margin:0 0 12px; font-size:26px; line-height:1.2; color:#FFC24B }
 <li>100 collected results a month</li>
 </ul>
 <p class="guarantee"><strong>14-day money-back guarantee</strong> — cancel within 14 days of paying for a full refund.</p>
-${countdown}
 ${fail}
 <button class="go" id="go" type="button">Continue to secure payment</button>
 <p class="signin" id="signin" hidden>One quick sign-in with Google keeps your plan with your account — the checkout opens right after, and you come straight back here.</p>
