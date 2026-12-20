@@ -676,11 +676,11 @@
       "path": "/wheels/umamusume/",
       "contentKey": "wheels-umamusume",
       "role": "tool_variant",
-      "title": "Umamusume Wheel of Names – Random Character Picker",
-      "description": "Spin a free Umamusume wheel of names: a built-in roster of characters you can verify, encrypted in-browser randomness, elimination mode, no account. Works on mobile.",
+      "title": "Umamusume Wheel of Names: Spin to Pick a Character",
+      "description": "25 Umamusume characters preloaded — spin to pick one at random. Edit the roster, free in your browser, no sign-up. Verifiable, works on mobile.",
       "index": true,
       "navLabel": "Umamusume Wheel",
-      "lastModified": "2026-12-14",
+      "lastModified": "2026-12-20",
       "canonical": "/wheels/umamusume/"
     },
     {
