@@ -5,15 +5,15 @@
 // lib/funnel.ts remembers the click first-party in localStorage; when the
 // visitor comes back, this card offers the plan they left. One attempt only:
 // shown once, dismissed means never again, already paying means never. The
-// countdown counts to the contract's own end date (lib/plus-offer.ts
-// INTRO_ENDS_AT, "Offer ends Dec 18, 2026") — a fixed date, so it can only
-// run out, never reset. No invented reviews, counts or deadlines: every
-// number here is the pricing contract's own, and the free tier stays free.
+// contract's expired $2.99 intro (ended Dec 18, 2026) is gone from here: the
+// card sells the real price (plusMonthlyAfterIntro), no countdown, no ends
+// date. No invented reviews, counts or deadlines: every number here is the
+// pricing contract's own, and the free tier stays free.
 
 import { useEffect, useState } from "react";
 import { OfferCard } from "@/components/Paywall";
 import type { PaywallOffer } from "@/components/Paywall";
-import { PLUS_INTRO_OFFER, PLUS_ANNUAL_OFFER, PLUS_RESULT_CARD, plusMonthlyAfterIntro, INTRO_ENDS_AT } from "@/lib/plus-offer";
+import { PLUS_ANNUAL_OFFER, PLUS_RESULT_CARD, plusMonthlyAfterIntro } from "@/lib/plus-offer";
 
 const ABANDONED_KEY = "stw:abandonedCheckout";
 const HANDLED_KEY = "stw:recoveryHandled";
@@ -71,18 +71,10 @@ export default function RecoveryOffer() {
   if (!saved) return null;
 
   const annual = saved.plan === "plus-annual";
-  const introLive = Date.now() < INTRO_ENDS_AT;
-  const offer: PaywallOffer = annual ? PLUS_ANNUAL_OFFER : introLive ? PLUS_INTRO_OFFER : plusMonthlyAfterIntro();
-  const days = Math.ceil((INTRO_ENDS_AT - Date.now()) / 86400000);
+  const offer: PaywallOffer = annual ? PLUS_ANNUAL_OFFER : plusMonthlyAfterIntro();
   const bullets = annual
-    ? ["$48 a year — about $4 a month", "50 cloud generations a month", "14-day money-back guarantee"]
-    : introLive
-      ? [
-          PLUS_RESULT_CARD.bullets[0],
-          "New customers only: $2.99 for your first month, then $5/month",
-          `Offer ends Dec 18, 2026 — ${days} ${days === 1 ? "day" : "days"} left`,
-        ]
-      : ["$5/month, cancel anytime", "50 cloud generations a month", "14-day money-back guarantee"];
+    ? ["$48 a year — about $4 a month", "Sync up to 20 wheels across your devices", "Collect up to 100 participant results a month"]
+    : [...PLUS_RESULT_CARD.bullets];
 
   return (
     <div className="wrap recovery">

@@ -19,7 +19,7 @@
     {
       "id": "paid-plan",
       "title": "The Plus plan",
-      "body": "Plus costs $5 a month (or $48 a year) and includes 50 cloud generations a month. The intro price of $2.99 applies to your first month only, for new customers, and runs through Dec 18, 2026. You can cancel any time; cancellation stops the next charge and the plan runs to the end of the period you paid for. Billing is handled by Stripe."
+      "body": "Plus costs $5 a month (or $48 a year) and includes 50 cloud generations a month. You can cancel any time; cancellation stops the next charge and the plan runs to the end of the period you paid for. Billing is handled by Stripe."
     },
     {
       "id": "acceptable-use",

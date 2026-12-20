@@ -1,10 +1,12 @@
-// The entry offer, one shared object for every paid Plus moment, with its
-// words from the approved pricing copy (content/pricing.json: intro $2.99
-// first month, new customers only, then $5/month, 50 cloud generations a
-// month, offer ends Dec 18, 2026; the free wheel is unlimited on the
-// visitor's own device). The wheel tool's result-moment card (WheelTool)
-// and the pricing page buy controls sell from this one object, so every
-// surface carries the same offer id the funnel reports (plus-intro).
+// The Plus offers, one shared object per paid surface, with the approved
+// pricing copy (content/pricing.json: $5/month, $48/year; the free wheel is
+// unlimited on the visitor's own device). The wheel tool's result-moment card
+// (WheelTool) and the recovery card sell from these objects, so every surface
+// carries the same offer id the funnel reports (plus-monthly / plus-annual).
+// The $2.99 first-month intro expired with its contract date of Dec 18, 2026
+// and is gone from every live surface (exp-paywall-example repair): no
+// countdown and no ends date is shown anywhere; the Worker's own checkout
+// gating still refuses the expired intro product server-side.
 
 import type { PaywallOffer } from "@/components/Paywall";
 
@@ -19,20 +21,16 @@ export const MONEY_BACK_LINE =
 // reassurance line — the same one the paywall cards show under their button.
 export const SIGNIN_NOTE = MONEY_BACK_LINE;
 
-export const PLUS_INTRO_OFFER: PaywallOffer = {
-  id: "plus-intro",
+// The monthly tier: the contract's real price, no intro words to promise.
+export const plusMonthlyAfterIntro = (): PaywallOffer => ({
+  id: "plus-monthly",
   tierId: "plus",
-  button: "Get Plus — $2.99 first month",
-  terms: "then $5/month",
+  button: "Get Plus — $5/month",
+  terms: null,
   moneyBackDays: MONEY_BACK_DAYS,
   moneyBackLine: MONEY_BACK_LINE,
   href: "/api/pay/checkout?plan=plus",
-};
-
-// The contract's own end of the entry offer (content/pricing.json: "Offer
-// ends Dec 18, 2026"; the Worker enforces the same date). A fixed date, so a
-// countdown to it can only run out — it never resets.
-export const INTRO_ENDS_AT = Date.parse("2026-12-18T23:59:59Z");
+});
 
 // The yearly tier's own offer: $48 a year, the contract's "about $4/month".
 export const PLUS_ANNUAL_OFFER: PaywallOffer = {
@@ -45,22 +43,15 @@ export const PLUS_ANNUAL_OFFER: PaywallOffer = {
   href: "/api/pay/checkout?plan=plus-annual",
 };
 
-// The monthly tier once the intro offer has run out: the contract's real
-// price, no intro words left to promise.
-export const plusMonthlyAfterIntro = (): PaywallOffer => ({
-  ...PLUS_INTRO_OFFER,
-  id: "plus-monthly",
-  button: "Get Plus — $5/month",
-  terms: null,
-});
-
-/** The result-moment card's words, all from the approved pricing copy. */
+/** The result-moment card's words: the contract's entitlements (plus one concrete free-gap example). */
 export const PLUS_RESULT_CARD = {
   title: "Want the site's server to do the work?",
   bullets: [
-    "50 cloud generations a month",
-    "New customers only: $2.99 for your first month, then $5/month",
-    "Offer ends Dec 18, 2026",
+    "Sync up to 20 wheels across your devices",
+    "Collect up to 100 participant results a month",
+    "50 AI entry ideas a month",
   ] as const,
+  example:
+    "Free: your wheel lives in this browser only — refresh or switch devices and it's gone. Plus: it syncs and your results are saved.",
   workaround: "The free wheel stays free and unlimited on your own device.",
 };

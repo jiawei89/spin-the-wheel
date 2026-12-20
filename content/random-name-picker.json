@@ -248,7 +248,7 @@
     },
     {
       "question": "What does the paid plan add?",
-      "answer": "The free wheel covers the everyday job completely. Spin the Wheel Plus is for cloud generation: 50 generations a month at $5 a month, bought after you try the free tool, with the first month at $2.99 for new customers until Dec 18, 2026. The details are on the [pricing page](/pricing/)."
+      "answer": "The free wheel covers the everyday job completely. Spin the Wheel Plus is for cloud generation: 50 generations a month at $5 a month, bought after you try the free tool. The details are on the [pricing page](/pricing/)."
     },
     {
       "question": "Can I save my list of names?",
@@ -314,7 +314,7 @@
             "name": "What does the paid plan add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Spin the Wheel Plus adds cloud generation: 50 generations a month at $5 a month, with the first month at $2.99 for new customers until Dec 18, 2026."
+              "text": "Spin the Wheel Plus adds cloud generation: 50 generations a month at $5 a month."
             }
           },
           {

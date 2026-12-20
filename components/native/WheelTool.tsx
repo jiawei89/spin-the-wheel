@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OfferCard } from "@/components/Paywall";
 import { track } from "@/lib/funnel";
-import { PLUS_INTRO_OFFER, PLUS_RESULT_CARD } from "@/lib/plus-offer";
+import { PLUS_RESULT_CARD, plusMonthlyAfterIntro } from "@/lib/plus-offer";
 import {
   buildSegments,
   parseEntries,
@@ -835,17 +835,18 @@ export function WheelTool({
           {winner && offerCardOn ? (
             <OfferCard
               moment="result"
-              offer={PLUS_INTRO_OFFER}
+              offer={plusMonthlyAfterIntro()}
               variant="control"
               title={PLUS_RESULT_CARD.title}
               bullets={PLUS_RESULT_CARD.bullets}
+              example={PLUS_RESULT_CARD.example}
               workaround={PLUS_RESULT_CARD.workaround}
             />
           ) : null}
           {winner && offerHintOn ? (
             <p className="fairline offer-hint">
               <span>
-                Plus: $2.99 first month, then $5/month —{" "}
+                Plus: $5/month —{" "}
                 <a href="/pricing/">see plans</a>
               </span>
               <button
