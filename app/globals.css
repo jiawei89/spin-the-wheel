@@ -332,3 +332,17 @@ header nav{gap:14px}
 
 /* Hidden zero-height jump target rendered for frozen anchor ids */
 .anchor-target{display:block;height:0;overflow:hidden}
+
+/* Pre-hydration skeleton (chg_ux_8c6c76e0f2d8cedc): pure-CSS shimmer shown in
+   the toolcard while the client bundle loads on mobile, so the first screen
+   never reads as a blank gap. The real SSR fields stay in the DOM beside it;
+   React sets data-hydrated="true" on mount and this block hides itself.
+   app/frame.css is the platform's read-only layout kit, so these styles live
+   in the site's own stylesheet. */
+.tool-skeleton{display:flex;flex-direction:column;gap:14px}
+.tool-skeleton span{display:block;border-radius:var(--radius-small);background:linear-gradient(100deg,var(--surface-raised) 40%,#2A5A43 50%,var(--surface-raised) 60%);background-size:220% 100%;animation:tool-skeleton-shimmer 1.4s ease-in-out infinite}
+.tool-skeleton-text{height:168px}
+.tool-skeleton-row{height:44px;width:min(220px,60%)}
+.toolcard[data-hydrated="true"] .tool-skeleton{display:none}
+@keyframes tool-skeleton-shimmer{from{background-position:120% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.tool-skeleton span{animation:none}}
