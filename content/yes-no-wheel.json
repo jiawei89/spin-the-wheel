@@ -53,11 +53,11 @@
         },
         {
           "title": "Re-run it yourself",
-          "body": "Spin the yes or no wheel above and note each result, or switch the after-spin setting to keep and count wins and let the tally build itself."
+          "body": "Spin the wheel above and note each result, or switch to keep and count wins and let the tally build itself."
         },
         {
           "title": "Why yours won't match ours",
-          "body": "Each draw is its own — near-even is what a fair 50/50 looks like over a short run, and neither side should run away with the page."
+          "body": "Each draw is its own: near-even is what a fair 50/50 looks like over a short run."
         }
       ],
       "table": {
@@ -143,9 +143,33 @@
         },
         {
           "title": "Treat 'Think again' as an answer",
-          "body": "If it lands there, that is the result: come back with more information, or sleep on it. If you would rather it never wins, delete the line and the wheel returns to a straight 50/50."
+          "body": "If it lands there, that is the result: come back with more information. Delete the line and the wheel returns to a straight 50/50."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Adding a third answer changes the odds, evenly",
+        "columns": [
+          "List on this page",
+          "Slices on the wheel",
+          "Chance per option"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Yes, No",
+              "2 equal slices",
+              "1 in 2 each"
+            ]
+          },
+          {
+            "cells": [
+              "Yes, No, Think again",
+              "3 equal slices",
+              "1 in 3 each"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "use-cases",
@@ -177,21 +201,48 @@
       "items": [
         {
           "title": "Genuine ties",
-          "body": "Two options you honestly rate the same. If you could argue either side with a straight face, the tie is real, and a fair draw settles it faster than another round of weighing."
+          "body": "Two options you honestly rate the same — a fair draw settles it faster than another round of weighing."
         },
         {
           "title": "Reversible calls",
-          "body": "Anything cheap to undo — which template to start from, which route to try first, which task to do now. A wheel's answer costs minutes to test, not a contract you are stuck with."
+          "body": "Anything cheap to undo: which template to start from, which route to try first, which task to do now."
         },
         {
           "title": "Decisions you keep reopening",
-          "body": "If you have circled the same two options three times today, the debate is the expensive part. Spin once, commit, and spend the saved time on a decision that actually benefits from thought."
+          "body": "Circled the same two options three times today? Spin once, commit, and spend the saved time on a decision that benefits from thought."
         },
         {
           "title": "Neutral tie-breaks",
-          "body": "When two people each prefer a different option and both have had their say, a random draw is fairer than whoever argued last or loudest taking it."
+          "body": "Both people have had their say — a random draw is fairer than whoever argued last or loudest taking it."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Spin it, or decide it yourself?",
+        "columns": [
+          "Give it to the wheel",
+          "Keep it for thought"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Two options you rate the same",
+              "One option is clearly better"
+            ]
+          },
+          {
+            "cells": [
+              "Cheap to undo — a template, a route, today's first task",
+              "A call you are stuck with"
+            ]
+          },
+          {
+            "cells": [
+              "Reopened three times today",
+              "A decision that benefits from real thought"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "classroom",
