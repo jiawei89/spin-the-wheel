@@ -1,11 +1,51 @@
 import { richCopy } from "@/components/site/RichCopy";
 import type { PageSection } from "@/lib/content";
 
-type TableSpec = {
+export type TableSpec = {
   caption?: string;
   columns?: string[];
   rows?: { cells?: (string | number)[] }[];
 };
+
+/** The one table treatment for copy sections. Any page section (including a
+ * page that renders its own section chrome) carries it the same way. */
+export function SectionTable({ table }: { table?: TableSpec }) {
+  if (!table || !table.rows || table.rows.length === 0) return null;
+  return (
+    <div className="tablewrap">
+      {table.caption && <p className="tbl-caption">{richCopy(table.caption)}</p>}
+      <table className="datatable">
+        {table.columns && (
+          <thead>
+            <tr>
+              {table.columns.map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        )}
+        <tbody>
+          {table.rows.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {table.columns?.map((_, cellIndex) => {
+                const cell = row.cells?.[cellIndex];
+                return cellIndex === 0 ? (
+                  <th key={cellIndex} scope="row">
+                    {cell === undefined ? "" : richCopy(String(cell))}
+                  </th>
+                ) : (
+                  <td key={cellIndex}>{cell === undefined ? "" : richCopy(String(cell))}</td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 /**
  * Renders the approved sections of a copy page in their approved order:
@@ -99,40 +139,7 @@ export function ContentSections({
                 ))}
               </ul>
             )}
-            {table && table.rows && table.rows.length > 0 && (
-              <div className="tablewrap">
-                {table.caption && <p className="tbl-caption">{richCopy(table.caption)}</p>}
-                <table className="datatable">
-                  {table.columns && (
-                    <thead>
-                      <tr>
-                        {table.columns.map((column) => (
-                          <th key={column} scope="col">
-                            {column}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                  )}
-                  <tbody>
-                    {table.rows.map((row, rowIndex) => (
-                      <tr key={rowIndex}>
-                        {table.columns?.map((_, cellIndex) => {
-                          const cell = row.cells?.[cellIndex];
-                          return cellIndex === 0 ? (
-                            <th key={cellIndex} scope="row">
-                              {cell === undefined ? "" : richCopy(String(cell))}
-                            </th>
-                          ) : (
-                            <td key={cellIndex}>{cell === undefined ? "" : richCopy(String(cell))}</td>
-                          );
-                        })}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+            {table && <SectionTable table={table} />}
             {isFaqSection && (
               <ol className="faqlist">
                 {faq!.map((item) => (
