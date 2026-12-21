@@ -676,11 +676,11 @@
       "path": "/wheels/umamusume/",
       "contentKey": "wheels-umamusume",
       "role": "tool_variant",
-      "title": "Umamusume Wheel of Names: Spin to Pick a Character",
-      "description": "25 Umamusume characters preloaded — spin to pick one at random. Edit the roster, free in your browser, no sign-up. Verifiable, works on mobile.",
+      "title": "Umamusume Spin the Wheel – Random Character Picker",
+      "description": "Umamusume-themed spin the wheel with the preset character roster loaded — open the page and spin for a random character, free, no sign-up.",
       "index": true,
       "navLabel": "Umamusume Wheel",
-      "lastModified": "2026-12-20",
+      "lastModified": "2026-12-21",
       "canonical": "/wheels/umamusume/"
     },
     {
@@ -2717,14 +2717,14 @@
           "href": "/random-team-generator/"
         },
         {
-   "label": "Number Generator",
-   "href": "/random-number-generator/"
-  },
-  {
-   "label": "Letter Generator",
-   "href": "/random-letter-generator/"
-  }
- ]
+          "label": "Number Generator",
+          "href": "/random-number-generator/"
+        },
+        {
+          "label": "Letter Generator",
+          "href": "/random-letter-generator/"
+        }
+      ]
     },
     {
       "title": "Preset Wheels",

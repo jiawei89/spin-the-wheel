@@ -240,19 +240,19 @@
       "items": [
         {
           "title": "Equal slices, stated odds",
-          "body": "Each entry becomes exactly one slice, all the same size. Six entries means one chance in six — you can read the odds straight off the wheel before you spin."
+          "body": "Each entry becomes exactly one equal slice — six entries means one chance in six, readable straight off the wheel."
         },
         {
           "title": "A cryptographic draw",
-          "body": "The winner is picked with crypto.getRandomValues, your browser's cryptographic random function — the same source that generates security keys. Nothing on the page can nudge it."
+          "body": "The winner comes from crypto.getRandomValues, the same source that generates security keys — nothing on the page can nudge it."
         },
         {
           "title": "Nothing leaves your device",
-          "body": "The draw runs locally, so there is no server whose fairness you must take on faith. Open your browser's network panel while you spin: no request carries your list or the result."
+          "body": "The draw runs locally: your network panel shows no request carrying your list or the result."
         },
         {
           "title": "Repeatable in the open",
-          "body": "Paste the same list on two devices or two tabs and spin: the results are independent. For a bigger sample, spin a Yes / No wheel fifty times and count — roughly half each way is what fair looks like."
+          "body": "Paste the same list in two tabs and spin — the results are independent."
         }
       ],
       "table": {
@@ -301,22 +301,67 @@
       "items": [
         {
           "title": "Keep all options",
-          "body": "The default. Every spin redraws from the whole list, so repeats are allowed — right for a stream of independent picks, like choosing who answers each question."
+          "body": "The default. Every spin redraws from the whole list, so repeats are allowed."
         },
         {
           "title": "Remove the winner",
-          "body": "The picked entry is taken off the wheel, so the next spin draws only from the names still in. That turns the wheel into a knockout order: presentation order, turn-taking, a raffle without repeat winners."
+          "body": "The picked entry comes off the wheel; the next spin draws only from the names still in."
         },
         {
           "title": "Keep and count wins",
-          "body": "The wheel tallies each entry's wins as you go — \"Sam: 2 wins\" builds up beside the result. Right for best-of-three, and for letting a room settle which option it prefers over several rounds."
+          "body": "The wheel tallies each entry's wins as you go — \"Sam: 2 wins\" builds up beside the result."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three after-spin modes at a glance",
+        "columns": [
+          "Mode",
+          "What happens to the winner",
+          "Right for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Keep all options",
+              "Stays on the wheel and can win again",
+              "A stream of independent picks — who answers each question"
+            ]
+          },
+          {
+            "cells": [
+              "Remove the winner",
+              "Taken off, so the next draw excludes it",
+              "A knockout order: presentation order, turn-taking, a raffle without repeat winners"
+            ]
+          },
+          {
+            "cells": [
+              "Keep and count wins",
+              "Tallied beside the result as you go",
+              "Best-of-three, or settling which option a room prefers over several rounds"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "save-share",
       "title": "Save and share: the link is the wheel",
-      "body": "Copy share link encodes the spin wheel's entries into the web address itself. Send it to a colleague, a class or the group chat, and anyone who opens it lands on the same spin wheel, pre-filled and ready to go — no account, no setup on their side. Because the wheel lives in the link rather than in a server archive, there is nothing to expire and nothing to lose: keep the URL and you can reopen exactly that wheel next week. Download result as a file when you need the outcome on record — who won, on which wheel, when."
+      "body": "Copy share link encodes the spin wheel's entries into the web address itself: anyone who opens it lands on the same wheel, pre-filled and ready to spin.",
+      "items": [
+        {
+          "title": "No account, no setup",
+          "body": "Send it to a colleague, a class or the group chat — it works on their side exactly as it does on yours."
+        },
+        {
+          "title": "Nothing to expire",
+          "body": "The wheel lives in the link, not in a server archive: keep the URL and you can reopen exactly that wheel next week."
+        },
+        {
+          "title": "The outcome on record",
+          "body": "Download result as a file — who won, on which wheel, when."
+        }
+      ]
     },
     {
       "id": "faq",
