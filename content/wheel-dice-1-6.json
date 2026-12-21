@@ -82,7 +82,7 @@
     {
       "id": "two-dice",
       "title": "Rolling two dice: spin twice and add",
-      "body": "This preset rolls one die per click, the way one physical die would. To play a game that needs two dice, roll once, note the number, roll again, and add the two results — 4 then 3 makes a move of 7. Rolling the same wheel twice and adding gives the same spread of totals as throwing two dice together: doubles come up less often than mixed pairs, and 7 is the most likely total because more combinations of two rolls add up to it. If a game needs the two dice kept apart (one for each player, or one for each resource), roll one wheel per die or open the page twice — the rolls never interfere with each other."
+      "body": "For the numbers behind it: one die rolls 1 to 6 and averages 3.5 over a long run of rolls, and two independent rolls added together average 7. To play a game that needs two dice, roll once, note the number, roll again, and add the two results — 4 then 3 makes a move of 7. Rolling the same wheel twice and adding gives the same spread of totals as throwing two dice together: doubles come up less often than mixed pairs, and 7 is the most likely total because more combinations of two rolls add up to it. If a game needs the two dice kept apart (one for each player, or one for each resource), roll one wheel per die or open the page twice — the rolls never interfere with each other."
     },
     {
       "id": "fair-rolls",
