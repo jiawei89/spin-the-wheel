@@ -3,6 +3,7 @@ import { siteConfig, findRoute } from "@/lib/site-config";
 import { TeamGeneratorTool } from "@/components/native/TeamGeneratorTool";
 import { TEAM_STRINGS } from "@/lib/ui-strings";
 import { ContentSections } from "@/components/site/ContentSections";
+import { richCopy } from "@/components/site/RichCopy";
 import content from "@/content/random-team-generator.json";
 
 const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -21,14 +22,14 @@ export default function RandomTeamGeneratorPage() {
         <div className="wrap">
           <section className="hero narrow">
             <h1>{content.h1}</h1>
-            <p className="lead">
-              Paste a list, set the number of teams, and get balanced groups in one click — free, no sign-up.
-            </p>
           </section>
 
           <div id="tool">
             <TeamGeneratorTool strings={TEAM_STRINGS} />
           </div>
+
+          <p className="lead under-tool">{richCopy(content.heroText)}</p>
+
           {updated && (
             <p className="page-updated">
               Last updated: <time dateTime={updated.iso}>{updated.label}</time>
