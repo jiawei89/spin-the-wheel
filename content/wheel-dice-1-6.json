@@ -3,6 +3,7 @@
   "description": "Roll a die in the browser: six slices numbered 1 to 6, one click, one even cryptographic draw. Free, no sign-up, runs on your device.",
   "h1": "Dice Wheel 1–6",
   "heroText": "Lost the die under the sofa again? This preset wheel stands in for a standard six-sided die: six slices numbered 1 to 6, one click, and the result is drawn with an even cryptographic chance on your device. It is free, needs no sign-up, and nothing is uploaded.",
+  "toolHint": "Use the dice preset wheel itself on this page: one click rolls 1–6 with cryptographic randomness, and you can roll again as often as you like and download each result.",
   "ctas": [
     {
       "label": "Roll the dice wheel",
@@ -58,6 +59,59 @@
       "id": "other-random-picks",
       "title": "Other quick random picks",
       "body": "Some decisions want a die; others want a different preset. For two options, the [yes or no spinner](/wheels/yes-no/) does it in one spin; for ten numbers, the [1–10 preset wheel](/wheels/numbers-1-10/); for how the draw stays honest, read [Is the wheel random?](/randomness/)."
+    },
+    {
+      "id": "how-to-roll",
+      "title": "How to roll: click the wheel or the button for one roll",
+      "body": "One click is one roll of the die — nothing to set up first. Here is the whole routine:",
+      "steps": [
+        {
+          "title": "Look at the wheel",
+          "body": "The six slices stand for the six sides of a die, numbered 1 to 6. Nothing to configure — the preset is already set up as a standard die."
+        },
+        {
+          "title": "Click Spin once",
+          "body": "One click is one roll. The wheel turns about its centre, slows down and stops on one number, which shows as the result."
+        },
+        {
+          "title": "Roll again whenever you need to",
+          "body": "Click Spin again for the next roll. Every roll is a fresh, independent draw, and you can download the result as text if you want to keep it."
+        }
+      ]
+    },
+    {
+      "id": "two-dice",
+      "title": "Rolling two dice: spin twice and add",
+      "body": "This preset rolls one die per click, the way one physical die would. To play a game that needs two dice, roll once, note the number, roll again, and add the two results — 4 then 3 makes a move of 7. Rolling the same wheel twice and adding gives the same spread of totals as throwing two dice together: doubles come up less often than mixed pairs, and 7 is the most likely total because more combinations of two rolls add up to it. If a game needs the two dice kept apart (one for each player, or one for each resource), roll one wheel per die or open the page twice — the rolls never interfere with each other."
+    },
+    {
+      "id": "fair-rolls",
+      "title": "Is the result fair? Fresh crypto randomness on every roll",
+      "body": "Yes. Each roll picks its number with your browser's cryptographic random number generator (crypto.getRandomValues), the same source browsers use for security keys. Two properties matter for a die. First, even chances: with six equal slices, every number has exactly a one-in-six chance on every roll. Second, independence: the generator draws fresh randomness for each roll, so the dice have no memory — a run of five 6s makes the next roll no more and no less likely to be anything in particular. That is exactly how a fair physical die behaves, minus the wear, the rolling off the table and the arguments about whether it was thrown fairly. A fuller explanation of the random source lives on our fairness page: [Is the wheel random?](/randomness/)"
+    },
+    {
+      "id": "tabletop-and-classroom",
+      "title": "Board games and classroom uses",
+      "body": "A browser die earns its place wherever a real one is missing or a fair, visible roll matters.",
+      "items": [
+        {
+          "title": "Board games on the sofa",
+          "body": "The die is under the couch, the cat knocked it away, or the box shipped with a spinner nobody trusts. Open this page on a phone, roll on your turn, and the game keeps moving."
+        },
+        {
+          "title": "Deciding who goes first",
+          "body": "Each player rolls once in turn; highest number starts. Because every roll is drawn independently on the player's own click, nobody can be accused of a loaded throw."
+        },
+        {
+          "title": "Probability lessons",
+          "body": "Roll the die a few dozen times and tally the results with the class: the counts spread unevenly in a small sample and even out as the rolls add up, which is independence and even chance made visible."
+        }
+      ]
+    },
+    {
+      "id": "dice-common-questions",
+      "title": "Common questions: rolling again and again, recording results",
+      "body": "Roll as many times as you like — clicking Spin again never changes the odds or the wheel, and every roll is a fresh independent draw. To keep a record of a run of rolls, download the result as text after each roll, or note the numbers as they land; the wheel itself shows only the latest result, so nothing to clear and nothing that leaks a previous roll into the next one. More on saving, repeating and fairness sits in the FAQ just below."
     }
   ],
   "faq": [

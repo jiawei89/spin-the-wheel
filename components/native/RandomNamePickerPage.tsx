@@ -51,6 +51,17 @@ export default function RandomNamePickerPage() {
   const faq = section("faq");
   const closing = section("start-spinning");
   const handoff = section(HANDOFF_SECTION_ID);
+  const guideSections = content.sections.filter((s) =>
+    (
+      [
+        "create-4-steps",
+        "draw-everyone",
+        "raffle-fairness",
+        "roll-call",
+        "common-questions-saving",
+      ] as readonly string[]
+    ).includes(s.id)
+  ) as unknown as PageSection[];
   const leadSections = content.sections.filter((s) =>
     (LEAD_SECTION_IDS as readonly string[]).includes(s.id)
   ) as unknown as PageSection[];
@@ -65,6 +76,7 @@ export default function RandomNamePickerPage() {
         <div className="wrap">
         <section className="hero narrow">
           <h1>{content.h1}</h1>
+          {content.toolHint ? <p className="tool-hint">{richCopy(content.toolHint)}</p> : null}
         </section>
 
         <div id="tool" className="handoff">
@@ -185,6 +197,13 @@ export default function RandomNamePickerPage() {
               ))}
             </ul>
           </section>
+        )}
+
+        {guideSections.length > 0 && (
+          <ContentSections
+            sections={guideSections}
+            headingIdPrefix="rnp-guide"
+          />
         )}
 
         {faq && (
