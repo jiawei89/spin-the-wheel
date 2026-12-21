@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { TEAM_STRINGS, type TeamStringsType, formatMessage } from "@/lib/ui-strings";
 
 /** Cryptographically random Fisher–Yates shuffle of an index list. */
@@ -57,8 +57,19 @@ export function TeamGeneratorTool({ strings = TEAM_STRINGS }: { strings?: TeamSt
     setDraw(assigned);
   }
 
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Pre-hydration skeleton: reveal the real (SSR-rendered) fields once React is live.
+    cardRef.current?.setAttribute("data-hydrated", "true");
+  }, []);
+
   return (
-    <div className="toolcard" data-tool="team-generator" data-tool-id="team-generator" data-capability="team-generator" data-operation="generate" data-state={shownError ? "error" : draw ? "success" : "idle"}>
+    <div ref={cardRef} className="toolcard" data-hydrated="false" data-tool="team-generator" data-tool-id="team-generator" data-capability="team-generator" data-operation="generate" data-state={shownError ? "error" : draw ? "success" : "idle"}>
+      <div className="tool-skeleton" aria-hidden="true">
+        <span className="tool-skeleton-text"></span>
+        <span className="tool-skeleton-row"></span>
+      </div>
       <div className="toolgrid">
         <div className="field">
           <label htmlFor="tg-names">{s.namesLabel}</label>

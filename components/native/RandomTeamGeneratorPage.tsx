@@ -22,6 +22,9 @@ export default function RandomTeamGeneratorPage() {
         <div className="wrap">
           <section className="hero narrow">
             <h1>{content.h1}</h1>
+            <p className="lead">
+              Paste a list, set the number of teams, and get balanced groups in one click — free, no sign-up.
+            </p>
           </section>
 
           <div id="tool">
