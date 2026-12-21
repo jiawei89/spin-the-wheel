@@ -82,6 +82,9 @@ header nav a:hover{color:var(--accent)}
 .hero p{color:var(--text-quiet);max-width:var(--measure);margin-top:6px}
 .page-updated{font-size:13.5px;margin-top:10px;color:var(--text-quiet);opacity:.85}
 .page-updated time{font-variant-numeric:tabular-nums}
+/* One short tool hint under the h1 on preset tool pages: what the visitor can
+   do with the tool on this page, quiet so the lead stays the voice. */
+.tool-hint{font-size:14px;margin-top:8px;color:var(--text-quiet);opacity:.9}
 /* Skip link: the page's first focusable control, jumps past the header to #main.
    Hidden in the layout until focused so the header row stays clean. */
 .skip-link{position:absolute;left:-9999px;top:12px;z-index:90;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;padding:10px 16px;border-radius:var(--radius-small);text-decoration:none}

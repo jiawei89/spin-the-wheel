@@ -112,6 +112,7 @@ export function PresetPageBody({
       <main id="main">
         <section className="hero narrow">
           <h1>{content.h1}</h1>
+          {content.toolHint ? <p className="tool-hint">{richCopy(content.toolHint)}</p> : null}
           {updated && (
             <p className="page-updated">
               Last updated:{" "}

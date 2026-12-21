@@ -3,6 +3,7 @@
   "description": "Free wheel of names random name picker: paste your list, spin the wheel of names and get one fair winner in your browser. No sign-up, nothing uploaded.",
   "h1": "Spin the Wheel Names – Free Random Name Picker",
   "heroText": "Spin the wheel of names: paste your list and get one fair winner, free, right in your browser.",
+  "toolHint": "Use the wheel on this page itself: paste your names, spin with crypto-grade randomness, remove drawn winners, and download the result — all in your browser.",
   "ctas": [
     {
       "label": "Spin the wheel now",
@@ -221,6 +222,49 @@
           "body": "Offers several pick modes and file storage ([pickerwheel.com](https://pickerwheel.com/), read 27 Nov 2026). If you just need one fair winner from a pasted list, this page gets you there with fewer settings."
         }
       ]
+    },
+    {
+      "id": "create-4-steps",
+      "title": "How to create a name wheel (4 steps)",
+      "body": "From a plain list of names to a spinning wheel takes under a minute, and every step happens on this page.",
+      "steps": [
+        {
+          "title": "Paste your names",
+          "body": "Type or paste your list into the box at the top of the page, one name per line. The wheel draws a slice for each name as you go."
+        },
+        {
+          "title": "Check the wheel",
+          "body": "Every name should appear once on the wheel. Fix a typo or delete a line and the wheel redraws to match — the picture always matches the list."
+        },
+        {
+          "title": "Click Spin",
+          "body": "The wheel turns, slows and stops on one name, which shows as the winner. The draw comes from your browser's cryptographic random number generator, so each name had the same chance."
+        },
+        {
+          "title": "Use the result",
+          "body": "Announce the winner, click Remove winner to take them off the wheel for the next round, or Copy share link to send the exact wheel to someone else. Download the result as text if you need it on paper."
+        }
+      ]
+    },
+    {
+      "id": "draw-everyone",
+      "title": "Draw one after another until everyone is picked",
+      "body": "The wheel also does automatic drawing in sequence: spin, the winner comes up, click Remove winner and that name leaves the wheel; spin again and the next winner comes from the names that are left. Keep the loop going — spin, remove, spin — and the wheel gets smaller each round until every name has been drawn exactly once, in an order nobody chose. That is the whole job of a raffle, a presentation-order draw or assigning turns, done with one control: nothing to reset between rounds, and no chance of the same name coming up twice in one pass, because drawn names are no longer on the wheel."
+    },
+    {
+      "id": "raffle-fairness",
+      "title": "Prize draws and raffles: why the result is fair",
+      "body": "A prize draw only counts as fair if everyone watching can see why the winner deserved to win. The wheel gives you that in two ways. Before the spin, every entrant is a visible slice on the wheel, so the crowd can count the entries themselves and see that nobody was added in secret. At the draw, the winner is chosen by your browser's cryptographic random number generator (crypto.getRandomValues) — each entry has exactly a one-in-N chance, the draw happens on your device, and no server, list order or spin timing nudges it. Because the wheel is on screen the whole time, entrants see the same moment everyone else does, which is what turns a raffle from a claim into a shared event. The full explanation of the random source is on our fairness page: [Is the wheel random?](/randomness/)"
+    },
+    {
+      "id": "roll-call",
+      "title": "Using the wheel for classroom roll-call",
+      "body": "Teachers paste the class roster and let the wheel call on students: one spin, one name, and the choice is visibly chance rather than the teacher always picking the same hands. Two classroom habits work well. For turn order in a discussion, spin once per question and use Remove winner so no student is called twice in the same session — by the end, everyone has spoken. For volunteering with a safety net, keep all names on the wheel and simply spin again; a student can be picked twice, which is honest chance, but you can settle for 'spin until someone wants to answer'. Project the page on the board and the whole class watches the same draw at the same moment."
+    },
+    {
+      "id": "common-questions-saving",
+      "title": "Common questions: saving, sharing and repeat picks",
+      "body": "Three questions come up most after a first spin. Saving: your list lives in your browser for the session, and Copy share link under the wheel gives you a link that encodes the exact names — bookmark it to bring the same wheel back next time. Sharing: anyone who opens that link sees the same wheel and can spin it themselves, no sign-in on either side. Repeat picks: every spin is an independent draw, so a name can win twice in a row; when that must not happen, click Remove winner after each draw. Each of these has a fuller answer in the FAQ below."
     },
     {
       "id": "faq",

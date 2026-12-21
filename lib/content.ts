@@ -80,6 +80,9 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  /** One short line under the h1 naming what the visitor can do with the tool
+   *  on this page (a growth record for the preset tool pages). */
+  toolHint?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
@@ -188,6 +191,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
     heroText: sanitizeProse(page.heroText),
+    toolHint: page.toolHint ? sanitizeProse(page.toolHint) : page.toolHint,
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
