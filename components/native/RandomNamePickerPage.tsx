@@ -1,7 +1,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig, findRoute } from "@/lib/site-config";
 import { richCopy } from "@/components/site/RichCopy";
-import { ContentSections } from "@/components/site/ContentSections";
+import { ContentSections, SectionTable, type TableSpec } from "@/components/site/ContentSections";
 import { WHEEL_STRINGS } from "@/lib/ui-strings";
 import { WheelTool } from "@/components/native/WheelTool";
 import type { PageSection } from "@/lib/content";
@@ -158,14 +158,18 @@ export default function RandomNamePickerPage() {
           <section className="notes" id="hat" aria-labelledby="rnp-hat">
             <h2 id="rnp-hat">{richCopy(hat.title)}</h2>
             <p className="notes-lede">{richCopy(hat.body)}</p>
-            <ul className="itemgrid">
-              {((hat.items ?? []) as Item[]).map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                  <p>{richCopy(item.body)}</p>
-                </li>
-              ))}
-            </ul>
+            {hat.table ? (
+              <SectionTable table={hat.table as TableSpec} />
+            ) : (
+              <ul className="itemgrid">
+                {((hat.items ?? []) as Item[]).map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <p>{richCopy(item.body)}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         )}
 

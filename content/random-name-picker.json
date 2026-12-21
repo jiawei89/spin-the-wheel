@@ -3,7 +3,7 @@
   "description": "Free wheel of names random name picker: paste your list, spin the wheel of names and get one fair winner in your browser. No sign-up, nothing uploaded.",
   "h1": "Spin the Wheel Names – Free Random Name Picker",
   "heroText": "Spin the wheel of names: paste your list and get one fair winner, free, right in your browser.",
-  "toolHint": "Use the wheel on this page itself: paste your names, spin with crypto-grade randomness, remove drawn winners, and download the result — all in your browser.",
+  "toolHint": "Use the wheel right here: paste a list, spin crypto-random, remove drawn winners, download the result — all in your browser.",
   "ctas": [
     {
       "label": "Spin the wheel now",
@@ -28,20 +28,96 @@
       "body": "This record is real. On 14 Dec 2026 we pasted the twelve names below into the tool on our home page and made exactly one draw — it landed on Ava, the name at the top of the list. Chance does that: each name had a 1-in-12 chance, and you can check it by pasting the same twelve names and spinning.",
       "table": {
         "caption": "Full record — the 12-name list and its one real draw (14 Dec 2026)",
-        "columns": ["Slice", "Name pasted", "Outcome of the one draw"],
+        "columns": [
+          "Slice",
+          "Name pasted",
+          "Outcome of the one draw"
+        ],
         "rows": [
-          { "cells": [1, "Ava", "Winner — the draw landed here"] },
-          { "cells": [2, "Ben", "Not drawn"] },
-          { "cells": [3, "Cara", "Not drawn"] },
-          { "cells": [4, "Deep", "Not drawn"] },
-          { "cells": [5, "Elif", "Not drawn"] },
-          { "cells": [6, "Farid", "Not drawn"] },
-          { "cells": [7, "Grace", "Not drawn"] },
-          { "cells": [8, "Hugo", "Not drawn"] },
-          { "cells": [9, "Iris", "Not drawn"] },
-          { "cells": [10, "Jamal", "Not drawn"] },
-          { "cells": [11, "Kira", "Not drawn"] },
-          { "cells": [12, "Liam", "Not drawn"] }
+          {
+            "cells": [
+              1,
+              "Ava",
+              "Winner — the draw landed here"
+            ]
+          },
+          {
+            "cells": [
+              2,
+              "Ben",
+              "Not drawn"
+            ]
+          },
+          {
+            "cells": [
+              3,
+              "Cara",
+              "Not drawn"
+            ]
+          },
+          {
+            "cells": [
+              4,
+              "Deep",
+              "Not drawn"
+            ]
+          },
+          {
+            "cells": [
+              5,
+              "Elif",
+              "Not drawn"
+            ]
+          },
+          {
+            "cells": [
+              6,
+              "Farid",
+              "Not drawn"
+            ]
+          },
+          {
+            "cells": [
+              7,
+              "Grace",
+              "Not drawn"
+            ]
+          },
+          {
+            "cells": [
+              8,
+              "Hugo",
+              "Not drawn"
+            ]
+          },
+          {
+            "cells": [
+              9,
+              "Iris",
+              "Not drawn"
+            ]
+          },
+          {
+            "cells": [
+              10,
+              "Jamal",
+              "Not drawn"
+            ]
+          },
+          {
+            "cells": [
+              11,
+              "Kira",
+              "Not drawn"
+            ]
+          },
+          {
+            "cells": [
+              12,
+              "Liam",
+              "Not drawn"
+            ]
+          }
         ]
       }
     },
@@ -51,11 +127,33 @@
       "body": "The tool gives every wheel the same three after-spin modes, set just under the wheel. Choose the one that matches the job before you spin.",
       "table": {
         "caption": "The three ways to draw, and what each is for",
-        "columns": ["Way to draw", "What happens", "Best for"],
+        "columns": [
+          "Way to draw",
+          "What happens",
+          "Best for"
+        ],
         "rows": [
-          { "cells": ["Single draw — Keep all options", "The winner stays on the wheel, so every spin redraws the whole list, independently of the last.", "One-off picks: who goes first, which film tonight."] },
-          { "cells": ["Remove after draw — Remove the winner", "Each winner leaves the wheel when you remove it, so later spins draw only from the names still in.", "Turn order: every student or player gets exactly one turn before anyone gets two."] },
-          { "cells": ["Count comparison — Keep and count wins", "Winners stay on the wheel and the tool tallies wins per name as you keep spinning.", "Comparing pulls: which name comes up most over a series of spins."] }
+          {
+            "cells": [
+              "Single draw — Keep all options",
+              "The winner stays on the wheel, so every spin redraws the whole list, independently of the last.",
+              "One-off picks: who goes first, which film tonight."
+            ]
+          },
+          {
+            "cells": [
+              "Remove after draw — Remove the winner",
+              "Each winner leaves the wheel when you remove it, so later spins draw only from the names still in.",
+              "Turn order: every student or player gets exactly one turn before anyone gets two."
+            ]
+          },
+          {
+            "cells": [
+              "Count comparison — Keep and count wins",
+              "Winners stay on the wheel and the tool tallies wins per name as you keep spinning.",
+              "Comparing pulls: which name comes up most over a series of spins."
+            ]
+          }
         ]
       }
     },
@@ -64,9 +162,27 @@
       "title": "Using a wheel of names to call on students in class",
       "body": "A wheel only feels fair to a class if the stakes are stated first. Say what the spin decides before you spin, so the result reads as chance, never as a verdict.",
       "items": [
-        { "title": "State the purpose before drawing", "body": "“This spin picks who presents first,” said before the spin, turns the wheel into a neutral picker. The same spin announced after, aimed at a student who was not listening, reads as punishment — and the tool’s fairness stops mattering." },
-        { "title": "Give everyone one turn", "body": "Set the wheel to Remove the winner and work through the roster: every student is called exactly once before anyone is called twice. The [classroom random name picker](/classroom-random-name-picker/) opens that way already, with a class roster loaded and elimination mode on." },
-        { "title": "Keep the stakes small", "body": "Use the wheel for who answers, who goes first or who partners whom — not for penalties. A picker that only ever assigns neutral turns stays welcome in the room." }
+        {
+          "title": "State the purpose before drawing",
+          "body": "“This spin picks who presents first,” said before the spin, turns the wheel into a neutral picker.",
+          "bullets": [
+            "The same spin announced after, aimed at a student who was not listening, reads as punishment — and the tool’s fairness stops mattering."
+          ]
+        },
+        {
+          "title": "Give everyone one turn",
+          "body": "Set the wheel to Remove the winner and work through the roster: every student is called exactly once before anyone is called twice.",
+          "bullets": [
+            "The [classroom random name picker](/classroom-random-name-picker/) opens that way already, with a class roster loaded and elimination mode on."
+          ]
+        },
+        {
+          "title": "Keep the stakes small",
+          "body": "Use the wheel for who answers, who goes first or who partners whom — not for penalties.",
+          "bullets": [
+            "A picker that only ever assigns neutral turns stays welcome in the room."
+          ]
+        }
       ]
     },
     {
@@ -81,16 +197,68 @@
       "body": "This record is real. On 17 Dec 2026 the eight names below were pasted into this page's wheel with Remove the winner switched on, and the wheel was spun eight times in a row — one automatic draw per spin. It drew every name exactly once: no repeats, no skips. You can re-check it yourself, because the same eight names ship preloaded in the wheel at the top of this page: set Remove the winner and spin eight times.",
       "table": {
         "caption": "Full record — one automatic draw with dedupe on (17 Dec 2026)",
-        "columns": ["Pick", "Name drawn", "Names left before the pick"],
+        "columns": [
+          "Pick",
+          "Name drawn",
+          "Names left before the pick"
+        ],
         "rows": [
-          { "cells": [1, "Ben", 8] },
-          { "cells": [2, "Grace", 7] },
-          { "cells": [3, "Elif", 6] },
-          { "cells": [4, "Hugo", 5] },
-          { "cells": [5, "Farid", 4] },
-          { "cells": [6, "Cara", 3] },
-          { "cells": [7, "Ava", 2] },
-          { "cells": [8, "Deep", 1] }
+          {
+            "cells": [
+              1,
+              "Ben",
+              8
+            ]
+          },
+          {
+            "cells": [
+              2,
+              "Grace",
+              7
+            ]
+          },
+          {
+            "cells": [
+              3,
+              "Elif",
+              6
+            ]
+          },
+          {
+            "cells": [
+              4,
+              "Hugo",
+              5
+            ]
+          },
+          {
+            "cells": [
+              5,
+              "Farid",
+              4
+            ]
+          },
+          {
+            "cells": [
+              6,
+              "Cara",
+              3
+            ]
+          },
+          {
+            "cells": [
+              7,
+              "Ava",
+              2
+            ]
+          },
+          {
+            "cells": [
+              8,
+              "Deep",
+              1
+            ]
+          }
         ]
       }
     },
@@ -100,16 +268,27 @@
       "body": "Both ways use the same wheel and the same fair draw. The difference is what happens to the winner after the spin — and that one setting decides whether a name can come back.",
       "items": [
         {
-          "title": "Automatic with Remove the winner:",
-          "body": "Each winner leaves the wheel as soon as it is drawn, so later spins can only land on names still in. The tool cannot repeat anyone — with eight names, the eighth spin has exactly one name left and must land on it. You never track who has already gone; the wheel does it."
+          "title": "Automatic with Remove the winner",
+          "body": "Each winner leaves the wheel as soon as it is drawn, so later spins can only land on names still in.",
+          "bullets": [
+            "The tool cannot repeat anyone — with eight names, the eighth spin has exactly one name left and must land on it.",
+            "You never track who has already gone; the wheel does it."
+          ]
         },
         {
-          "title": "Clicking by hand with Keep all options:",
-          "body": "Every spin redraws the full list independently, so repeats are normal and expected. That is right for one-off picks, but it means a person has to remember who was called — and that memory step is where manual picking breaks down in front of a class."
+          "title": "Clicking by hand with Keep all options",
+          "body": "Every spin redraws the full list independently, so repeats are normal and expected.",
+          "bullets": [
+            "That is right for one-off picks.",
+            "It means a person has to remember who was called — and that memory step is where manual picking breaks down in front of a class."
+          ]
         },
         {
-          "title": "Where the no-repeat guarantee comes from:",
-          "body": "Not from a rule checked afterwards: removing the winner rebuilds the wheel itself, so the next draw physically cannot land on a name that is out. It stays the same cryptographic draw each time, just over a shrinking list."
+          "title": "Where the no-repeat guarantee comes from",
+          "body": "Not from a rule checked afterwards: removing the winner rebuilds the wheel itself, so the next draw physically cannot land on a name that is out.",
+          "bullets": [
+            "It stays the same cryptographic draw each time, just over a shrinking list."
+          ]
         }
       ]
     },
@@ -119,11 +298,33 @@
       "body": "The setting is already on the wheel, just under it. Match it to the job before the first spin.",
       "table": {
         "caption": "Which after-spin mode fits which job",
-        "columns": ["The job", "Set the wheel to", "Why"],
+        "columns": [
+          "The job",
+          "Set the wheel to",
+          "Why"
+        ],
         "rows": [
-          { "cells": ["Work through a whole roster — roll call, presentation order, everyone once", "Remove the winner", "The wheel cannot call anyone twice until every name still in has been drawn once."] },
-          { "cells": ["One-off picks where repeats are fine — who goes first, which film tonight", "Keep all options", "Each spin redraws the whole list independently, so the odds stay 1-in-N every time."] },
-          { "cells": ["Reproduce this page's automatic record", "Remove the winner, then spin eight times", "Each winner leaves automatically; the eight-spin run in the record above is what comes out."] }
+          {
+            "cells": [
+              "Work through a whole roster — roll call, presentation order, everyone once",
+              "Remove the winner",
+              "The wheel cannot call anyone twice until every name still in has been drawn once."
+            ]
+          },
+          {
+            "cells": [
+              "One-off picks where repeats are fine — who goes first, which film tonight",
+              "Keep all options",
+              "Each spin redraws the whole list independently, so the odds stay 1-in-N every time."
+            ]
+          },
+          {
+            "cells": [
+              "Reproduce this page's automatic record",
+              "Remove the winner, then spin eight times",
+              "Each winner leaves automatically; the eight-spin run in the record above is what comes out."
+            ]
+          }
         ]
       }
     },
@@ -193,20 +394,37 @@
       "id": "hat",
       "title": "Wheel of names vs picking from a hat",
       "body": "Drawing names from a hat is the classic way to leave a pick to chance, and in one room it works. A wheel of names does the same job with fewer ways to go wrong.",
-      "items": [
-        {
-          "title": "Fairness everyone can watch",
-          "body": "With a hat, only whoever mixed the papers knows they were even. The wheel shows every name as a slice before the spin, and the cryptographic draw gives each name the same chance in front of the room."
-        },
-        {
-          "title": "Long lists stay workable",
-          "body": "Thirty folded papers tangle, stick together and get drawn unevenly. Thirty names on the wheel each keep their own slice, however long the list runs."
-        },
-        {
-          "title": "Nothing to set up or clean up",
-          "body": "A hat draw needs printing, cutting and shuffling. Paste the list once, spin, and the same list is ready for the next pick — no scraps to tidy away afterwards."
-        }
-      ]
+      "table": {
+        "caption": "Papers in a hat vs. the wheel",
+        "columns": [
+          "",
+          "Papers in a hat",
+          "The wheel"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Fairness you can watch",
+              "Only whoever mixed the papers knows they were even.",
+              "Every name is a visible slice before the spin, and the cryptographic draw gives each name the same chance in front of the room."
+            ]
+          },
+          {
+            "cells": [
+              "Long lists",
+              "Thirty folded papers tangle, stick together and get drawn unevenly.",
+              "Thirty names each keep their own slice, however long the list runs."
+            ]
+          },
+          {
+            "cells": [
+              "Set-up and tidy-up",
+              "Printing, cutting and shuffling, then scraps to tidy away afterwards.",
+              "Paste the list once, spin, and the same list is ready for the next pick — no scraps."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "alternatives",
@@ -254,17 +472,58 @@
     {
       "id": "raffle-fairness",
       "title": "Prize draws and raffles: why the result is fair",
-      "body": "A prize draw only counts as fair if everyone watching can see why the winner deserved to win. The wheel gives you that in two ways. Before the spin, every entrant is a visible slice on the wheel, so the crowd can count the entries themselves and see that nobody was added in secret. At the draw, the winner is chosen by your browser's cryptographic random number generator (crypto.getRandomValues) — each entry has exactly a one-in-N chance, the draw happens on your device, and no server, list order or spin timing nudges it. Because the wheel is on screen the whole time, entrants see the same moment everyone else does, which is what turns a raffle from a claim into a shared event. The full explanation of the random source is on our fairness page: [Is the wheel random?](/randomness/)"
+      "body": "A prize draw only counts as fair if everyone watching can see why the winner deserved to win. The wheel gives you that in three checks — countable entries, an equal-chance draw and one shared moment. The full explanation of the random source is on our fairness page: [Is the wheel random?](/randomness/)",
+      "table": {
+        "caption": "What a fair prize draw needs — and what the wheel does",
+        "columns": [
+          "What the crowd can check",
+          "What the wheel does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The entries",
+              "Every entrant is a visible slice before the spin — the crowd can count the entries themselves and see that nobody was slipped in unnoticed."
+            ]
+          },
+          {
+            "cells": [
+              "Equal chance",
+              "The winner is chosen by your browser's cryptographic random number generator (crypto.getRandomValues): exactly one-in-N per entry, drawn on your device, with no server, list order or spin timing nudging it."
+            ]
+          },
+          {
+            "cells": [
+              "One shared moment",
+              "The wheel stays on screen the whole time, so entrants see the same moment everyone else does — which turns a raffle from a claim into a shared event."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "roll-call",
       "title": "Using the wheel for classroom roll-call",
-      "body": "Teachers paste the class roster and let the wheel call on students: one spin, one name, and the choice is visibly chance rather than the teacher always picking the same hands. Two classroom habits work well. For turn order in a discussion, spin once per question and use Remove winner so no student is called twice in the same session — by the end, everyone has spoken. For volunteering with a safety net, keep all names on the wheel and simply spin again; a student can be picked twice, which is honest chance, but you can settle for 'spin until someone wants to answer'. Project the page on the board and the whole class watches the same draw at the same moment."
+      "body": "Teachers paste the class roster and let the wheel call on students: one spin, one name, and the choice is visibly chance rather than the teacher always picking the same hands.",
+      "items": [
+        {
+          "title": "For turn order in a discussion",
+          "body": "Spin once per question and use Remove winner so no student is called twice in the same session — by the end, everyone has spoken."
+        },
+        {
+          "title": "For volunteering with a safety net",
+          "body": "Keep all names on the wheel and simply spin again; a student can be picked twice, which is honest chance, but you can settle for 'spin until someone wants to answer'."
+        },
+        {
+          "title": "Project it on the board",
+          "body": "The whole class watches the same draw at the same moment."
+        }
+      ]
     },
     {
       "id": "common-questions-saving",
       "title": "Common questions: saving, sharing and repeat picks",
-      "body": "Three questions come up most after a first spin. Saving: each wheel lives in its own link, so keeping several lists going is just one bookmark per wheel — rename each bookmark to the group it belongs to (\u0022Friday standup\u0022, \u0022Class 5B\u0022) and you can jump straight back to any of them next time. Sharing: anyone who opens that link sees the same wheel and can spin it themselves, no sign-in on either side. Repeat picks: every spin is an independent draw, so a name can win twice in a row; when that must not happen, click Remove winner after each draw. Each of these has a fuller answer in the FAQ below."
+      "body": "Three questions come up most after a first spin. Saving: each wheel lives in its own link, so keeping several lists going is just one bookmark per wheel — rename each bookmark to the group it belongs to (\"Friday standup\", \"Class 5B\") and you can jump straight back to any of them next time. Sharing: anyone who opens that link sees the same wheel and can spin it themselves, no sign-in on either side. Repeat picks: every spin is an independent draw, so a name can win twice in a row; when that must not happen, click Remove winner after each draw. Each of these has a fuller answer in the FAQ below."
     },
     {
       "id": "faq",
