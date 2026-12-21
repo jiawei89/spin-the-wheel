@@ -2,7 +2,6 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig, findRoute } from "@/lib/site-config";
 import { TeamGeneratorTool } from "@/components/native/TeamGeneratorTool";
 import { TEAM_STRINGS } from "@/lib/ui-strings";
-import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import content from "@/content/random-team-generator.json";
 
@@ -30,8 +29,6 @@ export default function RandomTeamGeneratorPage() {
           <div id="tool">
             <TeamGeneratorTool strings={TEAM_STRINGS} />
           </div>
-
-          <p className="lead under-tool">{richCopy(content.heroText)}</p>
           {updated && (
             <p className="page-updated">
               Last updated: <time dateTime={updated.iso}>{updated.label}</time>
