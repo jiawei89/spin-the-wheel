@@ -26,6 +26,7 @@ import WheelsCustomRangePage from "./WheelsCustomRangePage";
 import WheelsDice16Page from "./WheelsDice16Page";
 import WheelsLettersPage from "./WheelsLettersPage";
 import WheelsNumbers110Page from "./WheelsNumbers110Page";
+import WheelsNflTeamsPage from "./WheelsNflTeamsPage";
 import WheelsNumbers120Page from "./WheelsNumbers120Page";
 import WheelsPrizeDrawPage from "./WheelsPrizeDrawPage";
 import WheelsTruthOrDarePage from "./WheelsTruthOrDarePage";
@@ -67,6 +68,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/wheels/custom-range/": WheelsCustomRangePage,
   "/wheels/dice-1-6/": WheelsDice16Page,
   "/wheels/letters/": WheelsLettersPage,
+  "/wheels/nfl-teams/": WheelsNflTeamsPage,
   "/wheels/numbers-1-10/": WheelsNumbers110Page,
   "/wheels/numbers-1-20/": WheelsNumbers120Page,
   "/wheels/prize-draw/": WheelsPrizeDrawPage,
