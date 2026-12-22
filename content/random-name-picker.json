@@ -466,7 +466,21 @@
     {
       "id": "draw-everyone",
       "title": "Draw one after another until everyone is picked",
-      "body": "The wheel also does automatic drawing in sequence: spin, the winner comes up, click Remove winner and that name leaves the wheel; spin again and the next winner comes from the names that are left. Keep the loop going — spin, remove, spin — and the wheel gets smaller each round until every name has been drawn exactly once, in an order nobody chose. That is the whole job of a raffle, a presentation-order draw or assigning turns, done with one control: nothing to reset between rounds, and no chance of the same name coming up twice in one pass, because drawn names are no longer on the wheel."
+      "body": "The wheel also does automatic drawing in sequence — spin, remove, spin — and the wheel gets smaller each round until every name has been drawn exactly once, in an order nobody chose.",
+      "items": [
+        {
+          "title": "Each round takes one name out",
+          "body": "Spin, the winner comes up, click Remove winner and that name leaves the wheel; spin again and the next winner comes from the names that are left."
+        },
+        {
+          "title": "No repeats, nothing to reset",
+          "body": "Drawn names are no longer on the wheel, so the same name cannot come up twice in one pass — there is nothing to reset between rounds."
+        },
+        {
+          "title": "One control does the whole job",
+          "body": "A raffle, a presentation-order draw or assigning turns: the spin-and-remove loop is all of it, run from one control."
+        }
+      ]
     },
     {
       "id": "raffle-fairness",
