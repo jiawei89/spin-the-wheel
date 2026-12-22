@@ -76,7 +76,6 @@ export default function RandomNamePickerPage() {
         <div className="wrap">
         <section className="hero narrow">
           <h1>{content.h1}</h1>
-          {content.toolHint ? <p className="tool-hint">{richCopy(content.toolHint)}</p> : null}
         </section>
 
         <div id="tool" className="handoff">
