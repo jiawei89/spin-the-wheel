@@ -3,7 +3,6 @@
   "description": "Free wheel of names random name picker: paste your list, spin the wheel of names and get one fair winner in your browser. No sign-up, nothing uploaded.",
   "h1": "Spin the Wheel Names – Free Random Name Picker",
   "heroText": "Spin the wheel of names: paste your list and get one fair winner, free, right in your browser.",
-  "toolHint": "Use the wheel right here: paste a list, spin crypto-random, remove drawn winners, download the result — all in your browser.",
   "ctas": [
     {
       "label": "Spin the wheel now",
@@ -523,7 +522,21 @@
     {
       "id": "common-questions-saving",
       "title": "Common questions: saving, sharing and repeat picks",
-      "body": "Three questions come up most after a first spin. Saving: each wheel lives in its own link, so keeping several lists going is just one bookmark per wheel — rename each bookmark to the group it belongs to (\"Friday standup\", \"Class 5B\") and you can jump straight back to any of them next time. Sharing: anyone who opens that link sees the same wheel and can spin it themselves, no sign-in on either side. Repeat picks: every spin is an independent draw, so a name can win twice in a row; when that must not happen, click Remove winner after each draw. Each of these has a fuller answer in the FAQ below."
+      "body": "Three questions come up most after a first spin. Each has a fuller answer in the FAQ below.",
+      "items": [
+        {
+          "title": "Saving",
+          "body": "Each wheel lives in its own link, so keeping several lists going is just one bookmark per wheel — rename each bookmark to the group it belongs to (\"Friday standup\", \"Class 5B\") and you can jump straight back to any of them next time."
+        },
+        {
+          "title": "Sharing",
+          "body": "Anyone who opens that link sees the same wheel and can spin it themselves, no sign-in on either side."
+        },
+        {
+          "title": "Repeat picks",
+          "body": "Every spin is an independent draw, so a name can win twice in a row; when that must not happen, click Remove winner after each draw."
+        }
+      ]
     },
     {
       "id": "faq",
