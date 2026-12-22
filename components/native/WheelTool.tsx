@@ -5,7 +5,7 @@
 // (crypto.getRandomValues, uniform pick, ease-out spin).
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { OfferCard } from "@/components/Paywall";
+import { OfferCard, OfferFeedback } from "@/components/Paywall";
 import { track } from "@/lib/funnel";
 import { PLUS_RESULT_CARD, plusMonthlyAfterIntro } from "@/lib/plus-offer";
 import {
@@ -68,6 +68,14 @@ export type WheelStrings = {
   spinHint?: string;
   /** Quiet fold label that hides the per-entry edit/remove chips from the first screen. */
   editEntries?: string;
+  /** The offer card's small dismiss control ("Not now"), experiment exp-offer-feedback. */
+  dismissOffer?: string;
+  /** The anonymous offer-feedback ask (exp-offer-feedback) shown once the card is dismissed. */
+  feedbackAsk?: string;
+  /** The thanks line that replaces the ask once a reason is picked. */
+  feedbackThanks?: string;
+  /** The five reasons' words, in OFFER_FEEDBACK_REASONS' order. */
+  feedbackReasons?: readonly string[];
 };
 
 export function fill(template: string, vars: Record<string, string | number>): string {
@@ -841,6 +849,19 @@ export function WheelTool({
               bullets={PLUS_RESULT_CARD.bullets}
               example={PLUS_RESULT_CARD.example}
               workaround={PLUS_RESULT_CARD.workaround}
+              dismissLabel={s.dismissOffer ?? "Not now"}
+              feedback={
+                s.feedbackAsk && s.feedbackThanks && s.feedbackReasons && s.feedbackReasons.length >= 5 ? (
+                  <OfferFeedback
+                    moment="result"
+                    offer={plusMonthlyAfterIntro()}
+                    variant="control"
+                    question={s.feedbackAsk}
+                    thanks={s.feedbackThanks}
+                    reasons={s.feedbackReasons}
+                  />
+                ) : null
+              }
             />
           ) : null}
           {winner && offerHintOn ? (

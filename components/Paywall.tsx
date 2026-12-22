@@ -7,7 +7,8 @@
 //
 //   - OfferCard (the result, export or return moment): the pain-point title, two or three entitlement bullets from the
 //     pricing contract, one large filled button straight to checkout with the entry offer, one terms line, and at most
-//     one secondary line (the free workaround).
+//     one secondary line (the free workaround). Dismissible: with dismissLabel the card gains one "Not now" control;
+//     dismissed, the card is replaced by the anonymous OfferFeedback ask when the caller passes one (exp-offer-feedback).
 //   - WaitCompare (the wait moment): directly under the progress indicator from the start of the wait, the free path's
 //     estimate beside the paid path's typical time. Soft by default (owner, 2026-12-07: 「等待的过程中可以加付费墙，接受
 //     做弱一点，然后出结果后的付费墙做强一点」): one light line with the comparison and a text link, dismissible, shown on
@@ -35,6 +36,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { track } from "@/lib/funnel";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -185,6 +187,9 @@ const look = {
   link: { color: "var(--accent, inherit)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "2px", overflowWrap: "anywhere" },
   close: { marginInlineStart: "auto", minWidth: "32px", minHeight: "32px", padding: 0, border: "none", background: "transparent", color: "inherit", font: "inherit", fontSize: "1.125rem", lineHeight: 1, cursor: "pointer" },
   dismiss: { boxSizing: "border-box", width: "100%", minHeight: "44px", padding: "10px 16px", border: "1px solid var(--line, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", fontWeight: 600, cursor: "pointer" },
+  feedback: { boxSizing: "border-box", margin: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", padding: "10px 12px", border: "1px solid var(--line, rgba(127, 127, 127, 0.25))", borderRadius: "var(--radius-control, 10px)", fontSize: "0.875rem", color: "var(--text-muted, inherit)", font: "inherit" },
+  feedbackButton: { minHeight: "32px", padding: "4px 12px", border: "1px solid var(--line, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer" },
+  feedbackThanks: { boxSizing: "border-box", margin: 0, padding: "10px 12px", border: "1px solid var(--line, rgba(127, 127, 127, 0.25))", borderRadius: "var(--radius-control, 10px)", fontSize: "0.875rem", color: "var(--text-muted, inherit)", font: "inherit" },
 } satisfies Record<string, CSSProperties>;
 
 const fill = (share: number): CSSProperties => ({ display: "block", height: "100%", width: `${Math.max(4, Math.min(100, Math.round(share * 100)))}%`, background: "var(--accent, currentColor)", borderRadius: "999px" });
@@ -229,12 +234,20 @@ export type OfferCardProps = Marks & {
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
   headingLevel?: HeadingLevel;
+  /** The dismiss button's words ("Not now"); without it the card has no dismiss control. */
+  dismissLabel?: string | null;
+  /** Called when the visitor dismisses the card (the dismiss button). */
+  onDismiss?: () => void;
+  /** The anonymous offer-feedback ask shown in the card's place once dismissed (OfferFeedback). */
+  feedback?: ReactNode;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, example, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer, title, bullets, example, workaround, headingLevel = 3, dismissLabel, onDismiss, feedback, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
+  const [dismissed, setDismissed] = useState(false);
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
+  if (dismissed) return feedback ?? null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
     <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
@@ -243,6 +256,9 @@ export function OfferCard({ moment = "result", offer, title, bullets, example, w
       {example?.trim() ? <p style={look.example}>{example}</p> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
+      {dismissLabel ? (
+        <button type="button" style={look.dismiss} onClick={() => { setDismissed(true); onDismiss?.(); }}>{dismissLabel}</button>
+      ) : null}
     </section>
   );
 }
@@ -439,6 +455,101 @@ export function markSheetSeen(moment: PaywallMoment, store: SeenStore | null = s
   try { store?.setItem(SHEET_ANY_KEY, "1"); } catch { /* kept in memory for this page */ }
 }
 
+// ---- Offer feedback (exp-offer-feedback) ----
+// One anonymous "why not?" line with five one-tap reasons, shown where a
+// dismissed offer card was. Asked at most once per moment per session and
+// answered at most once (the same session-record pattern as the sheet above,
+// with a new feedback-asked-<moment> / feedback-given-<moment> key pair). The
+// choice is an anonymous funnel event; no new analytics identity.
+
+/** The five reasons the ask offers, in order — the data-shipsite-reason values. */
+export const OFFER_FEEDBACK_REASONS = ["once", "price", "quality", "feature", "privacy"] as const;
+export type OfferFeedbackReason = (typeof OFFER_FEEDBACK_REASONS)[number];
+
+const FEEDBACK_ASKED_KEY = "feedback-asked-";
+const FEEDBACK_GIVEN_KEY = "feedback-given-";
+const feedbackInMemory = new Set<string>();
+
+function feedbackFlag(prefix: string, moment: PaywallMoment, store: SeenStore | null): boolean {
+  try { if (store?.getItem(prefix + moment) === "1") return true; } catch { /* the memory record */ }
+  return feedbackInMemory.has(prefix + moment);
+}
+
+function markFeedbackFlag(prefix: string, moment: PaywallMoment, store: SeenStore | null): void {
+  feedbackInMemory.add(prefix + moment);
+  try { store?.setItem(prefix + moment, "1"); } catch { /* kept in memory for this page */ }
+}
+
+export type OfferFeedbackProps = {
+  moment: PaywallMoment;
+  offer: PaywallOffer;
+  /** The card's a/b tag, mirrored onto the line and the event. */
+  variant?: string;
+  experiment?: PaywallExperiment;
+  /** The ask: "Not for you? Tell us why — it takes one tap." */
+  question: string;
+  /** The short line that replaces the ask once a reason is picked: "Thanks — noted." */
+  thanks: string;
+  /** The five reasons' words, in OFFER_FEEDBACK_REASONS' order. */
+  reasons: readonly string[];
+};
+
+/**
+ * The anonymous offer-feedback ask (exp-offer-feedback, lever offer_feedback).
+ * Deliberately carries data-shipsite-feedback (never data-shipsite-paywall:
+ * the funnel delegate would re-report paywall_shown on it) and no
+ * data-shipsite-cta (it would report cta_click): the site's own delegate has
+ * no [data-shipsite-reason] handler, so the click is reported exactly once,
+ * from here, through the site's track() (offer_feedback, with reason).
+ */
+export function OfferFeedback({ moment, offer, variant, experiment, question, thanks, reasons }: OfferFeedbackProps) {
+  const [state, setState] = useState<{ asked: boolean; given: string | null }>(() => {
+    const store = sessionStore();
+    if (feedbackFlag(FEEDBACK_GIVEN_KEY, moment, store)) return { asked: false, given: "remembered" };
+    if (feedbackFlag(FEEDBACK_ASKED_KEY, moment, store)) return { asked: false, given: null };
+    markFeedbackFlag(FEEDBACK_ASKED_KEY, moment, store);
+    return { asked: true, given: null };
+  });
+  const choose = (reason: OfferFeedbackReason) => {
+    if (state.given) return;
+    markFeedbackFlag(FEEDBACK_GIVEN_KEY, moment, sessionStore());
+    const props: Record<string, string> = { moment, offer: offer.id, reason };
+    if (variant && TAG.test(variant)) props.variant = variant;
+    if (experiment) {
+      props.experiment = experiment.id;
+      props.arm = experiment.variant;
+    }
+    track("offer_feedback", props);
+    setState({ asked: false, given: reason });
+  };
+  if (state.given) return <p style={look.feedbackThanks}>{thanks}</p>;
+  if (!state.asked) return null;
+  const marks: Record<string, string> = {
+    "data-shipsite-feedback": "offer",
+    "data-shipsite-moment": moment,
+    "data-shipsite-offer": offer.id,
+  };
+  if (variant && TAG.test(variant)) marks["data-shipsite-variant"] = variant;
+  if (experiment) {
+    marks["data-experiment"] = experiment.id;
+    marks["data-variant"] = experiment.variant;
+  }
+  return (
+    <p {...marks} style={look.feedback}>
+      {question}
+      {OFFER_FEEDBACK_REASONS.map((reason, index) => {
+        const label = reasons[index];
+        if (!label) return null;
+        return (
+          <button key={reason} type="button" data-shipsite-reason={reason} style={look.feedbackButton} onClick={() => choose(reason)}>
+            {label}
+          </button>
+        );
+      })}
+    </p>
+  );
+}
+
 /** The least height a sheet needs; less room above the keyboard line keeps the card in place. */
 export const SHEET_MIN_ROOM_PX = 180;
 
@@ -478,15 +589,20 @@ export type BottomSheetProps = {
   /** What counts as a phone. */
   phoneQuery?: string;
   /** One card: OfferCard, WaitCompare or LimitCard. */
+  /** The anonymous offer-feedback ask shown where the sheet was, once it is closed (OfferFeedback). */
+  feedback?: ReactNode;
   children: ReactNode;
 };
 
-export function BottomSheet({ moment, open, onClose, notNowLabel, keepClear, phoneQuery = "(max-width: 640px)", children }: BottomSheetProps) {
+export function BottomSheet({ moment, open, onClose, notNowLabel, keepClear, phoneQuery = "(max-width: 640px)", children, feedback }: BottomSheetProps) {
   const [shown, setShown] = useState<{ mode: "sheet" | "inline" | "none"; room: number | null }>({ mode: "none", room: null });
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const titleId = useId();
+  // Set by every close path (the dismiss button, the backdrop, Esc, history),
+  // so the feedback ask can take the sheet's place once it is gone.
+  const [dismissed, setDismissed] = useState(false);
 
   // Decided once each time the moment opens, so marking it seen does not move a card already on screen.
   // A sheet or a strong inline card is a full card: either one stamps the
@@ -510,6 +626,7 @@ export function BottomSheet({ moment, open, onClose, notNowLabel, keepClear, pho
     const close = (fromHistory: boolean) => {
       if (closed) return;
       closed = true;
+      setDismissed(true);
       closeRef.current();
       if (!fromHistory && (window.history.state as { shipsiteSheet?: string } | null)?.shipsiteSheet === moment) window.history.back();
     };
@@ -538,9 +655,12 @@ export function BottomSheet({ moment, open, onClose, notNowLabel, keepClear, pho
     items[next]!.focus();
   };
 
-  const dismiss = () => onClose();
+  const dismiss = () => {
+    setDismissed(true);
+    onClose();
+  };
 
-  if (shown.mode === "none") return null;
+  if (shown.mode === "none") return dismissed ? (feedback ?? null) : null;
   if (shown.mode === "inline") return <>{children}</>;
   const room = shown.room;
   return (
