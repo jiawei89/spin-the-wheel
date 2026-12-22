@@ -52,6 +52,7 @@
     },
     {
       "id": "example-spins",
+      "anchors": ["how-to-play"],
       "title": "Example spins: using it to decide who to train next",
       "body": "Say you have just finished Special Week's career and cannot pick the next one: spin the Umamusume wheel, it lands on, say, Gold Ship, and that is your next training target — the decision takes one press instead of ten minutes of scrolling your roster. One wheel covers three different draws, depending on how strict the pick needs to be.",
       "items": [
