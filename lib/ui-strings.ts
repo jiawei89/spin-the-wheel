@@ -101,6 +101,14 @@ export type WheelStringsType = {
   spinHint?: string;
   moreOptions?: string;
   editEntries: string;
+  /** The Plus offer card's small dismiss control (experiment exp-offer-feedback). */
+  dismissOffer?: string;
+  /** The offer-feedback ask shown after the offer card is dismissed (exp-offer-feedback). */
+  feedbackAsk?: string;
+  /** The short line that replaces the ask once a reason is picked. */
+  feedbackThanks?: string;
+  /** The five reasons' words, in OFFER_FEEDBACK_REASONS' order: once, price, quality, feature, privacy. */
+  feedbackReasons?: readonly string[];
 };
 
 export const WHEEL_STRINGS: WheelStringsType = {
@@ -142,6 +150,10 @@ export const WHEEL_STRINGS: WheelStringsType = {
   spinHint: "One click or tap spins it.",
   moreOptions: "More options",
   editEntries: "Edit or remove an entry",
+  dismissOffer: "Not now",
+  feedbackAsk: "Not for you? Tell us why — it takes one tap.",
+  feedbackThanks: "Thanks — noted.",
+  feedbackReasons: ["Once", "Price", "Quality", "Feature", "Privacy"],
   errorMaxMin: "Maximum must be greater than minimum",
   errorEmpty: "Add at least one entry to spin",
   fairLine: "Fresh crypto-random draw every spin — nothing is uploaded.",
