@@ -3,6 +3,7 @@
   "description": "Umamusume-themed spin the wheel with the preset character roster loaded — open the page and spin for a random character, free, no sign-up.",
   "h1": "Umamusume Wheel of Names – Spin for a Random Character",
   "heroText": "The Umamusume wheel sits on this page, loaded with the character roster and ready to spin the moment you arrive — no sign-up, no upload, no setup. Press spin, and the wheel picks one character at random. If the roster needs tweaking for your task, add or remove entries before you spin.",
+  "toolHint": "Preloaded with all 25 Umamusume characters — edit the list, spin, and keep or drop the result, all in your browser.",
   "ctas": [
     {
       "label": "Spin the Umamusume wheel",
@@ -13,18 +14,46 @@
   "sections": [
     {
       "id": "what-it-is",
-      "title": "What an Umamusume wheel of names is",
-      "body": "It is a spinner preloaded with the Umamusume character roster that picks one character at random. That single answer covers most of what people bring here: deciding who to train next, drawing a prompt subject, handing a stream chat its next pick, or settling a debate over who the best girl is without arguing about it."
+      "title": "What the Umamusume wheel is: the direct answer",
+      "body": "The Umamusume wheel of names is a spinner preloaded with the game's character roster that picks one character at random each time you spin it. That single answer covers most of what people bring here: deciding who to train next, drawing a prompt subject, handing a stream chat its next pick, or settling a debate over who the best girl is without arguing about it. Press spin the Umamusume wheel once and you have your pick — no typing the names in yourself, and no account anywhere."
     },
     {
       "id": "roster",
-      "title": "The built-in roster, out in the open",
-      "body": "The wheel arrives loaded with a preset roster drawn from the publicly published Umamusume character list, so you can read every name before you trust the spin: Special Week, Silence Suzuka, Tokai Teio, El Condor Pasa, Grass Wonder, Fuji Kiseki, Oguri Cap, Mejiro McQueen, Super Creek, Symboli Rudolf, Air Groove, Gold Ship, Vodka, Daiwa Scarlet, Fine Motion, Taiki Shuttle, Agnes Digital, Curren Chan, Sakura Bakushin O, King Halo, Haru Urara, Smart Falcon, Mayano Top Gun, Biwa Hayahide and Narita Brian. Every entry is editable: remove the ones your task rules out, add the ones it needs, and the wheel redraws itself around your list."
+      "title": "The full roster: all 25 characters, listed and countable",
+      "body": "The wheel ships loaded with exactly these 25 names, drawn from the [official Umamusume character list](https://umamusume.jp/character/) — read them, count them, then trust the spin. Every entry is editable: remove the ones your task rules out, add the ones it needs, and the wheel redraws itself around your list.",
+      "tableHead": ["#", "Character"],
+      "rows": [
+        ["1", "Special Week"],
+        ["2", "Silence Suzuka"],
+        ["3", "Tokai Teio"],
+        ["4", "El Condor Pasa"],
+        ["5", "Grass Wonder"],
+        ["6", "Fuji Kiseki"],
+        ["7", "Oguri Cap"],
+        ["8", "Mejiro McQueen"],
+        ["9", "Super Creek"],
+        ["10", "Symboli Rudolf"],
+        ["11", "Air Groove"],
+        ["12", "Gold Ship"],
+        ["13", "Vodka"],
+        ["14", "Daiwa Scarlet"],
+        ["15", "Fine Motion"],
+        ["16", "Taiki Shuttle"],
+        ["17", "Agnes Digital"],
+        ["18", "Curren Chan"],
+        ["19", "Sakura Bakushin O"],
+        ["20", "King Halo"],
+        ["21", "Haru Urara"],
+        ["22", "Smart Falcon"],
+        ["23", "Mayano Top Gun"],
+        ["24", "Biwa Hayahide"],
+        ["25", "Narita Brian"]
+      ]
     },
     {
-      "id": "how-to-play",
-      "title": "Three ways to spin it",
-      "body": "One wheel covers three different draws, depending on how strict you need the pick to be.",
+      "id": "example-spins",
+      "title": "Example spins: using it to decide who to train next",
+      "body": "Say you have just finished Special Week's career and cannot pick the next one: spin the Umamusume wheel, it lands on, say, Gold Ship, and that is your next training target — the decision takes one press instead of ten minutes of scrolling your roster. One wheel covers three different draws, depending on how strict the pick needs to be.",
       "items": [
         {
           "title": "Spin once for a single pick",
@@ -41,9 +70,14 @@
       ]
     },
     {
+      "id": "share-result",
+      "title": "Reading the result and sharing it with your group or stream",
+      "body": "The winner is named right beside the wheel the moment it stops, so reading it out to a group or a livestream is just that — read the name, and the draw is done. Two buttons sit with the result: keep the roster as it is for another independent spin, or remove the drawn winner when nobody should be picked twice. To bring the same wheel to your group or your chat, share it as a link — the roster and your settings are encoded into the URL, so everyone who opens it lands on an identical wheel — or download the result if you need a record of the draw."
+    },
+    {
       "id": "fairness",
-      "title": "Why the pick holds up in front of an audience",
-      "body": "The winner is drawn by your browser's cryptographic random interface — the same audited path behind every Spin the Wheel wheel — not by a server you have to take on faith. If someone in the room wants proof rather than a promise, the method and the full results are published on our [randomness page](/randomness/), and the self-check steps there work on this wheel too."
+      "title": "Fairness: local cryptographic randomness, verifiable spin by spin",
+      "body": "The winner is drawn by your browser's cryptographic random interface ([crypto.getRandomValues](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)) — the same audited path behind every Spin the Wheel wheel — not by a server you have to take on faith, and every spin can be re-run and checked on its own. If someone in the room wants proof rather than a promise, the method and the full results are published on our [randomness page](/randomness/), and the self-check steps there work on this wheel too."
     },
     {
       "id": "related-wheels",
@@ -58,6 +92,26 @@
         {
           "title": "Back to the wheel",
           "body": "Return to the wheel at the top of this page and press spin."
+        }
+      ]
+    },
+    {
+      "id": "faq-more",
+      "title": "More questions about the Umamusume character picker",
+      "body": "A few more come up often enough to answer here.",
+      "afterFaq": true,
+      "items": [
+        {
+          "title": "Can the same character come up twice?",
+          "body": "Yes in normal mode, which is the honest behaviour for prompts and quick decisions — each spin is an independent draw. When repeats would spoil the draw, switch elimination mode on and every winner is removed from the wheel before the next spin."
+        },
+        {
+          "title": "Can I spin with my own list instead of the 25 characters?",
+          "body": "Yes. The roster in the wheel is plain editable text: delete the preset names, paste your own list — viewers, friends, a mix of both — and the wheel redraws around it. Nothing about the tool is locked to the Umamusume roster."
+        },
+        {
+          "title": "Does anything get sent to a server?",
+          "body": "No. The roster, your edits, the spin and the result all stay in your browser; a saved wheel lives on your own device and a shared wheel travels only inside the link itself."
         }
       ]
     }
