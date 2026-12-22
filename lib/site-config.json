@@ -737,6 +737,17 @@
       "navLabel": "Letter Generator",
       "lastModified": "2026-12-18",
       "canonical": "/random-letter-generator/"
+    },
+    {
+      "path": "/wheels/nfl-teams/",
+      "contentKey": "wheels-nfl-teams",
+      "role": "tool_variant",
+      "title": "NFL Teams Wheel – Spin for a Random NFL Team",
+      "description": "Spin the wheel preloaded with all 32 NFL team names. Edit the roster, keep or remove results, and spin again — free, no sign-up, runs in your browser.",
+      "index": true,
+      "navLabel": "NFL Teams Wheel",
+      "lastModified": "2026-12-22",
+      "canonical": "/wheels/nfl-teams/"
     }
   ],
   "nav": [
@@ -792,6 +803,10 @@
         {
           "label": "Umamusume Wheel",
           "href": "/wheels/umamusume/"
+        },
+        {
+          "label": "NFL Teams Wheel",
+          "href": "/wheels/nfl-teams/"
         }
       ]
     }
@@ -2768,6 +2783,10 @@
         {
           "label": "Umamusume Wheel",
           "href": "/wheels/umamusume/"
+        },
+        {
+          "label": "NFL Teams Wheel",
+          "href": "/wheels/nfl-teams/"
         }
       ]
     },

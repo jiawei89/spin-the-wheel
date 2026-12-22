@@ -1,0 +1,112 @@
+{
+  "title": "NFL Teams Wheel – Spin for a Random NFL Team",
+  "description": "Spin the wheel preloaded with all 32 NFL team names. Edit the roster, keep or remove results, and spin again — free, no sign-up, runs in your browser.",
+  "h1": "NFL Teams Wheel – Spin for a Random Team",
+  "heroText": "Spin the wheel and it lands on one of all 32 NFL teams at random — free, with no sign-up, running entirely in your browser. The roster is preloaded and ready, and every team name can be edited, removed or counted before your next spin.",
+  "ctas": [
+    {
+      "label": "Spin the wheel",
+      "href": "/wheels/nfl-teams/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-roster",
+      "title": "The full 32-team roster is already loaded",
+      "body": "You do not type anything to start: the wheel ships with the complete NFL roster, all 32 teams, grouped by division. Count them against the list below — what you see is what spins.",
+      "items": [
+        {
+          "title": "AFC East",
+          "body": "Buffalo Bills, Miami Dolphins, New England Patriots, New York Jets"
+        },
+        {
+          "title": "AFC North",
+          "body": "Baltimore Ravens, Cincinnati Bengals, Cleveland Browns, Pittsburgh Steelers"
+        },
+        {
+          "title": "AFC South",
+          "body": "Houston Texans, Indianapolis Colts, Jacksonville Jaguars, Tennessee Titans"
+        },
+        {
+          "title": "AFC West",
+          "body": "Denver Broncos, Kansas City Chiefs, Las Vegas Raiders, Los Angeles Chargers"
+        },
+        {
+          "title": "NFC East",
+          "body": "Dallas Cowboys, New York Giants, Philadelphia Eagles, Washington Commanders"
+        },
+        {
+          "title": "NFC North",
+          "body": "Chicago Bears, Detroit Lions, Green Bay Packers, Minnesota Vikings"
+        },
+        {
+          "title": "NFC South",
+          "body": "Atlanta Falcons, Carolina Panthers, New Orleans Saints, Tampa Bay Buccaneers"
+        },
+        {
+          "title": "NFC West",
+          "body": "Arizona Cardinals, Los Angeles Rams, San Francisco 49ers, Seattle Seahawks"
+        }
+      ]
+    },
+    {
+      "id": "example-spin",
+      "title": "One spin, step by step",
+      "body": "Open the page, click the wheel, and read the team that lands. On one test spin here, the wheel stopped on the Green Bay Packers — that is what a result looks like, not a promise of what yours will be. Each spin is an independent draw, so your pointer can settle on any of the 32 names."
+    },
+    {
+      "id": "edit-the-roster",
+      "title": "Edit the roster to spin any subset",
+      "body": "The preloaded list is a starting point, not a fixed one. Add entries, remove entries, or rename them, and the wheel re-slices itself to whatever roster you leave. To spin just one division, keep that division's four teams and delete the other 28 — an AFC East-only wheel picks among the Bills, Dolphins, Patriots and Jets."
+    },
+    {
+      "id": "what-happens-to-a-result",
+      "title": "Keep it, remove it, or count it",
+      "body": "Every result has three possible fates, and the choice is yours after each spin.",
+      "items": [
+        {
+          "title": "Keep it for the next spin",
+          "body": "The team stays on the wheel, so every draw draws from the full roster again — the right mode when each pick should be independent, like naming a random home team for a game night."
+        },
+        {
+          "title": "Remove it so it cannot repeat",
+          "body": "Remove-winner mode takes the landed team off the wheel before the next round, so no team comes up twice — the right mode for drawing an ordered list of teams, or a live-stream draw where every viewer's team gets its own turn."
+        },
+        {
+          "title": "Count it across spins",
+          "body": "Tally mode adds a count each time a team lands, so you can track the spread over a session — handy for score-guessing games where players call the next result before you spin."
+        }
+      ]
+    },
+    {
+      "id": "fairness",
+      "title": "Where the result comes from",
+      "body": "Each spin is drawn uniformly with your browser's crypto.getRandomValues interface — the same class of cryptographic generator used for encryption keys — computed entirely on your device. The roster never leaves it, and the landing team is shown clearly enough that anyone watching can recheck the result against the wheel for themselves. For the longer story, including a published 100,000-spin audit of this draw mechanism, see the [randomness page](/randomness/)."
+    },
+    {
+      "id": "more-wheels",
+      "title": "Other rosters, same wheel",
+      "body": "If your group would rather spin something lighter than a football roster, the same tool is preset for other lists — the [animal wheel](/wheels/animal/) spins for a random animal, and the [Umamusume wheel](/wheels/umamusume/) carries that roster instead."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "The wheel is waiting above",
+      "body": "Everything on this page describes the wheel already loaded at the top — give it a click and spin for your team."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I spin only one division?",
+      "answer": "Yes. Delete the other 28 entries and the wheel spins only the four teams you kept — AFC East, NFC North, whichever division your game needs. The roster is fully editable in both directions, so you can also add a team back at any time."
+    },
+    {
+      "question": "Can I exclude teams that have already been drawn?",
+      "answer": "Yes — that is remove-winner mode. Each landed team is taken off the wheel before the next spin, so across a session every team comes up at most once."
+    },
+    {
+      "question": "Is the pick actually fair?",
+      "answer": "Yes. Results are drawn uniformly from your browser's cryptographic random interface, and the full method — plus a 100,000-spin audit you can verify yourself — is published on the [randomness page](/randomness/)."
+    }
+  ]
+}
