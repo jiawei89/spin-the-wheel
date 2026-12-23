@@ -748,6 +748,17 @@
       "navLabel": "NFL Teams Wheel",
       "lastModified": "2026-12-22",
       "canonical": "/wheels/nfl-teams/"
+    },
+    {
+      "path": "/wheels/color-wheel-picker/",
+      "contentKey": "wheels-color-wheel-picker",
+      "role": "tool_variant",
+      "title": "Color Wheel Picker – Spin for a Random Color",
+      "description": "Spin the color wheel picker to get a random color in seconds. Named color slices, remove-winner mode, no sign-up — edit the colors and spin again.",
+      "index": true,
+      "navLabel": "Color Wheel",
+      "lastModified": "2026-12-23",
+      "canonical": "/wheels/color-wheel-picker/"
     }
   ],
   "nav": [
@@ -807,6 +818,10 @@
         {
           "label": "NFL Teams Wheel",
           "href": "/wheels/nfl-teams/"
+        },
+        {
+          "label": "Color Wheel",
+          "href": "/wheels/color-wheel-picker/"
         }
       ]
     }
