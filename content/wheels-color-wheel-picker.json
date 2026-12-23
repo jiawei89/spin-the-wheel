@@ -1,0 +1,107 @@
+{
+  "title": "Color Wheel Picker – Spin for a Random Color",
+  "description": "Spin the color wheel picker to get a random color in seconds. Named color slices, remove-winner mode, no sign-up — edit the colors and spin again.",
+  "h1": "Color Wheel Picker",
+  "heroText": "Spin and land on a color: red, blue, green, yellow, orange, purple, pink, black, white and brown are already on the wheel, each slice labelled with its name. Click the wheel, read the winner, and edit the slices if your game needs different colors — no sign-up, and nothing you do here leaves your browser.",
+  "ctas": [
+    {
+      "label": "Spin the wheel above",
+      "href": "/wheels/color-wheel-picker/#wheel",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-wheel-does",
+      "title": "What this picker does — and does not do",
+      "body": "This wheel picks a random color by spinning: click it, watch it land, read the name. It is not a color-theory, mixing or palette-matching tool — it will not suggest combinations or shades; it only chooses one of the entries sitting on it."
+    },
+    {
+      "id": "how-it-works",
+      "title": "Spin for a color in three moves",
+      "body": "The wheel at the top of this page is ready to spin as it loads — no setup needed for the built-in color list.",
+      "items": [
+        {
+          "title": "Click the wheel",
+          "body": "One click sets it spinning. The wheel itself is the button; there is nothing to configure first."
+        },
+        {
+          "title": "Read the winner",
+          "body": "The winning color is drawn uniformly at random with your browser's cryptographic random interface (crypto.getRandomValues), and it is shown front and centre so the whole room can see the result at once."
+        },
+        {
+          "title": "Spin again",
+          "body": "Click the wheel once more for another color. Every spin starts fresh, so keep going as long as the game needs."
+        }
+      ]
+    },
+    {
+      "id": "remove-winner",
+      "title": "Take each color out once it is picked",
+      "body": "When a color should not come up twice — elimination games, working through a list one shade at a time — remove-winner mode takes the picked color off the wheel before the next spin. It is the same behaviour the [random number wheel](/random-number-wheel/) uses to stop repeats: what lands is gone, and the wheel redraws only from what is left."
+    },
+    {
+      "id": "edit-entries",
+      "title": "Make the wheel yours",
+      "body": "The ten preset colors are a starting point. In the editor you can add new entries, rename or delete existing ones, or paste a whole list in one go, so the wheel fits your game or lesson — name the slices anything from \"primary colors\" to your students' favorite shades. These are the same editor controls the [custom wheel](/custom-wheel/) page walks through: paste, name, spin."
+    },
+    {
+      "id": "uses",
+      "title": "Where a color picker wheel earns its keep",
+      "body": "Three jobs cover most of the spins made on this page.",
+      "items": [
+        {
+          "title": "Classroom color games and art prompts",
+          "body": "Spin for the color of the day: students find objects of that color, or the class draws a picture using only what lands. Remove-winner mode works through the whole palette without repeats."
+        },
+        {
+          "title": "\"What color should I pick or wear?\" decisions",
+          "body": "When the choice between outfits or options will not settle itself, put the candidates on the wheel and let the spin end the debate."
+        },
+        {
+          "title": "Party and guessing games",
+          "body": "Spin a color, then have players race to name something of that color — a fast round anyone can join without rules to explain."
+        }
+      ]
+    },
+    {
+      "id": "save-and-share",
+      "title": "Save it, share it",
+      "body": "Once the wheel holds the list you want, save it in your browser so it is waiting next time. To hand it to someone else, use the share link: your color list is encoded into the web address itself, so the person who opens it lands on the same wheel, ready to spin — nothing is stored on a server to make that happen."
+    },
+    {
+      "id": "more-preset-wheels",
+      "title": "Other wheels ready to spin",
+      "body": "If the pick you need is not about colors, there is probably a preset already built for it: the [letters wheel](/wheels/letters/) picks a letter for word games, the [animal wheel](/wheels/animal/) works the same way this one does but lands on creatures, and the [yes-no wheel](/wheels/yes-no/) settles two-option questions. The full collection lives on the [wheels](/wheels/) directory."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Your color is one click away",
+      "body": "The color wheel is waiting at the top of this page — click it and read the winner.",
+      "items": [
+        {
+          "title": "Back to the wheel",
+          "body": "Scroll to the wheel at the top of this page and click to spin for your color."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I add my own colors?",
+      "answer": "Yes. The editor lets you add, rename or delete entries, and paste a whole list at once, so the wheel can hold exactly the colors your game or lesson needs."
+    },
+    {
+      "question": "Will the same color come up twice?",
+      "answer": "On a normal spin, yes — every spin is independent. If you need each color to appear only once, turn on remove-winner mode, which takes each winner off the wheel before the next round."
+    },
+    {
+      "question": "Does my color list leave my device?",
+      "answer": "No. The wheel runs in your browser, saved wheels are stored locally, and the share link encodes your list into the web address itself — nothing is sent to a server."
+    },
+    {
+      "question": "Do I need an account to use it?",
+      "answer": "No. The wheel works the moment the page loads, with no sign-up and no quota between you and your next spin."
+    }
+  ]
+}
