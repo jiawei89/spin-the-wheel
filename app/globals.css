@@ -211,6 +211,7 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .steps li::before{content:counter(step);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
 .itemgrid{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .itemgrid li{background:var(--surface);border-radius:var(--radius);padding:16px 18px}
+.itemgrid li:last-child:nth-child(odd){grid-column:1/-1}
 .points{list-style:none;padding:0;margin:18px 0 0;max-width:var(--measure);display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .points li:last-child:nth-child(odd){grid-column:1/-1}
 .points li{background:var(--surface);border-radius:var(--radius);padding:14px 18px}
