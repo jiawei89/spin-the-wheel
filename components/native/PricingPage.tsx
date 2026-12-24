@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, findRoute } from "@/lib/site-config";
 import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import content from "@/content/pricing.json";
@@ -13,12 +13,18 @@ function planKindFor(title: string): PlanKind {
   return /year|annual|yr/.test(t) ? "plus-annual" : /free/.test(t) ? "free" : "plus";
 }
 
+const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
 /**
  * /pricing/ — Plus against the free tool, side by side, each tier with its
  * own checkout link straight to the provider.
  */
 export function PricingPage() {
   const config = siteConfig;
+  const lastModified = findRoute("/pricing/")?.lastModified;
+  const updated = lastModified
+    ? { iso: lastModified, label: UPDATED_FORMAT.format(new Date(lastModified)) }
+    : null;
   const plans = content.sections.find((section) => section.id === "plans");
   const planItems = (plans as { items?: { title: string; body: string }[] } | undefined)?.items ?? [];
   const rest = content.sections.filter((section) => section.id !== "plans");
@@ -33,6 +39,12 @@ export function PricingPage() {
         <header className="hero">
           <h1>{content.h1}</h1>
           <p className="lead">{richCopy(content.heroText)}</p>
+          {updated && (
+            <p className="page-updated">
+              Last updated:{" "}
+              <time dateTime={updated.iso}>{updated.label}</time>
+            </p>
+          )}
         </header>
 
         {plans && (
