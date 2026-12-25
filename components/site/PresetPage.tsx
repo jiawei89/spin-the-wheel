@@ -67,12 +67,28 @@ export function PresetPageBody({
         )}
         {items && (
           <ul className="points">
-            {items.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong>
-                <p>{richCopy(item.body)}</p>
-              </li>
-            ))}
+            {items.map((item) => {
+              const units = item.body
+                ? item.body
+                    .split(/(?<=[.!?])\s+(?=[A-Z\[])/)
+                    .map((unit) => unit.trim())
+                    .filter(Boolean)
+                : [];
+              return (
+                <li key={item.title}>
+                  <strong>{richCopy(item.title)}</strong>
+                  {units.length > 1 ? (
+                    <ul className="sublist">
+                      {units.map((unit, i) => (
+                        <li key={i}>{richCopy(unit)}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p>{richCopy(item.body)}</p>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
         {rows && (

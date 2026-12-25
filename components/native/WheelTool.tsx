@@ -483,14 +483,29 @@ export function WheelTool({
     setStatus(s.resetDone);
   };
 
+  const [presetLoaded, setPresetLoaded] = useState<{ label: string; summary: string } | null>(null);
+
   const applyPreset = (id: string) => {
     const preset = presets?.find((p) => p.id === id);
     if (!preset) return;
     setMode(preset.mode);
-    if (preset.mode === "entries") setEntriesRaw(preset.entries ?? "");
-    else {
+    if (preset.mode === "entries") {
+      const names = (preset.entries ?? "")
+        .split(/\r?\n|,/)
+        .map((name) => name.trim())
+        .filter(Boolean);
+      setPresetLoaded({
+        label: preset.label,
+        summary:
+          names.length > 4
+            ? `${names.slice(0, 3).join(", ")} … ${names.length} entries in total`
+            : names.join(", "),
+      });
+      setEntriesRaw(preset.entries ?? "");
+    } else {
       setMinRaw(String(preset.min ?? 1));
       setMaxRaw(String(preset.max ?? 100));
+      setPresetLoaded({ label: preset.label, summary: `${preset.min ?? 1} to ${preset.max ?? 100}` });
     }
     setRemoved(new Set());
     setWinner(null);
@@ -755,31 +770,6 @@ export function WheelTool({
           </>
           ) : null}
 
-          {presets && presets.length > 0 ? (
-            <>
-              <div>
-                <label htmlFor={`preset-${toolId}`}>{s.presetLabel}</label>
-                <select
-                  id={`preset-${toolId}`}
-                  data-preset
-                  data-shipsite-example
-                  defaultValue=""
-                  onChange={(e) => applyPreset(e.target.value)}
-                >
-                  <option value="">{s.presetChoose}</option>
-                  {presets.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <p className="fairline" data-shipsite-example-credit>
-                Example lists are public domain (CC0).
-              </p>
-            </>
-          ) : null}
-
           <div className="afterrow">
             <label htmlFor={`afterSpin-${toolId}`}>{s.afterSpinLabel}</label>
             <select
@@ -889,6 +879,39 @@ export function WheelTool({
             <p className="countbadge tool-error" role="alert" data-tool-error data-tool-output data-state="error">
               {error}
             </p>
+          ) : null}
+
+          {/* Example lists are a sample of the tool, not a customer step:
+              they sit below the spin control and the result, and loading
+              one shows what it did. */}
+          {presets && presets.length > 0 ? (
+            <div className="examples" data-example-block>
+              <div>
+                <label htmlFor={`preset-${toolId}`}>{s.presetLabel}</label>
+                <select
+                  id={`preset-${toolId}`}
+                  data-preset
+                  data-shipsite-example
+                  defaultValue=""
+                  onChange={(e) => applyPreset(e.target.value)}
+                >
+                  <option value="">{s.presetChoose}</option>
+                  {presets.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {presetLoaded ? (
+                <p className="fairline" data-example-output data-state="ready">
+                  Example loaded: {presetLoaded.label} — {presetLoaded.summary}
+                </p>
+              ) : null}
+              <p className="fairline" data-shipsite-example-credit>
+                Example lists are public domain (CC0).
+              </p>
+            </div>
           ) : null}
         </div>
 
