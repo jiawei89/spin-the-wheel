@@ -26,7 +26,8 @@ export function PricingPage() {
     ? { iso: lastModified, label: UPDATED_FORMAT.format(new Date(lastModified)) }
     : null;
   const plans = content.sections.find((section) => section.id === "plans");
-  const planItems = (plans as { items?: { title: string; body: string }[] } | undefined)?.items ?? [];
+  const planItems =
+    (plans as { items?: { title: string; body: string; plusNote?: string }[] } | undefined)?.items ?? [];
   const rest = content.sections.filter((section) => section.id !== "plans");
   const primaryCta = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
 
@@ -89,7 +90,10 @@ export function PricingPage() {
                         {offer.terms ? <p className="plan-terms">{offer.terms}</p> : null}
                       </>
                     ) : (
-                      <a className="btn btn-secondary" href={primaryCta?.href ?? "/"}>{primaryCta?.label ?? "Start with the free wheel"}</a>
+                      <>
+                        <a className="btn btn-secondary" href={primaryCta?.href ?? "/"}>{primaryCta?.label ?? "Start with the free wheel"}</a>
+                        {item.plusNote ? <p className="plan-terms">{item.plusNote}</p> : null}
+                      </>
                     )}
                   </li>
                 );
