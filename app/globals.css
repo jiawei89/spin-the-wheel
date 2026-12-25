@@ -215,6 +215,7 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .points{list-style:none;padding:0;margin:18px 0 0;max-width:var(--measure);display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .points li:last-child:nth-child(odd){grid-column:1/-1}
 .points li{background:var(--surface);border-radius:var(--radius);padding:14px 18px}
+.points li > strong{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--text);font-size:15.5px;margin-bottom:4px}
 .steps p,.itemgrid p,.points p{color:var(--text-quiet);font-size:15px;margin-top:4px}
 .steps .sublist,.points .sublist{margin:8px 0 0;padding-left:18px;list-style:disc;display:grid;gap:4px}
 .steps .sublist li,.points .sublist li{color:var(--text-quiet);font-size:15px}

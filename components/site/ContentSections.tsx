@@ -124,19 +124,35 @@ export function ContentSections({
             )}
             {items && (
               <ul className="points">
-                {items.map((item) => (
-                  <li key={item.title}>
-                    <strong>{richCopy(item.title)}</strong>
-                    <p>{richCopy(item.body)}</p>
-                    {item.bullets && item.bullets.length > 0 && (
+                {items.map((item) => {
+                  const units = item.body
+                    ? item.body
+                        .split(/(?<=[.!?])\s+(?=[A-Z\[])/)
+                        .map((unit) => unit.trim())
+                        .filter(Boolean)
+                    : [];
+                  return (
+                    <li key={item.title}>
+                      <strong>{richCopy(item.title)}</strong>
+                      {units.length > 1 ? (
+                        <ul className="sublist">
+                          {units.map((unit, i) => (
+                            <li key={i}>{richCopy(unit)}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>{richCopy(item.body)}</p>
+                      )}
+                      {item.bullets && item.bullets.length > 0 && (
                       <ul className="sublist">
                         {item.bullets.map((bullet) => (
                           <li key={bullet}>{richCopy(bullet)}</li>
                         ))}
                       </ul>
                     )}
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             )}
             {table && <SectionTable table={table} />}
