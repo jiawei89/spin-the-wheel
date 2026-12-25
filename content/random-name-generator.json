@@ -1,0 +1,95 @@
+{
+  "title": "Random Name Generator – Instant Names + Wheel Pick",
+  "description": "Generate a random name in one click, then load the names into the wheel for a visible, fair spin pick. Free, no sign-up — runs entirely in your browser.",
+  "h1": "Random Name Generator",
+  "heroText": "Press generate and a full name appears right away — a first and last name drawn from the site's built-in pool of common names, using the same cryptographic random path the wheel spins with. No sign-up, no quota, and nothing you do here leaves your browser. When the name needs to be picked in front of a room, load it straight into the wheel and let everyone watch the spin.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "instant-name-draw",
+      "title": "One click, one full name",
+      "body": "The tool at the top of this page does the smallest possible thing well: press the button, receive a complete name — first and last — ready to paste wherever it is needed. There is nothing to configure first. The names come from the site's own general-purpose pool of common first and last names, and the draw itself runs through your browser's cryptographic random function, the same uniform path that decides where the wheel lands. A first click on this page returned **Maya Delgado**; the next one returns somebody else entirely."
+    },
+    {
+      "id": "spin-the-names",
+      "title": "Load the names into the wheel",
+      "body": "A click gives you a name quietly, which is right when nobody is watching. When the pick has to be seen to be believed — a classroom, a stream, a group waiting on the result — send the generated names into the wheel spinner on this page and spin instead. The names become wheel entries, the wheel spins visibly, and the result lands in front of everyone with the same fairness the instant draw already had. It is one flow on one page: generate the pool of names, then let the wheel make the public pick."
+    },
+    {
+      "id": "no-repeats",
+      "title": "Drawing several names without repeats",
+      "body": "The instant draw starts fresh each click, so the same name can come up twice — correct for independent draws, awkward when you are working through a group one name at a time. For that, use the wheel's remove-winner mode: after a spin, the winning name is taken out before the next round, so nobody who has already been drawn comes up again. It is the same elimination mode teachers use to call on every student in a class exactly once."
+    },
+    {
+      "id": "how-it-works",
+      "title": "The randomness behind it",
+      "body": "Both halves of this page — the instant draw and the wheel spin — use your browser's cryptographic random interface, not a server and not a shortcut. We did not just want to say that and move on: the [randomness page](/randomness/) publishes the full method and the results of a 100,000-spin audit, so you can check the long-run fairness yourself rather than take a claim for it."
+    },
+    {
+      "id": "uses",
+      "title": "What people generate names for",
+      "body": "Four jobs cover most of the names drawn on this page.",
+      "items": [
+        {
+          "title": "Placeholder names for examples and demos",
+          "body": "Every tutorial, mockup and sample form needs someone to be about, and typing John Smith every time gets noticeable fast. Generate a fresh name each time instead."
+        },
+        {
+          "title": "Sample names for forms and tests",
+          "body": "Testing a signup flow, a spreadsheet, a database? Generate a handful of realistic names to fill it with, then throw them away."
+        },
+        {
+          "title": "A neutral name for a game or character",
+          "body": "When a character, an NPC or an anonymous player needs a name and you keep second-guessing your own, let the draw settle it."
+        },
+        {
+          "title": "Drawing a name in front of a group",
+          "body": "Generate the names, load them into the wheel, and spin — the pick happens where everyone can watch it and nobody can argue with it."
+        }
+      ]
+    },
+    {
+      "id": "generate-or-pick",
+      "title": "Generate names, or pick from your own",
+      "body": "This page and the [random name picker](/random-name-picker/) are two halves of the same job. Here, the tool supplies the names — right when you have no list to start from. There, the picker draws from a list you bring yourself, which is what you want when the names already exist: entrants in a giveaway, people on a roster. And if the list you are working from is a real class, the [classroom random name picker](/classroom-random-name-picker/) is set up for exactly that routine."
+    },
+    {
+      "id": "check-it-yourself",
+      "title": "Check it yourself",
+      "body": "Nothing on this page asks you to take our word for it — every claim here is a click away from being tested.",
+      "items": [
+        {
+          "title": "Every click returns a name",
+          "body": "Press generate as many times as you like; each click comes back with a complete first and last name. Before your first click, nothing is shown — the empty state is honest, and no result is ever fabricated."
+        },
+        {
+          "title": "The wheel takes the names and spins",
+          "body": "Load the generated names into the wheel and confirm for yourself that they appear as entries and the spin lands on one of them."
+        },
+        {
+          "title": "A drawn name stays drawn",
+          "body": "With remove-winner on, spin once and then spin again — the name that came up is gone from the running."
+        }
+      ]
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Your name is one click away",
+      "body": "The generator is waiting at the top of this page — press generate and meet whoever the draw produces."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do the generated names belong to real people?",
+      "answer": "They come from a general-purpose pool of common first and last names, so some combinations will match people who exist — the same way any name you make up might. They are ordinary name shapes, not records of individuals."
+    },
+    {
+      "question": "How many names can I generate?",
+      "answer": "As many as your task needs. The generator runs in your browser with no sign-up and no quota — the only limit is how many times you feel like clicking."
+    },
+    {
+      "question": "Can I use names of my own instead?",
+      "answer": "Yes — that is the other half of the pair. Once you have a real list, take it to the [random name picker](/random-name-picker/) and draw from it there, or load it straight into any wheel on the site."
+    }
+  ]
+}
