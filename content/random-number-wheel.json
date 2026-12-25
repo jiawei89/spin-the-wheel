@@ -44,7 +44,7 @@
     {
       "id": "custom-options",
       "title": "Wheel spinner custom options",
-      "body": "Most wheel spinners ask you to type every option by hand. This one builds the slices from your custom options: type any minimum and maximum, and every whole number between them, both ends included, becomes its own slice — two options or two thousand. The [preset wheels](/wheels/) load a ready-made range in one click. Drawing letters instead of numbers? The [random letter generator](/random-letter-generator/) is the same wheel with the alphabet loaded and editable."
+      "body": "Most wheel spinners ask you to type every option by hand. This one builds the slices from your custom options: type any minimum and maximum, and every whole number between them, both ends included, becomes its own slice — two options or two thousand. The [preset wheels](/wheels/) load a ready-made range in one click. Drawing letters instead of numbers? The [random letter generator](/random-letter-generator/) is the same wheel with the alphabet loaded and editable. Rolling a die instead? The [dice roller 1–6](/wheels/dice-1-6/) is the same wheel with one to six already loaded."
     },
     {
       "id": "free-wheel-spinner",
