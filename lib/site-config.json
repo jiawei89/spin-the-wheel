@@ -759,6 +759,17 @@
       "navLabel": "Color Wheel",
       "lastModified": "2026-12-23",
       "canonical": "/wheels/color-wheel-picker/"
+    },
+    {
+      "path": "/random-name-generator/",
+      "contentKey": "random-name-generator",
+      "role": "tool_variant",
+      "title": "Random Name Generator – Instant Names + Wheel Pick",
+      "description": "Generate a random name in one click, then load the names into the wheel for a visible, fair spin pick. Free, no sign-up — runs entirely in your browser.",
+      "index": true,
+      "navLabel": "Name generator",
+      "lastModified": "2026-12-25",
+      "canonical": "/random-name-generator/"
     }
   ],
   "nav": [
@@ -810,6 +821,10 @@
         {
           "label": "Letter Generator",
           "href": "/random-letter-generator/"
+        },
+        {
+          "label": "Name Generator",
+          "href": "/random-name-generator/"
         },
         {
           "label": "Umamusume Wheel",
@@ -2753,6 +2768,10 @@
         {
           "label": "Letter Generator",
           "href": "/random-letter-generator/"
+        },
+        {
+          "label": "Random Name Generator",
+          "href": "/random-name-generator/"
         }
       ]
     },
