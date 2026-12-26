@@ -25,8 +25,8 @@ export function RandomnessPage() {
         </header>
         <ContentSections sections={content.sections} headingIdPrefix="randomness" />
         {faq.length > 0 && (
-          <section className="notes" aria-labelledby="randomness-faq">
-            <h2 id="randomness-faq">Questions about fairness</h2>
+          <section className="notes" aria-labelledby="randomness-questions">
+            <h2 id="randomness-questions">Questions about fairness</h2>
             <dl className="faq">
               {faq.map((entry) => (
                 <div key={entry.question}>
