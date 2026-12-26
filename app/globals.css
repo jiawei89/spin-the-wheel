@@ -351,3 +351,13 @@ header nav{gap:14px}
 .toolcard[data-hydrated="true"] .tool-skeleton{display:none}
 @keyframes tool-skeleton-shimmer{from{background-position:120% 0}to{background-position:-100% 0}}
 @media (prefers-reduced-motion:reduce){.tool-skeleton span{animation:none}}
+
+.pricing-tldr {
+  margin: 14px 0 6px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-raised);
+  border-radius: var(--radius-small);
+  font-size: 16.5px;
+  color: var(--text);
+}

@@ -40,6 +40,11 @@ export function PricingPage() {
         <header className="hero">
           <h1>{content.h1}</h1>
           <p className="lead">{richCopy(content.heroText)}</p>
+          <p className="pricing-tldr">
+            In short: every wheel and picker here stays free forever, on your own device. The only
+            paid thing is Plus — 50 server-run generations a month at $5/month (or $48/year, about
+            $4 a month), with a 14-day money-back guarantee.
+          </p>
           {updated && (
             <p className="page-updated">
               Last updated:{" "}
