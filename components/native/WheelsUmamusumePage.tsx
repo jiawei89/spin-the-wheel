@@ -1,7 +1,10 @@
+import { findRoute } from "@/lib/site-config";
 import { WHEEL_STRINGS } from "@/lib/ui-strings";
 import { WheelTool } from "@/components/native/WheelTool";
 import { PresetPageBody } from "@/components/site/PresetPage";
 import content from "@/content/wheels-umamusume.json";
+
+const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 /**
  * /wheels/umamusume/ — preset character wheel. The roster in the copy's
@@ -37,8 +40,12 @@ const UMAMUSUME_ROSTER = [
 ].join("\n");
 
 export default function WheelsUmamusumePage() {
+  const lastModified = findRoute("/wheels/umamusume/")?.lastModified;
+  const updated = lastModified
+    ? { iso: lastModified, label: UPDATED_FORMAT.format(new Date(lastModified)) }
+    : null;
   return (
-    <PresetPageBody content={content} headingIdPrefix="wheels-umamusume">
+    <PresetPageBody content={content} headingIdPrefix="wheels-umamusume" updated={updated}>
       <WheelTool
         toolId="wheels-umamusume"
         strings={WHEEL_STRINGS}
