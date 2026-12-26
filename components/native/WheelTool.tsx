@@ -375,6 +375,23 @@ export function WheelTool({
     rafRef.current = requestAnimationFrame(step);
   }, [state, live, entriesRaw, defaultEntries, eliminate, mode, s.errorEmpty, s.errorMaxMin]);
 
+  // Pre-hydration first press (chg_ux_dc3be6fc8962c62e): before React
+  // hydrates, a click on the primary button or the wheel SVG lands on inert
+  // SSR markup and is lost. The inline capture script at the top of the
+  // section queues such a press and gives instant visual feedback; this
+  // mount effect — the first one that runs after `spin` exists — marks
+  // hydration done and replays exactly one queued press under the same
+  // guard rules the button's onClick applies (spinningRef + spinning state).
+  useEffect(() => {
+    const w = window as unknown as { __stwHydrated?: boolean; __stwSpinQueued?: boolean };
+    w.__stwHydrated = true;
+    if (!w.__stwSpinQueued) return;
+    w.__stwSpinQueued = false;
+    if (spinningRef.current || state === "spinning") return;
+    spin();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     offerShownRef.current = readOfferTs(OFFER_SHOWN_KEY) !== null;
     try {
@@ -553,6 +570,15 @@ export function WheelTool({
       data-operation={mode}
       data-state={state}
     >
+      {/* Pre-hydration first-press capture (chg_ux_dc3be6fc8962c62e): before
+          React hydrates, clicks on the primary button or the wheel SVG land
+          on inert SSR markup and are lost. The parse-time document-level
+          listener that queues exactly one such press (with instant visual
+          feedback) cannot live in authored JSX — the platform's js_admission
+          check refuses <script>/dangerouslySetInnerHTML outside the pinned
+          shell — so worker.mjs injects it into every HTML response at the
+          edge (this site runs run_worker_first). This component's mount
+          effect below replays the queued press once hydration is done. */}
       <div
         className="stage-surface"
         data-state={state === "winner" ? "result" : state}

@@ -170,6 +170,8 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .closing-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;margin-top:14px}
 .closing-actions .btn{min-height:48px}
 .btn-primary{background:var(--accent);color:var(--accent-ink);border:none;border-radius:var(--radius-small);min-height:48px;padding:10px 26px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;cursor:pointer;white-space:nowrap}
+/* Pre-hydration first-press feedback (chg_ux_dc3be6fc8962c62e): applied by the parse-time capture script to the pressed button or wheel SVG until hydration replays the spin */
+.stw-pressing{opacity:.65;transform:scale(.985);transition:opacity .12s,transform .12s}
 .btn-primary:hover{background:#FFD56E}
 .btn-primary:active{background:#EAB335}
 .btn-primary[aria-disabled=true]{background:#3A5144;color:#8FA296;cursor:not-allowed}

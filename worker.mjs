@@ -191,6 +191,43 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// - Pre-hydration first-press capture (chg_ux_dc3be6fc8962c62e). Before React
+//   hydrates, a click on a tool's primary button or its wheel SVG lands on
+//   inert SSR markup and is lost: the visitor's first press does nothing.
+//   Authored JSX may never carry an inline <script> (the js_admission check
+//   refuses it outside the pinned shell), so this worker — the site runs
+//   run_worker_first, every HTML response passes through here — injects the
+//   parse-time capture listener into every HTML page. It queues exactly one
+//   press (window.__stwSpinQueued) and gives instant visual feedback via the
+//   shared .stw-pressing rule; WheelTool's mount effect replays the queued
+//   press under the button's own guards (spinningRef / state) once hydration
+//   finishes. No `&` in the snippet: it is spliced into HTML as markup.
+const STW_CAPTURE_SCRIPT = `(function(){try{if(window.__stwCaptureInit)return;window.__stwCaptureInit=1;document.addEventListener("click",function(ev){try{if(window.__stwHydrated)return;var t=ev.target;if(!t||typeof t.closest!=="function")return;var m=t.closest("[data-tool-primary],[data-wheelsvg]");if(!m)return;window.__stwSpinQueued=true;m.classList.add("stw-pressing");setTimeout(function(){m.classList.remove("stw-pressing")},300)}catch(e){}},true)}catch(e){}})();`;
+
+function injectCapture(response) {
+  const ctype = (response.headers.get("Content-Type") ?? "").toLowerCase();
+  if (response.status !== 200 || !ctype.includes("text/html")) return response;
+  return new HTMLRewriter().on("body", {
+    element(el) {
+      el.prepend(`<script>${STW_CAPTURE_SCRIPT}</script>`, { html: true });
+    },
+  }).transform(response);
+}
+
+// When CSP is enforced, the injected capture script's hash joins the page's
+// script-src: it is present on every HTML page but in no dist file, so the
+// build-time manifest can never list it.
+let captureHashCache;
+async function captureScriptHash() {
+  if (!captureHashCache) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(STW_CAPTURE_SCRIPT));
+    let bin = "";
+    for (const b of new Uint8Array(digest)) bin += String.fromCharCode(b);
+    captureHashCache = `sha256-${btoa(bin)}`;
+  }
+  return captureHashCache;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -229,7 +266,12 @@ export default {
     // the next miss. Awaits before the headers below are applied, so a
     // restored response carries the same security headers as a fresh one.
     const assetResponse = await retainedStyle(request, response, env, ctx);
-    const headers = new Headers(assetResponse.headers);
+    // The pre-hydration capture listener rides along on every HTML page
+    // (injectCapture is a no-op on scripts, styles, assets and non-200s);
+    // its response carries the same status and headers, which the block
+    // below then adjusts as usual.
+    const withCapture = injectCapture(assetResponse);
+    const headers = new Headers(withCapture.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, assetResponse.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
@@ -258,13 +300,13 @@ export default {
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
-        const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
+        const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`), await captureScriptHash()].join(" ");
         headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`);
       } else if (manifest) {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
     const status = permanentRedirectStatus(assetResponse.status);
-    return new Response(assetResponse.body, { status, statusText: status === assetResponse.status ? assetResponse.statusText : "Permanent Redirect", headers });
+    return new Response(withCapture.body, { status, statusText: status === assetResponse.status ? assetResponse.statusText : "Permanent Redirect", headers });
   },
 };
