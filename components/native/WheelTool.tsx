@@ -375,6 +375,23 @@ export function WheelTool({
     rafRef.current = requestAnimationFrame(step);
   }, [state, live, entriesRaw, defaultEntries, eliminate, mode, s.errorEmpty, s.errorMaxMin]);
 
+  // Pre-hydration first press (chg_ux_dc3be6fc8962c62e): before React
+  // hydrates, a click on the primary button or the wheel SVG lands on inert
+  // SSR markup and is lost. The inline capture script at the top of the
+  // section queues such a press and gives instant visual feedback; this
+  // mount effect — the first one that runs after `spin` exists — marks
+  // hydration done and replays exactly one queued press under the same
+  // guard rules the button's onClick applies (spinningRef + spinning state).
+  useEffect(() => {
+    const w = window as unknown as { __stwHydrated?: boolean; __stwSpinQueued?: boolean };
+    w.__stwHydrated = true;
+    if (!w.__stwSpinQueued) return;
+    w.__stwSpinQueued = false;
+    if (spinningRef.current || state === "spinning") return;
+    spin();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     offerShownRef.current = readOfferTs(OFFER_SHOWN_KEY) !== null;
     try {
@@ -553,6 +570,24 @@ export function WheelTool({
       data-operation={mode}
       data-state={state}
     >
+      {/* Pre-hydration first-press capture (chg_ux_dc3be6fc8962c62e): before
+          React hydrates, clicks on the primary button or the wheel SVG land
+          on inert SSR markup and are lost. This parse-time listener queues
+          exactly one such press and gives instant visual feedback; the
+          component's mount effect replays it once hydration is done. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "(function(){if(window.__stwCaptureInit)return;window.__stwCaptureInit=true;" +
+            "document.addEventListener('click',function(ev){" +
+            "if(window.__stwHydrated)return;" +
+            "var t=ev.target;var el=t&&t.closest?t.closest('[data-tool-primary],[data-wheelsvg]'):null;" +
+            "if(!el)return;window.__stwSpinQueued=true;" +
+            "el.classList.add('stw-pressing');" +
+            "setTimeout(function(){el.classList.remove('stw-pressing');},300);" +
+            "},true);})();",
+        }}
+      />
       <div
         className="stage-surface"
         data-state={state === "winner" ? "result" : state}
