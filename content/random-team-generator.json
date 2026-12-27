@@ -69,6 +69,11 @@
       "title": "Why the split is fair"
     },
     {
+      "id": "random-group-generator",
+      "title": "Random group generator",
+      "body": "This page is a [random group generator](/random-team-generator/) for any name list, not only class teams: paste the names, set how many groups you want — 2 groups for a head-to-head split, 10 for a full classroom, or any count between or beyond — and it deals the whole list into balanced random groups, as even as the count allows. Still deciding who goes on the list? Pick the names first with the [random name generator](/random-name-generator/), then paste them here."
+    },
+    {
       "body": "Any time a list needs to become fair groups, this saves the counting and the arguments.",
       "id": "use-cases",
       "items": [
