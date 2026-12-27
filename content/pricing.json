@@ -120,14 +120,16 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Spin the Wheel Plus",
-        "description": "Paid plan for the Spin the Wheel random picker: 50 cloud generations a month.",
+        "@type": "SoftwareApplication",
+        "name": "Spin the Wheel",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "Every spin, name draw and team split on Spin the Wheel is free and runs on your own device, with no sign-up needed. The paid Plus plan adds 50 cloud generations a month, for when you need the site's server to do the work.",
         "brand": {
           "@type": "Brand",
           "name": "Spin the Wheel"
         },
-        "url": "https://spinthewheel.date/pricing/",
+        "url": "https://spinthewheel.date/",
         "offers": [
           {
             "@type": "Offer",
