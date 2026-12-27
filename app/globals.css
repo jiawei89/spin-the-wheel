@@ -174,6 +174,8 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .stw-pressing{opacity:.65;transform:scale(.985);transition:opacity .12s,transform .12s}
 .btn-primary:hover{background:#FFD56E}
 .btn-primary:active{background:#EAB335}
+/* chg_ux_c9a8ba535b48640d: a control that starts work shows it from the press. */
+.btn[aria-busy=true]{opacity:.75;cursor:progress}
 .btn-primary[aria-disabled=true]{background:#3A5144;color:#8FA296;cursor:not-allowed}
 .btn-secondary{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-small);min-height:48px;padding:8px 18px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;cursor:pointer}
 .btn-secondary:hover{border-color:#FFD56E;color:#FFD56E}
@@ -225,6 +227,8 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .faqlist{display:grid;gap:12px;margin-top:18px;max-width:var(--measure)}
 .faqlist details{background:var(--surface);border-radius:var(--radius);padding:14px 18px}
 .faqlist summary{cursor:pointer;font-weight:600;color:var(--text);min-height:24px}
+/* chg_ux_c9a8ba535b48640d: pressed state on press; the details toggle itself is the instant feedback. */
+.faqlist summary:active{opacity:.7}
 .faqlist details[open] p{margin-top:10px;color:var(--text-quiet);font-size:15px}
 .tablewrap{margin-top:18px;overflow-x:auto}
 .tbl-caption{margin:0 0 8px;color:var(--text-quiet);font-size:14px}

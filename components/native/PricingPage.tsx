@@ -5,6 +5,7 @@ import { ContentSections } from "@/components/site/ContentSections";
 import content from "@/content/pricing.json";
 import { plusMonthlyAfterIntro, PLUS_ANNUAL_OFFER } from "@/lib/plus-offer";
 import { CheckoutReturn } from "@/components/native/CheckoutReturn";
+import { CheckoutBuy } from "@/components/native/CheckoutBuy";
 
 type PlanKind = "free" | "plus" | "plus-annual";
 
@@ -80,18 +81,7 @@ export function PricingPage() {
                     <p>{richCopy(item.body)}</p>
                     {kind !== "free" && offer ? (
                       <>
-                        <a
-                          className="btn btn-primary"
-                          href={offer.href}
-                          data-shipsite-checkout
-                          data-product={offer.tierId}
-                          data-shipsite-cta={offer.tierId}
-                          data-shipsite-moment="page"
-                          data-shipsite-offer={offer.id}
-                          data-shipsite-variant="control"
-                        >
-                          {offer.button}
-                        </a>
+                        <CheckoutBuy offer={offer} />
                         {offer.terms ? <p className="plan-terms">{offer.terms}</p> : null}
                       </>
                     ) : (
