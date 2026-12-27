@@ -1,7 +1,10 @@
+import { findRoute } from "@/lib/site-config";
 import { WHEEL_STRINGS } from "@/lib/ui-strings";
 import { WheelTool } from "@/components/native/WheelTool";
 import { PresetPageBody } from "@/components/site/PresetPage";
 import content from "@/content/classroom-random-name-picker.json";
+
+const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 /**
  * Sample class roster the wheel ships preloaded with — editable, one name
@@ -29,8 +32,12 @@ const CLASSROOM_ROSTER = [
  * Approved copy below renders through the shared preset page body.
  */
 export default function ClassroomRandomNamePickerPage() {
+  const lastModified = findRoute("/classroom-random-name-picker/")?.lastModified;
+  const updated = lastModified
+    ? { iso: lastModified, label: UPDATED_FORMAT.format(new Date(lastModified)) }
+    : null;
   return (
-    <PresetPageBody content={content} headingIdPrefix="classroom">
+    <PresetPageBody content={content} headingIdPrefix="classroom" updated={updated}>
       <WheelTool
         toolId="classroom-random-name-picker"
         strings={WHEEL_STRINGS}
