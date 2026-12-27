@@ -1,3 +1,4 @@
+import { siteConfig, findRoute } from "@/lib/site-config";
 import { WHEEL_STRINGS } from "@/lib/ui-strings";
 import { WheelTool } from "@/components/native/WheelTool";
 import { PresetPageBody } from "@/components/site/PresetPage";
@@ -43,9 +44,15 @@ const NFL_ROSTER = [
   "Seattle Seahawks",
 ].join("\n");
 
+const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
 export default function WheelsNflTeamsPage() {
+  const lastModified = findRoute("/wheels/nfl-teams/")?.lastModified;
+  const updated = lastModified
+    ? { iso: lastModified, label: UPDATED_FORMAT.format(new Date(lastModified)) }
+    : null;
   return (
-    <PresetPageBody content={content} headingIdPrefix="wheels-nfl-teams">
+    <PresetPageBody content={content} headingIdPrefix="wheels-nfl-teams" updated={updated}>
       <WheelTool
         toolId="wheels-nfl-teams"
         strings={WHEEL_STRINGS}

@@ -40,7 +40,7 @@
       "id": "grouping",
       "items": [
         {
-          "body": "Indirectly. You set the number of teams, and sizes balance themselves: 12 into 3 comes out 4, 4, 4, and 23 into 4 comes out 6, 6, 6 and 5. For groups of about a chosen size, set the team count to your list length divided by that size, rounded off.",
+          "body": "Indirectly. You set the number of teams, and sizes balance themselves: 12 into 3 comes out 4, 4, 4. For groups of about a chosen size, set the team count to your list length divided by that size, rounded off.",
           "title": "Can I control group size instead of team count?"
         },
         {
@@ -71,7 +71,7 @@
     {
       "id": "random-group-generator",
       "title": "Random group generator",
-      "body": "This page is a [random group generator](/random-team-generator/) for any name list, not only class teams: paste the names, set how many groups you want — 2 groups for a head-to-head split, 10 for a full classroom, or any count between or beyond — and it deals the whole list into balanced random groups, as even as the count allows. Still deciding who goes on the list? Pick the names first with the [random name generator](/random-name-generator/), then paste them here."
+      "body": "This page is a [random group generator](/random-team-generator/) for any name list, not only class teams: paste the names, set how many groups you want — 2 groups for a head-to-head split, 10 for a full classroom, or any count between or beyond — and it deals the whole list into balanced random groups. Still deciding who goes on the list? Pick the names first with the [random name generator](/random-name-generator/), then paste them here."
     },
     {
       "body": "Any time a list needs to become fair groups, this saves the counting and the arguments.",
