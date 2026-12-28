@@ -16,7 +16,7 @@
         },
         {
           "title": "Click spin",
-          "body": "The wheel spins, slows, and stops on one country. The pick is drawn by your browser's cryptographic random interface — the same class of generator used to create encryption keys — not from a server."
+          "body": "The wheel spins, slows, and stops on one country. Every country on the wheel carries the same weight in every draw — none is favoured and none is skipped."
         },
         {
           "title": "Read the result",
