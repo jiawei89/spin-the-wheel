@@ -770,6 +770,17 @@
       "navLabel": "Name generator",
       "lastModified": "2026-12-25",
       "canonical": "/random-name-generator/"
+    },
+    {
+      "path": "/random-country-generator/",
+      "contentKey": "random-country-generator",
+      "role": "tool_variant",
+      "title": "Random Country Generator – Spin the Wheel of Countries",
+      "description": "Spin the wheel of world countries to pick one at random. Preloaded with real country names, free, no sign-up — spin once, redraw, or edit your own list.",
+      "index": true,
+      "navLabel": "Country Wheel",
+      "lastModified": "2026-12-28",
+      "canonical": "/random-country-generator/"
     }
   ],
   "nav": [
@@ -825,6 +836,10 @@
         {
           "label": "Name Generator",
           "href": "/random-name-generator/"
+        },
+        {
+          "label": "Country Wheel",
+          "href": "/random-country-generator/"
         },
         {
           "label": "Umamusume Wheel",
@@ -2772,6 +2787,10 @@
         {
           "label": "Random Name Generator",
           "href": "/random-name-generator/"
+        },
+        {
+          "label": "Country Wheel",
+          "href": "/random-country-generator/"
         }
       ]
     },

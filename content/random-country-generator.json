@@ -1,0 +1,99 @@
+{
+  "title": "Random Country Generator – Spin the Wheel of Countries",
+  "description": "Spin the wheel of world countries to pick one at random. Preloaded with real country names, free, no sign-up — spin once, redraw, or edit your own list.",
+  "h1": "Random Country Generator – Spin for a Country",
+  "heroText": "The wheel at the top of this page is already loaded with country names — give it one click and it spins, lands, and shows the country it picked. It runs on the same engine as the main Spin The Wheel wheel: the draw comes from your browser's cryptographic random function, the result is displayed large enough for the whole room to see, and nothing you do here is sent anywhere.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-to-pick-a-country",
+      "title": "Three steps to a random country",
+      "body": "The wheel has done the setup for you, so picking a country takes three moves.",
+      "items": [
+        {
+          "title": "Open this page",
+          "body": "The country wheel is preloaded and ready — there is nothing to build or configure before your first spin."
+        },
+        {
+          "title": "Click spin",
+          "body": "The wheel spins, slows, and stops on one country. The pick is drawn by your browser's cryptographic random interface — the same class of generator used to create encryption keys — not from a server."
+        },
+        {
+          "title": "Read the result",
+          "body": "The country the wheel landed on is shown clearly where everyone watching can read it. Happy with it, take it; want a different one, spin again."
+        }
+      ]
+    },
+    {
+      "id": "classroom-uses",
+      "title": "In the geography classroom",
+      "body": "Teachers use this page the way they use the main wheel — as a fair picker the whole class can watch and nobody can argue with.",
+      "items": [
+        {
+          "title": "A worked example: the country quiz",
+          "body": "You are running a quiz where each student must identify a country on a blank map. Instead of choosing countries yourself, spin the wheel between turns: the class sees the wheel stop on, say, Peru, and the next student has to point it out. The pick visibly came from the wheel, not from you."
+        }
+      ]
+    },
+    {
+      "id": "travel-picks",
+      "title": "Picking where to go",
+      "body": "The same wheel settles the holiday argument.",
+      "items": [
+        {
+          "title": "A worked example: the holiday shortlist",
+          "body": "Your group has argued about the destination for a week. Spin the wheel with everyone watching, and the country it lands on is the trip you plan. If the group agrees the wheel decides, the argument ends with the spin."
+        }
+      ]
+    },
+    {
+      "id": "after-a-result",
+      "title": "After the wheel stops",
+      "body": "A result is not the end of the page — three things can happen next, using the wheel's own controls.",
+      "items": [
+        {
+          "title": "Spin again",
+          "body": "Press spin for a fresh draw from the full list. Every spin starts fresh, so a country that came up before can come up again."
+        },
+        {
+          "title": "Build a list from your pick",
+          "body": "Send the picked country into the main custom wheel, where it becomes an entry you can keep. Spin this page a few times and send each pick across, and you have built a custom list of countries without typing any of them."
+        },
+        {
+          "title": "Edit the entries",
+          "body": "The wheel's usual editing controls work here too: open the entry editor to remove countries you do not want in the draw, or add ones it does not have. What you edit stays in your browser."
+        }
+      ]
+    },
+    {
+      "id": "sibling-tools",
+      "title": "Other wheels on this site",
+      "body": "This page is one preset of the same wheel. If the pick you need is not a country, a sibling tool may already be set up for it: the [random letter generator](/random-letter-generator/) spins for a letter, the [random name generator](/random-name-generator/) draws a name from your list, and the [wheels hub](/wheels/) collects ready-made wheels for other jobs. Everything links back to the [main wheel](/), where you can build any list from scratch."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Your country is one spin away",
+      "body": "The country wheel is waiting at the top of this page — give it a spin.",
+      "items": [
+        {
+          "title": "Back to the wheel",
+          "body": "Return to the wheel at the top of this page and press spin."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How is the country picked?",
+      "answer": "By your browser's cryptographic random interface — the same class of generator used to create encryption keys — computed in the tab you have open, not on a server. The same draw mechanism behind this wheel was put through a 100,000-spin audit on our [randomness page](/randomness/)."
+    },
+    {
+      "question": "Is it free, and will it work on the classroom projector?",
+      "answer": "Yes to both. There is no sign-up and no quota, and the wheel's full-screen mode is made for exactly this: open it on the projector and the whole class sees the wheel and the result it lands on."
+    },
+    {
+      "question": "How do I remove countries I don't want in the draw?",
+      "answer": "Open the wheel's entry editor and delete any country from the list — the next spin draws only from what remains. The same editor is where you add countries of your own."
+    }
+  ]
+}
