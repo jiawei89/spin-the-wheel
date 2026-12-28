@@ -51,7 +51,7 @@
     {
       "id": "generate-or-pick",
       "title": "Generate names, or pick from your own",
-      "body": "This page and the [random name picker](/random-name-picker/) are two halves of the same job. Here, the tool supplies the names — right when you have no list to start from. There, the picker draws from a list you bring yourself, which is what you want when the names already exist: entrants in a giveaway, people on a roster. And if the list you are working from is a real class, the [classroom random name picker](/classroom-random-name-picker/) is set up for exactly that routine."
+      "body": "This page and the [random name picker](/random-name-picker/) are two halves of the same job. Here, the tool supplies the names — right when you have no list to start from. There, the picker draws from a list you bring yourself, which is what you want when the names already exist: entrants in a giveaway, people on a roster. And if the list you are working from is a real class, the [classroom random name picker](/classroom-random-name-picker/) is set up for exactly that routine. And when the draw is over places rather than people, the [random country generator](/random-country-generator/) runs the same wheel over world countries."
     },
     {
       "id": "check-it-yourself",
