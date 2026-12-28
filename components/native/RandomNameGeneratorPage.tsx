@@ -1,13 +1,19 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, findRoute } from "@/lib/site-config";
 import { richCopy } from "@/components/site/RichCopy";
 import { ContentSections } from "@/components/site/ContentSections";
 import { NameGeneratorTool } from "@/components/native/NameGeneratorTool";
 import content from "@/content/random-name-generator.json";
 
+const UPDATED_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
 /** /random-name-generator/ — built-in pool in, one name out, wheel pick on top. Approved copy below. */
 export default function RandomNameGeneratorPage() {
   const config = siteConfig;
+  const lastModified = findRoute("/random-name-generator/")?.lastModified;
+  const updated = lastModified
+    ? { iso: lastModified, label: UPDATED_FORMAT.format(new Date(lastModified)) }
+    : null;
   return (
     <>
       <SiteHeader config={config} />
@@ -22,6 +28,13 @@ export default function RandomNameGeneratorPage() {
           </div>
 
           <p className="lead under-tool">{richCopy(content.heroText)}</p>
+
+          {updated && (
+            <p className="page-updated">
+              Last updated:{" "}
+              <time dateTime={updated.iso}>{updated.label}</time>
+            </p>
+          )}
 
           <ContentSections sections={content.sections} headingIdPrefix="rngr" faq={content.faq} />
         </div>
