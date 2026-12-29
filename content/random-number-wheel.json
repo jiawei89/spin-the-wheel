@@ -1,6 +1,6 @@
 {
-  "title": "Random Number Wheel – Free Wheel Spinner | Spin the Wheel",
-  "description": "Spin this free wheel spinner to draw a fair random number from any range you set. Custom options, remove-winner mode and presets, all in your browser — free, no sign-up.",
+  "title": "Wheel Spinner – Random Number Wheel | Spin the Wheel",
+  "description": "This free wheel spinner draws a fair random number from any range you set. Custom options, remove-winner mode and presets, all in your browser — free, no sign-up.",
   "h1": "Random Number Wheel – Free Wheel Spinner",
   "heroText": "Set a minimum and a maximum, and this free wheel spinner picks a number fairly — your custom range drawn as slices, spun in your browser.",
   "ctas": [
@@ -45,6 +45,11 @@
       "id": "custom-options",
       "title": "Wheel spinner custom options",
       "body": "Most wheel spinners ask you to type every option by hand. This one builds the slices from your custom options: type any minimum and maximum, and every whole number between them, both ends included, becomes its own slice — two options or two thousand. The [preset wheels](/wheels/) load a ready-made range in one click. Drawing letters instead of numbers? The [random letter generator](/random-letter-generator/) is the same wheel with the alphabet loaded and editable. Rolling a die instead? The [dice roller 1–6](/wheels/dice-1-6/) is the same wheel with one to six already loaded."
+    },
+    {
+      "id": "wheel-spinner-by-the-numbers",
+      "title": "Wheel spinner by the numbers",
+      "body": "A wheel spinner by the numbers needs exactly one thing from you: a range. Type the smallest and largest whole number you want, and every whole number between them becomes its own slice of the wheel. The spin's stopping point comes from crypto.getRandomValues, so the draw is as fair as your browser can make it."
     },
     {
       "id": "any-list",
@@ -101,6 +106,10 @@
     {
       "question": "Can I add custom options to the wheel spinner?",
       "answer": "Yes. The custom options are the range itself: type any minimum and maximum — 1 to 100, 250 to 500, negatives included — and the wheel renders exactly those numbers as slices. Turn on remove-winner and each winning number leaves the wheel as it is drawn, so you can hand out several prizes from one custom range. For names or other options instead of numbers, the [preset wheels page](/wheels/) covers those too."
+    },
+    {
+      "question": "Is this a good wheel spinner for numbers?",
+      "answer": "Yes — numbers are its native format. Instead of typing options one by one, you set a minimum and a maximum and the wheel builds a slice for every whole number in between, with remove-winner mode and the 1–10, 1–20 and dice presets ready when you need them."
     },
     {
       "question": "Is this wheel spinner free?",
