@@ -2,9 +2,14 @@
   "title": "Animal Wheel – Random Animal Generator & Picker | Spin the Wheel",
   "description": "Spin the animal wheel — a random animal generator with ten editable animals, cat to owl. Free animal spinner for class games and family play, no account.",
   "h1": "Animal Wheel Spinner – Spin for a Random Animal",
-  "heroText": "The animal wheel is preloaded and spins the moment the page opens — crypto-random draws, removable winner, win counting, and a list you can edit in place.",
+  "heroText": "The animal wheel is preloaded and spins the moment the page opens — crypto-random draws, removable winner, win counting, and a list you can edit in place. If you came here for a [random animal generator wheel](#random-animal-generator-wheel), this page is it.",
   "ctas": [],
   "sections": [
+    {
+      "id": "random-animal-generator-wheel",
+      "title": "Random animal generator wheel",
+      "body": "Yes — this page is a random animal generator wheel. The wheel above is already loaded with ten animals, and every spin returns one of them at random; keep the preset list or edit it to change what the wheel can land on."
+    },
     {
       "id": "animal-wheel",
       "anchors": ["whats-on-the-wheel"],

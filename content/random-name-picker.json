@@ -565,6 +565,10 @@
   ],
   "faq": [
     {
+      "question": "Is this a wheel of names?",
+      "answer": "Yes. A wheel of names is the common name for a picker that lays your list out as wheel slices and lands on one at random — which is exactly what this page does. Paste your names, press spin, and the wheel returns one fair winner."
+    },
+    {
       "question": "Is the pick actually fair?",
       "answer": "Yes. This wheel of names random name picker gives each name exactly the same chance, one out of the number of entries, and the winner comes from your browser's cryptographic random number generator rather than a simple pattern. Nothing about the list order or spin timing changes who wins. A fuller explanation of the random source lives on our fairness page: [Is the wheel random?](/randomness/)"
     },
