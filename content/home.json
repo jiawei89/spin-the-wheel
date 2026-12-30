@@ -403,8 +403,8 @@
       "answer": "Spin again when each pick is its own question and repeats are fine — who reads next, what is for dessert. Remove the winner when an entry should only be picked once — presentation order, raffle draws, turn-taking. The setting sits beside the wheel, so you can switch between the two mid-session."
     },
     {
-      "question": "Can I spin the wheel for Umamusume characters?",
-      "answer": "Yes. The Umamusume spin the wheel page comes preloaded with all 25 characters from the game, so you can open [the Umamusume wheel](/wheels/umamusume/) and spin for a random character straight away — edit or remove names, and choose to keep or drop each winner."
+      "question": "Can I spin the wheel with Umamusume characters?",
+      "answer": "Yes. [The Umamusume wheel](/wheels/umamusume/) comes with the roster already loaded, so you open it and spin to draw a random character — no sign-up, and nothing is uploaded."
     }
   ],
   "schema": {
