@@ -49,7 +49,7 @@
     {
       "id": "wheel-spinner-by-the-numbers",
       "title": "Wheel spinner by the numbers",
-      "body": "A wheel spinner by the numbers needs exactly one thing from you: a range. Type the smallest and largest whole number you want, and every whole number between them becomes its own slice of the wheel. The spin's stopping point comes from crypto.getRandomValues, so the draw is as fair as your browser can make it."
+      "body": "A wheel spinner by the numbers needs exactly one thing from you: a range. A 1 to 30 range draws 30 equal slices before the first spin, a 1 to 120 raffle draws 120, and negatives work the same way — a −10 to 10 range gets 21 slices. The spin's stopping point comes from crypto.getRandomValues, so the draw is as fair as your browser can make it."
     },
     {
       "id": "any-list",
