@@ -8,7 +8,7 @@
     {
       "id": "random-animal-generator-wheel",
       "title": "Random animal generator wheel",
-      "body": "Yes — this page is a random animal generator wheel. The wheel above is already loaded with ten animals, and every spin returns one of them at random; keep the preset list or edit it to change what the wheel can land on."
+      "body": "The wheel above is already loaded with ten animals, and every spin returns one of them at random; keep the preset list or edit it to change what the wheel can land on. Spin once for a single pick, or switch to remove-winner mode and spin ten times to hand a different animal to each of ten players — no repeats, the wheel empties as it goes."
     },
     {
       "id": "animal-wheel",
