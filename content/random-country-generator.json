@@ -6,6 +6,11 @@
   "ctas": [],
   "sections": [
     {
+      "id": "what-this-is",
+      "title": "What this random country generator is",
+      "body": "This random country generator is a spinning wheel already loaded with fifty real countries, from Argentina to Vietnam, covering every inhabited continent. It is built for anyone who needs one nation chosen fairly: geography teachers running map quizzes, families settling where the next holiday goes, quiz masters drawing a round's subject, organisers seeding a tournament, writers hunting for a setting. It is free, needs no account, and runs entirely inside your browser — the spin happens on your device, and no list, edit or result is sent anywhere. What it does not do is just as plain: it lands on a country's name, not its flag, capital or currency, and it draws only from the list it shows you. The entry editor is where that list changes."
+    },
+    {
       "id": "how-to-pick-a-country",
       "title": "Three steps to a random country",
       "body": "The wheel has done the setup for you, so picking a country takes three moves.",
@@ -25,6 +30,48 @@
       ]
     },
     {
+      "id": "inside-the-list",
+      "title": "What is on the wheel: the fifty countries",
+      "body": "The preset list holds fifty independent nations, arranged alphabetically so a class or a meeting can scan it at a glance. The spread was chosen so the wheel gives every populated region a voice: spin a handful of times and you will meet countries from all over the globe rather than one favoured cluster. If a nation you need is missing, the editor takes it — type the name, press add, and it becomes a full slice of the wheel on the very next spin. Nothing you add or delete leaves your device.",
+      "tableHead": [
+        "Region",
+        "Countries this random country generator can land on",
+        "Share of the wheel"
+      ],
+      "rows": [
+        [
+          "Africa",
+          "Egypt, Ethiopia, Ghana, Kenya, Morocco, Nigeria, South Africa",
+          "7 nations · 14%"
+        ],
+        [
+          "Asia",
+          "China, India, Indonesia, Israel, Japan, Pakistan, Philippines, Saudi Arabia, Singapore, South Korea, Thailand, Turkey, Vietnam",
+          "13 nations · 26%"
+        ],
+        [
+          "Europe",
+          "Austria, Belgium, Croatia, Czechia, Denmark, Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Netherlands, Norway, Poland, Portugal, Spain, Sweden, Switzerland, Ukraine",
+          "21 nations · 42%"
+        ],
+        [
+          "North America",
+          "Canada, Mexico",
+          "2 nations · 4%"
+        ],
+        [
+          "South America",
+          "Argentina, Brazil, Chile, Colombia, Peru",
+          "5 nations · 10%"
+        ],
+        [
+          "Oceania",
+          "Australia, New Zealand",
+          "2 nations · 4%"
+        ]
+      ]
+    },
+    {
       "id": "classroom-uses",
       "title": "In the geography classroom",
       "body": "Teachers use this page the way they use the main wheel — as a fair picker the whole class can watch and nobody can argue with.",
@@ -36,6 +83,38 @@
       ]
     },
     {
+      "id": "fairness",
+      "title": "How the draw stays fair",
+      "body": "The spin's destination is decided before the animation begins, by your browser's cryptographic random interface — the same class of generator browsers use to create encryption keys. No server is consulted and no pattern is stored, so a nation that has come up three times running keeps exactly the same chance on the fourth spin. We did not take that on trust, either: the mechanism behind this random country generator was put through a 100,000-spin audit, published on our [randomness page](/randomness/), which checked that every slice is hit as often as its share of the wheel predicts."
+    },
+    {
+      "id": "everyday-uses",
+      "title": "Everyday jobs for a random country generator",
+      "body": "Beyond the classroom, a random country generator earns its keep anywhere a fair, visible pick of a nation settles a question.",
+      "items": [
+        {
+          "title": "Tournament and sweepstakes draws",
+          "body": "Hand every entrant a nation: spin down the wheel in front of the room, give each person the country it stops on, and the office World Cup pool is seeded without a single accusation of favouritism."
+        },
+        {
+          "title": "Writing and travel-writing prompts",
+          "body": "A story needs somewhere concrete to happen. Let the wheel hand you a setting — Iceland this time, Thailand the next — then research what life there would touch: weather, food, festivals, the price of a bus ticket."
+        },
+        {
+          "title": "Language practice",
+          "body": "Learners of Spanish, French, Japanese or any other tongue can treat each result as a speaking drill: name the nation in the language you study, then say two facts about it aloud."
+        },
+        {
+          "title": "Dinner and culture nights",
+          "body": "Spin for the country, then cook one of its dishes or watch one of its films. The wheel turns \"what should we do this weekend?\" into a household tradition."
+        },
+        {
+          "title": "Quiz rounds and geography bees",
+          "body": "Quiz setters can draw the subject of each round the same way teachers draw students, so the nations a trivia night covers surprise even its author."
+        }
+      ]
+    },
+    {
       "id": "travel-picks",
       "title": "Picking where to go",
       "body": "The same wheel settles the holiday argument.",
@@ -43,6 +122,70 @@
         {
           "title": "A worked example: the holiday shortlist",
           "body": "Your group has argued about the destination for a week. Spin the wheel with everyone watching, and the country it lands on is the trip you plan. If the group agrees the wheel decides, the argument ends with the spin."
+        }
+      ]
+    },
+    {
+      "id": "choosing-wheel",
+      "title": "Which wheel fits the job",
+      "body": "This page is one preset of a family of wheels. When the thing being picked is not a country, one of its siblings probably fits better:",
+      "tableHead": [
+        "The job",
+        "Use",
+        "Why it fits"
+      ],
+      "rows": [
+        [
+          "Pick a nation at random",
+          "This page",
+          "Fifty real countries preloaded, editor for anything else"
+        ],
+        [
+          "Pick a letter",
+          "[Random letter generator](/random-letter-generator/)",
+          "The alphabet loaded, ready for word games"
+        ],
+        [
+          "Pick a person",
+          "[Random name generator](/random-name-generator/)",
+          "Paste your own roster and draw one fairly"
+        ],
+        [
+          "Pick a number",
+          "[Number wheel](/random-number-wheel/)",
+          "Range mode with any minimum and maximum"
+        ],
+        [
+          "Pick anything else",
+          "[The main wheel](/)",
+          "Build any list from scratch, then save and share it"
+        ]
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits, and what to do when a result will not do",
+      "body": "A random country picker is a simple instrument, and its edges are worth knowing before a lesson or a draw depends on it.",
+      "items": [
+        {
+          "title": "It names countries, nothing more",
+          "body": "The wheel lands on a name. It will not tell you the capital, the flag or the continent — pair it with a map or atlas when the task needs those."
+        },
+        {
+          "title": "A country you need is missing",
+          "body": "Open the entry editor and add it. Whatever you type becomes a full slice on the next spin, and the edited list stays in your browser."
+        },
+        {
+          "title": "The same nation keeps coming up",
+          "body": "Each spin is independent, so repeats are ordinary: across many spins most countries appear at least once, yet a run of the same name is not a fault. If every nation must be used exactly once, delete each winner as you go — or send the list to the main custom wheel, which can remove the winner automatically."
+        },
+        {
+          "title": "The projector shows it too small",
+          "body": "Use the wheel's full-screen mode, which scales the disc and the result to the display so the back row reads the pick."
+        },
+        {
+          "title": "Nothing happens when you click spin",
+          "body": "The wheel needs the page fully loaded and JavaScript switched on. Reload the page, and if a spinner ever stalls mid-turn, refresh — every spin starts fresh, so nothing is lost."
         }
       ]
     },
@@ -64,6 +207,323 @@
           "body": "The wheel's usual editing controls work here too: open the entry editor to remove countries you do not want in the draw, or add ones it does not have. What you edit stays in your browser."
         }
       ]
+    },
+    {
+      "id": "capitals-table",
+      "title": "From the name to the capital: the answer table",
+      "body": "When a spin lands on, say, Hungary, the next question is usually \"and its capital?\" — so here is the key. Every nation the random country generator can land on, with the capital city a geography quiz would expect. The wheel picks; this table marks.",
+      "tableHead": [
+        "Country",
+        "Capital city"
+      ],
+      "rows": [
+        [
+          "Argentina",
+          "Buenos Aires"
+        ],
+        [
+          "Australia",
+          "Canberra"
+        ],
+        [
+          "Austria",
+          "Vienna"
+        ],
+        [
+          "Belgium",
+          "Brussels"
+        ],
+        [
+          "Brazil",
+          "Brasília"
+        ],
+        [
+          "Canada",
+          "Ottawa"
+        ],
+        [
+          "Chile",
+          "Santiago"
+        ],
+        [
+          "China",
+          "Beijing"
+        ],
+        [
+          "Colombia",
+          "Bogotá"
+        ],
+        [
+          "Croatia",
+          "Zagreb"
+        ],
+        [
+          "Czechia",
+          "Prague"
+        ],
+        [
+          "Denmark",
+          "Copenhagen"
+        ],
+        [
+          "Egypt",
+          "Cairo"
+        ],
+        [
+          "Ethiopia",
+          "Addis Ababa"
+        ],
+        [
+          "Finland",
+          "Helsinki"
+        ],
+        [
+          "France",
+          "Paris"
+        ],
+        [
+          "Germany",
+          "Berlin"
+        ],
+        [
+          "Ghana",
+          "Accra"
+        ],
+        [
+          "Greece",
+          "Athens"
+        ],
+        [
+          "Hungary",
+          "Budapest"
+        ],
+        [
+          "Iceland",
+          "Reykjavik"
+        ],
+        [
+          "India",
+          "New Delhi"
+        ],
+        [
+          "Indonesia",
+          "Jakarta"
+        ],
+        [
+          "Ireland",
+          "Dublin"
+        ],
+        [
+          "Israel",
+          "Jerusalem"
+        ],
+        [
+          "Italy",
+          "Rome"
+        ],
+        [
+          "Japan",
+          "Tokyo"
+        ],
+        [
+          "Kenya",
+          "Nairobi"
+        ],
+        [
+          "Mexico",
+          "Mexico City"
+        ],
+        [
+          "Morocco",
+          "Rabat"
+        ],
+        [
+          "Netherlands",
+          "Amsterdam"
+        ],
+        [
+          "New Zealand",
+          "Wellington"
+        ],
+        [
+          "Nigeria",
+          "Abuja"
+        ],
+        [
+          "Norway",
+          "Oslo"
+        ],
+        [
+          "Pakistan",
+          "Islamabad"
+        ],
+        [
+          "Peru",
+          "Lima"
+        ],
+        [
+          "Philippines",
+          "Manila"
+        ],
+        [
+          "Poland",
+          "Warsaw"
+        ],
+        [
+          "Portugal",
+          "Lisbon"
+        ],
+        [
+          "Saudi Arabia",
+          "Riyadh"
+        ],
+        [
+          "Singapore",
+          "Singapore"
+        ],
+        [
+          "South Africa",
+          "Pretoria"
+        ],
+        [
+          "South Korea",
+          "Seoul"
+        ],
+        [
+          "Spain",
+          "Madrid"
+        ],
+        [
+          "Sweden",
+          "Stockholm"
+        ],
+        [
+          "Switzerland",
+          "Bern"
+        ],
+        [
+          "Thailand",
+          "Bangkok"
+        ],
+        [
+          "Turkey",
+          "Ankara"
+        ],
+        [
+          "Ukraine",
+          "Kyiv"
+        ],
+        [
+          "Vietnam",
+          "Hanoi"
+        ]
+      ]
+    },
+    {
+      "id": "money-and-language",
+      "title": "Money and languages you might land on",
+      "body": "A country draw goes further when the follow-up facts are close at hand. This random country generator reaches economies that use more than twenty currencies and households that speak hundreds of languages; the notes below cover the ones a classroom or a travel night actually asks about.",
+      "items": [
+        {
+          "title": "The euro is the most common money answer",
+          "body": "Twelve of the fifty — Austria, Belgium, Croatia, Finland, France, Germany, Greece, Ireland, Italy, the Netherlands, Portugal and Spain — use the euro, so roughly one spin in four lands somewhere that pays with it."
+        },
+        {
+          "title": "Everything else on the money list",
+          "body": "The peso serves Argentina, Chile, Colombia, Mexico and the Philippines; the krone serves Denmark and Norway, the krona Sweden and Iceland; the rupee serves India and Pakistan. Then come the real, renminbi, yen, won, baht, dong, rand, naira, cedi, birr, sol, koruna, forint, złoty, lira, Swiss franc, Saudi riyal, shekel, hryvnia and dirham — twenty-eight currencies in all."
+        },
+        {
+          "title": "Spanish and Arabic travel far across the wheel",
+          "body": "Spanish is the main language in Argentina, Chile, Colombia, Mexico, Peru and Spain; Arabic in Egypt, Morocco and Saudi Arabia. English holds official status in Canada, Australia, New Zealand, Ireland, Singapore, Ghana, Nigeria, Kenya, India, Pakistan and the Philippines."
+        },
+        {
+          "title": "One country, many tongues",
+          "body": "Switzerland runs on German, French, Italian and Romansh; Belgium on Dutch and French; South Africa recognises twelve official languages; Indonesia counts several hundred. A single result is a doorway into a whole language family."
+        }
+      ]
+    },
+    {
+      "id": "term-of-lessons",
+      "title": "A term of geography lessons on one wheel",
+      "body": "Because the draw is already fair and the list already visible, a teacher can plan a whole unit around this random country generator without preparing a single draw by hand. One pattern that works term after term:",
+      "items": [
+        {
+          "title": "Week 1 — find it",
+          "body": "Spin, name the continent, and point to the country on the wall map. The class scores itself against the capitals table above."
+        },
+        {
+          "title": "Week 2 — the physical picture",
+          "body": "Same wheel, new lens: find a river, a mountain range or a desert — the Nile by Cairo, the Andes running the length of Chile, the volcanoes under Iceland, the seventeen thousand islands of Indonesia."
+        },
+        {
+          "title": "Week 3 — climate and hemispheres",
+          "body": "Sort the results by hemisphere. Why does Bangkok grow rice under a monsoon while Oslo ships through a frozen winter? Which drawn nations sit south of the equator?"
+        },
+        {
+          "title": "Week 4 — food and festivals",
+          "body": "Each student takes the result they drew and brings one dish, song or celebration from that nation, presented in ninety seconds."
+        },
+        {
+          "title": "End of term — the knockout bee",
+          "body": "Trim the editor's list to only the countries the class has studied, then run a knockout quiz — capital, continent, currency — using this page's tables as the answer key."
+        }
+      ]
+    },
+    {
+      "id": "landmarks",
+      "title": "One spin, one sight: from country to landmark",
+      "body": "A draw is a prompt as much as an answer. Land on Peru and the class is asking about Machu Picchu before the wheel stops moving; land on Egypt and the Pyramids of Giza are already on the board. Ten of the entries in this random country generator come with a signature sight nearly everyone recognises — a ready-made picture round:",
+      "tableHead": [
+        "Country",
+        "Signature sight"
+      ],
+      "rows": [
+        [
+          "Brazil",
+          "Christ the Redeemer, Rio de Janeiro"
+        ],
+        [
+          "China",
+          "the Great Wall"
+        ],
+        [
+          "Egypt",
+          "the Pyramids of Giza"
+        ],
+        [
+          "France",
+          "the Eiffel Tower"
+        ],
+        [
+          "India",
+          "the Taj Mahal at Agra"
+        ],
+        [
+          "Italy",
+          "the Colosseum in Rome"
+        ],
+        [
+          "Japan",
+          "Mount Fuji"
+        ],
+        [
+          "Kenya",
+          "the savanna of the Maasai Mara"
+        ],
+        [
+          "Morocco",
+          "the medina streets of Marrakesh"
+        ],
+        [
+          "Peru",
+          "Machu Picchu"
+        ]
+      ]
+    },
+    {
+      "id": "big-and-small",
+      "title": "From city-state to archipelago: how far apart the fifty are",
+      "body": "Canada spreads across nearly ten million square kilometres of forest, prairie and tundra; Singapore fits into 734 square kilometres — Canada is more than thirteen thousand times its size. Ethiopia counts roughly 126 million inhabitants against Iceland's 400,000, a three-hundred-to-one spread inside a single spin. Austria, Switzerland, Hungary, Czechia and Ethiopia have no coastline at all, while Japan and Indonesia are archipelagos of hundreds of islands and Iceland is one volcanic island. Whatever size the wheel lands on, the answer is exact — no smaller regions, no half-continents, just fifty whole nations picked the same way every time."
     },
     {
       "id": "sibling-tools",
@@ -94,6 +554,70 @@
     {
       "question": "How do I remove countries I don't want in the draw?",
       "answer": "Open the wheel's entry editor and delete any country from the list — the next spin draws only from what remains. The same editor is where you add countries of your own."
+    },
+    {
+      "question": "How many countries are on the wheel?",
+      "answer": "Fifty, from Argentina to Vietnam in alphabetical order, with every inhabited region — Africa, the Americas, Asia, Europe and Oceania — represented. If the one you need is not there, the entry editor adds it in seconds."
+    },
+    {
+      "question": "Can I use my own list of countries instead of the preset?",
+      "answer": "Yes. Open the editor, clear the preset and paste your own — a holiday shortlist, the nations in your tournament, the countries a class has studied this term. The wheel treats your list exactly like the built-in one: equal slices, equal chances."
+    },
+    {
+      "question": "Does this random country generator work on a phone or tablet?",
+      "answer": "Yes. The layout adapts to small screens, the spin button sits where a thumb reaches, and the draw still happens on the device — a random country picker that works the same on the sofa as on the whiteboard."
+    },
+    {
+      "question": "Is anything I type uploaded or saved somewhere?",
+      "answer": "No. The list, any edits and every result are computed in your browser and vanish when you close the tab. Keeping a custom wheel saved to the cloud across devices belongs to the optional paid plan — this page never needs it."
+    },
+    {
+      "question": "Can the wheel pick two or more countries at once?",
+      "answer": "One result per spin. For several nations, spin between picks — or send the list across to the main custom wheel, which can remove each winner automatically so no country is drawn twice."
+    },
+    {
+      "question": "Is a spin here the same as a spin on the main wheel?",
+      "answer": "Mechanically, yes: identical engine, identical draw, identical fairness. The difference is setup only — this preset arrives preloaded with fifty countries so the first visitor can spin immediately."
+    },
+    {
+      "question": "Which is the largest country on the wheel, and which the smallest?",
+      "answer": "Canada, at just under ten million square kilometres, is the largest nation a random country generator like this one holds; Singapore, a city-state of roughly 735 square kilometres, is the smallest. Both are single slices with exactly the same chance — a country's size plays no part in the draw."
+    },
+    {
+      "question": "Will the wheel land in Europe a lot?",
+      "answer": "Some. Twenty-one of the fifty slots are European, so about two spins in five land there, while North America and Oceania hold two nations each. The region table on this page shows the full split, and the entry editor rebalances it in seconds if your lesson or quiz needs a different mix."
+    },
+    {
+      "question": "Does the wheel include territories and dependencies, or only countries?",
+      "answer": "Only independent nations — fifty of them, all members of the United Nations. Greenland, Puerto Rico and comparable territories are not on the preset, but the editor accepts anything you type, so building a territories wheel of your own takes a minute."
+    },
+    {
+      "question": "Can the wheel run a guess-the-capital quiz by itself?",
+      "answer": "Almost. The wheel supplies the question — the nation it lands on — and the capitals table further down this page holds the answers. Keep that table out of sight, spin once for each team, and award a point for the right capital city: the draw picks, the table marks."
+    },
+    {
+      "question": "Is the capital always the biggest city?",
+      "answer": "No, and this trips up more quiz teams than anything else. The table gives the seat of government a quiz would mark as correct: Canberra rather than Sydney, Brasília rather than São Paulo or Rio de Janeiro, Ankara rather than Istanbul, Ottawa rather than Toronto."
+    },
+    {
+      "question": "Can I spin for continents instead of countries?",
+      "answer": "Yes, by editing the list. Clear the editor and enter Africa, Asia, Europe, North America, South America and Oceania as six entries; the mechanics are identical, six equal slices and one fair continental draw."
+    },
+    {
+      "question": "Does the order of the list change the odds?",
+      "answer": "No. Alphabetical order only makes the wheel easy to read; every entry is one equal slice whatever its position, so a draw from the top of the alphabet is no likelier than one from the bottom."
+    },
+    {
+      "question": "What if two people want a country each at the same moment?",
+      "answer": "Spin once for each person and read out the two results — the draw stays fair across a whole session, as the audit records. For a large group, project the wheel and take turns; everyone watching sees the same spin and the same slice."
+    },
+    {
+      "question": "Which side of the road do the drawn countries drive on?",
+      "answer": "A handful of the list keeps to the left — the United Kingdom, Ireland, Japan, India, Australia, South Africa, Indonesia and Thailand — and the rest drive on the right. Handy if the wheel is picking a road-trip destination: hiring a car in Japan or Australia feels very different from one in Spain or Brazil."
+    },
+    {
+      "question": "Do the fifty countries share one plug type?",
+      "answer": "No, so check the sockets before you pack. Most of continental Europe takes the round two-pin type C or F plug at 220-240 volts; the United Kingdom, Ireland, Singapore and Hong Kong use the rectangular type G; Australia, China and Argentina take type I; Switzerland has its own type J; India and South Africa use type D or M. One universal adapter covers all fifty."
     }
   ]
 }
