@@ -500,7 +500,7 @@ export function WheelTool({
     setStatus(s.resetDone);
   };
 
-  const [presetLoaded, setPresetLoaded] = useState<{ label: string; summary: string } | null>(null);
+  const [presetLoaded, setPresetLoaded] = useState<{ id: string; label: string; summary: string } | null>(null);
 
   const applyPreset = (id: string) => {
     const preset = presets?.find((p) => p.id === id);
@@ -512,6 +512,7 @@ export function WheelTool({
         .map((name) => name.trim())
         .filter(Boolean);
       setPresetLoaded({
+        id: preset.id,
         label: preset.label,
         summary:
           names.length > 4
@@ -522,7 +523,7 @@ export function WheelTool({
     } else {
       setMinRaw(String(preset.min ?? 1));
       setMaxRaw(String(preset.max ?? 100));
-      setPresetLoaded({ label: preset.label, summary: `${preset.min ?? 1} to ${preset.max ?? 100}` });
+      setPresetLoaded({ id: preset.id, label: preset.label, summary: `${preset.min ?? 1} to ${preset.max ?? 100}` });
     }
     setRemoved(new Set());
     setWinner(null);
@@ -554,11 +555,9 @@ export function WheelTool({
   const primaryLabel =
     state === "spinning"
       ? s.spinning
-      : !ready && live.length === 0 && mode === "entries"
-        ? s.addEntries
-        : state === "winner"
-          ? s.spinAgain
-          : s.spinButton;
+      : state === "winner"
+        ? s.spinAgain
+        : s.spinButton;
 
   return (
     <section
@@ -771,6 +770,27 @@ export function WheelTool({
         </div>
       ) : null}
 
+      {/* The presets stay visible at first glance: one small row of buttons
+          right under the entries panel (the conversion repair asks for the
+          tool and its controls to be findable in one glance). The select in
+          the examples block below remains for the sample flow. */}
+      {presets && presets.length > 0 ? (
+        <div className="presets" role="group" aria-label={s.presetLabel}>
+          {presets.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              className="presetbtn"
+              data-tool-input="preset"
+              aria-pressed={presetLoaded?.id === p.id}
+              onClick={() => applyPreset(p.id)}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+
         <div
           data-operation="range"
           data-state={state === "winner" ? "result" : state}
@@ -820,6 +840,8 @@ export function WheelTool({
               type="button"
               data-jtbd-action="start"
               data-tool-primary
+              data-tool-input="spin"
+              aria-label={s.spinButton}
               data-pulse={hasSpun ? undefined : "true"}
               aria-disabled={state === "spinning" ? "true" : undefined}
               onClick={() => {
