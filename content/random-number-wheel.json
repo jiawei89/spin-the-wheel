@@ -47,6 +47,11 @@
       "body": "Most wheel spinners ask you to type every option by hand. This one builds the slices from your custom options: type any minimum and maximum, and every whole number between them, both ends included, becomes its own slice — two options or two thousand. The [preset wheels](/wheels/) load a ready-made range in one click. Drawing letters instead of numbers? The [random letter generator](/random-letter-generator/) is the same wheel with the alphabet loaded and editable. Rolling a die instead? The [dice roller 1–6](/wheels/dice-1-6/) is the same wheel with one to six already loaded."
     },
     {
+      "id": "random-wheel-generator",
+      "title": "A random wheel generator for any range",
+      "body": "A random wheel generator is a wheel you spin for a random result, and that is what this page does: set a range, press Spin, and the wheel hands back one number. You never type options onto it one by one — the range itself builds the wheel, a slice for every whole number from your minimum to your maximum. Use it as a random number generator wheel for raffles and turn-taking, or as a random generator wheel for any decision a fair number can settle; either way the draw happens on your own device, in your browser."
+    },
+    {
       "id": "wheel-spinner-by-the-numbers",
       "title": "Wheel spinner by the numbers",
       "body": "A wheel spinner by the numbers needs exactly one thing from you: a range. A 1 to 30 range draws 30 equal slices before the first spin, a 1 to 120 raffle draws 120, and negatives work the same way — a −10 to 10 range gets 21 slices. The spin's stopping point comes from crypto.getRandomValues, so the draw is as fair as your browser can make it."
@@ -102,6 +107,10 @@
     {
       "question": "What is a wheel spinner?",
       "answer": "A wheel spinner is a wheel you spin to make a random pick: your options sit on the slices, the wheel turns, and the slice the pointer lands on is the result. This one is a wheel spinner for numbers — set a minimum and a maximum and every whole number in the range gets its own slice."
+    },
+    {
+      "question": "Is this page a random wheel generator?",
+      "answer": "Yes. A random wheel generator is a wheel you spin for a random result, and that is exactly what happens here: the numbers in your range become the slices, each spin turns the wheel, and the slice under the pointer is the drawn number. People also call this kind of tool a random number generator wheel, a random generator wheel or just a random wheel — the pick is the same fair draw in all of them, and it is made in your browser, not on a server."
     },
     {
       "question": "Can I add custom options to the wheel spinner?",
