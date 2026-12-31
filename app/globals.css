@@ -195,6 +195,12 @@ select{width:100%;min-height:44px;background:var(--surface-raised);color:var(--t
 .chip-btn{border:0;background:none;color:var(--text-quiet);cursor:pointer;font-size:inherit;line-height:1;padding:12px 8px;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
 .chip-btn:hover{color:var(--accent)}
 .chip-undo{cursor:pointer;font:inherit}
+/* Visible preset row under the entries panel (conversion repair): small themed
+   buttons at first glance, the active one pressed. */
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presetbtn{font:inherit;font-size:14px;color:var(--text);background:var(--surface-raised);border:1px solid var(--edge);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
+.presetbtn:hover{border-color:var(--accent);color:var(--accent)}
+.presetbtn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
 .field-narrow{flex:0 0 220px;display:flex;flex-direction:column;gap:10px}
 .genbtn{width:100%}
 .teamsbox{margin-top:18px;padding:18px;background:var(--surface-raised);border-radius:var(--radius-small);display:flex;flex-direction:column;gap:14px}
